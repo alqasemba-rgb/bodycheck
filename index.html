@@ -217,7 +217,7 @@ h2{margin:0 0 6px;font-size:20px}
 <p class="note" id="pd_pmsg"></p></div>
 <div class="card"><h2>أو الصق المكونات بنفسك</h2>
 <p class="note">انسخ المكونات من الملصق (عربي أو إنجليزي)، ولو تبي دقة أكثر عبّ القيم الغذائية لكل ١٠٠ غرام أو ١٠٠ مل.</p>
-<div class="pin"><label>نوع المنتج<select id="pd_ptype"><option value="food">أكل</option><option value="drink">مشروب</option><option value="cos">مستحضر للبشرة أو الشعر</option></select></label><label>اسم المنتج<input type="text" id="pd_pname"></label></div>
+<div class="pin"><label>نوع المنتج<select id="pd_ptype"><option value="food">أكل</option><option value="drink">مشروب</option><option value="cos">مستحضر للبشرة أو الشعر</option></select></label><label>اسم المنتج<input type="text" id="pd_pname" maxlength="150"></label></div>
 <textarea maxlength="4000" id="pd_ping" placeholder="مثال: سكر، زيت نخيل، دقيق القمح، مستحلب (E471)، نكهات، ملون E129"></textarea>
 <div class="pin" id="pd_pnut"><label>سعرات (kcal)<input type="number" id="pd_pkcal" min="0" step="any"></label><label>سكريات (غ)<input type="number" id="pd_psug" min="0" step="any"></label><label>دهون مشبعة (غ)<input type="number" id="pd_psat" min="0" step="any"></label><label>ملح (غ)<input type="number" id="pd_psalt" min="0" step="any"></label><label>ألياف (غ)<input type="number" id="pd_pfib" min="0" step="any"></label><label>بروتين (غ)<input type="number" id="pd_pprot" min="0" step="any"></label><label>فواكه وخضار (%)<input type="number" id="pd_pfv" min="0" max="100" step="any"></label></div>
 <label class="note"><input type="checkbox" id="pd_porg"> عضوي (Organic)</label>
@@ -1305,12 +1305,14 @@ function show(a){window.__vframes=frames;
     else if(L.length>1){const p=L[L.length-2],c=L[L.length-1];el.innerHTML+='<div class="item"><b>مقارنة بآخر قياس</b><span class="note">النبض '+AR(p.hr)+' ← '+AR(c.hr)+'</span></div>'}}catch(e){}
 }
 function stop(){running=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.t!=='vitals')stop()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});window.addEventListener('pagehide',stop);
 $v('vcam').onclick=async()=>{stop();const v=$v('vvid');$v('vres').innerHTML='';try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480,frameRate:30},audio:false})}
   catch(e){$v('vres').innerHTML='<div class="item amber"><b>ما قدرنا نفتح الكاميرا</b><span class="note">اسمح للصفحة تستخدم الكاميرا، أو صوّر فيديو سيلفي ٤٠ ثانية وارفعه من الزر الثاني.</span></div>';return}
   v.srcObject=stream;v.muted=true;await v.play();await runFrom(v,false);stop();show(analyse(frames))};
 $v('vfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;stop();const v=$v('vvid');v.srcObject=null;v.src=URL.createObjectURL(f);v.muted=true;v.playbackRate=1;$v('vres').innerHTML='';
   try{await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(new Error('صيغة الفيديو مو مدعومة أو الملف تالف. جرّب فيديو ثاني من كاميرا الجوال.'))})}catch(err){$v('vres').innerHTML='<div class="item amber"><b>ما قدرنا نقرأ الفيديو</b><span class="note">'+err.message+'</span></div>';return}
-  await v.play();await runFrom(v,true);v.pause();show(analyse(frames))};
+  try{await v.play()}catch(err){$v('vres').innerHTML='<div class="item amber"><b>ما قدرنا نشغّل الفيديو</b><span class="note">جرّب فيديو ثاني من كاميرا الجوال.</span></div>';URL.revokeObjectURL(v.src);return}
+  await runFrom(v,true);v.pause();show(analyse(frames))};
 $v('vstop').onclick=()=>{if(running){running=false;stop();show(analyse(frames))}};
 })();
 
@@ -1350,7 +1352,7 @@ function fsa(n,drink,sweet){/* Nutri-Score 2023 تقريبي */
  const neg=E+S+F+Na,FV=n.fv>80?5:n.fv>60?2:n.fv>40?1:0,Fi=pts(n.fib,[3,4.1,5.2,6.3,7.4]),Pr=pts(n.prot,[2.4,4.8,7.2,9.6,12,14,17]);
  const s=neg-(neg>=11&&FV<5?FV+Fi:FV+Fi+Pr);return {s,g:s<=0?'a':s<=2?'b':s<=10?'c':s<=18?'d':'e'}}
 const GC={a:'#038141',b:'#85bb2f',c:'#e5b800',d:'#ee8100',e:'#e63e11'};
-function codesFrom(txt,tags){const set=new Set();(tags||[]).forEach(t=>{const m=String(t).match(/e(\d{3,4}[a-z]?)/i);if(m)set.add(m[1].toLowerCase())});
+function codesFrom(txt,tags){txt=String(txt||'').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0);const set=new Set();(tags||[]).forEach(t=>{const m=String(t).match(/e(\d{3,4}[a-z]?)/i);if(m)set.add(m[1].toLowerCase())});
  const re=/(?:\bE|(?:^|[^\u0600-\u06FF])(?:إي|اي|ئي))\s?-?\s?(\d{3,4})([a-f])?(?![\d])/gi;let m;while((m=re.exec(txt)))set.add(m[1]+(m[2]||'').toLowerCase());
  NM.forEach(([r,c])=>{if(r.test(txt))set.add(c)});
  return [...set].filter(c=>A[c]||A[c.replace(/[a-z]$/,'')]).map(c=>A[c]?c:c.replace(/[a-z]$/,''))}
@@ -1511,13 +1513,13 @@ function cstMsg(n){const age=+$('pl_age').value,sex=$('pl_sex').value;if(n==null
 let CT=null;$('pl_cgo').onclick=()=>{if(CT)return;let n=0,left=33;$('pl_cn').value='';$('pl_ctap').disabled=true;$('pl_ctap').textContent='+١ (وقفة)';$('pl_cres').textContent='';const tk=()=>{left--;if(left>30){$('pl_cst').textContent='استعد '+AR(left-30);beep(600,.12)}else if(left===30){$('pl_cst').textContent=AR(30);beep(880,.35);$('pl_ctap').disabled=false}else if(left>0){$('pl_cst').textContent=AR(left)}else{clearInterval(CT);CT=null;beep(880,.6);$('pl_cst').textContent='خلص';$('pl_ctap').disabled=true;$('pl_cn').value=n;BAL.chair=n;$('pl_cres').textContent='العدد '+AR(n)+'. '+cstMsg(n)}};$('pl_cst').textContent='استعد ٣';beep(600,.12);CT=setInterval(tk,1000);
  $('pl_ctap').onclick=()=>{n++;$('pl_ctap').textContent='+١ (وقفة) · '+AR(n)}};
 function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;const t=AC.currentTime;g.gain.setValueAtTime(.12,t);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
-$('pl_csave').onclick=()=>{const n=parseInt($('pl_cn').value);if(isNaN(n)){$('pl_cres').textContent='اكتب العدد أول.';return}BAL.chair=n;$('pl_cres').textContent='العدد '+AR(n)+'. '+cstMsg(n);saveBal()};
+$('pl_csave').onclick=()=>{const raw=$('pl_cn').value;const n=Number(raw);if(raw===''||!Number.isInteger(n)||n<0||n>60){$('pl_cres').textContent='اكتب عدد صحيح من ٠ إلى ٦٠.';return}BAL.chair=n;$('pl_cres').textContent='العدد '+AR(n)+'. '+cstMsg(n);saveBal()};
 const ST4=[['القدمين جنب بعض','feet'],['نص خطوة: إصبعك الكبير جنب قوس الرجل الثانية','semi'],['خط مستقيم: كعب رجل قدام أصابع الثانية','tandem'],['على رجل وحدة','one']];
 $('pl_4s').innerHTML=ST4.map((s,i)=>'<div class="stg" data-st="'+i+'"><span>'+AR(i+1)+'. '+s[0]+'</span><button class="pchip" data-i="'+i+'">١٠ ثواني</button><div class="yn rate" data-i="'+i+'" style="margin:0"><button data-v="1" disabled>ثبتّ</button><button data-v="0">ما قدرت</button></div></div>').join('');
 function gate4(){if(typeof slGate==='function')try{slGate()}catch(e){}const s=BAL.s4||[];let open=true;ST4.forEach((_,i)=>{const row=$('pl_4s').querySelector('[data-st="'+i+'"]');row.style.opacity=open?1:.4;row.querySelectorAll('button').forEach(b=>{if(!open)b.disabled=true;else if(!(b.dataset.v==='1'&&!row.dataset.done))b.disabled=false});if(s[i]!==1)open=false})}
 gate4();
-$('pl_4s').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.rate');if(r){const i=+r.dataset.i,v=+b.dataset.v;BAL.s4=BAL.s4||[];BAL.s4[i]=v;r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const s=BAL.s4;for(let j=i+1;j<4;j++)s[j]=undefined;let m='';if(s[0]===0||s[1]===0||s[2]===0)m='ما قدرت تثبت ١٠ ثواني في الوقفة '+(s[0]===0?'الأولى':s[1]===0?'الثانية':'الثالثة')+'. وقّف الاختبار هنا. حسب CDC، اللي ما يثبت في وقفة الخط المستقيم ١٠ ثواني عنده خطر سقوط أعلى، فخل الطبيب أو المعالج يقيّم توازنك قبل ما تتمرن لحالك.';else if(s[2]===1)m='أكملت وقفة الخط المستقيم ١٠ ثواني. هذا ما يستبعد خطر السقوط.';$('pl_4res').textContent=m;gate4();return}
- let s=10;b.disabled=true;beep(880,.25);b.textContent=AR(s);const iv=setInterval(()=>{s--;b.textContent=s>0?AR(s):'خلص';if(s<=0){clearInterval(iv);beep(660,.5);const row=b.closest('.stg');row.dataset.done=1;const ok=row.querySelector('[data-v="1"]');if(ok)ok.disabled=false;setTimeout(()=>{b.disabled=false;b.textContent='١٠ ثواني'},1500)}},1000);T4.push(iv)});
+$('pl_4s').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.rate');if(r){const i=+r.dataset.i,v=+b.dataset.v;{const row=r.closest('.stg');if(row.__iv){clearInterval(row.__iv);row.__iv=null;const pc=row.querySelector('.pchip');pc.disabled=false;pc.textContent='١٠ ثواني'}if(v===0)delete row.dataset.done}BAL.s4=BAL.s4||[];BAL.s4[i]=v;r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const s=BAL.s4;for(let j=i+1;j<4;j++)s[j]=undefined;let m='';if(s[0]===0||s[1]===0||s[2]===0)m='ما قدرت تثبت ١٠ ثواني في الوقفة '+(s[0]===0?'الأولى':s[1]===0?'الثانية':'الثالثة')+'. وقّف الاختبار هنا. حسب CDC، اللي ما يثبت في وقفة الخط المستقيم ١٠ ثواني عنده خطر سقوط أعلى، فخل الطبيب أو المعالج يقيّم توازنك قبل ما تتمرن لحالك.';else if(s[2]===1)m='أكملت وقفة الخط المستقيم ١٠ ثواني. هذا ما يستبعد خطر السقوط.';$('pl_4res').textContent=m;gate4();return}
+ {const row=b.closest('.stg');delete row.dataset.done;const ok=row.querySelector('[data-v="1"]');if(ok)ok.disabled=true}let s=10;b.disabled=true;beep(880,.25);b.textContent=AR(s);const iv=setInterval(()=>{s--;b.textContent=s>0?AR(s):'خلص';if(s<=0){clearInterval(iv);beep(660,.5);const row=b.closest('.stg');row.dataset.done=1;const ok=row.querySelector('[data-v="1"]');if(ok)ok.disabled=false;setTimeout(()=>{b.disabled=false;b.textContent='١٠ ثواني'},1500)}},1000);b.closest('.stg').__iv=iv;T4.push(iv)});
 const T4=[];
 const SLN=[[18,39,43.3,9.4],[40,49,40.3,7.3],[50,59,37,4.8],[60,69,26.9,2.8],[70,79,15,2],[80,120,6.2,1.3]];
 let SLT=null;function slBtn(which){if(SLT&&SLT.w===which){cancelAnimationFrame(SLT.r);const s=(performance.now()-SLT.t0)/1000;BAL[which]=Math.round(s*10)/10;SLT=null;$('pl_slt').textContent=AR(BAL[which].toFixed(1));slMsg();return}if(SLT)cancelAnimationFrame(SLT.r);SLT={w:which,t0:performance.now()};beep(880,.2);const f=()=>{if(!SLT)return;const s=(performance.now()-SLT.t0)/1000;$('pl_slt').textContent=AR(s.toFixed(1));if(s>=45){slBtn(which);return}SLT.r=requestAnimationFrame(f)};SLT.r=requestAnimationFrame(f)}
@@ -1580,7 +1582,7 @@ $('rd_meds').addEventListener('change',e=>{RS.m[e.target.value]=e.target.checked
 function saveR(){if(RS.keep)sv('bc_ready',RS);else{try{localStorage.removeItem('bc_ready')}catch(e){}}}
 function out(){const red=[],amb=[];RQ.forEach(q=>{if(q[3]&&!RS.p.includes(q[3]))return;const v=RS.a[q[0]];if(q[1]==='g'){if(v==='0'||v==='2')amb.push('ما فيه مرافق مؤكد');return}if(v==='1'||v==='2')(q[1]==='r'?red:amb).push(q[2].replace(/؟$/,''))});
  MEDS.forEach(m=>{if(RS.m[m[0]])(m[2]==='r'?red:amb).push(m[1])});if(RS.m.ssri&&RS.p.includes('ibo'))red.push('مضادات اكتئاب مع الإيبوغا');if(RS.m.mb&&(RS.p.includes('psi')||RS.m.ssri))red.push('الميثيلين الأزرق مع مواد أو أدوية سيروتونينية');
- const required=RQ.filter(q=>!q[3]||RS.p.includes(q[3]));const missing=required.filter(q=>RS.a[q[0]]==null).length;const incomplete=!RS.p.length||missing>0||!RS.mrec;if(RS.mrec==='unsure')amb.push('مو متأكد من قائمة الأدوية: لازم مراجعة الأدوية مع الطبيب');
+ const required=RQ.filter(q=>!q[3]||RS.p.includes(q[3]));const missing=required.filter(q=>RS.a[q[0]]==null).length;const medsListed=MEDS.some(m=>RS.m[m[0]])||(RS.txt||'').trim().length>1;const incomplete=!RS.p.length||missing>0||!RS.mrec||(RS.mrec==='all'&&!medsListed);if(RS.mrec==='unsure')amb.push('مو متأكد من قائمة الأدوية: لازم مراجعة الأدوية مع الطبيب');
  let lv,col,txt;if(red.length){lv='ما نكمل قبل التقييم';col='#b23a2c';txt='فيه نقاط لازم الطبيب يقيّمها قبل أي خطوة.'}else if(incomplete){lv='الاستبيان غير مكتمل';col='#6b6b6b';txt='اختار المسار وجاوب كل الأسئلة الظاهرة، وحدد حالة أدويتك.'+(missing?' باقي '+AR(missing)+' سؤال.':'')}else if(amb.length){lv='يحتاج مراجعة طبيب';col='#b8860b';txt='فيه نقاط يراجعها الطبيب معك.'}else{lv='الاستبيان مكتمل، بانتظار تقييم الفريق الطبي';col='#3b5b7a';txt='ما طلع من إجاباتك شي يحتاج وقفة. هذا مو موافقة؛ الطبيب يكمل التقييم.'}
  const answered=required.some(q=>RS.a[q[0]]!=null)||red.length||amb.length;let h='';if(RS.a.sh==='1')h+='<div class="lvl" style="background:#b23a2c"><b>قبل أي شي: أنت مهم.</b><br>إذا الأفكار قوية الحين، اتصل أو أرسل رسالة على ٩٨٨ في أمريكا، أو اتصل بالطوارئ في بلدك (٩١١، ٩٩٩، ١١٢)، أو كلّم شخص تثق فيه يكون معك. الصفحة ما ترسل إجاباتك لأحد، فانسخ الملخص وأرسله للفريق، ولا تنتظر ردّنا إذا الخطر فوري. لألم الصدر أو الإغماء أو صعوبة التنفس: الطوارئ مباشرة.</div>';
  if(answered)h+='<div class="lvl" style="background:'+col+'"><b>'+lv+'</b><br>'+txt+'</div>'+(red.length?'<div class="item"><b>نقاط توقّف</b><span class="note">'+red.map(es).join('<br>')+'</span></div>':'')+(amb.length?'<div class="item"><b>نقاط مراجعة</b><span class="note">'+amb.map(es).join('<br>')+'</span></div>':'');
@@ -1646,14 +1648,7 @@ const LIB={
 };
 function pick(){
  const B=window.BCS||{},S=[],why={};const add=(id,s,w)=>{const x=S.find(z=>z.id===id);if(x){x.s=Math.max(x.s,s);x.w.push(w)}else S.push({id,s,w:[w]})};
- const P=B.pain;let O=null;try{O=window.__whole&&window.__whole.collect()}catch(e){}
- if(document.querySelector('#prf input:checked'))return{stop:true,why:'اخترت في «الألم والمشاعر» علامة تحتاج طبيب. راجع الطبيب أول، وبعدها نرجع للعادات.'};
- if((P&&P.rf&&P.rf.length)||(O&&O.rf&&O.rf.length))return{stop:true,why:'اخترت في «الألم والمشاعر» علامة تحتاج طبيب. راجع الطبيب أول، وبعدها نرجع للعادات.'};
- if(O&&O.warn&&O.warn.length)return{stop:true,why:O.warn.join(' ')+' بعد ما يشوفك الطبيب نرجع للعادات.'};
- if(P&&P.sev>=8)return{stop:true,why:'ألمك قوي (٨ من ١٠ أو أكثر). خل الطبيب يقيّمه أول قبل أي تمارين.'};
- const vsl=ld('bc_vitals')||[];const lastV=vsl[vsl.length-1];const V=B.vitals||(lastV&&Date.now()-lastV.t<864e5?lastV:null);let note='';
- if(V&&V.hr&&(V.hr>120||V.hr<45))return{stop:true,why:'النبض من الكاميرا خارج النطاق المعتاد بوضوح. أعد القياس بعد راحة وتأكد بجهاز موثوق، وإذا استمر استشر طبيبك. ألم الصدر أو ضيق النفس الشديد أو الإغماء: الطوارئ.'};
- if(V&&V.hr&&(V.hr>100||V.hr<50))note='النبض من الكاميرا كان خارج المعتاد وقت الراحة. أعد القياس بعد ٥ دقايق راحة وتأكد بجهاز موثوق، وإذا استمر استشر طبيبك.';
+ const P=B.pain;const SS=window.__safetyState?window.__safetyState():{stop:false,note:''};if(SS.stop)return{stop:true,why:SS.why,confirm:SS.confirm};const note=SS.note;
  if(P&&P.stress==='yes')add('breath',8,'قلت إن عندك ضغط هالفترة');
  const bl=(ld('bc_balance')||[]).slice(-1)[0];
  if(bl){const age=bl.age||0,sex=bl.sex;const CST=[[60,64,14,12],[65,69,12,11],[70,74,12,10],[75,79,11,10],[80,84,10,9],[85,89,8,8],[90,94,7,4]];const r=CST.find(x=>age>=x[0]&&age<=x[1]);
@@ -1671,7 +1666,7 @@ function pick(){
  return{stop:false,list:out,note}}
 let CUR=[];
 function render(){const r=pick();const el=$('st_list');
- if(r.stop){CUR=[];el.innerHTML='<div class="item flag"><b>قبل أي خطوات</b><span class="note">'+r.why+'</span></div>';$('st_more').hidden=true;return}$('st_more').hidden=false;
+ if(r.stop){CUR=[];el.innerHTML='<div class="item '+(r.confirm?'amber':'flag')+'"><b>قبل أي خطوات</b><span class="note">'+r.why+'</span>'+(r.confirm?'<div class="row"><button class="pchip" onclick="window.__screenConfirm()">ما عندي ولا وحدة منها</button></div>':'')+'</div>';$('st_more').hidden=true;return}$('st_more').hidden=false;
  CUR=r.list;el.innerHTML=(r.note?'<div class="item amber"><span class="note">'+r.note+'</span></div>':'')+CUR.map((x,i)=>{const L=LIB[x.id];return '<div class="stp"><h3><i>'+AR(i+1)+'</i>'+L.t+'<span class="ev">'+L.ev+'</span></h3><p class="why">ليش طلعت لك: '+x.w.join('، ')+'</p><p class="do">'+L.do+'</p><dl><dt>كيف نقيسها</dt><dd>'+L.m+'</dd><dt>انتبه</dt><dd>'+L.no+'</dd></dl></div>'}).join('')}
 $('st_opt').innerHTML=
  '<div class="stp"><h3>الزيوت العطرية (اختيارية)<span class="ev">دليل محدود</span></h3><p class="do">لافندر قبل النوم: نقطة أو نقطتين على منديل، بعيد ٢٠ سم عن الأنف، لمدة ١٠ دقايق بالكثير. نعناع للنشاط: نقطة وحدة على منديل ٥ دقايق. برتقال حلو الصبح: نقطة أو نقطتين على منديل.</p><dl><dt>على الجلد</dt><dd>تركيز خفيف حوالي ١٪ بس، والأفضل منتج مخفّف جاهز لأن حجم النقطة يختلف. على جلد سليم، وجرّبها على مكان صغير أول.</dd><dt>ممنوع</dt><dd>الشرب أو وضعها في الماء، والعيون والأنف من داخل. الحامل والمرضع والأطفال ومرضى الصرع والربو: بس بعد سؤال الطبيب. الليمون والليم والبرغموت على الجلد قبل الشمس تسبب حروق. لا زيوت ولا كريمات قبل غرفة الأكسجين.</dd></dl></div>'+
@@ -1688,11 +1683,25 @@ render();window.__steps={render,pick};{const pr=document.getElementById('prf');i
 </script>
 <script>
 (()=>{
- function hold(){if(document.querySelector('#prf input:checked'))return 'اخترت في «الألم والمشاعر» علامة تحتاج طبيب.';const B=window.BCS||{},P=B.pain;if(P&&P.rf&&P.rf.length)return 'اخترت في «الألم والمشاعر» علامة تحتاج طبيب.';if(P&&P.sev>=8)return 'ألمك قوي (٨ من ١٠ أو أكثر).';try{const O=window.__whole&&window.__whole.collect();if(O&&O.warn&&O.warn.length)return O.warn[0]}catch(e){}return ''}
+ const RFL='ألم صدر، ضيق نفس شديد، إغماء، ضعف أو تنميل جديد، فقدان التحكم بالبول أو البراز، حرارة مع ألم ظهر، أو طيحة أو حادث قريب';
+ function state(){const B=window.BCS||{},P=B.pain||{};
+  if(document.querySelector('#prf input:checked')||(P.rf&&P.rf.length))return{stop:true,why:'اخترت في «الألم والمشاعر» علامة تحتاج طبيب. راجع الطبيب أول، وبعدها نرجع للعادات والتمارين.'};
+  const sv=document.getElementById('psev');const live=sv?+sv.value:0;const sevTouched=sv&&sv.dataset.touched;
+  if((P.sev>=8)||(sevTouched&&live>=8))return{stop:true,why:'ألمك قوي (٨ من ١٠ أو أكثر). خل الطبيب يقيّمه أول قبل أي تمارين.'};
+  try{const O=window.__whole&&window.__whole.collect();if(O&&O.warn&&O.warn.length)return{stop:true,why:O.warn.join(' ')+' بعد ما يشوفك الطبيب نرجع للعادات.'}}catch(e){}
+  let V=B.vitals;if(!V){try{const vs=JSON.parse(localStorage.getItem('bc_vitals')||'[]');const l=vs[vs.length-1];if(l&&Date.now()-l.t<864e5)V=l}catch(e){}}
+  if(V&&V.hr&&(V.hr>120||V.hr<45))return{stop:true,why:'النبض من الكاميرا خارج النطاق المعتاد بوضوح. أعد القياس بعد راحة وتأكد بجهاز موثوق، وإذا استمر استشر طبيبك. ألم الصدر أو ضيق النفس الشديد أو الإغماء: الطوارئ.'};
+  if(!window.__screenOK)return{stop:true,confirm:true,why:'قبل التمارين والخطوات، أكّد إنه ما عندك أي علامة من هذي: '+RFL+'.'};
+  const note=V&&V.hr&&(V.hr>100||V.hr<50)?'النبض من الكاميرا كان خارج المعتاد وقت الراحة. أعد القياس بعد ٥ دقايق راحة وتأكد بجهاز موثوق، وإذا استمر استشر طبيبك.':'';
+  return{stop:false,note}}
+ function hold(){const s=state();return s.stop?s.why:''}
+ window.__safetyState=state;
+ window.__screenConfirm=()=>{if(document.querySelector('#prf input:checked'))return false;window.__screenOK=true;try{window.__steps&&window.__steps.render()}catch(e){}document.querySelectorAll('.sh_hold').forEach(d=>d.remove());return true};
+ const sv0=document.getElementById('psev');if(sv0)sv0.addEventListener('input',()=>{sv0.dataset.touched=1;try{window.__steps&&window.__steps.render()}catch(e){}});
  window.__safetyHold=hold;
  const SEL='#pl_start,#pl_cgo,#pl_4s .pchip,#pl_slo,#pl_slc,#rmus button,#rbody button';
  document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest(SEL);if(!b)return;const r=hold();if(!r)return;ev.stopImmediatePropagation();ev.preventDefault();
-  const sec=b.closest('section');let d=sec.querySelector('.sh_hold');if(!d){d=document.createElement('div');d.className='item flag sh_hold';sec.prepend(d)}d.innerHTML='<b>وقفنا التمارين والاختبارات</b><span class="note">'+r+' خل الطبيب يقيّمك أول، وبعدها ترجع لها.</span>';d.scrollIntoView({behavior:'smooth',block:'center'})},true);
+  const sec=b.closest('section');let d=sec.querySelector('.sh_hold');if(!d){d=document.createElement('div');d.className='item flag sh_hold';sec.prepend(d)}const cf=state().confirm;d.innerHTML='<b>'+(cf?'قبل ما تبدأ':'وقفنا التمارين والاختبارات')+'</b><span class="note">'+r+(cf?'':' خل الطبيب يقيّمك أول، وبعدها ترجع لها.')+'</span>'+(cf?'<div class="row"><button class="pchip" onclick="window.__screenConfirm()">ما عندي ولا وحدة منها</button></div>':'');d.scrollIntoView({behavior:'smooth',block:'center'})},true);
 })();
 </script>
 <script>
@@ -1704,9 +1713,10 @@ render();window.__steps={render,pick};{const pr=document.getElementById('prf');i
   const seen=new Uint8Array(N*N);let best=0;const st=[];for(let i=0;i<N*N;i++){if(!op[i]||seen[i])continue;let c=0;st.push(i);seen[i]=1;while(st.length){const j=st.pop();c++;const y=(j/N)|0,x2=j%N;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const yy=y+a,xx=x2+b;if(yy<0||xx<0||yy>=N||xx>=N)continue;const k=yy*N+xx;if(op[k]&&!seen[k]){seen[k]=1;st.push(k)}}}if(c>best)best=c}
   return best/(N*N)}
  function stats(file){return new Promise(ok=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.drawImage(im,0,0,128,128);const d=x.getImageData(0,0,128,128).data;let s=0,s2=0,n=d.length/4;for(let i=0;i<d.length;i+=4){const l=.299*d[i]+.587*d[i+1]+.114*d[i+2];s+=l;s2+=l*l}const m=s/n;const c2=document.createElement('canvas');c2.width=c2.height=64;const x2=c2.getContext('2d');x2.drawImage(im,0,0,64,64);URL.revokeObjectURL(u);ok({std:Math.sqrt(Math.max(0,s2/n-m*m)),pink:blob(x2)})};im.onerror=()=>ok(null);im.src=u})}
- function say(id,t){const el=document.getElementById(OUT[id]);if(el)el.innerHTML='<div class="item amber"><b>ما نقدر نحلل هالصورة</b><span class="note">'+t+'</span></div>'}
+ const KEY={tf:'tongue',ef:'eye',ff:'face',pf:'posture',ps:'posture'};
+ function say(id,t){const B=window.BCS=window.BCS||{};B[KEY[id]]=null;const el=document.getElementById(OUT[id]);if(el)el.innerHTML='<div class="item amber"><b>ما نقدر نحلل هالصورة</b><span class="note">'+t+'</span></div>'}
  document.addEventListener('change',async ev=>{const t=ev.target;if(!t||!OUT[t.id]||t.__imgok)return;const f=t.files&&t.files[0];if(!f)return;
-  ev.stopImmediatePropagation();const st=await stats(f);
+  ev.stopImmediatePropagation();if(f.size>25e6){say(t.id,'الصورة كبيرة مرة (أكثر من ٢٥ ميغا). صوّر بإعدادات الجوال العادية.');return}const st=await stats(f);
   if(!st){say(t.id,'الملف مو صورة نقدر نقرأها. جرّب صورة JPG أو PNG.');return}
   if(st.std<8){say(t.id,'الصورة شبه فاضية أو بلون واحد. صوّر من قريب في ضوء النهار.');return}
   if(t.id==='tf'&&st.pink<0.005){say(t.id,'ما لقينا لسان واضح في الصورة. طلّع لسانك كامل، وصوّر من قريب في ضوء النهار بدون فلتر.');return}
