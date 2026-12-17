@@ -218,7 +218,7 @@ h2{margin:0 0 6px;font-size:20px}
 <div class="card"><h2>أو الصق المكونات بنفسك</h2>
 <p class="note">انسخ المكونات من الملصق (عربي أو إنجليزي)، ولو تبي دقة أكثر عبّ القيم الغذائية لكل ١٠٠ غرام أو ١٠٠ مل.</p>
 <div class="pin"><label>نوع المنتج<select id="pd_ptype"><option value="food">أكل</option><option value="drink">مشروب</option><option value="cos">مستحضر للبشرة أو الشعر</option></select></label><label>اسم المنتج<input type="text" id="pd_pname"></label></div>
-<textarea id="pd_ping" placeholder="مثال: سكر، زيت نخيل، دقيق القمح، مستحلب (E471)، نكهات، ملون E129"></textarea>
+<textarea maxlength="4000" id="pd_ping" placeholder="مثال: سكر، زيت نخيل، دقيق القمح، مستحلب (E471)، نكهات، ملون E129"></textarea>
 <div class="pin" id="pd_pnut"><label>سعرات (kcal)<input type="number" id="pd_pkcal" min="0" step="any"></label><label>سكريات (غ)<input type="number" id="pd_psug" min="0" step="any"></label><label>دهون مشبعة (غ)<input type="number" id="pd_psat" min="0" step="any"></label><label>ملح (غ)<input type="number" id="pd_psalt" min="0" step="any"></label><label>ألياف (غ)<input type="number" id="pd_pfib" min="0" step="any"></label><label>بروتين (غ)<input type="number" id="pd_pprot" min="0" step="any"></label><label>فواكه وخضار (%)<input type="number" id="pd_pfv" min="0" max="100" step="any"></label></div>
 <label class="note"><input type="checkbox" id="pd_porg"> عضوي (Organic)</label>
 <div class="row" style="margin-top:8px"><button id="pd_pana">حلّل</button></div></div>
@@ -538,6 +538,7 @@ function canvasFor(box,im){const c=document.createElement('canvas');c.width=im.w
 // TONGUE
 $('tf').onchange=async e=>{const f=e.target.files[0];if(!f)return;LASTF.tf=f;$('tr').innerHTML='<div class="item">جاري التحليل…</div>';
  try{const im=await readImg(f),s=await sess('tongue'),R=await runSized(s,[640,320],S=>letterbox(im,S)),o=R.o,L=R.L;const dets=decode(o.output0,20,.25,L);
+  if(!dets.length||Math.max(...dets.map(d=>d.s))<.35){$('tr').innerHTML='<div class="item amber"><b>ما نقدر نحلل هالصورة</b><span class="note">ما لقينا لسان واضح في الصورة. طلّع لسانك كامل، وصوّر من قريب في ضوء النهار بدون فلتر.</span></div>';(window.BCS=window.BCS||{}).tongue=null;return}
   const x=canvasFor($('tv'),im),lw=Math.max(2,im.width/300);RAWD.tf=x.getImageData(0,0,im.width,im.height);calApply(x,im.width,im.height);const TCOL=tongueColor(x,im.width,im.height,dets);x.lineWidth=lw;x.font='bold '+lw*7+'px IBM Plex Sans Arabic';
   if(!BUF.tcls)dets.forEach(d=>{x.strokeStyle='#ffd166';x.strokeRect(d.b[0],d.b[1],d.b[2]-d.b[0],d.b[3]-d.b[1]);x.fillStyle='#ffd166';x.fillText(T_NAMES[d.k][0],d.b[0]+lw,d.b[1]-lw*2)});
   let by={};dets.forEach(d=>{if(!by[d.k]||by[d.k]<d.s)by[d.k]=d.s});let ks=Object.keys(by).sort((a,b)=>by[b]-by[a]);
