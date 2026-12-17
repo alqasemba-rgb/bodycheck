@@ -1281,20 +1281,20 @@ async function runFrom(video,isFile){
 function show(a){window.__vframes=frames;
   const el=$v('vres');if(a.err){el.innerHTML='<div class="item amber"><b>ما قدرنا نقرأ</b><span class="note">'+a.err+'</span></div>';return}
   const bad=a.q<-1||a.lum<60||a.mv>2.5;const tips=[];if(a.lum<60)tips.push('الإضاءة ضعيفة، اجلس قدام شباك');if(a.mv>2.5)tips.push('الوجه يتحرك، سند الجوال');if(a.q<-1)tips.push('الإشارة ضعيفة');
+  if(bad){el.innerHTML='<div class="item amber"><b>القراءة غير موثوقة</b><span class="note">'+tips.join('، ')+'. ما نعرض أرقام من تسجيل ضعيف. أعد التسجيل ٤٠ ثانية والوجه ثابت في ضوء النهار.</span></div>';(window.BCS=window.BCS||{}).vitals=null;window.__vctx=null;return}
   const rows=[];
-  rows.push(['النبض',AR(Math.round(a.hr))+' نبضة/دقيقة',a.hr<50?'أقل من المعتاد وقت الراحة':a.hr>100?'أعلى من المعتاد وقت الراحة':'ضمن المعتاد وقت الراحة (٦٠–١٠٠)']);
-  if(a.rr)rows.push(['التنفس (تقديري)',AR(Math.round(a.rr))+' نفس/دقيقة',a.rr<10?'بطيء':a.rr>20?'أسرع من المعتاد':'ضمن المعتاد (١٢–٢٠)']);
-  if(a.hv){rows.push(['تقلّب النبض RMSSD (للمقارنة بس)',AR(Math.round(a.hv.rmssd))+' ms','رقم تقريبي من الفيديو. قارنه بنفسك قبل وبعد التنفس، وما نبني عليه حكم']);rows.push(['مؤشر التوتر (للمقارنة بس)',AR(Math.round(a.hv.si)),'محسوب من نفس الإشارة، فهو تقريبي مثلها'])}
-  else rows.push(['تقلّب النبض','—','نحتاج تسجيل ٣٠ ثانية على الأقل بإشارة جيدة']);
-  el.innerHTML=(bad?'<div class="item amber"><b>القراءة غير موثوقة</b><span class="note">'+tips.join('، ')+'. أعد التسجيل.</span></div>':'')+
+  rows.push(['النبض',AR(Math.round(a.hr))+' نبضة/دقيقة',a.hr<60?'أقل من المعتاد وقت الراحة (٦٠–١٠٠). إذا ما تمارس رياضة كثير أو معه دوخة، تأكد عند الطبيب':a.hr>100?'أعلى من المعتاد وقت الراحة. ارتاح ٥ دقايق وأعد القياس، وتأكد منه بجهاز موثوق':'ضمن المعتاد وقت الراحة (٦٠–١٠٠)']);
+  if(a.rr)rows.push(['التنفس (تقديري)',AR(Math.round(a.rr))+' نفس/دقيقة','تقدير غير معتمد، خطأه في اختبارنا حوالي ٤ أنفاس بالدقيقة، فما نصنّفه ولا نبني عليه خطوات']);
+  rows.push(['تقلّب النبض ومؤشر التوتر','غير متاح','قياسهم من الكاميرا ما ثبتت دقته في اختبارنا، فما نعرضهم ولا نستخدمهم']);
+  el.innerHTML=
    '<div class="item"><b>جودة الإشارة: '+a.qual+'</b><table class="vt">'+rows.map(r=>'<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td><td class="note">'+r[2]+'</td></tr>').join('')+'</table>'+
    '<span class="note">قراءة تقريبية من تغيّر لون الجلد مع كل نبضة (تقنية rPPG). تتأثر بالإضاءة والحركة ولون البشرة والكاميرا. هذي قراءة للعافية، مو جهاز طبي، وما نقيس ضغط الدم. إذا النبض أعلى من ١٢٠ أو أقل من ٤٥ وأنت مرتاح، أو معه دوخة أو ألم صدر، راجع الطبيب.</span></div>'+
-   '<div class="item"><b>جرّب الحين</b><span class="note">سوّ ٥ دقايق تنفّس بطيء (شهيق ٤ ثواني، زفير ٦ إلى ٨ مع همهمة) وأعد القياس. إذا زاد تقلّب النبض ونزل مؤشر التوتر، جسمك استجاب للتهدئة.</span></div>';
-  const vctx=window.__vctx||null;window.__vctx=null;(window.BCS=window.BCS||{}).vitals=bad?null:{hr:Math.round(a.hr),rr:a.rr?Math.round(a.rr):null,rmssd:a.hv?Math.round(a.hv.rmssd):null,si:a.hv?Math.round(a.hv.si):null,q:a.qual,t:Date.now(),ctx:vctx};
+   '<div class="item"><b>جرّب الحين</b><span class="note">سوّ ٥ دقايق تنفّس بطيء (شهيق ٤ ثواني، زفير ٦ إلى ٨ مع همهمة) وأعد القياس، وقارن النبض وإحساسك بالتوتر. أي تغيير ما يثبت فايدة علاجية.</span></div>';
+  const vctx=window.__vctx||null;window.__vctx=null;(window.BCS=window.BCS||{}).vitals=bad?null:{hr:Math.round(a.hr),rr:a.rr?Math.round(a.rr):null,q:a.qual,t:Date.now(),ctx:vctx};
   try{const L=JSON.parse(localStorage.getItem('bc_vitals')||'[]');if(!bad){L.push(window.BCS.vitals);localStorage.setItem('bc_vitals',JSON.stringify(L.slice(-50)))}
     if(!bad&&vctx==='pre')el.innerHTML+='<div class="item"><b>هذا قياس «قبل التنفس»</b><span class="note">روح لتبويب «برنامجي»، سوّ «تنفّس معي»، وبعدها اضغط «قِس نبضك بعد».</span><div class="row"><button class="pchip" onclick="document.querySelector(\'.tabs button[data-t=plan]\').click();setTimeout(()=>document.getElementById(\'pl_breath\').scrollIntoView({behavior:\'smooth\'}),50)">روح لتنفّس معي</button></div></div>';
-    if(!bad&&vctx==='post'){const pre=[...L].reverse().find(x=>x.ctx==='pre'&&x!==L[L.length-1]);if(pre&&Date.now()-pre.t<45*60e3){const c=L[L.length-1];el.innerHTML+='<div class="item flag"><b>قبل التنفس وبعده</b><span>النبض '+AR(pre.hr)+' ← '+AR(c.hr)+(pre.rmssd&&c.rmssd?' · تقلّب النبض '+AR(pre.rmssd)+' ← '+AR(c.rmssd):'')+(pre.si&&c.si?' · مؤشر التوتر '+AR(pre.si)+' ← '+AR(c.si):'')+'. إذا نزل النبض وزاد تقلّبه، جسمك استجاب للتهدئة.</span></div>'}}
-    else if(L.length>1){const p=L[L.length-2],c=L[L.length-1];el.innerHTML+='<div class="item"><b>مقارنة بآخر قياس</b><span class="note">النبض '+AR(p.hr)+' ← '+AR(c.hr)+(p.rmssd&&c.rmssd?' · تقلّب النبض '+AR(p.rmssd)+' ← '+AR(c.rmssd):'')+'</span></div>'}}catch(e){}
+    if(!bad&&vctx==='post'){const pre=[...L].reverse().find(x=>x.ctx==='pre'&&x!==L[L.length-1]);if(pre&&Date.now()-pre.t<45*60e3){const c=L[L.length-1];el.innerHTML+='<div class="item flag"><b>قبل التنفس وبعده</b><span>النبض '+AR(pre.hr)+' ← '+AR(c.hr)+'. قارن معه إحساسك بالتوتر. التغيير هنا ملاحظة، مو دليل على فايدة علاجية.</span></div>'}}
+    else if(L.length>1){const p=L[L.length-2],c=L[L.length-1];el.innerHTML+='<div class="item"><b>مقارنة بآخر قياس</b><span class="note">النبض '+AR(p.hr)+' ← '+AR(c.hr)+'</span></div>'}}catch(e){}
 }
 function stop(){running=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 $v('vcam').onclick=async()=>{stop();const v=$v('vvid');$v('vres').innerHTML='';try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480,frameRate:30},audio:false})}
