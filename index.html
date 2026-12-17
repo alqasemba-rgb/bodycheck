@@ -264,9 +264,14 @@ h2{margin:0 0 6px;font-size:20px}
 #st_card details{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
 #st_card summary{cursor:pointer;font-weight:600}
 #st_card .ev{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:10px;padding:1px 8px;color:var(--mut);margin-inline-start:auto;font-weight:400}
+#plan .pchip,#plan .rate button,#ready .yn button,#st_card .pchip,#st_card button{min-height:44px}
+#st_card h3{flex-wrap:wrap}
+#ready .yn{flex-wrap:wrap}
+#ready input[type=checkbox]{width:20px;flex:none}
+@media(max-width:480px){#plan .stg{grid-template-columns:1fr auto}#plan .stg>span{grid-column:1/-1}#ready .q{grid-template-columns:1fr}#ready .yn button{flex:1}}
 </style>
-<h2>خطواتك الثلاث للـ٢١ يوم الجاية</h2>
-<p class="note" style="margin-top:0">نختار لك ٣ خطوات بس من نتايج فحصك، كل وحدة لها طريقة قياس نرجع لها في اليوم ٢١. هذي عادات عامة للكبار، مو وصفة علاج، ووقّف أي خطوة تسبب لك أعراض مزعجة.</p>
+<h2>خطواتك للـ٢١ يوم الجاية</h2>
+<p class="note" style="margin-top:0">نختار لك حتى ٣ خطوات من نتايج فحصك، كل وحدة لها طريقة قياس نرجع لها في اليوم ٢١. هذي عادات عامة للكبار، مو وصفة علاج، ووقّف أي خطوة تسبب لك أعراض مزعجة.</p>
 <div id="st_list"></div>
 <div class="row"><button id="st_add">حطها في «برنامجي»</button><button class="pchip" id="st_copy">انسخ الخطوات</button><span class="note" id="st_msg"></span></div>
 <details id="st_more"><summary>إضافات اختيارية: الزيوت العطرية، والشمس في الخليج، وخيارات العيادة</summary><div id="st_opt"></div></details>
@@ -342,24 +347,24 @@ h2{margin:0 0 6px;font-size:20px}
 <div class="card" id="pl_gridc" hidden><h2>الأيام</h2><p class="note" style="margin-top:0">اللون يغمق كل ما سويت عادات أكثر في اليوم. اضغط أي يوم تفتحه.</p><div class="days" id="pl_grid"></div></div>
 <div class="card" id="pl_breath"><h2>تنفّس معي</h2>
 <p class="note" style="margin-top:0">تنفّس مريح وبطيء، والزفير أطول شوي من الشهيق. لا تضغط على نفسك ولا تحبس نفسك. إذا حسّيت دوخة أو ضيق، رجّع تنفسك عادي ووقّف.</p>
-<div class="row"><label class="note">النمط <select id="pl_bp"><option value="4,6">مريح: شهيق ٤ وزفير ٦</option><option value="5.5,5.5">رنين: ٥٫٥ و٥٫٥ (حوالي ٥٫٥ نفس بالدقيقة)</option><option value="4,4">بسيط: ٤ و٤</option></select></label><label class="note">المدة <select id="pl_bd"><option value="3">٣ دقايق</option><option value="5" selected>٥ دقايق</option><option value="10">١٠ دقايق</option></select></label></div>
+<div class="row"><label class="note">النمط <select id="pl_bp"><option value="4,6">مريح: شهيق ٤ وزفير ٦</option><option value="5.5,5.5">متساوي وبطيء: ٥٫٥ و٥٫٥ (حوالي ٥٫٥ نفس بالدقيقة)</option><option value="4,4">بسيط: ٤ و٤</option></select></label><label class="note">المدة <select id="pl_bd"><option value="3">٣ دقايق</option><option value="5" selected>٥ دقايق</option><option value="10">١٠ دقايق</option></select></label></div>
 <div class="row"><label class="note"><input type="checkbox" id="pl_bs" checked> نغمات خفيفة</label><label class="note"><input type="checkbox" id="pl_bv"> صوت يقول «شهيق» و«زفير»</label></div>
 <div class="brw"><div class="brc" id="pl_bc">جاهز</div><div class="note" id="pl_bt" style="margin-top:10px"></div></div>
 <div class="row"><button id="pl_bpre" class="pchip">١. قِس نبضك قبل</button><button id="pl_bgo">٢. ابدأ التنفس</button><button id="pl_bpost" class="pchip">٣. قِس نبضك بعد</button></div>
 <p class="note" id="pl_bmsg"></p></div>
 <div class="card" id="pl_bal"><h2>اختبارات التوازن والقوة</h2>
-<p class="note" style="margin-top:0">ثلاث اختبارات من فحوصات مركز السيطرة على الأمراض الأمريكي (CDC) وبحوث التوازن. سوّها جنب حيطة أو كرسي ثابت وخل أحد جنبك. لا تسويها إذا عندك دوخة أو طحت مؤخراً أو قال لك طبيبك لا.</p>
+<p class="note" style="margin-top:0">اختبارات من برنامج CDC STEADI لكبار السن. <b>لا تسويها لحالك</b>: لازم يكون معك شخص جنبك، وحيطة أو كاونتر ثابت قريب منك. لا تسويها إذا عندك دوخة أو طحت مؤخراً أو قال لك طبيبك لا. إذا ما قدرت في أي خطوة، وقّف وخل التقييم للطبيب أو المعالج.</p>
 <div class="row"><label class="note">عمرك <input type="number" id="pl_age" min="10" max="110" style="width:90px"></label><label class="note">الجنس <select id="pl_sex"><option value="">—</option><option value="m">ذكر</option><option value="f">أنثى</option></select></label></div>
 <h3>١. الوقوف من الكرسي ٣٠ ثانية</h3>
-<p class="note">اقعد في نص كرسي بدون مساند، يدينك متقاطعة على صدرك. لما تسمع الصفارة، قوم وقف كامل واقعد، وكرر بأسرع ما تقدر بأمان لين الصفارة الثانية. اللي جنبك يضغط الزر كل ما توقف، أو عدّ بنفسك واكتب الرقم.</p>
+<p class="note">كرسي ثابت بدون مساند (ارتفاع المقعد حوالي ٤٣ سم) ومسنود على الحيطة. اقعد في نصه ويدينك متقاطعة على صدرك. لما تسمع الصفارة، قوم وقف كامل واقعد، وكرر بأمان لين الصفارة الثانية. اللي جنبك يضغط الزر كل ما توقف. إذا احتجت يدينك عشان تقوم، وقّف الاختبار واكتب صفر. إذا كنت فوق نص الوقفة لما خلص الوقت، احسبها.</p>
 <div class="big" id="pl_cst">٣٠</div><button class="tap" id="pl_ctap" disabled>+١ (وقفة)</button>
 <div class="row" style="margin-top:8px"><button id="pl_cgo">ابدأ ٣٠ ثانية</button><label class="note">العدد <input type="number" id="pl_cn" min="0" max="60" style="width:90px"></label><button class="pchip" id="pl_csave">احفظ</button></div>
 <p class="note" id="pl_cres"></p>
 <h3>٢. التوازن بأربع وقفات</h3>
-<p class="note">كل وقفة ١٠ ثواني بدون ما تمسك شي. إذا ما قدرت تكمل وحدة، لا تجرب اللي بعدها.</p>
+<p class="note">العيون مفتوحة في كل الوقفات. كل وقفة ١٠ ثواني بدون ما تمسك شي، ويدك قريبة من المسند. الوقفة اللي بعدها تنفتح بس إذا ثبتّ في اللي قبلها.</p>
 <div id="pl_4s"></div><p class="note" id="pl_4res"></p>
 <h3>٣. الوقوف على رجل وحدة</h3>
-<p class="note">يدينك على خصرك، ارفع رجل وحدة. الوقت يوقف لما تلمس الأرض أو تتحرك يدينك. جرّب وعيونك مفتوحة، وبعدها مسكّرة.</p>
+<p class="note">بس إذا ثبتّ في الوقفات الأربع. يدينك على خصرك، وارفع رجل وحدة والعيون مفتوحة، وشخص جنبك. الوقت يوقف لما تلمس الأرض أو تتحرك يدينك. الرقم للمقارنة مع قياساتك السابقة بنفس الطريقة، مو تشخيص لخطر السقوط. (الاختبار بعيون مسكّرة يظهر بس في وضع الطبيب.)</p>
 <div class="row"><button id="pl_slo">عيون مفتوحة: ابدأ / وقّف</button><button id="pl_slc">عيون مسكّرة: ابدأ / وقّف</button></div>
 <div class="big" id="pl_slt">٠٫٠</div><p class="note" id="pl_slres"></p>
 <button class="pchip" id="pl_bsave">احفظ نتيجة التوازن</button>
@@ -383,7 +388,7 @@ h2{margin:0 0 6px;font-size:20px}
 #ready pre{white-space:pre-wrap;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px}
 </style>
 <div class="card"><h2>الجاهزية لبرنامج البحث</h2>
-<p class="note" style="margin-top:0">للمشاركين في البرنامج البحثي عندنا (الكيتامين، والسيلوسيبين، ومايكرودوز الإيبوغا). جاوب بصراحة؛ الإجابات تبقى في جهازك لين تنسخها للطبيب. <b>هذا الاستبيان مو موافقة.</b> القرار للطبيب والفريق البحثي بعد التقييم.</p>
+<p class="note" style="margin-top:0">هذا النموذج للمشاركين المسجّلين في دراسة بحثية معتمدة بموافقاتها النظامية (مثل FDA وIRB وDEA، وهيئة أبحاث كاليفورنيا عند الحاجة). السيلوسيبين والإيبوغا ما تنعطى كعلاج خارج دراسة معتمدة. الكيتامين يكون تحت إشراف طبي وبروتوكول. جاوب بصراحة؛ الصفحة ما ترسل إجاباتك لأحد، وتقدر تنسخ الملخص للطبيب. <b>هذا الاستبيان مو أهلية ولا موافقة.</b> القرار للطبيب والفريق البحثي بعد التقييم.</p><div class="row" style="align-items:center"><label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="rd_keep" style="width:20px;flex:none"> احفظ إجاباتي على هالجهاز (بدون هالخيار تنمسح لما تسكّر الصفحة)</label><button class="pchip" id="rd_wipe">امسح كل بياناتي من هالجهاز</button></div>
 <div class="fld"><span>المسار</span><div class="row"><label class="note"><input type="checkbox" class="rd_p" value="ket"> الكيتامين</label><label class="note"><input type="checkbox" class="rd_p" value="psi"> السيلوسيبين</label><label class="note"><input type="checkbox" class="rd_p" value="ibo"> الإيبوغا</label></div></div>
 <div id="rd_qs"></div>
 <div class="fld"><span>الأدوية والمكملات اللي تاخذها الحين (كلها)</span><div id="rd_meds" class="row"></div><textarea id="rd_medtxt" placeholder="اكتب الأسماء والجرعات إذا تعرفها"></textarea></div>
@@ -1231,7 +1236,7 @@ function hrv(ibi){const med=[...ibi].sort((a,b)=>a-b)[ibi.length>>1];const ok=ib
   const amo=100*mc/ok.length,mx=Math.max(...ok)-Math.min(...ok);const si=amo/(2*mo*Math.max(mx,.05));return {rmssd,sdnn,si,n:ok.length,kept:ok.length/ibi.length}}
 function analyse(fr){
   if(fr.length<MINS*FS*.6) return {err:'التسجيل قصير. نحتاج ٢٠ ثانية على الأقل والوجه ثابت.'};
-  const ts=fr.map(f=>f.t),vals=fr.map(f=>f.rgb);const rgb=resample(ts,vals,FS);const dur=rgb.length/FS;
+  const ts=fr.map(f=>f.t),vals=fr.map(f=>f.rgb);const rgb=resample(ts,vals,FS);const dur=rgb.length/FS;if(dur<20)return {err:'التسجيل أقصر من ٢٠ ثانية. سجّل ٤٠ ثانية والوجه ثابت.'};
   const lum=mean(rgb.map(x=>(x[0]+x[1]+x[2])/3));const mv=mean(fr.map(f=>f.mv||0));
   const h=pos(rgb,FS);const bp=bandpass(h,FS,.7,3.2);const P=spectrum(bp,FS);const pk=peakIn(P,.7,3.2);let f0=pk.f;
   const half=peakIn(P,f0/2-.08,f0/2+.08);if(half&&f0>1.9&&half.p>.5*pk.p)f0=half.f;
@@ -1425,7 +1430,7 @@ const $=id=>document.getElementById(id);
 const es=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('.','٫');
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
-const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const pad=n=>String(n).padStart(2,'0');
 const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const kdate=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -1438,7 +1443,7 @@ const W12=[['الاستقرار والسلامة','تواصل خلال ٢٤ إل
 let P=ld('bc_plan');let SEL=null;
 function cur(){if(!P)return null;const n=diffD(P.start,dkey(new Date()))+1;return n}
 function len(){return P&&P.mode==='int'?84:21}
-function sugg(){const B=window.BCS||{},s=[];const V=B.vitals;const vs=ld('bc_vitals')||[];const lv=V||vs[vs.length-1];if((lv&&lv.hr&&lv.hr>90)||(B.pain&&B.pain.stress==='yes'))s.push('breath');if(B.pain&&B.pain.regs&&B.pain.regs.length)s.push('move');const ks=(B.tongue&&B.tongue.ks)||[];if(ks.some(k=>[2,4,6,8,10,12].includes(k)))s.push('meals');if(B.pain&&B.pain.sleep&&/سي|قليل|bad|poor/.test(String(B.pain.sleep)))s.push('sleep');for(const d of['light','sleep','breath'])if(s.length<2&&!s.includes(d))s.push(d);return s.slice(0,2)}
+function sugg(){const B=window.BCS||{},s=[];const V=B.vitals;const vs=ld('bc_vitals')||[];const lv=V;if(B.pain&&B.pain.stress==='yes')s.push('breath');if(B.pain&&B.pain.regs&&B.pain.regs.length)s.push('move');if(B.pain&&['broken','little'].includes(B.pain.sleep))s.push('sleep');for(const d of['light','sleep','breath'])if(s.length<2&&!s.includes(d))s.push(d);return s.slice(0,2)}
 function head(){const el=$('pl_head');
  if(!P){const sg=sugg();el.innerHTML='<p class="note" style="margin-top:0">برنامج يومي بسيط يحوّل نتايج الفحص لعادات، ونقيس التغيير أسبوع بأسبوع. مبني على سبع أساسات: الضوء، التنفس، الماء، الأكل، الحركة، التواصل، النوم.</p>'+
   '<div class="fld"><span>نوع البرنامج</span><div class="rate" id="pl_mode"><button data-m="f21" class="on">أساسات ٢١ يوم</button><button data-m="int">دمج ١٢ أسبوع بعد الجلسة</button></div></div>'+
@@ -1472,10 +1477,10 @@ function log(){if(!P)return;const k=SEL||dkey(new Date());const n=diffD(P.start,
  h+='<h3>دفتري</h3>'+jq.map(([kk,l])=>'<div class="fld"><span>'+l+'</span><textarea data-j="'+kk+'">'+es(J[kk]||'')+'</textarea></div>').join('');
  h+='<p class="note" id="pl_saved">يتحفظ تلقائياً في جهازك.</p>';
  $('pl_log').innerHTML=h;
- const save=()=>{sv('bc_plan',P);$('pl_saved').textContent='انحفظ ✓';grid()};
+ const save=()=>{const ok=sv('bc_plan',P);$('pl_saved').textContent=ok===false?'ما قدرنا نحفظ في هالمتصفح':'انحفظ ✓';grid();dash()};
  $('pl_log').querySelectorAll('.pl_hd').forEach(c=>c.onchange=()=>{day(k).h[c.value]=c.checked;save()});
  $('pl_log').querySelectorAll('.rate').forEach(r=>r.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;const d=day(k);d[r.dataset.k]=d[r.dataset.k]===v?undefined:v;r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v===d[r.dataset.k]));save()});
- $('pl_sl').oninput=e=>{const v=parseFloat(e.target.value);day(k).sleep=isFinite(v)?v:undefined;save()};
+ $('pl_sl').oninput=e=>{let v=parseFloat(e.target.value);if(isFinite(v))v=Math.min(16,Math.max(0,v));day(k).sleep=isFinite(v)?v:undefined;save()};
  $('pl_log').querySelectorAll('textarea').forEach(t=>t.oninput=()=>{const d=day(k);d.j=d.j||{};d.j[t.dataset.j]=t.value;save()})}
 function pct(k){const D=P.days[k];if(!D||!D.h)return 0;const n=P.habits.filter(x=>D.h[x]).length;return n/P.habits.length}
 function grid(){if(!P)return;const L=len(),t=dkey(new Date());let h='';for(let i=0;i<L;i++){const k=addD(P.start,i);const p=pct(k);const fut=k>t;h+='<button data-k="'+k+'" class="'+(k===t?'t ':'')+(k===(SEL||t)?'sel':'')+'" '+(fut?'disabled style="opacity:.35"':'style="background:color-mix(in srgb,var(--acc) '+Math.round(p*85)+'%,var(--pan));color:'+(p>.5?'#fff':'var(--ink)')+'"')+'>'+AR(i+1)+'</button>'}
@@ -1503,13 +1508,17 @@ let CT=null;$('pl_cgo').onclick=()=>{if(CT)return;let n=0,left=33;$('pl_cn').val
  $('pl_ctap').onclick=()=>{n++;$('pl_ctap').textContent='+١ (وقفة) · '+AR(n)}};
 function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;const t=AC.currentTime;g.gain.setValueAtTime(.12,t);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
 $('pl_csave').onclick=()=>{const n=parseInt($('pl_cn').value);if(isNaN(n)){$('pl_cres').textContent='اكتب العدد أول.';return}BAL.chair=n;$('pl_cres').textContent='العدد '+AR(n)+'. '+cstMsg(n);saveBal()};
-const ST4=[['القدمين جنب بعض','feet'],['نص خطوة: كعب رجل جنب أصابع الثانية','semi'],['خط مستقيم: كعب رجل قدام أصابع الثانية','tandem'],['على رجل وحدة','one']];
-$('pl_4s').innerHTML=ST4.map((s,i)=>'<div class="stg"><span>'+AR(i+1)+'. '+s[0]+'</span><button class="pchip" data-i="'+i+'">١٠ ثواني</button><div class="yn rate" data-i="'+i+'" style="margin:0"><button data-v="1">ثبتّ</button><button data-v="0">ما قدرت</button></div></div>').join('');
-$('pl_4s').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.rate');if(r){const i=+r.dataset.i,v=+b.dataset.v;BAL.s4=BAL.s4||[];BAL.s4[i]=v;r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const s=BAL.s4;let m='';if(s[2]===0||s[0]===0||s[1]===0)m='ما قدرت تثبت ١٠ ثواني في الوقفة '+(s[0]===0?'الأولى':s[1]===0?'الثانية':'الثالثة')+'. حسب CDC، اللي ما يثبت في وقفة الخط المستقيم ١٠ ثواني عنده خطر سقوط أعلى. كلّم طبيبك عن تمارين التوازن.';else if(s[2]===1)m='ثبتّ في وقفة الخط المستقيم، وهذا مؤشر طيب.';$('pl_4res').textContent=m;return}
- let s=10;b.disabled=true;beep(880,.25);b.textContent=AR(s);const iv=setInterval(()=>{s--;b.textContent=s>0?AR(s):'خلص';if(s<=0){clearInterval(iv);beep(660,.5);setTimeout(()=>{b.disabled=false;b.textContent='١٠ ثواني'},1500)}},1000)});
+const ST4=[['القدمين جنب بعض','feet'],['نص خطوة: إصبعك الكبير جنب قوس الرجل الثانية','semi'],['خط مستقيم: كعب رجل قدام أصابع الثانية','tandem'],['على رجل وحدة','one']];
+$('pl_4s').innerHTML=ST4.map((s,i)=>'<div class="stg" data-st="'+i+'"><span>'+AR(i+1)+'. '+s[0]+'</span><button class="pchip" data-i="'+i+'">١٠ ثواني</button><div class="yn rate" data-i="'+i+'" style="margin:0"><button data-v="1" disabled>ثبتّ</button><button data-v="0">ما قدرت</button></div></div>').join('');
+function gate4(){const s=BAL.s4||[];let open=true;ST4.forEach((_,i)=>{const row=$('pl_4s').querySelector('[data-st="'+i+'"]');row.style.opacity=open?1:.4;row.querySelectorAll('button').forEach(b=>{if(!open)b.disabled=true;else if(!(b.dataset.v==='1'&&!row.dataset.done))b.disabled=false});if(s[i]!==1)open=false})}
+gate4();
+$('pl_4s').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.rate');if(r){const i=+r.dataset.i,v=+b.dataset.v;BAL.s4=BAL.s4||[];BAL.s4[i]=v;r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const s=BAL.s4;for(let j=i+1;j<4;j++)s[j]=undefined;let m='';if(s[0]===0||s[1]===0||s[2]===0)m='ما قدرت تثبت ١٠ ثواني في الوقفة '+(s[0]===0?'الأولى':s[1]===0?'الثانية':'الثالثة')+'. وقّف الاختبار هنا. حسب CDC، اللي ما يثبت في وقفة الخط المستقيم ١٠ ثواني عنده خطر سقوط أعلى، فخل الطبيب أو المعالج يقيّم توازنك قبل ما تتمرن لحالك.';else if(s[2]===1)m='أكملت وقفة الخط المستقيم ١٠ ثواني. هذا ما يستبعد خطر السقوط.';$('pl_4res').textContent=m;gate4();return}
+ let s=10;b.disabled=true;beep(880,.25);b.textContent=AR(s);const iv=setInterval(()=>{s--;b.textContent=s>0?AR(s):'خلص';if(s<=0){clearInterval(iv);beep(660,.5);const row=b.closest('.stg');row.dataset.done=1;const ok=row.querySelector('[data-v="1"]');if(ok)ok.disabled=false;setTimeout(()=>{b.disabled=false;b.textContent='١٠ ثواني'},1500)}},1000);T4.push(iv)});
+const T4=[];
 const SLN=[[18,39,43.3,9.4],[40,49,40.3,7.3],[50,59,37,4.8],[60,69,26.9,2.8],[70,79,15,2],[80,120,6.2,1.3]];
 let SLT=null;function slBtn(which){if(SLT&&SLT.w===which){cancelAnimationFrame(SLT.r);const s=(performance.now()-SLT.t0)/1000;BAL[which]=Math.round(s*10)/10;SLT=null;$('pl_slt').textContent=AR(BAL[which].toFixed(1));slMsg();return}if(SLT)cancelAnimationFrame(SLT.r);SLT={w:which,t0:performance.now()};beep(880,.2);const f=()=>{if(!SLT)return;const s=(performance.now()-SLT.t0)/1000;$('pl_slt').textContent=AR(s.toFixed(1));if(s>=45){slBtn(which);return}SLT.r=requestAnimationFrame(f)};SLT.r=requestAnimationFrame(f)}
-function slMsg(){const age=+$('pl_age').value;const r=SLN.find(x=>age>=x[0]&&age<=x[1]);let m=[];if(BAL.sleo!=null)m.push('عيون مفتوحة '+AR(BAL.sleo)+' ثانية'+(r?' (المتوسط لعمرك '+AR(r[2])+')':''));if(BAL.slec!=null)m.push('عيون مسكّرة '+AR(BAL.slec)+' ثانية'+(r?' (المتوسط لعمرك '+AR(r[3])+')':''));let x=m.join(' · ');if(BAL.sleo!=null&&BAL.sleo<5)x+='. أقل من ٥ ثواني بعيون مفتوحة مرتبط بخطر الإصابة من السقوط عند كبار السن.';if(!r&&(BAL.sleo!=null||BAL.slec!=null))x+=' اكتب عمرك عشان نقارن.';$('pl_slres').textContent=x}
+function slMsg(){let m=[];if(BAL.sleo!=null)m.push('عيون مفتوحة '+AR(BAL.sleo)+' ثانية');if(BAL.slec!=null)m.push('عيون مسكّرة '+AR(BAL.slec)+' ثانية (وضع الطبيب)');let x=m.join(' · ');if(x)x+='. للمقارنة مع قياساتك السابقة بنفس الطريقة بس.';$('pl_slres').textContent=x}
+function slGate(){const dm=document.getElementById('docm');$('pl_slc').hidden=!(dm&&dm.checked)}slGate();{const dm=document.getElementById('docm');if(dm)dm.addEventListener('change',slGate)}
 $('pl_slo').onclick=()=>slBtn('sleo');$('pl_slc').onclick=()=>slBtn('slec');
 function saveBal(){const L=ld('bc_balance')||[];const today=dkey(new Date());const last=L[L.length-1];const rec=Object.assign({},BAL,{d:today,t:Date.now(),age:+$('pl_age').value||null,sex:$('pl_sex').value||null});if(last&&last.d===today)L[L.length-1]=Object.assign(last,rec);else L.push(rec);sv('bc_balance',L.slice(-60));(window.BCS=window.BCS||{}).balance=rec;$('pl_slres').textContent=($('pl_slres').textContent||'')+' انحفظ ✓';dash()}
 $('pl_bsave').onclick=saveBal;
@@ -1533,37 +1542,43 @@ function dash(){const el=$('pl_dbody');const vs=(ld('bc_vitals')||[]).filter(v=>
   h+='<h3>الألم (٠ إلى ١٠)</h3><div class="chart"><svg id="pl_c1"></svg></div>';CH.push(['pl_c1',[{n:'الألم',c:C[1],v:g('pain')}],{min:0,max:10,ticks:[0,5,10],n,labels:lab}]);
   h+='<h3>النوم (ساعات)</h3><div class="chart"><svg id="pl_c2"></svg></div>';CH.push(['pl_c2',[{n:'النوم',c:C[2],v:g('sleep')}],{min:0,max:12,ticks:[0,4,8,12],n,labels:lab}]);
   h+='<h3>الطاقة والمزاج والتوتر (١ إلى ٥)</h3><div class="chart"><svg id="pl_c3"></svg></div>';CH.push(['pl_c3',[{n:'الطاقة',c:C[0],v:g('energy')},{n:'المزاج',c:C[2],v:g('mood')},{n:'التوتر',c:C[1],v:g('stress')}],{min:1,max:5,ticks:[1,3,5],n,labels:lab}]);
-  if(n>=8){const a=ks.slice(0,7),b=ks.slice(-7);const m=(kk,f)=>avg(kk.map(k=>P.days[k]&&P.days[k][f]));h+='<h3>أول أسبوع مقابل آخر أسبوع</h3><table class="cmp"><tr><th>القياس</th><th>أول أسبوع</th><th>آخر أسبوع</th></tr>'+[['الألم','pain'],['النوم (ساعات)','sleep'],['جودة النوم','sq'],['الطاقة','energy'],['المزاج','mood'],['التوتر','stress']].map(([l,f])=>'<tr><td>'+l+'</td><td>'+f1(m(a,f))+'</td><td>'+f1(m(b,f))+'</td></tr>').join('')+'</table>'}}
- if(vs.length){const last=vs.slice(-20);h+='<h3>النبض وتقلّبه من الكاميرا (تقديري)</h3><div class="chart"><svg id="pl_c4"></svg></div><p class="note">قبل التنفس وبعده تظهر في الملخص تحت. القراءة تقريبية، والمقارنة تكون أصدق إذا قست بنفس الوقت والإضاءة والجلسة.</p>';CH.push(['pl_c4',[{n:'النبض',c:C[1],v:last.map(v=>v.hr)},{n:'تقلّب النبض',c:C[0],v:last.map(v=>v.rmssd||null)}],{min:0,max:Math.max(120,...last.map(v=>Math.max(v.hr||0,v.rmssd||0)))+10,ticks:[0,50,100],n:last.length,labels:last.map(v=>{const d=new Date(v.t);return AR(d.getDate()+'/'+(d.getMonth()+1))})}]);
-  const pp=[];for(let i=1;i<vs.length;i++)if(vs[i].ctx==='post'&&vs[i-1].ctx==='pre'&&vs[i].t-vs[i-1].t<45*60e3)pp.push([vs[i-1],vs[i]]);if(pp.length){const [a,b]=pp[pp.length-1];h+='<div class="item"><b>آخر مقارنة قبل وبعد التنفس</b><span class="note">النبض '+AR(a.hr)+' ← '+AR(b.hr)+(a.rmssd&&b.rmssd?' · تقلّب النبض '+AR(a.rmssd)+' ← '+AR(b.rmssd):'')+(a.si&&b.si?' · مؤشر التوتر '+AR(a.si)+' ← '+AR(b.si):'')+'</span></div>'}}
+  if(n>=14){const a=ks.slice(0,7),b=ks.slice(-7);const m=(kk,f)=>avg(kk.map(k=>P.days[k]&&P.days[k][f]));const cnt=kk=>kk.filter(k=>P.days[k]).length;h+='<h3>أول ٧ أيام مقابل آخر ٧ أيام</h3><p class="note">أيام مسجّلة: '+AR(cnt(a))+' و'+AR(cnt(b))+'</p><table class="cmp"><tr><th>القياس</th><th>أول ٧ أيام</th><th>آخر ٧ أيام</th></tr>'+[['الألم','pain'],['النوم (ساعات)','sleep'],['جودة النوم','sq'],['الطاقة','energy'],['المزاج','mood'],['التوتر','stress']].map(([l,f])=>'<tr><td>'+l+'</td><td>'+f1(m(a,f))+'</td><td>'+f1(m(b,f))+'</td></tr>').join('')+'</table>'}}
+ if(vs.length){const last=vs.slice(-20);h+='<h3>النبض من الكاميرا (تقديري)</h3><div class="chart"><svg id="pl_c4"></svg></div><p class="note">القراءة تقريبية، والمقارنة تكون أصدق إذا قست بنفس الوقت والإضاءة والجلسة.</p>';CH.push(['pl_c4',[{n:'النبض',c:C[1],v:last.map(v=>v.hr)}],{min:40,max:Math.max(120,...last.map(v=>v.hr||0))+10,ticks:[60,100],n:last.length,labels:last.map(v=>{const d=new Date(v.t);return AR(d.getDate()+'/'+(d.getMonth()+1))})}]);
+  const pp=[];for(let i=1;i<vs.length;i++)if(vs[i].ctx==='post'&&vs[i-1].ctx==='pre'&&vs[i].t-vs[i-1].t<45*60e3)pp.push([vs[i-1],vs[i]]);if(pp.length){const [a,b]=pp[pp.length-1];h+='<div class="item"><b>آخر مقارنة قبل وبعد التنفس</b><span class="note">النبض '+AR(a.hr)+' ← '+AR(b.hr)+'</span></div>'}}
  if(bl.length){h+='<h3>التوازن والقوة</h3><table class="cmp"><tr><th>التاريخ</th><th>الوقوف من الكرسي</th><th>رجل وحدة (مفتوحة)</th><th>رجل وحدة (مسكّرة)</th></tr>'+bl.slice(-6).reverse().map(b=>'<tr><td>'+AR(b.d.split('-').reverse().slice(0,2).join('/'))+'</td><td>'+(b.chair!=null?AR(b.chair):'—')+'</td><td>'+(b.sleo!=null?AR(b.sleo):'—')+'</td><td>'+(b.slec!=null?AR(b.slec):'—')+'</td></tr>').join('')+'</table>'}
  h+='<p class="note">جلسات التنفس: '+AR(br.length)+' · محاولات إعادة الضبط: '+AR(rs.length)+' · منتجات فحصتها: '+AR(pr.length)+' · زيارات الصورة الكاملة: '+AR(wv.length)+'</p>';
- h+='<p class="note">كل قياس يظهر لحاله، وما نجمعهم في رقم واحد. وهذي متابعة للعافية، مو تشخيص.</p><div class="row"><button class="pchip" id="pl_copy">انسخ ملخص تقدّمي للطبيب</button><span class="note" id="pl_cpm"></span></div>';
+ h+='<p class="note">كل قياس يظهر لحاله، وما نجمعهم في رقم واحد. وهذي متابعة للعافية، مو تشخيص. كل بياناتك محفوظة في هالجهاز بس.</p><div class="row"><button class="pchip" id="pl_copy">انسخ ملخص تقدّمي للطبيب</button><button class="pchip" id="pl_wipe">امسح كل بياناتي من هالجهاز</button><span class="note" id="pl_cpm"></span></div>';
  el.innerHTML=h;CH.forEach(([id,s,o])=>{const sv=$(id);if(sv)chart(sv,s,o)});
+ $('pl_wipe').onclick=()=>{const b=$('pl_wipe');if(!b.dataset.c){b.dataset.c=1;b.textContent='متأكد؟ اضغط مرة ثانية';return}try{Object.keys(localStorage).filter(k=>k.startsWith('bc_')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
  $('pl_copy').onclick=()=>{const t=summary();navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>$('pl_cpm').textContent='انتسخ ✓',()=>$('pl_cpm').textContent='ما قدرنا ننسخ؛ حدده من الصفحة')}}
-function summary(){const L=[];L.push('ملخص التقدّم من Body Check · '+dkey(new Date()));if(P){const t=dkey(new Date());const n=Math.min(len(),diffD(P.start,t)+1);L.push((P.mode==='int'?'دمج ١٢ أسبوع':'أساسات ٢١ يوم')+'، اليوم '+n+'، العادات: '+P.habits.map(x=>HN[x]).join('، '));const ks=[...Array(Math.max(1,n))].map((_,i)=>addD(P.start,i));const m=(kk,f)=>avg(kk.map(k=>P.days[k]&&P.days[k][f]));const a=ks.slice(0,7),b=ks.slice(-7);[['الألم','pain'],['النوم','sleep'],['الطاقة','energy'],['المزاج','mood'],['التوتر','stress']].forEach(([l,f])=>L.push(l+': أول أسبوع '+f1(m(a,f))+'، آخر أسبوع '+f1(m(b,f))))}
- const vs=(ld('bc_vitals')||[]).filter(v=>v&&v.hr);if(vs.length){const v=vs[vs.length-1];L.push('آخر نبض من الكاميرا (تقديري): '+v.hr+(v.rmssd?'، RMSSD '+v.rmssd:''))}const bl=ld('bc_balance')||[];if(bl.length){const b=bl[bl.length-1];L.push('آخر توازن: كرسي '+(b.chair??'—')+'، رجل وحدة مفتوحة '+(b.sleo??'—')+' ث، مسكّرة '+(b.slec??'—')+' ث')}return L.join('\n')}
+function summary(){const L=[];L.push('ملخص التقدّم من Body Check · '+dkey(new Date()));if(P){const t=dkey(new Date());const n=Math.min(len(),diffD(P.start,t)+1);L.push((P.mode==='int'?'دمج ١٢ أسبوع':'أساسات ٢١ يوم')+'، اليوم '+n+'، العادات: '+P.habits.map(x=>HN[x]).join('، '));const ks=[...Array(Math.max(1,n))].map((_,i)=>addD(P.start,i));const m=(kk,f)=>avg(kk.map(k=>P.days[k]&&P.days[k][f]));if(n>=14){const a=ks.slice(0,7),b=ks.slice(-7);[['الألم','pain'],['النوم','sleep'],['الطاقة','energy'],['المزاج','mood'],['التوتر','stress']].forEach(([l,f])=>L.push(l+': أول ٧ أيام '+f1(m(a,f))+'، آخر ٧ أيام '+f1(m(b,f))))}}
+ const vs=(ld('bc_vitals')||[]).filter(v=>v&&v.hr);if(vs.length){const v=vs[vs.length-1];L.push('آخر نبض من الكاميرا (تقديري): '+v.hr)}const bl=ld('bc_balance')||[];if(bl.length){const b=bl[bl.length-1];L.push('آخر توازن: كرسي '+(b.chair??'—')+'، رجل وحدة مفتوحة '+(b.sleo??'—')+' ث، مسكّرة '+(b.slec??'—')+' ث')}return L.join('\n')}
 let ro=null;function render(){head();if(P){if(!SEL)SEL=dkey(new Date());log();grid()}dash();if(!ro){ro=new ResizeObserver(()=>CH.forEach(([id,s,o])=>{const sv=$(id);if(sv)chart(sv,s,o)}));ro.observe($('pl_dash'))}}
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='plan'){P=ld('bc_plan');setTimeout(render,0)}else{stopBr(false)}});
+function stopTimers(){stopBr(false);if(CT){clearInterval(CT);CT=null;$('pl_cst').textContent=AR(30);$('pl_ctap').disabled=true}if(SLT){cancelAnimationFrame(SLT.r);SLT=null}T4.splice(0).forEach(clearInterval)}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='plan'){P=ld('bc_plan');setTimeout(render,0)}else{stopTimers()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTimers()});
 render();
 /* ---------- readiness ---------- */
 const RQ=[['sh','r','خلال آخر شهر، جتك أفكار إنك تأذي نفسك أو تنهي حياتك؟',''],['psy','r','عندك أو عند أبوك أو أمك أو أخوانك تشخيص فصام أو ذهان أو اضطراب ثنائي القطب؟',''],['preg','r','حامل أو ترضعين، أو ممكن تكونين حامل؟',''],['u18','r','عمرك أقل من ١٨؟',''],['cp','r','صار لك ألم صدر، أو جلطة قلب أو دماغ؟',''],['sz','r','عندك صرع أو صار لك تشنج؟',''],['qt','r','صار لك إغماء بدون سبب أو خفقان قوي، أو قالوا لك QT طويل، أو أحد من أهلك مات فجأة تحت ٥٠؟','ibo'],['bp','a','ضغطك مرتفع وما هو منضبط، أو عندك مرض قلب ثاني؟',''],['liv','a','عندك مرض كبد أو كلى؟',''],['alc','a','تشرب كحول بكثرة، أو تستخدم مواد ثانية (حشيش، منشطات، أفيونات)؟',''],['bad','a','صارت لك تجربة صعبة قبل مع مادة مشابهة؟',''],['slp','a','نومك مضطرب هالفترة، أو تمر بضغط حياة كبير؟',''],['sup','g','عندك شخص يرافقك ويوصلك ويكون معك بعد الجلسة؟','']];
 const MEDS=[['ssri','مضادات اكتئاب (SSRI أو SNRI)','a'],['maoi','مثبطات MAO','r'],['li','الليثيوم','r'],['opi','ترامادول أو أدوية أفيونية','a'],['qtm','أدوية تطوّل QT (بعض المضادات الحيوية ومضادات الذهان ومضادات اضطراب النبض)','a'],['mb','الميثيلين الأزرق','r'],['sjw','نبتة سانت جون','a'],['stim','منشطات (أدوية فرط الحركة)','a'],['bzd','مهدئات (بنزوديازيبين)','a'],['glp','أدوية السكر أو GLP-1','a']];
-let RS=ld('bc_ready')||{p:[],a:{},m:{},txt:'',pl:{}};
+let RS=ld('bc_ready')||{p:[],a:{},m:{},txt:'',pl:{}};RS.keep=!!ld('bc_ready');
+$('rd_keep').checked=RS.keep;$('rd_keep').onchange=e=>{RS.keep=e.target.checked;saveR()};
+$('rd_wipe').onclick=()=>{const b=$('rd_wipe');if(!b.dataset.c){b.dataset.c=1;b.textContent='متأكد؟ اضغط مرة ثانية';return}try{Object.keys(localStorage).filter(k=>k.startsWith('bc_')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
 document.querySelectorAll('.rd_p').forEach(c=>{c.checked=RS.p.includes(c.value);c.onchange=()=>{RS.p=[...document.querySelectorAll('.rd_p:checked')].map(x=>x.value);saveR();rqs()}});
 function rqs(){$('rd_qs').innerHTML=RQ.filter(q=>!q[3]||RS.p.includes(q[3])).map(q=>'<div class="q"><span>'+q[2]+'</span><div class="yn" data-k="'+q[0]+'">'+[['1','نعم'],['0','لا'],['2','مو متأكد']].map(([v,l])=>'<button data-v="'+v+'" class="'+(RS.a[q[0]]===v?'on':'')+'">'+l+'</button>').join('')+'</div></div>').join('');out()}
 $('rd_qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.closest('.yn');RS.a[g.dataset.k]=b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));saveR();out()});
 $('rd_meds').innerHTML=MEDS.map(m=>'<label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" value="'+m[0]+'"'+(RS.m[m[0]]?' checked':'')+'> '+m[1]+'</label>').join('');
 $('rd_meds').addEventListener('change',e=>{RS.m[e.target.value]=e.target.checked;saveR();out()});$('rd_medtxt').value=RS.txt||'';$('rd_medtxt').oninput=e=>{RS.txt=e.target.value;saveR();summ()};
-function saveR(){sv('bc_ready',RS)}
+function saveR(){if(RS.keep)sv('bc_ready',RS);else{try{localStorage.removeItem('bc_ready')}catch(e){}}}
 function out(){const red=[],amb=[];RQ.forEach(q=>{if(q[3]&&!RS.p.includes(q[3]))return;const v=RS.a[q[0]];if(q[1]==='g'){if(v==='0'||v==='2')amb.push('ما فيه مرافق مؤكد');return}if(v==='1'||v==='2')(q[1]==='r'?red:amb).push(q[2].replace(/؟$/,''))});
  MEDS.forEach(m=>{if(RS.m[m[0]])(m[2]==='r'?red:amb).push(m[1])});if(RS.m.ssri&&RS.p.includes('ibo'))red.push('مضادات اكتئاب مع الإيبوغا');if(RS.m.mb&&(RS.p.includes('psi')||RS.m.ssri))red.push('الميثيلين الأزرق مع مواد أو أدوية سيروتونينية');
- let lv,col,txt;if(red.length){lv='ما نكمل قبل التقييم';col='#b23a2c';txt='فيه نقاط لازم الطبيب يقيّمها قبل أي خطوة.'}else if(amb.length){lv='يحتاج مراجعة طبيب';col='#b8860b';txt='فيه نقاط يراجعها الطبيب معك.'}else{lv='مراجعة عادية';col='#0e7c66';txt='ما طلع شي يحتاج وقفة من إجاباتك. الطبيب يكمل التقييم.'}
- const answered=Object.keys(RS.a).length;let h='';if(RS.a.sh==='1')h+='<div class="lvl" style="background:#b23a2c"><b>قبل أي شي: أنت مهم.</b><br>إذا الأفكار قوية الحين، اتصل أو أرسل رسالة على ٩٨٨ في أمريكا، أو اتصل بالطوارئ في بلدك (٩١١، ٩٩٩، ١١٢)، أو كلّم شخص تثق فيه يكون معك. وخبّر فريقنا، وبنتواصل معك.</div>';
+ const required=RQ.filter(q=>!q[3]||RS.p.includes(q[3]));const missing=required.filter(q=>RS.a[q[0]]==null).length;const incomplete=!RS.p.length||missing>0;
+ let lv,col,txt;if(red.length){lv='ما نكمل قبل التقييم';col='#b23a2c';txt='فيه نقاط لازم الطبيب يقيّمها قبل أي خطوة.'}else if(incomplete){lv='الاستبيان غير مكتمل';col='#6b6b6b';txt='اختار المسار وجاوب كل الأسئلة الظاهرة.'+(missing?' باقي '+AR(missing)+' سؤال.':'')}else if(amb.length){lv='يحتاج مراجعة طبيب';col='#b8860b';txt='فيه نقاط يراجعها الطبيب معك.'}else{lv='الاستبيان مكتمل، بانتظار تقييم الفريق الطبي';col='#3b5b7a';txt='ما طلع من إجاباتك شي يحتاج وقفة. هذا مو موافقة؛ الطبيب يكمل التقييم.'}
+ const answered=required.some(q=>RS.a[q[0]]!=null)||red.length||amb.length;let h='';if(RS.a.sh==='1')h+='<div class="lvl" style="background:#b23a2c"><b>قبل أي شي: أنت مهم.</b><br>إذا الأفكار قوية الحين، اتصل أو أرسل رسالة على ٩٨٨ في أمريكا، أو اتصل بالطوارئ في بلدك (٩١١، ٩٩٩، ١١٢)، أو كلّم شخص تثق فيه يكون معك. الصفحة ما ترسل إجاباتك لأحد، فانسخ الملخص وأرسله للفريق، ولا تنتظر ردّنا إذا الخطر فوري. لألم الصدر أو الإغماء أو صعوبة التنفس: الطوارئ مباشرة.</div>';
  if(answered)h+='<div class="lvl" style="background:'+col+'"><b>'+lv+'</b><br>'+txt+'</div>'+(red.length?'<div class="item"><b>نقاط توقّف</b><span class="note">'+red.map(es).join('<br>')+'</span></div>':'')+(amb.length?'<div class="item"><b>نقاط مراجعة</b><span class="note">'+amb.map(es).join('<br>')+'</span></div>':'');
- const pn=[];if(RS.p.includes('ibo'))pn.push('الإيبوغا: تخطيط قلب ١٢ قناة وQTc، وأملاح الدم، ووظائف الكلى والكبد، ومراجعة كل دواء يطوّل QT، حتى مع المايكرودوز، ومهما كانت الإجابات.');if(RS.p.includes('ket'))pn.push('الكيتامين: قياس الضغط قبل وبعد، ولا تسوق لين اليوم الثاني بعد نوم مريح.');if(RS.p.includes('psi'))pn.push('السيلوسيبين: تقييم نفسي، ومراجعة أدوية السيروتونين مع الطبيب. لا توقف أي دواء بنفسك.');
+ const pn=[];if(RS.p.includes('ibo'))pn.push('الإيبوغا: تخطيط قلب ١٢ قناة وQTc، وأملاح الدم، ووظائف الكلى والكبد، ومراجعة كل دواء يطوّل QT، حتى مع المايكرودوز، ومهما كانت الإجابات.');if(RS.p.includes('ket'))pn.push('الكيتامين: قياس الضغط قبل الجلسة وبعدها ومراقبة حسب البروتوكول، مع مرافق ووسيلة نقل. ولا قيادة ولا تشغيل معدات لين اليوم الثاني بعد نوم مريح.');if(RS.p.includes('psi'))pn.push('السيلوسيبين: تقييم نفسي، ومراجعة أدوية السيروتونين مع الطبيب. لا توقف أي دواء بنفسك.');
  if(pn.length)h+='<div class="item"><b>حسب المسار</b><span class="note">'+pn.join('<br>')+'</span></div>';
- h+='<p class="note">هذا الاستبيان يساعد الطبيب يعرف وش يسأل عنه، وما يعطي موافقة. Body Check ما يقيس QT ولا يراقب الجلسة.</p>';$('rd_out').innerHTML=h;RS.lv=answered?lv:null;RS.red=red;RS.amb=amb;saveR();summ()}
+ h+='<p class="note">هذا الاستبيان يساعد الطبيب يعرف وش يسأل عنه، وما يعطي موافقة. Body Check ما يقيس QT ولا يراقب الجلسة.</p>';$('rd_out').innerHTML=h;RS.lv=incomplete&&!red.length?null:lv;RS.red=red;RS.amb=amb;saveR();summ()}
 const PF=[['sup','الشخص المرافق ورقمه','text'],['ride','مين يوصلك بعد الجلسة','text'],['touch','اللمس أثناء الجلسة','sel',['لا لمس','يد على الكتف أو اليد بس','اسألوني قبل']],['rec','التسجيل','sel',['لا تسجيل','موافق على تسجيل صوت','موافق على فيديو']],['gen','جنس المرافق المفضل','sel',['ما يفرق','رجل','امرأة']],['music','الموسيقى','sel',['هادئة','بدون موسيقى','أي شي']],['faith','احتياجات دينية أو ثقافية (صلاة، رمضان، أكل)','text'],['calm','وش يهدّيك لما تخاف','area'],['nohelp','وش ما يساعدك','area'],['emer','رقم طوارئ (شخص غير المرافق)','text'],['call','وقت الاتصال في اليوم الثاني','text'],['note','ملاحظات للفريق','area']];
 $('rd_plan').innerHTML=PF.map(([k,l,t,o])=>'<div class="fld"><span>'+l+'</span>'+(t==='sel'?'<select data-k="'+k+'">'+o.map(x=>'<option'+(RS.pl[k]===x?' selected':'')+'>'+x+'</option>').join('')+'</select>':t==='area'?'<textarea data-k="'+k+'">'+es(RS.pl[k]||'')+'</textarea>':'<input type="text" data-k="'+k+'" value="'+es(RS.pl[k]||'')+'">')+'</div>').join('');
 $('rd_plan').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;RS.pl[k]=e.target.value;saveR();summ()});
@@ -1593,10 +1608,10 @@ const LIB={
   m:'دقايق المشي بالأسبوع.',
   no:'ألم صدر أو إغماء أو ضيق نفس شديد أو إصابة جديدة: وقّف وراجع الطبيب.'},
  balance:{t:'قوة وتوازن',h:'move',ev:'دليل قوي',
-  do:'جنب كرسي ثابت: قوم واقعد ببطء من ٥ إلى ١٠ مرات، ارتاح دقيقة وعيدها، ٣ أيام بالأسبوع. وكل يوم، جنب الكاونتر: وقفة رجل قدام رجل من ١٠ إلى ٢٠ ثانية، ٣ مرات لكل جهة، ويدك قريبة من الكاونتر.',
+  do:'أول شي: خل الطبيب أو المعالج الطبيعي يقيّم توازنك قبل ما تتمرن لحالك. وإذا سمح لك: جنب كرسي ثابت قوم واقعد ببطء من ٥ إلى ١٠ مرات، ارتاح دقيقة وعيدها، ٣ أيام بالأسبوع. وكل يوم جنب الكاونتر: خل رجل قدام الثانية بنص خطوة من ١٠ إلى ٢٠ ثانية، ٣ مرات لكل جهة، ويدك على المسند أو قريبة منه.',
   m:'أعد اختبار الوقوف من الكرسي ٣٠ ثانية في اليوم ٢١ وقارن.',
   no:'لا تتمرن على الوقوف على رجل وحدة بعيون مسكّرة وأنت لحالك. إذا طحت قبل، أو عندك دوخة قوية، أو ضعف جديد في جهة وحدة: التقييم عند الطبيب أول.'},
- neck:{t:'الرقبة المتقدمة',h:'move',ev:'دليل متوسط',
+ neck:{t:'الرأس المتقدم للأمام',h:'move',ev:'دليل متوسط',
   do:'قوم وتحرك دقيقتين كل ٣٠ إلى ٤٥ دقيقة قعدة. ٥ أيام بالأسبوع: دخّل ذقنك لورا بهدوء ٨ مرات وثبّت ٥ ثواني، وضم لوحي الكتف ١٠ مرات.',
   m:'صورة جانبية جديدة في تبويب القوام في اليوم ٢١.',
   no:'تنميل أو ضعف في اليد، أو صداع قوي جديد، أو إصابة قريبة: راجع الطبيب. الصورة لحالها ما تثبت وجود ضرر.'},
@@ -1623,36 +1638,34 @@ const LIB={
 };
 function pick(){
  const B=window.BCS||{},S=[],why={};const add=(id,s,w)=>{const x=S.find(z=>z.id===id);if(x){x.s=Math.max(x.s,s);x.w.push(w)}else S.push({id,s,w:[w]})};
- const P=B.pain;if(P&&P.rf&&P.rf.length)return{stop:true};
- const vs=ld('bc_vitals')||[];const V=B.vitals||vs[vs.length-1];
- if(V&&V.hr&&V.hr>90)add('breath',9,'نبضك وقت الراحة كان فوق ٩٠');
- if(V&&V.rr&&V.rr>20)add('breath',8,'تنفّسك وقت الراحة كان أسرع من المعتاد (قياس تقريبي)');
+ const P=B.pain;let O=null;try{O=window.__whole&&window.__whole.collect()}catch(e){}
+ if((P&&P.rf&&P.rf.length)||(O&&O.rf&&O.rf.length))return{stop:true,why:'اخترت في «الألم والمشاعر» علامة تحتاج طبيب. راجع الطبيب أول، وبعدها نرجع للعادات.'};
+ if(O&&O.warn&&O.warn.length)return{stop:true,why:O.warn.join(' ')+' بعد ما يشوفك الطبيب نرجع للعادات.'};
+ if(P&&P.sev>=8)return{stop:true,why:'ألمك قوي (٨ من ١٠ أو أكثر). خل الطبيب يقيّمه أول قبل أي تمارين.'};
+ const V=B.vitals;let note='';
+ if(V&&V.hr&&(V.hr>120||V.hr<45))return{stop:true,why:'النبض من الكاميرا خارج النطاق المعتاد بوضوح. أعد القياس بعد راحة وتأكد بجهاز موثوق، وإذا استمر استشر طبيبك. ألم الصدر أو ضيق النفس الشديد أو الإغماء: الطوارئ.'};
+ if(V&&V.hr&&(V.hr>100||V.hr<50))note='النبض من الكاميرا كان خارج المعتاد وقت الراحة. أعد القياس بعد ٥ دقايق راحة وتأكد بجهاز موثوق، وإذا استمر استشر طبيبك.';
  if(P&&P.stress==='yes')add('breath',8,'قلت إن عندك ضغط هالفترة');
  const bl=(ld('bc_balance')||[]).slice(-1)[0];
- if(bl){const age=bl.age||0,sex=bl.sex;const CST=[[60,64,14,12],[65,69,12,11],[70,74,12,10],[75,79,11,10],[80,84,10,9],[85,89,8,8],[90,120,7,4]];const r=CST.find(x=>age>=x[0]&&age<=x[1]);
-  if(r&&sex&&bl.chair!=null&&bl.chair<(sex==='m'?r[2]:r[3]))add('balance',10,'الوقوف من الكرسي أقل من المعدل لعمرك');
-  if(bl.s4&&bl.s4.slice(0,3).includes(0))add('balance',10,'ما ثبتّ ١٠ ثواني في وحدة من وقفات التوازن');
-  if(bl.sleo!=null&&bl.sleo<5)add('balance',10,'الوقوف على رجل وحدة أقل من ٥ ثواني')}
+ if(bl){const age=bl.age||0,sex=bl.sex;const CST=[[60,64,14,12],[65,69,12,11],[70,74,12,10],[75,79,11,10],[80,84,10,9],[85,89,8,8],[90,94,7,4]];const r=CST.find(x=>age>=x[0]&&age<=x[1]);
+  if(r&&sex&&bl.chair!=null&&bl.chair<(sex==='m'?r[2]:r[3]))add('balance',10,'الوقوف من الكرسي أقل من المعدل لعمرك حسب CDC');
+  if(bl.s4&&bl.s4.slice(0,3).includes(0))add('balance',10,'ما ثبتّ ١٠ ثواني في وحدة من وقفات التوازن')}
  const po=B.posture||[];if(po.includes('forward_head')||po.includes('rounded'))add('neck',7,'صورة القوام بيّنت الرأس قدّام أو الكتوف لقدّام');
  if(P&&P.regs&&P.regs.length){const emo=(P.feels||[]).length>=2;add('pain',emo?9:7,emo?'عندك ألم ومعه مشاعر واضحة في خريطة الجسم':'عندك ألم في خريطة الجسم')}
  const pl=ld('bc_plan');let slAvg=null;if(pl&&pl.days){const v=Object.values(pl.days).map(d=>d.sleep).filter(x=>x!=null);if(v.length>=3)slAvg=v.reduce((a,b)=>a+b,0)/v.length}
  if((P&&(P.sleep==='broken'||P.sleep==='little'))||(slAvg!=null&&slAvg<6.5))add('sleep',8,slAvg!=null&&slAvg<6.5?'متوسط نومك أقل من ٦ ساعات ونص':'قلت إن نومك متقطع أو قليل');
  const pr=B.products||ld('bc_products')||[];if(pr.some(x=>x&&x.s!=null&&x.s<25))add('products',5,'فيه منتج فحصته درجته ضعيفة');
- const ks=(B.tongue&&B.tongue.ks)||[];
- if(ks.some(k=>[2,6,10,4,8,12].includes(k)))add('food',5,'علامات اللسان (قراءة تقليدية: حرارة أو رطوبة)');
- if(ks.some(k=>[1,5,7].includes(k)))add('water',4,'علامات اللسان (قراءة تقليدية: جفاف)');
- if(ks.some(k=>[9].includes(k)))add('walk',4,'علامات اللسان (قراءة تقليدية: برودة أو ضعف طاقة)');
- add('light',3,'أساس للساعة البيولوجية والنوم');add('walk',3,'أساس للصحة العامة');
+ add('light',3,'أساس للساعة البيولوجية والنوم');add('walk',3,'أساس للصحة العامة');add('sleep',2,'أساس للتعافي');
  S.sort((a,b)=>b.s-a.s);
  // walk and pain/balance overlap: keep variety
  const out=[];for(const x of S){if(out.length>=3)break;if(x.id==='walk'&&out.some(o=>o.id==='pain'||o.id==='balance'))continue;out.push(x)}
- return{stop:false,list:out}}
+ return{stop:false,list:out,note}}
 let CUR=[];
 function render(){const r=pick();const el=$('st_list');
- if(r.stop){CUR=[];el.innerHTML='<div class="item flag"><b>قبل أي خطوات</b><span class="note">اخترت في «الألم والمشاعر» علامة تحتاج طبيب. راجع الطبيب أول، وبعدها نرجع للعادات.</span></div>';return}
- CUR=r.list;el.innerHTML=CUR.map((x,i)=>{const L=LIB[x.id];return '<div class="stp"><h3><i>'+AR(i+1)+'</i>'+L.t+'<span class="ev">'+L.ev+'</span></h3><p class="why">ليش طلعت لك: '+x.w.join('، ')+'</p><p class="do">'+L.do+'</p><dl><dt>كيف نقيسها</dt><dd>'+L.m+'</dd><dt>انتبه</dt><dd>'+L.no+'</dd></dl></div>'}).join('')}
+ if(r.stop){CUR=[];el.innerHTML='<div class="item flag"><b>قبل أي خطوات</b><span class="note">'+r.why+'</span></div>';$('st_more').hidden=true;return}$('st_more').hidden=false;
+ CUR=r.list;el.innerHTML=(r.note?'<div class="item amber"><span class="note">'+r.note+'</span></div>':'')+CUR.map((x,i)=>{const L=LIB[x.id];return '<div class="stp"><h3><i>'+AR(i+1)+'</i>'+L.t+'<span class="ev">'+L.ev+'</span></h3><p class="why">ليش طلعت لك: '+x.w.join('، ')+'</p><p class="do">'+L.do+'</p><dl><dt>كيف نقيسها</dt><dd>'+L.m+'</dd><dt>انتبه</dt><dd>'+L.no+'</dd></dl></div>'}).join('')}
 $('st_opt').innerHTML=
- '<div class="stp"><h3>الزيوت العطرية (اختيارية)<span class="ev">دليل محدود</span></h3><p class="do">لافندر قبل النوم: نقطة أو نقطتين على منديل، بعيد ٢٠ سم عن الأنف، لمدة ١٠ دقايق بالكثير. نعناع للنشاط: نقطة وحدة على منديل ٥ دقايق. برتقال حلو الصبح: نقطة أو نقطتين على منديل.</p><dl><dt>على الجلد</dt><dd>١٪ بس: نقطتين في ١٠ مل زيت حامل، على جلد سليم، وجرّبها على مكان صغير أول.</dd><dt>ممنوع</dt><dd>الشرب أو وضعها في الماء، والعيون والأنف من داخل. الحامل والمرضع والأطفال ومرضى الصرع والربو: بس بعد سؤال الطبيب. الليمون والليم والبرغموت على الجلد قبل الشمس تسبب حروق. لا زيوت ولا كريمات قبل غرفة الأكسجين.</dd></dl></div>'+
+ '<div class="stp"><h3>الزيوت العطرية (اختيارية)<span class="ev">دليل محدود</span></h3><p class="do">لافندر قبل النوم: نقطة أو نقطتين على منديل، بعيد ٢٠ سم عن الأنف، لمدة ١٠ دقايق بالكثير. نعناع للنشاط: نقطة وحدة على منديل ٥ دقايق. برتقال حلو الصبح: نقطة أو نقطتين على منديل.</p><dl><dt>على الجلد</dt><dd>تركيز خفيف حوالي ١٪ بس، والأفضل منتج مخفّف جاهز لأن حجم النقطة يختلف. على جلد سليم، وجرّبها على مكان صغير أول.</dd><dt>ممنوع</dt><dd>الشرب أو وضعها في الماء، والعيون والأنف من داخل. الحامل والمرضع والأطفال ومرضى الصرع والربو: بس بعد سؤال الطبيب. الليمون والليم والبرغموت على الجلد قبل الشمس تسبب حروق. لا زيوت ولا كريمات قبل غرفة الأكسجين.</dd></dl></div>'+
  '<div class="stp"><h3>الشمس في الخليج</h3><p class="do">الهدف ضوء النهار للعين والساعة البيولوجية، مو تسمير الجلد. في الصيف اطلع قبل ما تشتد الحرارة أو اقعد في الظل، والبس واقي وغطاء إذا المؤشر عالي.</p><dl><dt>ممنوع</dt><dd>تطالع الشمس مباشرة، أو «التحديق بالشمس» بأي طريقة.</dd></dl></div>'+
  '<div class="stp"><h3>خيارات العيادة</h3><p class="do">الكايروبراكتيك والسوفت ويف وغرفة الأكسجين والحجامة ما تطلع لك تلقائياً من هذا الفحص. الطبيب يقرر إذا تناسبك بعد الكشف.</p><dl><dt>غرفة الأكسجين</dt><dd>غرفتنا ضغطها خفيف (١٫٣). أبحاث المستشفيات على ضغط أعلى وأكسجين نقي، فما نوعد بنفس النتايج.</dd></dl></div>';
 $('st_add').onclick=()=>{if(!CUR.length){$('st_msg').textContent='ما فيه خطوات حالياً.';return}const hs=[...new Set(CUR.map(x=>LIB[x.id].h))];let P=ld('bc_plan');const pad=n=>String(n).padStart(2,'0'),d=new Date(),k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -1672,7 +1685,7 @@ render();window.__steps={render,pick};
  const INP={tf:'tongue',ef:'eye',pf:'posture',ps:'posture',ff:'face',vfile:'vitals'};
  let HOSTED=null,SIZE={};const PEND={};
  const el=()=>document.getElementById('load');
- async function check(){if(HOSTED!==null)return HOSTED;try{const r=await fetch('models/manifest.json',{cache:'no-store'});if(r.ok){SIZE=(await r.json()).sizes||{};HOSTED=true}else HOSTED=false}catch(e){HOSTED=false}
+ async function check(){if(HOSTED!==null)return HOSTED;if(!/github\.io$|drqba\.com$/.test(location.hostname)&&location.port!=='8790'){HOSTED=false;return false}try{const r=await fetch('models/manifest.json',{cache:'no-store'});if(r.ok){SIZE=(await r.json()).sizes||{};HOSTED=true}else HOSTED=false}catch(e){HOSTED=false}
   if(HOSTED){const b=document.querySelector('label[for="mf"],#mfl');const mf=document.getElementById('mf');const lab=mf&&mf.closest('label');if(lab){lab.firstChild&&lab.firstChild.nodeType===3?lab.firstChild.textContent='النماذج تتحمّل تلقائياً (أو اخترها يدوياً)':0}}
   return HOSTED}
  function fetchOne(k){if(BUF[k])return Promise.resolve();if(PEND[k])return PEND[k];
