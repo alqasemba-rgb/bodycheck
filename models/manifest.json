@@ -1,6 +1,6 @@
 {
  "sizes": {
-  "tongue_cls_v1.onnx": 6215995,
+  "tongue_cls_v1.onnx": 6216057,
   "tongue_cls_mh_v1.onnx": 6544380,
   "eye_v2.onnx": 41433340,
   "tongue_v2.onnx": 37918423,
@@ -9,5 +9,8 @@
   "tongue_cls320_v1.onnx": 6215995,
   "skin_v1.onnx": 37843855,
   "pose.onnx": 11853531
+ },
+ "ver": {
+  "tcls": "2"
  }
 }
