@@ -1291,7 +1291,7 @@ async function runFrom(video,isFile){const my=TOK;
     if(rvfc&&meta){if(mt0===null)mt0=meta.mediaTime;tt=isFile?meta.mediaTime:(meta.mediaTime-mt0)}
     if(tt!==lastT&&video.readyState>=2){lastT=tt;cx.drawImage(video,0,0,W,H);let lm=null;
       if(model){try{const r=model.detectForVideo(video,performance.now());lm=r.faceLandmarks&&r.faceLandmarks[0]}catch(e){}}
-      COV.tot++;if(lm)COV.hit++;if(!lm||COV.hit/COV.tot<.8){if($v('vlive').dataset.on){$v('vlive').dataset.on='';$v('vlive').textContent='ما نشوف الوجه كامل، رجّعه داخل الإطار';wave($v('vwave'),[])}}const m=roiMeans(cx,W,H,lm);let mv=0;if(lm&&lastLm)mv=Math.hypot(lm[1].x-lastLm[1].x,lm[1].y-lastLm[1].y)*W;lastLm=lm||lastLm;
+      COV.tot++;if(lm)COV.hit++;if(!lm||COV.hit/COV.tot<.8){if($v('vlive').dataset.on){$v('vlive').dataset.on='';$v('vlive').textContent='ما نشوف الوجه كامل، رجّعه داخل الإطار';wave($v('vwave'),[])}}const m=roiMeans(cx,W,H,lm);if(!m&&$v('vlive').dataset.on){$v('vlive').dataset.on='';$v('vlive').textContent='ما نشوف الوجه كامل، رجّعه داخل الإطار';wave($v('vwave'),[])}let mv=0;if(lm&&lastLm)mv=Math.hypot(lm[1].x-lastLm[1].x,lm[1].y-lastLm[1].y)*W;lastLm=lm||lastLm;
       ox.clearRect(0,0,W,H);ox.strokeStyle='rgba(255,255,255,.85)';ox.lineWidth=1.5;if(m)m.polys.forEach(p=>{ox.beginPath();p.forEach(([a,b],i)=>i?ox.lineTo(a,b):ox.moveTo(a,b));ox.closePath();ox.stroke()});
       if(!lm){ox.beginPath();ox.ellipse(W/2,H*.45,W*.2,H*.32,0,0,7);ox.stroke()}
       if(m)frames.push({t:tt,rgb:m.rgb,mv});
@@ -1378,7 +1378,8 @@ function analyse(p){/* p: {name,brand,type,ing,tags,nut,nova,ns,org,src,code,hal
  if(cos){const hits=[];COS.forEach(([r,k,n,w])=>{if(r.test(p.ing||''))hits.push({k,n,w})});out.cos=hits;let sc=100;hits.forEach(h=>sc-=[0,8,20,40][h.k]);if(hits.some(h=>h.k===3))sc=Math.min(sc,30);out.score=Math.max(0,Math.round(sc));out.parts=[['المكونات',out.score]];return out}
  const codes=codesFrom(txt,p.tags);out.add=codes.map(c=>({c,n:A[c][0],k:A[c][1],w:A[c][2]||''})).sort((a,b)=>b.k-a.k);
  let ad=100;out.add.forEach(a=>ad-=[0,10,25,100][a.k]);ad=Math.max(0,ad);
- if(p.nut){const nn={};for(const k in p.nut){const v=p.nut[k];nn[k]=(v==null||v==='')?null:(typeof v==='number'?v:(typeof v==='string'?Number(v.trim()):NaN))}const nb=nutBad(nn).length>0;p={...p,nut:nb?{}:nn,ns:nb?null:p.ns,nsg:nb?null:p.nsg};out.p=p;out.nbad=nb}
+ const wasBad=!!p.nbad;
+ if(p.nut){const nn={};for(const k in p.nut){const v=p.nut[k];nn[k]=(v==null||v==='')?null:(typeof v==='number'?v:(typeof v==='string'?Number(v.trim()):NaN))}const nb=nutBad(nn).length>0;p={...p,nut:nb?{}:nn,ns:nb?null:p.ns,nsg:nb?null:p.nsg};out.p=p;out.nbad=nb||wasBad}
  const n=p.nut||{};const has=['kj','sug','sat','salt'].every(k=>n[k]!=null);let ns=null;
  if(!(typeof p.ns==='number'&&Number.isFinite(p.ns)&&p.nsg)&&(p.ns!=null||p.nsg!=null)){p={...p,ns:null,nsg:null};out.p=p}
  if(typeof p.ns==='number'&&Number.isFinite(p.ns)&&p.nsg){ns={s:p.ns,g:p.nsg}}else if(has){ns=fsa({kj:n.kj,sug:n.sug,sat:n.sat,salt:n.salt,fib:n.fib||0,prot:n.prot||0,fv:n.fv||0},p.type==='drink',out.add.some(a=>['950','951','952','954','955','961'].includes(a.c)))}
@@ -1415,7 +1416,7 @@ function card(o){const p=o.p,s=o.score;let lv=s>=75?['ممتاز',RC[0]]:s>=50?[
  if(o.me.length)h+='<div class="item flag"><b>حسب فحصك (قراءة تقليدية ومؤشرات، مو قاعدة طبية)</b><span>'+o.me.map(es).join('<br>')+'</span></div>';else if(!body().any)h+='<div class="item"><span class="note">سوّ فحص اللسان أو النبض أو الألم، وتطلع لك هنا ملاحظات خاصة فيك على كل منتج.</span></div>';}
  return h}
 let HIST=[];try{HIST=JSON.parse(localStorage.getItem('bc_products')||'[]')}catch(e){}
-function show(o){$('pd_pres').innerHTML=(o.nbad?'<div class="item amber"><span class="note">أرقام القيم الغذائية لهالمنتج غير منطقية، فتجاهلناها وما حسبنا درجة التغذية منها.</span></div>':'')+card(o);const r={n:o.p.name||'منتج',s:o.score,c:o.p.code||'',t:Date.now(),p:o.p};HIST=[r,...HIST.filter(x=>!(x.c&&x.c===r.c)&&!(x.n===r.n&&!x.c))].slice(0,12);try{localStorage.setItem('bc_products',JSON.stringify(HIST))}catch(e){}(window.BCS=window.BCS||{}).products=HIST.map(x=>({n:x.n,s:x.s,c:x.c}));hist();$('pd_pres').scrollIntoView({behavior:'smooth',block:'start'})}
+function show(o){$('pd_pres').innerHTML=(o.nbad?'<div class="item amber"><span class="note">أرقام القيم الغذائية لهالمنتج غير منطقية، فتجاهلناها وما حسبنا درجة التغذية منها.</span></div>':'')+card(o);const r={n:o.p.name||'منتج',s:o.score,c:o.p.code||'',t:Date.now(),p:o.nbad?{...o.p,nbad:true}:o.p};HIST=[r,...HIST.filter(x=>!(x.c&&x.c===r.c)&&!(x.n===r.n&&!x.c))].slice(0,12);try{localStorage.setItem('bc_products',JSON.stringify(HIST))}catch(e){}(window.BCS=window.BCS||{}).products=HIST.map(x=>({n:x.n,s:x.s,c:x.c}));hist();$('pd_pres').scrollIntoView({behavior:'smooth',block:'start'})}
 function hist(){$('pd_phist').innerHTML=HIST.length?HIST.map((x,i)=>'<button data-i="'+i+'"><b style="color:'+(x.s>=75?RC[0]:x.s>=50?'#7cb342':x.s>=25?RC[2]:RC[3])+'">'+x.s+'</b> '+es(String(x.n).slice(0,28))+'</button>').join(''):'<span class="note">ما فيه شي للحين.</span>'}
 $('pd_phist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=HIST[+b.dataset.i];if(x&&x.p)show(analyse(x.p))});hist();
 const msg=t=>$('pd_pmsg').textContent=t;
