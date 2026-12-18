@@ -1269,7 +1269,7 @@ function analyse(fr){
   return {hr,q,qual,lum,mv,dur,rr,hv,wave:bp.slice(-FS*8)}}
 window.__vitalsAnalyse=analyse;
 function weak(a){return a.err||a.q<-1||a.lum<60||a.mv>2.5}
-function clearLive(){try{$v('vlive').textContent='';wave($v('vwave'),[])}catch(e){}(window.BCS=window.BCS||{}).vitals=null}
+function clearLive(){try{$v('vlive').dataset.on='';$v('vlive').textContent='';wave($v('vwave'),[])}catch(e){}(window.BCS=window.BCS||{}).vitals=null}
 function result(){if(COV.nomodel)return{err:'نموذج الوجه ما تحمّل، وبدونه ما نقيس. تأكد من الإنترنت وحدّث الصفحة.'};if(COV.tot&&COV.hit/COV.tot<.8)return{err:'ما قدرنا نتابع الوجه في أغلب التسجيل. خل وجهك كامل داخل الإطار، ثابت وفي ضوء النهار، وأعد التسجيل.'};return analyse(frames)}
 // ---- UI ----
 function wave(cv,arr){const x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);if(!arr.length)return;const mn=Math.min(...arr),mx=Math.max(...arr)||1;
@@ -1291,12 +1291,12 @@ async function runFrom(video,isFile){const my=TOK;
     if(rvfc&&meta){if(mt0===null)mt0=meta.mediaTime;tt=isFile?meta.mediaTime:(meta.mediaTime-mt0)}
     if(tt!==lastT&&video.readyState>=2){lastT=tt;cx.drawImage(video,0,0,W,H);let lm=null;
       if(model){try{const r=model.detectForVideo(video,performance.now());lm=r.faceLandmarks&&r.faceLandmarks[0]}catch(e){}}
-      COV.tot++;if(lm)COV.hit++;const m=roiMeans(cx,W,H,lm);let mv=0;if(lm&&lastLm)mv=Math.hypot(lm[1].x-lastLm[1].x,lm[1].y-lastLm[1].y)*W;lastLm=lm||lastLm;
+      COV.tot++;if(lm)COV.hit++;if(!lm||COV.hit/COV.tot<.8){if($v('vlive').dataset.on){$v('vlive').dataset.on='';$v('vlive').textContent='ما نشوف الوجه كامل، رجّعه داخل الإطار';wave($v('vwave'),[])}}const m=roiMeans(cx,W,H,lm);let mv=0;if(lm&&lastLm)mv=Math.hypot(lm[1].x-lastLm[1].x,lm[1].y-lastLm[1].y)*W;lastLm=lm||lastLm;
       ox.clearRect(0,0,W,H);ox.strokeStyle='rgba(255,255,255,.85)';ox.lineWidth=1.5;if(m)m.polys.forEach(p=>{ox.beginPath();p.forEach(([a,b],i)=>i?ox.lineTo(a,b):ox.moveTo(a,b));ox.closePath();ox.stroke()});
       if(!lm){ox.beginPath();ox.ellipse(W/2,H*.45,W*.2,H*.32,0,0,7);ox.stroke()}
       if(m)frames.push({t:tt,rgb:m.rgb,mv});
       const p=Math.min(1,tt/DUR);$v('vbar').style.width=(p*100)+'%';$v('vt').textContent=AR(Math.max(0,Math.ceil(DUR-tt)))+' ثانية';
-      if(frames.length>FS*10&&frames.length%15===0){const okc=COV.hit/Math.max(1,COV.tot)>=.8;const a=okc?analyse(frames):{err:1};if(!weak(a)){$v('vlive').textContent='النبض الحين تقريباً: '+AR(Math.round(a.hr))+' نبضة/دقيقة · جودة الإشارة: '+a.qual;wave($v('vwave'),a.wave)}else{$v('vlive').textContent=okc?'الإشارة ضعيفة الحين: ثبّت الوجه وخل الإضاءة قوية':'ما نشوف الوجه كامل، رجّعه داخل الإطار';wave($v('vwave'),[])}}
+      if(frames.length>FS*10&&frames.length%15===0){const okc=COV.hit/Math.max(1,COV.tot)>=.8;const a=okc?analyse(frames):{err:1};if(!weak(a)){$v('vlive').dataset.on='1';$v('vlive').textContent='النبض الحين تقريباً: '+AR(Math.round(a.hr))+' نبضة/دقيقة · جودة الإشارة: '+a.qual;wave($v('vwave'),a.wave)}else{$v('vlive').dataset.on='';$v('vlive').textContent=okc?'الإشارة ضعيفة الحين: ثبّت الوجه وخل الإضاءة قوية':'ما نشوف الوجه كامل، رجّعه داخل الإطار';wave($v('vwave'),[])}}
       if(tt>=DUR||(isFile&&video.ended)){running=false;return res()}}
     if(isFile&&video.ended){running=false;return res()}
     rvfc?video.requestVideoFrameCallback(step):requestAnimationFrame(step)};rvfc?video.requestVideoFrameCallback(step):requestAnimationFrame(step);
@@ -1323,11 +1323,11 @@ function show(a){window.__vframes=frames;
 function stop(){TOK++;running=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.t!=='vitals')stop()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});window.addEventListener('pagehide',stop);
 $v('vcam').onclick=async()=>{stop();const my=TOK;const v=$v('vvid');$v('vres').innerHTML='';clearLive();window.__vframes=null;try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480,frameRate:30},audio:false});if(my!==TOK){st.getTracks().forEach(t=>t.stop());return}stream=st}
-  catch(e){$v('vres').innerHTML='<div class="item amber"><b>ما قدرنا نفتح الكاميرا</b><span class="note">اسمح للصفحة تستخدم الكاميرا، أو صوّر فيديو سيلفي ٤٠ ثانية وارفعه من الزر الثاني.</span></div>';return}
+  catch(e){window.__vctx=null;$v('vres').innerHTML='<div class="item amber"><b>ما قدرنا نفتح الكاميرا</b><span class="note">اسمح للصفحة تستخدم الكاميرا، أو صوّر فيديو سيلفي ٤٠ ثانية وارفعه من الزر الثاني.</span></div>';return}
   v.srcObject=stream;v.muted=true;try{await v.play()}catch(e){}if(my!==TOK)return;await runFrom(v,false);if(my!==TOK)return;stop();show(result())};
 $v('vfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{e.target.value=''}catch(_){}stop();const my=TOK;const v=$v('vvid');clearLive();v.srcObject=null;v.src=URL.createObjectURL(f);v.muted=true;v.playbackRate=1;$v('vres').innerHTML='';
-  try{await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(new Error('صيغة الفيديو مو مدعومة أو الملف تالف. جرّب فيديو ثاني من كاميرا الجوال.'))})}catch(err){$v('vres').innerHTML='<div class="item amber"><b>ما قدرنا نقرأ الفيديو</b><span class="note">'+err.message+'</span></div>';return}
-  try{await v.play()}catch(err){$v('vres').innerHTML='<div class="item amber"><b>ما قدرنا نشغّل الفيديو</b><span class="note">جرّب فيديو ثاني من كاميرا الجوال.</span></div>';URL.revokeObjectURL(v.src);return}
+  try{await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(new Error('صيغة الفيديو مو مدعومة أو الملف تالف. جرّب فيديو ثاني من كاميرا الجوال.'))})}catch(err){window.__vctx=null;$v('vres').innerHTML='<div class="item amber"><b>ما قدرنا نقرأ الفيديو</b><span class="note">'+err.message+'</span></div>';return}
+  try{await v.play()}catch(err){window.__vctx=null;$v('vres').innerHTML='<div class="item amber"><b>ما قدرنا نشغّل الفيديو</b><span class="note">جرّب فيديو ثاني من كاميرا الجوال.</span></div>';URL.revokeObjectURL(v.src);return}
   if(my!==TOK)return;await runFrom(v,true);if(my!==TOK)return;v.pause();show(result())};
 $v('vstop').onclick=()=>{if(running){running=false;const a=result();stop();show(a)}};
 })();
@@ -1378,9 +1378,9 @@ function analyse(p){/* p: {name,brand,type,ing,tags,nut,nova,ns,org,src,code,hal
  if(cos){const hits=[];COS.forEach(([r,k,n,w])=>{if(r.test(p.ing||''))hits.push({k,n,w})});out.cos=hits;let sc=100;hits.forEach(h=>sc-=[0,8,20,40][h.k]);if(hits.some(h=>h.k===3))sc=Math.min(sc,30);out.score=Math.max(0,Math.round(sc));out.parts=[['المكونات',out.score]];return out}
  const codes=codesFrom(txt,p.tags);out.add=codes.map(c=>({c,n:A[c][0],k:A[c][1],w:A[c][2]||''})).sort((a,b)=>b.k-a.k);
  let ad=100;out.add.forEach(a=>ad-=[0,10,25,100][a.k]);ad=Math.max(0,ad);
- if(p.nut){const nn={};for(const k in p.nut){const v=p.nut[k];nn[k]=(typeof v==='number'&&isFinite(v))?v:null}const nb=nutBad(nn).length>0;p={...p,nut:nb?{}:nn,ns:nb?null:p.ns,nsg:nb?null:p.nsg};out.p=p;out.nbad=nb}
+ if(p.nut){const nn={};for(const k in p.nut){const v=p.nut[k];nn[k]=(v==null||v==='')?null:(typeof v==='number'?v:(typeof v==='string'?Number(v.trim()):NaN))}const nb=nutBad(nn).length>0;p={...p,nut:nb?{}:nn,ns:nb?null:p.ns,nsg:nb?null:p.nsg};out.p=p;out.nbad=nb}
  const n=p.nut||{};const has=['kj','sug','sat','salt'].every(k=>n[k]!=null);let ns=null;
- if(p.ns!=null&&p.nsg&&Number.isFinite(+p.ns)){ns={s:+p.ns,g:p.nsg}}else if(has){ns=fsa({kj:n.kj,sug:n.sug,sat:n.sat,salt:n.salt,fib:n.fib||0,prot:n.prot||0,fv:n.fv||0},p.type==='drink',out.add.some(a=>['950','951','952','954','955','961'].includes(a.c)))}
+ if(typeof p.ns==='number'&&Number.isFinite(p.ns)&&p.nsg){ns={s:p.ns,g:p.nsg}}else if(has){ns=fsa({kj:n.kj,sug:n.sug,sat:n.sat,salt:n.salt,fib:n.fib||0,prot:n.prot||0,fv:n.fv||0},p.type==='drink',out.add.some(a=>['950','951','952','954','955','961'].includes(a.c)))}
  out.ns=ns;const nut=ns?Math.max(0,Math.min(100,(ns.drink||p.type==='drink'?75-7*ns.s:80-4*ns.s))):null;
  let nova=p.nova;out.novaEst=false;if(!nova){out.novaEst=true;const items=(p.ing||'').split(/[,،;]/).filter(s=>s.trim()).length;nova=(MK.nova4.test(txt)||out.add.some(a=>a.k>=1&&!['330','300','322','440'].includes(a.c)))?4:items<=1?1:(MK.sug.test(txt)||MK.oil.test(txt)||/salt|ملح/i.test(txt))?3:2}
  out.nova=nova;const pr=[100,85,60,25][nova-1];
