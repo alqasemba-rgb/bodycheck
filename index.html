@@ -1296,7 +1296,7 @@ async function runFrom(video,isFile){const my=TOK;
       if(!lm){ox.beginPath();ox.ellipse(W/2,H*.45,W*.2,H*.32,0,0,7);ox.stroke()}
       if(m)frames.push({t:tt,rgb:m.rgb,mv});
       const p=Math.min(1,tt/DUR);$v('vbar').style.width=(p*100)+'%';$v('vt').textContent=AR(Math.max(0,Math.ceil(DUR-tt)))+' ثانية';
-      if(frames.length>FS*10&&frames.length%15===0){const okc=COV.hit/Math.max(1,COV.tot)>=.8;const a=okc?analyse(frames):{err:1};if(!weak(a)){$v('vlive').dataset.on='1';$v('vlive').textContent='النبض الحين تقريباً: '+AR(Math.round(a.hr))+' نبضة/دقيقة · جودة الإشارة: '+a.qual;wave($v('vwave'),a.wave)}else{$v('vlive').dataset.on='';$v('vlive').textContent=okc?'الإشارة ضعيفة الحين: ثبّت الوجه وخل الإضاءة قوية':'ما نشوف الوجه كامل، رجّعه داخل الإطار';wave($v('vwave'),[])}}
+      if(lm&&m&&frames.length>FS*10&&frames.length%15===0){const okc=COV.hit/Math.max(1,COV.tot)>=.8;const a=okc?analyse(frames):{err:1};if(!weak(a)){$v('vlive').dataset.on='1';$v('vlive').textContent='النبض الحين تقريباً: '+AR(Math.round(a.hr))+' نبضة/دقيقة · جودة الإشارة: '+a.qual;wave($v('vwave'),a.wave)}else{$v('vlive').dataset.on='';$v('vlive').textContent=okc?'الإشارة ضعيفة الحين: ثبّت الوجه وخل الإضاءة قوية':'ما نشوف الوجه كامل، رجّعه داخل الإطار';wave($v('vwave'),[])}}
       if(tt>=DUR||(isFile&&video.ended)){running=false;return res()}}
     if(isFile&&video.ended){running=false;return res()}
     rvfc?video.requestVideoFrameCallback(step):requestAnimationFrame(step)};rvfc?video.requestVideoFrameCallback(step):requestAnimationFrame(step);
@@ -1380,6 +1380,7 @@ function analyse(p){/* p: {name,brand,type,ing,tags,nut,nova,ns,org,src,code,hal
  let ad=100;out.add.forEach(a=>ad-=[0,10,25,100][a.k]);ad=Math.max(0,ad);
  if(p.nut){const nn={};for(const k in p.nut){const v=p.nut[k];nn[k]=(v==null||v==='')?null:(typeof v==='number'?v:(typeof v==='string'?Number(v.trim()):NaN))}const nb=nutBad(nn).length>0;p={...p,nut:nb?{}:nn,ns:nb?null:p.ns,nsg:nb?null:p.nsg};out.p=p;out.nbad=nb}
  const n=p.nut||{};const has=['kj','sug','sat','salt'].every(k=>n[k]!=null);let ns=null;
+ if(!(typeof p.ns==='number'&&Number.isFinite(p.ns)&&p.nsg)&&(p.ns!=null||p.nsg!=null)){p={...p,ns:null,nsg:null};out.p=p}
  if(typeof p.ns==='number'&&Number.isFinite(p.ns)&&p.nsg){ns={s:p.ns,g:p.nsg}}else if(has){ns=fsa({kj:n.kj,sug:n.sug,sat:n.sat,salt:n.salt,fib:n.fib||0,prot:n.prot||0,fv:n.fv||0},p.type==='drink',out.add.some(a=>['950','951','952','954','955','961'].includes(a.c)))}
  out.ns=ns;const nut=ns?Math.max(0,Math.min(100,(ns.drink||p.type==='drink'?75-7*ns.s:80-4*ns.s))):null;
  let nova=p.nova;out.novaEst=false;if(!nova){out.novaEst=true;const items=(p.ing||'').split(/[,،;]/).filter(s=>s.trim()).length;nova=(MK.nova4.test(txt)||out.add.some(a=>a.k>=1&&!['330','300','322','440'].includes(a.c)))?4:items<=1?1:(MK.sug.test(txt)||MK.oil.test(txt)||/salt|ملح/i.test(txt))?3:2}
