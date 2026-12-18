@@ -939,8 +939,9 @@ q('pgo').onclick=()=>{
  let PX={np:null,emo:[]};const keys=[...sel],regs=[...new Set(keys.map(rid))],feels=[...(A.feel||[])],sev=+q('psev').value;
  const lines=['ملخص خريطة الألم والمشاعر','الأماكن: '+(keys.map(rname).join('، ')||'—'),'المدة: '+({acute:'أقل من أسبوع',sub:'من أسبوع لـ ٣ شهور',chronic:'أكثر من ٣ شهور'}[A.dur]||'—'),'الشدة: '+sev+'/10','يزيد مع التوتر: '+({yes:'إيه',some:'أحياناً',no:'لا'}[A.stress]||'—'),'بدأ مع حدث صعب: '+({yes:'إيه',no:'لا',dk:'ما أدري'}[A.event]||'—'),'يخف مع الانشغال أو الإجازة: '+({yes:'إيه',no:'لا',dk:'ما انتبه'}[A.relief]||'—'),'النوم: '+({good:'زين',broken:'متقطع',little:'قليل'}[A.sleep]||'—'),'الشعور الغالب: '+(feels.map(k=>F[k].n).join('، ')||'—')];
  let h='';
+ const rfEm=[...document.querySelectorAll('#prf input:checked')].some(x=>[0,1,2,4,5].includes(+x.dataset.rf));
  if(rf.length){
-  h='<div class="item flag"><b>راجع الطبيب أو الطوارئ الحين</b><span>اخترت: '+rf.map(E).join('، ')+'.<br>هذي علامات لازم تنفحص جسدياً قبل أي شي ثاني، فما راح نعرض قراءة شعورية لهالألم. إذا الألم قوي أو مفاجئ أو مع ضيق نفس، اتصل بالإسعاف.</span></div>';
+  h=(rfEm?'<div class="item flag"><b>اتصل بالإسعاف الحين</b><span>هذي ممكن تكون حالة طارئة. اتصل بالإسعاف الحين (٩١١ في أمريكا، أو رقم الطوارئ في بلدك) أو روح أقرب طوارئ، ولا تسوق بنفسك. لا تستنى ولا تسوّي تمارين.</span></div>':'')+'<div class="item flag"><b>راجع الطبيب أو الطوارئ الحين</b><span>اخترت: '+rf.map(E).join('، ')+'.<br>هذي علامات لازم تنفحص جسدياً قبل أي شي ثاني، فما راح نعرض قراءة شعورية لهالألم. إذا الألم قوي أو مفاجئ أو مع ضيق نفس، اتصل بالإسعاف.</span></div>';
   lines.push('علامات تحتاج فحص فوري: '+rf.join('، '));
  }else if(!keys.length){h='<div class="item"><span class="note">اختار مكان الألم على الرسمة أول (في وضع «مكان الألم»).</span></div>'}
  else{
@@ -1275,15 +1276,15 @@ function roiMeans(ctx,W,H,lm){if(!lm)return null;const d=ctx.getImageData(0,0,W,
   const m=document.createElement('canvas');m.width=W;m.height=H;const mc=m.getContext('2d');mc.fillStyle='#fff';polys.forEach(p=>{mc.beginPath();p.forEach(([a,b],i)=>i?mc.lineTo(a,b):mc.moveTo(a,b));mc.closePath();mc.fill()});
   const md=mc.getImageData(0,0,W,H).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){if(!md[i+3])continue;const R=d[i],G=d[i+1],B=d[i+2],s=R+G+B;if(s<60||s>720||R<G)continue;r+=R;g+=G;b+=B;n++}
   return n>50?{rgb:[r/n,g/n,b/n],n,polys}:null}
-async function runFrom(video,isFile){
+async function runFrom(video,isFile){const my=TOK;
   running=true;frames=[];const cv=$v('vcv'),cx=cv.getContext('2d',{willReadFrequently:true}),W=cv.width=320,H=cv.height=Math.round(320*(video.videoHeight||240)/(video.videoWidth||320));
-  const ov=$v('vov'),ox=ov.getContext('2d');ov.width=W;ov.height=H;let model=null;try{model=await vmodel()}catch(e){model=null}
+  const ov=$v('vov'),ox=ov.getContext('2d');ov.width=W;ov.height=H;let model=null;try{model=await vmodel()}catch(e){model=null}if(my!==TOK){running=false;return}
   COV.tot=0;COV.hit=0;COV.nomodel=!model;if(!model){running=false;$v('vnote').textContent='';return}
   $v('vnote').textContent='نتابع الجبهة والخدين. خل وجهك كامل في الإطار وثابت.';
   const t0=performance.now();let lastLm=null,lastT=-1;
   const rvfc='requestVideoFrameCallback' in video;let mt0=null;
   return new Promise(res=>{const step=async(now,meta)=>{
-    if(!running)return res();
+    if(!running||my!==TOK)return res();
     let tt=isFile?video.currentTime:(performance.now()-t0)/1000;
     if(rvfc&&meta){if(mt0===null)mt0=meta.mediaTime;tt=isFile?meta.mediaTime:(meta.mediaTime-mt0)}
     if(tt!==lastT&&video.readyState>=2){lastT=tt;cx.drawImage(video,0,0,W,H);let lm=null;
@@ -1293,15 +1294,15 @@ async function runFrom(video,isFile){
       if(!lm){ox.beginPath();ox.ellipse(W/2,H*.45,W*.2,H*.32,0,0,7);ox.stroke()}
       if(m)frames.push({t:tt,rgb:m.rgb,mv});
       const p=Math.min(1,tt/DUR);$v('vbar').style.width=(p*100)+'%';$v('vt').textContent=AR(Math.max(0,Math.ceil(DUR-tt)))+' ثانية';
-      if(frames.length>FS*10&&frames.length%15===0){const a=analyse(frames);if(!a.err){$v('vlive').textContent='النبض الحين تقريباً: '+AR(Math.round(a.hr))+' نبضة/دقيقة · جودة الإشارة: '+a.qual;wave($v('vwave'),a.wave)}}
+      if(frames.length>FS*10&&frames.length%15===0&&COV.hit/Math.max(1,COV.tot)>=.8){const a=analyse(frames);if(!a.err){$v('vlive').textContent='النبض الحين تقريباً: '+AR(Math.round(a.hr))+' نبضة/دقيقة · جودة الإشارة: '+a.qual;wave($v('vwave'),a.wave)}}
       if(tt>=DUR||(isFile&&video.ended)){running=false;return res()}}
     if(isFile&&video.ended){running=false;return res()}
     rvfc?video.requestVideoFrameCallback(step):requestAnimationFrame(step)};rvfc?video.requestVideoFrameCallback(step):requestAnimationFrame(step);
     if(isFile)video.onended=()=>{setTimeout(()=>{if(running){running=false;res()}},300)}})}
 function show(a){window.__vframes=frames;
-  const el=$v('vres');if(a.err){el.innerHTML='<div class="item amber"><b>ما قدرنا نقرأ</b><span class="note">'+a.err+'</span></div>';return}
+  const el=$v('vres');if(a.err){$v('vlive').textContent='';try{wave($v('vwave'),[])}catch(e){}(window.BCS=window.BCS||{}).vitals=null;window.__vctx=null;el.innerHTML='<div class="item amber"><b>ما قدرنا نقرأ</b><span class="note">'+a.err+'</span></div>';return}
   const bad=a.q<-1||a.lum<60||a.mv>2.5;const tips=[];if(a.lum<60)tips.push('الإضاءة ضعيفة، اجلس قدام شباك');if(a.mv>2.5)tips.push('الوجه يتحرك، سند الجوال');if(a.q<-1)tips.push('الإشارة ضعيفة');
-  if(bad){el.innerHTML='<div class="item amber"><b>القراءة غير موثوقة</b><span class="note">'+tips.join('، ')+'. ما نعرض أرقام من تسجيل ضعيف. أعد التسجيل ٤٠ ثانية والوجه ثابت في ضوء النهار.</span></div>';(window.BCS=window.BCS||{}).vitals=null;window.__vctx=null;return}
+  if(bad){$v('vlive').textContent='';try{wave($v('vwave'),[])}catch(e){}el.innerHTML='<div class="item amber"><b>القراءة غير موثوقة</b><span class="note">'+tips.join('، ')+'. ما نعرض أرقام من تسجيل ضعيف. أعد التسجيل ٤٠ ثانية والوجه ثابت في ضوء النهار.</span></div>';(window.BCS=window.BCS||{}).vitals=null;window.__vctx=null;return}
   const rows=[];
   rows.push(['النبض',AR(Math.round(a.hr))+' نبضة/دقيقة',a.hr<60?'أقل من المعتاد وقت الراحة (٦٠–١٠٠). إذا ما تمارس رياضة كثير أو معه دوخة، تأكد عند الطبيب':a.hr>100?'أعلى من المعتاد وقت الراحة. ارتاح ٥ دقايق وأعد القياس، وتأكد منه بجهاز موثوق':'ضمن المعتاد وقت الراحة (٦٠–١٠٠)']);
   if(a.rr)rows.push(['التنفس (تقديري)',AR(Math.round(a.rr))+' نفس/دقيقة','تقدير غير معتمد، خطأه في اختبارنا حوالي ٤ أنفاس بالدقيقة، فما نصنّفه ولا نبني عليه خطوات']);
@@ -1311,7 +1312,7 @@ function show(a){window.__vframes=frames;
    '<span class="note">قراءة تقريبية من تغيّر لون الجلد مع كل نبضة (تقنية rPPG). تتأثر بالإضاءة والحركة ولون البشرة والكاميرا. هذي قراءة للعافية، مو جهاز طبي، وما نقيس ضغط الدم. إذا النبض أعلى من ١٢٠ أو أقل من ٤٥ وأنت مرتاح، أو معه دوخة أو ألم صدر، راجع الطبيب.</span></div>';
   const vctx=window.__vctx||null;window.__vctx=null;(window.BCS=window.BCS||{}).vitals=bad?null:{hr:Math.round(a.hr),rr:a.rr?Math.round(a.rr):null,q:a.qual,t:Date.now(),ctx:vctx};
   let ss={};try{ss=window.__safetyState?window.__safetyState():{}}catch(e){}const blocked=!!(ss.stop&&!ss.confirm);
-  el.innerHTML+=blocked?'<div class="item flag"><b>ما نقترح تمارين الحين</b><span class="note">'+ss.why+'</span></div>':'<div class="item"><b>جرّب الحين</b><span class="note">سوّ ٥ دقايق تنفّس بطيء (شهيق ٤ ثواني، زفير ٦ إلى ٨ مع همهمة) وأعد القياس، وقارن النبض وإحساسك بالتوتر. أي تغيير ما يثبت فايدة علاجية.</span></div>';
+  el.innerHTML+=ss.stop&&ss.confirm?'<div class="item amber"><b>قبل أي تمرين</b><span class="note">'+ss.why+'</span><div class="row"><button class="pchip" onclick="window.__screenConfirm()&&this.closest(\'.item\').remove()">ما عندي ولا وحدة منها</button></div></div>':blocked?'<div class="item flag"><b>ما نقترح تمارين الحين</b><span class="note">'+ss.why+'</span></div>':'<div class="item"><b>جرّب الحين</b><span class="note">سوّ ٥ دقايق تنفّس بطيء (شهيق ٤ ثواني، زفير ٦ إلى ٨ مع همهمة) وأعد القياس، وقارن النبض وإحساسك بالتوتر. أي تغيير ما يثبت فايدة علاجية.</span></div>';
   try{const L=JSON.parse(localStorage.getItem('bc_vitals')||'[]');if(!bad){L.push(window.BCS.vitals);localStorage.setItem('bc_vitals',JSON.stringify(L.slice(-50)))}
     if(!bad&&!blocked&&vctx==='pre')el.innerHTML+='<div class="item"><b>هذا قياس «قبل التنفس»</b><span class="note">روح لتبويب «برنامجي»، سوّ «تنفّس معي»، وبعدها اضغط «قِس نبضك بعد».</span><div class="row"><button class="pchip" onclick="document.querySelector(\'.tabs button[data-t=plan]\').click();setTimeout(()=>document.getElementById(\'pl_breath\').scrollIntoView({behavior:\'smooth\'}),50)">روح لتنفّس معي</button></div></div>';
     if(!bad&&vctx==='post'){const pre=[...L].reverse().find(x=>x.ctx==='pre'&&x!==L[L.length-1]);if(pre&&Date.now()-pre.t<45*60e3){const c=L[L.length-1];el.innerHTML+='<div class="item flag"><b>قبل التنفس وبعده</b><span>النبض '+AR(pre.hr)+' ← '+AR(c.hr)+'. قارن معه إحساسك بالتوتر. التغيير هنا ملاحظة، مو دليل على فايدة علاجية.</span></div>'}}
@@ -1375,6 +1376,7 @@ function analyse(p){/* p: {name,brand,type,ing,tags,nut,nova,ns,org,src,code,hal
  if(cos){const hits=[];COS.forEach(([r,k,n,w])=>{if(r.test(p.ing||''))hits.push({k,n,w})});out.cos=hits;let sc=100;hits.forEach(h=>sc-=[0,8,20,40][h.k]);if(hits.some(h=>h.k===3))sc=Math.min(sc,30);out.score=Math.max(0,Math.round(sc));out.parts=[['المكونات',out.score]];return out}
  const codes=codesFrom(txt,p.tags);out.add=codes.map(c=>({c,n:A[c][0],k:A[c][1],w:A[c][2]||''})).sort((a,b)=>b.k-a.k);
  let ad=100;out.add.forEach(a=>ad-=[0,10,25,100][a.k]);ad=Math.max(0,ad);
+ if(p.nut){const nn={};for(const k in p.nut){const v=p.nut[k];nn[k]=(typeof v==='number'&&isFinite(v))?v:null}const nb=nutBad(nn).length>0;p={...p,nut:nb?{}:nn,ns:nb?null:p.ns,nsg:nb?null:p.nsg};out.p=p;out.nbad=nb}
  const n=p.nut||{};const has=['kj','sug','sat','salt'].every(k=>n[k]!=null);let ns=null;
  if(p.ns!=null&&p.nsg){ns={s:p.ns,g:p.nsg}}else if(has){ns=fsa({kj:n.kj,sug:n.sug,sat:n.sat,salt:n.salt,fib:n.fib||0,prot:n.prot||0,fv:n.fv||0},p.type==='drink',out.add.some(a=>['950','951','952','954','955','961'].includes(a.c)))}
  out.ns=ns;const nut=ns?Math.max(0,Math.min(100,(ns.drink||p.type==='drink'?75-7*ns.s:80-4*ns.s))):null;
@@ -1410,14 +1412,15 @@ function card(o){const p=o.p,s=o.score;let lv=s>=75?['ممتاز',RC[0]]:s>=50?[
  if(o.me.length)h+='<div class="item flag"><b>حسب فحصك (قراءة تقليدية ومؤشرات، مو قاعدة طبية)</b><span>'+o.me.map(es).join('<br>')+'</span></div>';else if(!body().any)h+='<div class="item"><span class="note">سوّ فحص اللسان أو النبض أو الألم، وتطلع لك هنا ملاحظات خاصة فيك على كل منتج.</span></div>';}
  return h}
 let HIST=[];try{HIST=JSON.parse(localStorage.getItem('bc_products')||'[]')}catch(e){}
-function show(o){$('pd_pres').innerHTML=card(o);const r={n:o.p.name||'منتج',s:o.score,c:o.p.code||'',t:Date.now(),p:o.p};HIST=[r,...HIST.filter(x=>!(x.c&&x.c===r.c)&&!(x.n===r.n&&!x.c))].slice(0,12);try{localStorage.setItem('bc_products',JSON.stringify(HIST))}catch(e){}(window.BCS=window.BCS||{}).products=HIST.map(x=>({n:x.n,s:x.s,c:x.c}));hist();$('pd_pres').scrollIntoView({behavior:'smooth',block:'start'})}
+function show(o){$('pd_pres').innerHTML=(o.nbad?'<div class="item amber"><span class="note">أرقام القيم الغذائية لهالمنتج غير منطقية، فتجاهلناها وما حسبنا درجة التغذية منها.</span></div>':'')+card(o);const r={n:o.p.name||'منتج',s:o.score,c:o.p.code||'',t:Date.now(),p:o.p};HIST=[r,...HIST.filter(x=>!(x.c&&x.c===r.c)&&!(x.n===r.n&&!x.c))].slice(0,12);try{localStorage.setItem('bc_products',JSON.stringify(HIST))}catch(e){}(window.BCS=window.BCS||{}).products=HIST.map(x=>({n:x.n,s:x.s,c:x.c}));hist();$('pd_pres').scrollIntoView({behavior:'smooth',block:'start'})}
 function hist(){$('pd_phist').innerHTML=HIST.length?HIST.map((x,i)=>'<button data-i="'+i+'"><b style="color:'+(x.s>=75?RC[0]:x.s>=50?'#7cb342':x.s>=25?RC[2]:RC[3])+'">'+x.s+'</b> '+es(String(x.n).slice(0,28))+'</button>').join(''):'<span class="note">ما فيه شي للحين.</span>'}
 $('pd_phist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=HIST[+b.dataset.i];if(x&&x.p)show(analyse(x.p))});hist();
 const msg=t=>$('pd_pmsg').textContent=t;
 // nutrition sanity: per 100 g. kcal 0-900 (kJ 0-3766), grams 0-100, fruit/veg 0-100%. Out of range = rejected, never clamped.
 function nutBad(n){const bad=[];const chk=(k,lo,hi,lab)=>{const v=n[k];if(v==null)return;if(typeof v!=='number'||!isFinite(v)||v<lo||v>hi)bad.push(lab)};
  chk('kj',0,3766,'السعرات');chk('sug',0,100,'السكريات');chk('sat',0,100,'الدهون المشبعة');chk('salt',0,100,'الملح');chk('fib',0,100,'الألياف');chk('prot',0,100,'البروتين');chk('fv',0,100,'نسبة الفواكه والخضار');
- if(!bad.length){const g=['sug','sat','salt','fib','prot'].map(k=>n[k]).filter(v=>v!=null).reduce((a,b)=>a+b,0);if(g>100)bad.push('مجموع الغرامات أكثر من ١٠٠')}return bad}
+ if(!bad.length){const g=['sug','sat','salt','fib','prot'].map(k=>n[k]).filter(v=>v!=null).reduce((a,b)=>a+b,0);if(g>100)bad.push('مجموع الغرامات أكثر من ١٠٠')}
+ if(!bad.length&&n.kj!=null){const kc=n.kj/4.184,imp=4*(n.prot||0)+4*(n.sug||0)+9*(n.sat||0);if(imp>kc*1.2+20)bad.push('السعرات أقل من اللي تعطيه المكونات')}return bad}
 async function lookup(code){code=String(code).replace(/\D/g,'');if(code.length<6){msg('رقم الباركود قصير.');return}$('pd_pcode').value=code;msg('ندوّر على المنتج…');
  const F='product_name,product_name_ar,product_name_en,brands,ingredients_text,ingredients_text_ar,ingredients_text_en,additives_tags,nutriments,nova_group,nutriscore_score,nutriscore_grade,labels_tags,categories_tags';
  for(const [host,src,type] of [['world.openfoodfacts.org','Open Food Facts','food'],['world.openbeautyfacts.org','Open Beauty Facts','cos']]){
@@ -1703,6 +1706,8 @@ render();window.__steps={render,pick};{const pr=document.getElementById('prf');i
 (()=>{
  const RFL='ألم صدر، ضيق نفس شديد، إغماء، ضعف أو تنميل جديد، فقدان التحكم بالبول أو البراز، حرارة مع ألم ظهر، أو طيحة أو حادث قريب';
  function state(){const B=window.BCS||{},P=B.pain||{};
+  {const EMI=[0,1,2,4,5];const em=[...document.querySelectorAll('#prf input:checked')].some(x=>EMI.includes(+x.dataset.rf))||(P.rf||[]).some(t=>/الصدر|اليسرى|أسوأ صداع|جهة من الجسم|تيبّس في الرقبة/.test(t));
+  if(em)return{stop:true,why:'اخترت علامة ممكن تكون طارئة. اتصل بالإسعاف الحين (٩١١ في أمريكا، أو رقم الطوارئ في بلدك) أو روح أقرب طوارئ، ولا تسوق بنفسك. لا تستنى ولا تسوّي تمارين.'};}
   if(document.querySelector('#prf input:checked')||(P.rf&&P.rf.length))return{stop:true,why:'اخترت في «الألم والمشاعر» علامة تحتاج طبيب. راجع الطبيب أول، وبعدها نرجع للعادات والتمارين.'};
   const sv=document.getElementById('psev');const live=sv?+sv.value:0;const sevTouched=sv&&sv.dataset.touched;
   if((P.sev>=8)||(sevTouched&&live>=8))return{stop:true,why:'ألمك قوي (٨ من ١٠ أو أكثر). خل الطبيب يقيّمه أول قبل أي تمارين.'};
@@ -1738,14 +1743,21 @@ render();window.__steps={render,pick};{const pr=document.getElementById('prf');i
   const PS=window.__PST;if(PS){delete PS.LASTF[id];delete PS.RAWD[id]}const pv=document.getElementById(PV[id]);if(pv)pv.innerHTML=PH[id]||'';
   if(id==='pf'||id==='ps'){if(PS)PS.reset(id==='pf'?'front':'side');else B.posture=null;const el=document.getElementById('pr');if(el)el.innerHTML=msg+el.innerHTML;return}
   B[KEY[id]]=null;const el=document.getElementById(OUT[id]);if(el)el.innerHTML=msg}
- // one analysis at a time per input, so an older result can never overwrite a newer photo
- for(const id of Object.keys(OUT)){const el=document.getElementById(id);if(!el||!el.onchange)continue;const fn=el.onchange;el.onchange=async e=>{if(el.__busy)return;el.__busy=true;el.disabled=true;try{return await fn.call(el,e)}finally{el.__busy=false;el.disabled=false;try{el.value=''}catch(_){}}}}
- document.addEventListener('change',async ev=>{const t=ev.target;if(!t||!OUT[t.id]||t.__imgok)return;const f=t.files&&t.files[0];if(!f)return;
-  ev.stopImmediatePropagation();if(t.__busy)return;if(f.size>25e6){say(t.id,'الصورة كبيرة مرة (أكثر من ٢٥ ميغا). صوّر بإعدادات الجوال العادية.');return}const st=await stats(f);
-  if(!st){say(t.id,'الملف مو صورة نقدر نقرأها. جرّب صورة JPG أو PNG.');return}
-  if(st.std<8){say(t.id,'الصورة شبه فاضية أو بلون واحد. صوّر من قريب في ضوء النهار.');return}
-  
-  t.__imgok=true;t.dispatchEvent(new Event('change',{bubbles:true}));t.__imgok=false},true);
+ // One analysis at a time per input. The lock is taken before any await and the captured file is passed on,
+ // so an older or rejected photo can never be analysed in place of a newer one. Findings are cleared before each run,
+ // so a failed analysis never leaves the previous photo's results behind.
+ const ORIG={};
+ async function run(el,job){el.__busy=true;el.disabled=true;try{return await job()}catch(err){say(el.id,'صار خطأ وقت التحليل. جرّب صورة ثانية أو حدّث الصفحة.')}finally{el.__busy=false;el.disabled=false;try{el.value=''}catch(_){}}}
+ function clearOld(id){const B=window.BCS=window.BCS||{};if(id==='pf'||id==='ps'){const PS=window.__PST;if(PS)PS.reset(id==='pf'?'front':'side')}else B[KEY[id]]=null}
+ for(const id of Object.keys(OUT)){const el=document.getElementById(id);if(!el||!el.onchange)continue;const fn=el.onchange;ORIG[id]=fn;
+  el.onchange=async e=>{if(el.__busy)return;await run(el,async()=>{clearOld(id);await fn.call(el,e)})}}
+ document.addEventListener('change',async ev=>{const t=ev.target;if(!t||!OUT[t.id]||!ORIG[t.id])return;ev.stopImmediatePropagation();const f=t.files&&t.files[0];if(!f||t.__busy)return;
+  await run(t,async()=>{
+   if(f.size>25e6){say(t.id,'الصورة كبيرة مرة (أكثر من ٢٥ ميغا). صوّر بإعدادات الجوال العادية.');return}const st=await stats(f);
+   if(!st){say(t.id,'الملف مو صورة نقدر نقرأها. جرّب صورة JPG أو PNG.');return}
+   if(st.std<8){say(t.id,'الصورة شبه فاضية أو بلون واحد. صوّر من قريب في ضوء النهار.');return}
+   if(window.__ensureFor){try{await window.__ensureFor(t.id)}catch(err){say(t.id,'ما قدرنا ننزّل نموذج التحليل. تأكد من الإنترنت وحدّث الصفحة.');return}}
+   clearOld(t.id);await ORIG[t.id].call(t,{target:{files:[f]}})})},true);
 })();
 </script>
 <script>
@@ -1760,16 +1772,17 @@ render();window.__steps={render,pick};{const pr=document.getElementById('prf');i
   if(HOSTED&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
   if(HOSTED){const dn=document.getElementById('devnote');if(dn)dn.textContent='النماذج تتنزّل أول مرة تفتح كل تبويب (حوالي ٢٠ إلى ٦٠ ميغا) وتنحفظ في متصفحك. صورك ما تطلع من جهازك.';const b=document.querySelector('label[for="mf"],#mfl');const mf=document.getElementById('mf');const lab=mf&&mf.closest('label');if(lab){lab.firstChild&&lab.firstChild.nodeType===3?lab.firstChild.textContent='النماذج تتحمّل تلقائياً (أو اخترها يدوياً)':0}}
   return HOSTED}
- function fetchOne(k){const stale=VER[k]&&lv(k)!==VER[k];if(BUF[k]&&!stale)return Promise.resolve();if(stale){delete BUF[k];if(S)delete S[k]}if(PEND[k])return PEND[k];
+ function fetchOne(k){if(PEND[k])return PEND[k];const stale=VER[k]&&lv(k)!==VER[k];if(BUF[k]&&!stale)return Promise.resolve();if(stale){delete BUF[k];if(S)delete S[k]}
   PEND[k]=(async()=>{const r=await fetch('models/'+MF[k]+(VER[k]?'?v='+VER[k]:''),VER[k]?{cache:'no-cache'}:{});if(!r.ok)throw new Error('ما قدرنا ننزّل نموذج '+AR[k]);const tot=+r.headers.get('content-length')||SIZE[MF[k]]||0;const rd=r.body.getReader();const parts=[];let got=0;
    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(el())el().textContent='جاري تنزيل نموذج '+AR[k]+(tot?' '+Math.round(100*got/tot)+'٪':'')+' (مرة وحدة بس، بعدها يتحفظ في جهازك)'}
-   const u=new Uint8Array(got);let o=0;for(const p of parts){u.set(p,o);o+=p.length}BUF[k]=u.buffer;try{await putM(k,u.buffer)}catch(e){}try{if(VER[k])localStorage.setItem('bc_mver_'+k,VER[k])}catch(e){}status()})().finally(()=>{delete PEND[k]});return PEND[k]}
+   const u=new Uint8Array(got);let o=0;for(const p of parts){u.set(p,o);o+=p.length}BUF[k]=u.buffer;try{if(S)delete S[k]}catch(e){}try{if(VER[k])localStorage.setItem('bc_mver_'+k,VER[k])}catch(e){}try{await putM(k,u.buffer)}catch(e){}status()})().finally(()=>{delete PEND[k]});return PEND[k]}
  async function ensure(g){if(!(await check()))return;const ks=GRP[g]||[];for(const k of ks)await fetchOne(k)}
  window.__ensureModels=ensure;
  // prefetch when a tab opens
  document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&GRP[b.dataset.t])ensure(b.dataset.t).catch(err=>{if(el())el().textContent=err.message})});
  // make sure models are ready before an upload is analysed
- document.addEventListener('change',async ev=>{const t=ev.target;if(!t||!INP[t.id]||t.__ready||HOSTED===false)return;const ks=GRP[INP[t.id]];if(ks.every(k=>BUF[k]&&!(VER[k]&&lv(k)!==VER[k])))return;
+ window.__ensureFor=async id=>{if(!INP[id])return;if(!(await check()))return;const ks=GRP[INP[id]];if(ks.every(k=>BUF[k]&&!(VER[k]&&lv(k)!==VER[k])))return;await ensure(INP[id])};
+ document.addEventListener('change',async ev=>{const t=ev.target;if(!t||!INP[t.id]||['tf','ef','pf','ps','ff'].includes(t.id)||t.__ready||HOSTED===false)return;const ks=GRP[INP[t.id]];if(ks.every(k=>BUF[k]&&!(VER[k]&&lv(k)!==VER[k])))return;
   ev.stopImmediatePropagation();if(!(await check())){t.__ready=true;t.dispatchEvent(new Event('change',{bubbles:true}));t.__ready=false;return}try{await ensure(INP[t.id])}catch(err){if(el())el().textContent=err.message;return}t.__ready=true;t.dispatchEvent(new Event('change',{bubbles:true}));t.__ready=false},true);
  document.addEventListener('click',ev=>{const vc=ev.target.closest&&ev.target.closest('#vcam');if(vc&&HOSTED===true&&!BUF.face){ev.stopImmediatePropagation();ev.preventDefault();ensure('vitals').then(()=>vc.click()).catch(err=>{if(el())el().textContent=err.message})}},true);
  check();
