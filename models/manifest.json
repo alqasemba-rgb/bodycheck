@@ -2,7 +2,7 @@
  "sizes": {
   "tongue_cls_v1.onnx": 6216057,
   "tongue_cls_mh_v1.onnx": 6544380,
-  "eye_v2.onnx": 41433340,
+  "eye_v2.onnx": 41433400,
   "tongue_v2.onnx": 37918423,
   "face_landmarker.task": 3758596,
   "skin_cls_v2.onnx": 6319599,
@@ -11,6 +11,7 @@
   "pose.onnx": 11853531
  },
  "ver": {
-  "tcls": "2"
+  "tcls": "2",
+  "eye": "2"
  }
 }
