@@ -220,3 +220,5 @@ html.brand .tabs{display:grid;grid-template-columns:auto;gap:14px;border-top:0;p
 @media (prefers-reduced-motion:reduce){.tree .spin{animation:none}}
 
 .vp .tip{opacity:0}.vp:hover .tip,.vp:focus .tip{opacity:1}.vp .hit{fill:transparent;stroke:none}
+/* no mihrab arch: rectangular velvet label */
+.arch{border-radius:6px!important}.arch::before{border-radius:3px!important}
