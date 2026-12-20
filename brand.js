@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=7';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=8';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -27,10 +27,10 @@
     var s='<svg class="vpts" viewBox="0 0 1000 994" aria-label="نقاط الفحص">';
     P.forEach(function(p,i){
       s+='<g class="vp" data-go="'+p.t+'" tabindex="0" role="button" aria-label="'+p.n+'" style="--d:'+(i*0.35)+'s">'+
-         '<line x1="'+p.x+'" y1="'+p.y+'" x2="'+p.lx+'" y2="'+p.ly+'"/>'+
+         '<title>'+p.n+'</title>'+
          '<circle class="ring" cx="'+p.x+'" cy="'+p.y+'" r="10"/><circle class="dot" cx="'+p.x+'" cy="'+p.y+'" r="8"/>'+
-         '<rect x="'+(p.lx-75)+'" y="'+(p.ly-29)+'" width="150" height="58" rx="29"/>'+
-         '<text x="'+p.lx+'" y="'+(p.ly+11)+'">'+p.n+'</text></g>';
+         '<circle class="hit" cx="'+p.x+'" cy="'+p.y+'" r="34"/>'+
+         '<g class="tip"><rect x="'+(p.x-70)+'" y="'+(p.y-80)+'" width="140" height="50" rx="25"/><text x="'+p.x+'" y="'+(p.y-45)+'">'+p.n+'</text></g></g>';
     });
     s+='</svg>';
     return '<div class="arch"><svg class="orb" viewBox="0 0 600 600" preserveAspectRatio="none"><ellipse cx="300" cy="300" rx="292" ry="110"/><ellipse cx="300" cy="300" rx="262" ry="92"/><ellipse cx="300" cy="300" rx="232" ry="74"/></svg>'+

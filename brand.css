@@ -177,3 +177,13 @@ html.brand .tabs{display:grid;grid-template-columns:auto;gap:14px;border-top:0;p
 .band{height:38px;background:linear-gradient(180deg,#9aa1a7 0%,#eef1f3 14%,#b8bec4 24%,#2f6d70 26%,#3b8083 50%,#2a6467 74%,#b8bec4 76%,#eef1f3 86%,#9aa1a7 100%);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.4)}
 .band::before,.band::after{display:none}
 .band span{color:#ffffff;font-weight:500;letter-spacing:.38em;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+
+/* v8: no labels on the figure (name shows only on hover/focus), no checker texture, band at the very bottom */
+.vp .tip{opacity:0;transition:opacity .2s;pointer-events:none}
+.vp:hover .tip,.vp:focus .tip{opacity:1}
+.vp .hit{fill:transparent;stroke:none}
+.carbon{background:radial-gradient(70% 55% at 50% 45%,rgba(70,78,86,.35),transparent 70%),linear-gradient(180deg,#232629,#141617)}
+.band{bottom:0;border-radius:0 0 3px 3px}
+.arch{border-radius:235px 235px 4px 4px}
+.vfig{top:11%}
+.mand{top:10.5%}
