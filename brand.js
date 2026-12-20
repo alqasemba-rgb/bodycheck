@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=13';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=14';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -122,4 +122,17 @@
   }
   function go(){build();var n=0,t=setInterval(function(){build();if(++n>25)clearInterval(t);},300);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+/* hide the figure's ring where it overlaps the tree */
+(function(){
+  function fit(){
+    var m=document.querySelector('.bman'),t=document.querySelector('.bwm');
+    if(!m||!t){return false}
+    var a=m.getBoundingClientRect(),b=t.getBoundingClientRect();
+    var x=b.left+b.width/2-a.left,y=b.top+b.height/2-a.top,r=b.width/2*.9;
+    m.style.setProperty('--tx',x.toFixed(0)+'px');m.style.setProperty('--ty',y.toFixed(0)+'px');m.style.setProperty('--tr',r.toFixed(0)+'px');
+    m.classList.add('cut');return true;
+  }
+  var n=0,iv=setInterval(function(){if(fit()||++n>40)clearInterval(iv)},250);
+  addEventListener('resize',fit);addEventListener('load',fit);
 })();

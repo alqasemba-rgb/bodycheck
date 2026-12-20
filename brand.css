@@ -259,3 +259,5 @@ html.brand .bvis{display:none}
 .bart .bwm{right:-4%;top:-8%;width:620px;opacity:.22}
 .bman{left:auto;right:30%;bottom:-22%;width:500px;opacity:.24}
 @media(max-width:860px){.bman{right:20%;bottom:-10%;width:360px}}
+/* v14: figure's ring disappears inside the tree's circle */
+.bman.cut{-webkit-mask-image:radial-gradient(circle at var(--tx) var(--ty),transparent calc(var(--tr) - 6px),#000 calc(var(--tr) + 34px));mask-image:radial-gradient(circle at var(--tx) var(--ty),transparent calc(var(--tr) - 6px),#000 calc(var(--tr) + 34px))}
