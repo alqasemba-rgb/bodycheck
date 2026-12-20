@@ -54,22 +54,29 @@ h2{margin:0 0 6px;font-size:20px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 </style>
 <main>
+<style>
+.exv{margin:8px 0 12px;display:grid;gap:6px}
+.exv video{width:100%;max-width:360px;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#0b1512}
+.exv figcaption{font-size:13.5px;color:var(--mut)}.exv figcaption b{color:var(--acc);margin-inline-end:6px;font-weight:600}
+.exmap{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13px;color:var(--mut)}.exmap b{color:var(--ink);margin-inline-end:6px}
+.res:not(:empty)~.exv,.card:has(.res:not(:empty)) .exv{display:none}
+</style>
 <section id="tongue" class="on">
 <div class="card"><div class="row"><label class="up">صورة اللسان<input type="file" accept="image/*" hidden id="tf"></label><button class="calb" data-t="tf" onclick="calArm('tf')">معايرة بورقة بيضاء</button><button class="calr" onclick="calReset('tf')">إلغاء المعايرة</button></div>
 <div class="view" id="tv"><div class="ph">صوّر اللسان من قريب، بضوء النهار، واللسان ممدود كامل.</div></div></div>
-<div class="card"><h2>علامات اللسان</h2><button class="rep" data-r="tr" data-v="tv" data-t="تقرير فحص اللسان" hidden style="margin:6px 0;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer">حفظ التقرير كصورة</button><div class="res" id="tr"></div>
+<div class="card"><h2>علامات اللسان</h2><figure class="exv"><video src="https://video.wixstatic.com/video/6bf906_5b56c042604b44dd940dde2d411632a4/file" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>مثال</b> اللسان ممدود كامل ومرتخي، بضوء النهار</figcaption></figure><figure class="exv"><video src="https://video.wixstatic.com/video/6bf906_fbbea3a4b6604e4fbf07c35b152701b8/file" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>خريطة اللسان الصينية</b></figcaption><div class="exmap"><span><b>الطرف</b> القلب والرئة</span><span><b>الوسط</b> الطحال والمعدة</span><span><b>الجوانب</b> الكبد والمرارة</span><span><b>الجذر</b> الكلى والمثانة</span></div></figure><button class="rep" data-r="tr" data-v="tv" data-t="تقرير فحص اللسان" hidden style="margin:6px 0;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer">حفظ التقرير كصورة</button><div class="res" id="tr"></div>
 <p class="note">قراءة استرشادية بالذكاء الاصطناعي، والطبيب يراجعها. مو تشخيص.</p></div>
 </section>
 <section id="eye">
 <div class="card"><div class="row"><label class="up">صورة العين<input type="file" accept="image/*" hidden id="ef"></label></div>
 <div class="view" id="ev"><div class="ph">صورة قريبة للعين من الأمام، العين مفتوحة، بدون فلاش قوي. إذا لابس عدسات ملونة شيلها قبل التصوير.</div></div></div>
-<div class="card"><h2>فحص العين</h2><button class="rep" data-r="er" data-v="ev" data-t="تقرير فحص العين" hidden style="margin:6px 0;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer">حفظ التقرير كصورة</button><div class="res" id="er"></div>
+<div class="card"><h2>فحص العين</h2><figure class="exv"><video src="https://video.wixstatic.com/video/6bf906_28fb32428a5949359dfe0d7e03cc0ec0/file" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>مثال</b> صورة لكل عين، والجفن السفلي منزّل شوي، بدون عدسات</figcaption></figure><button class="rep" data-r="er" data-v="ev" data-t="تقرير فحص العين" hidden style="margin:6px 0;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer">حفظ التقرير كصورة</button><div class="res" id="er"></div>
 <p class="note">للطبيب فقط، وعلى صورة أصلية قريبة التقطها الطبيب بنفسه (مو لقطة شاشة أو صورة منقولة). يفرّق بين 6 حالات: النسخة الثانية (eye_v2) دقتها 95% على 208 صورة اختبار من الإنترنت، والأولى 94%. ما جُرّب على مرضى حقيقيين للحين. لا يقرأ علامات القزحية. أي نتيجة غير «طبيعي» تعني مراجعة طبيب عيون.</p></div>
 </section>
 <section id="posture">
 <div class="card"><div class="row"><label class="up">صورة من الأمام<input type="file" accept="image/*" hidden id="pf"></label><label class="up">صورة من الجنب<input type="file" accept="image/*" hidden id="ps"></label><label style="font-size:.9rem">طولك (سم) <input type="number" id="ph" min="120" max="220" placeholder="مثلاً 175" style="width:90px;padding:6px;border-radius:8px;border:1px solid #ccc"></label></div>
 <div class="pair" style="margin-top:10px"><div class="view" id="pfv"><div class="ph">واقف مستقيم، الجسم كامل من الرأس للقدم، الكاميرا على مستوى الخصر.</div></div><div class="view" id="psv"><div class="ph">من الجنب، نفس الوقفة، الذراعين مرتخية.</div></div></div></div>
-<div class="card"><h2>تحليل القوام</h2><button class="rep" data-r="pr" data-v="pfv,psv" data-t="تقرير فحص القوام" hidden style="margin:6px 0;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer">حفظ التقرير كصورة</button><div class="res" id="pr"></div>
+<div class="card"><h2>تحليل القوام</h2><figure class="exv"><video src="https://video.wixstatic.com/video/6bf906_3e8324e96b484fca9f97542ce4344adb/file" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>مثال</b> الجسم كامل في الصورة، جدار سادة، ملابس ضيقة، والذراعين مرتخية</figcaption></figure><button class="rep" data-r="pr" data-v="pfv,psv" data-t="تقرير فحص القوام" hidden style="margin:6px 0;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer">حفظ التقرير كصورة</button><div class="res" id="pr"></div>
 <p class="note">يعتمد على نموذج جاهز لتحديد مفاصل الجسم وقواعد قياس معروفة. استرشادي، والتقييم الفعلي بالفحص اليدوي.</p></div>
 </section>
 <section id="face">
