@@ -338,3 +338,10 @@ html.seal-c .seal{width:98px;height:98px;background:#1b322c;box-shadow:0 0 0 5px
 html.seal-c .seal svg{display:none}
 html.seal-c .seal::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(tree-socotra2.webp) center/113% no-repeat;filter:saturate(.55) sepia(.2) brightness(.92);-webkit-mask-image:radial-gradient(circle closest-side,transparent 85.5%,#000 87%);mask-image:radial-gradient(circle closest-side,transparent 85.5%,#000 87%);animation:mspin 60s linear infinite}
 html.seal-c .seal::after{content:"";position:absolute;z-index:1;inset:15%;border-radius:50%;background:url(rod.svg) center/92% no-repeat,radial-gradient(circle,#26453e,#1b322c 75%);box-shadow:inset 0 0 0 1px rgba(200,169,106,.45)}
+/* v28: phone layout: smaller, fainter tree top-right; figure small in the lower-left corner */
+@media(max-width:600px){
+ html.lay-b .bart .bwm{width:300px;left:auto;right:-14%;top:-2%;transform:none}
+ html.lay-b .bart .bwm .wring,html.lay-b .bart .bwm .wdisc{opacity:.14}
+ html.lay-b .bwm .wfx{opacity:.6}
+ html.lay-b .bman{width:270px;left:-26%;right:auto;bottom:-4%;opacity:.18}
+}
