@@ -297,3 +297,6 @@ html.lay-a .bart .bwm{right:13%}
 html.lay-a .bman{right:44%}
 html.lay-b .bart .bwm{right:auto;left:50%;transform:translateX(-50%);top:-6%}
 html.lay-b .bman{right:auto;left:-4%;bottom:-26%;width:460px}
+/* v19: softer trunk light so the title stays readable */
+.bwm .tg3 i{opacity:.3;filter:brightness(1.7) saturate(1.2)}
+.bwm .halo{background:radial-gradient(circle at 50% 56%,rgba(244,206,128,.16),rgba(244,206,128,.05) 30%,transparent 52%)}
