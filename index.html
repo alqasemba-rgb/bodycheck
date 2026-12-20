@@ -27,7 +27,7 @@ h1{font:700 clamp(32px,6vw,48px)/1.05 Amiri,serif;margin:0}
 <header class="hero"><div class="in">
 <h1>فحص الجسم بالذكاء الاصطناعي</h1>
 <p>نماذج تشتغل داخل المتصفح على صورك مباشرة: علامات اللسان، والعين، والقوام من صورة أمامية وجانبية، وقراءة الوجه على ثلاث مدارس: الصينية والكورية والعربية، وخريطة للألم والمشاعر في الجسم، و«الصورة الكاملة» اللي تربطهم كلهم، وتمارين «إعادة ضبط العضلة» بعد الفحص. الصور ما تطلع من جهازك. هذا فحص استرشادي، مو تشخيص.</p>
-<div class="tabs" role="tablist"><button class="on" data-t="tongue">اللسان</button><button data-t="eye">العين</button><button data-t="posture">القوام</button><button data-t="face">الوجه</button><button data-t="vitals">النبض والتنفس</button><button data-t="pain">الألم والمشاعر</button><button data-t="prod">فحص المنتج</button><button data-t="whole">الصورة الكاملة</button><button data-t="reset">إعادة الضبط</button><button data-t="plan">برنامجي</button><button data-t="ready">الجاهزية</button></div>
+<div class="tabs" role="tablist"><button class="on" data-t="tongue">اللسان</button><button data-t="eye">العين</button><button data-t="posture">القوام</button><button data-t="face">الوجه</button><button data-t="vitals">النبض والتنفس</button><button data-t="pain">الألم والمشاعر</button><button data-t="prod">فحص المنتج</button><button data-t="mizaj">مزاجك وحمامك</button><button data-t="whole">الصورة الكاملة</button><button data-t="reset">إعادة الضبط</button><button data-t="plan">برنامجي</button><button data-t="ready">الجاهزية</button></div>
 <div class="row"><label class="up" style="background:#fff;color:var(--acc)">تحميل ملفات النماذج<input type="file" accept=".onnx,.task" multiple hidden id="mf"></label><span id="load">جاري تجهيز محرك الذكاء الاصطناعي…</span></div>
 <div class="row" style="gap:10px;flex-wrap:wrap" id="docmrow"><label style="font-size:13px"><input type="checkbox" id="docm"> وضع الطبيب (داخل العيادة)</label></div><script>(()=>{if(!/[?&]clinic=/.test(location.search)){const r=document.getElementById("docmrow");if(r)r.hidden=true}})()</script>
 <div class="card" style="font-size:13px;line-height:1.7;color:var(--ink)"><b>قبل ما تبدأ:</b> هذي الصفحة أداة تعليمية للعافية مستوحاة من الطب الصيني والكوري والعربي. تصف اللي يبان في الصورة، وما تشخّص أمراض ولا تغني عن الطبيب. الصور تتحلل على جهازك وما تنرفع لأي مكان. النتايج ممكن تكون غير دقيقة، خصوصاً مع الإضاءة الصفرا أو الصور البعيدة.<br><b>راجع الطبيب فوراً</b> إذا عندك: اصفرار جديد في العين أو الجلد، ألم في العين مع تغيّر في النظر، ألم صدر أو ضيق نفس، أو أي عرض شديد أو مفاجئ.</div>
@@ -547,6 +547,89 @@ ul.c3e{list-style:none;padding:0!important}ul.c3e li{margin:6px 0}
 <div id="rd_plan"></div>
 <div class="row"><button id="rd_copy">انسخ الملخص للطبيب</button><span class="note" id="rd_cmsg"></span></div>
 <pre id="rd_sum"></pre></div>
+</section>
+
+<style>
+#mizaj{--mzg:#24403A;--mzo:#C8A96A}
+.mzhero{border-radius:16px;padding:16px;background:linear-gradient(135deg,#24403A,#2f5248);color:#f6efe0;border:1px solid #C8A96A}
+.mzhero h2{font:700 clamp(24px,4vw,32px)/1.2 Amiri,serif;margin:0;color:#f6efe0}
+.mzhero .k{font-size:12px;letter-spacing:.14em;color:#C8A96A;font-weight:700}
+.mzhero p{margin:6px 0 0;opacity:.92;font-size:14.5px}
+.mzq .pq{font-size:15px}
+.mzq .pq small{font-weight:400;color:var(--mut)}
+#mzsig .item{border-color:#C8A96A;background:#C8A96A12}
+.mzchk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14.5px}
+.mzchk input{margin-top:5px}
+.mzsum{border-radius:16px;padding:18px;background:linear-gradient(135deg,#24403A,#30574c);color:#f6efe0;border:1px solid #C8A96A;display:grid;gap:6px}
+.mzsum .k{font-size:12px;letter-spacing:.14em;color:#C8A96A;font-weight:700}
+.mzsum h3{margin:0;font:700 clamp(22px,4vw,30px)/1.3 Amiri,serif;color:#fff}
+.mzsum .note{color:#e3d9c2}
+.mzg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mzc{border:1px solid #C8A96A;border-radius:14px;padding:14px;background:var(--pan);display:grid;gap:4px;align-content:start}
+.mzc .k{font-size:11.5px;letter-spacing:.08em;color:#a5844a;font-weight:700}
+.mzc h4{margin:0;font:700 22px/1.3 Amiri,serif}
+.mzc ul{margin:4px 0;padding-inline-start:18px}
+.mzc.prem{background:linear-gradient(160deg,#24403A,#1b3029);color:#f6efe0;box-shadow:0 10px 26px #24403a40}
+.mzc.prem .k{color:#C8A96A}.mzc.prem .note{color:#d9cfb8}
+.mzrare{display:inline-block;font-size:11px;background:#C8A96A;color:#24403A;border-radius:999px;padding:1px 9px;font-weight:700;margin-inline-start:6px}
+.mzbar{height:6px;border-radius:3px;background:#C8A96A33;overflow:hidden;margin-top:2px}.mzbar i{display:block;height:100%;background:#C8A96A}
+.mzbath{border:1px solid #C8A96A;border-radius:16px;overflow:hidden;background:var(--pan)}
+.mzbath .h{padding:16px;background:linear-gradient(135deg,#C8A96A26,#24403A14)}
+.mzbath .h h3{margin:2px 0 0;font:700 26px/1.3 Amiri,serif}
+.mzbath .b{padding:14px 16px;display:grid;gap:10px}
+.mzwhy{border-inline-start:3px solid #C8A96A;padding:8px 12px;background:#C8A96A14;border-radius:8px}
+.mzherb{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.mzherb .dot{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:16px;background:#C8A96A22}
+.mzfmt{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mzfmt.on{border-color:#24403A;box-shadow:0 0 0 2px #C8A96A66}
+.mzfmt ol{margin:4px 0;padding-inline-start:20px}
+.mzsci{border-radius:12px;padding:10px 12px;background:#2f5d8a12;border:1px solid #2f5d8a44}
+.mzsafe{border-radius:12px;padding:10px 12px;background:#d2553f10;border:1px solid #d2553f66}
+.mzsafe b,.mzsafe h4{color:#b0442f}
+.mzplan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.mzplan div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.mzplan div b{display:block;color:#a5844a;font-size:12.5px}
+.mzfoot{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:620px){.mzfoot{grid-template-columns:minmax(0,1fr)}}
+.mzfoot svg{width:100%;max-width:240px;height:auto;justify-self:center}
+.mzbtn{background:#24403A;color:#f6efe0;border:1px solid #C8A96A}
+.mzcmp{font-size:14px;border:1px dashed #C8A96A;border-radius:10px;padding:8px 10px}
+#mzshareout img{max-width:100%;border-radius:12px;border:1px solid var(--line);margin-top:8px}
+.mzhb{display:inline-flex;margin-top:8px;background:#C8A96A;color:#24403A;border:0}
+</style>
+<section id="mizaj">
+<div class="card mzq">
+<div class="mzhero"><div class="k">REMEDY · مزاجك</div><h2>مزاجك: نوع جسمك في أربع مدارس طب</h2><p>دقيقتين أسئلة، ونقرأ معها نتايج لسانك ووجهك وألمك إذا سويتها، ويطلع لك نوع جسمك عند ابن سينا والطب الصيني والطب الكوري «ساسانغ» والطب التبتي، وحمام أعشاب خاص فيك.</p></div>
+<div id="mzsig" style="margin-top:12px"></div>
+<div id="mzqs"></div>
+<div class="pq" id="mzbathq">وش تبي من حمامك؟ <small>(تقدر تختار أكثر من واحد)</small></div>
+<div class="row cg" id="mzgoals"></div>
+<div class="pq">الطريقة اللي تناسبك</div>
+<div class="row cg" id="mzfmtc"></div>
+<div class="pq">قبل النتيجة، للسلامة</div>
+<label class="mzchk"><input type="checkbox" id="mzpreg"> <span>حامل أو ترضعين</span></label>
+<label class="mzchk"><input type="checkbox" id="mzsens"> <span>بشرتي حساسة، أو عندي أكزيما أو حساسية من الأعشاب</span></label>
+<label class="mzchk"><input type="checkbox" id="mzmed"> <span>عندي مرض قلب، أو ضغط، أو سكر مع ضعف إحساس في الرجول</span></label>
+<div class="row" style="margin-top:14px"><button id="mzgo" class="mzbtn">اكشف مزاجك وحمامك</button><button class="pchip" id="mzreset">ابدأ من جديد</button></div>
+<p class="note">أداة تأمل وعافية مبنية على مدارس طب تقليدية، مو تشخيص ولا علاج.</p>
+</div>
+<div class="card">
+<h2>المدارس الأربع</h2>
+<div class="res">
+<div class="item"><b>ابن سينا (الطب العربي اليوناني)</b><span class="note">أربع أمزجة من الحرارة والبرودة والرطوبة واليبوسة: دموي، صفراوي، بلغمي، سوداوي.</span></div>
+<div class="item"><b>الطب الصيني</b><span class="note">تسع أنواع للجسم، من المتوازن لنقص الطاقة والبرودة والرطوبة والركود.</span></div>
+<div class="item"><b>الطب الكوري «ساسانغ»</b><span class="note">أربع أنواع للإنسان وضعها الطبيب لي جيه-ما، ولكل نوع أكله وحركته وأعشابه.</span></div>
+<div class="item"><b>الطب التبتي «سوا ريغبا»</b><span class="note">ثلاث طاقات: الريح، والصفراء، والبلغم.</span></div>
+</div>
+<h2 style="margin-top:14px">آخر نتيجة</h2>
+<div id="mzlast" class="note">ما فيه نتيجة محفوظة على هالجهاز.</div>
+</div>
+<div class="card" style="grid-column:1/-1">
+<h2>نتيجتك</h2>
+<div class="row"><button class="pchip" id="mzshare" hidden>بطاقة للمشاركة</button><button class="pchip" id="mzcopy" hidden>نسخ الخلاصة</button></div>
+<div id="mzshareout"></div>
+<div class="res" id="mzres"><div class="item"><span class="note">جاوب الأسئلة واضغط «اكشف مزاجك وحمامك».</span></div></div>
+</div>
 </section>
 
 </main>
@@ -2016,7 +2099,7 @@ render();window.__steps={render,pick};{const pr=document.getElementById('prf');i
  const $=id=>document.getElementById(id);
  const wrow=$('wgo')&&$('wgo').parentElement;if(!wrow)return;
  const b=document.createElement('button');b.id='bookbtn';b.textContent='التقرير الكامل';wrow.appendChild(b);
- const S=[['wres','الخلاصة','الصورة الكاملة'],['pres','خريطة الألم والتمارين المناسبة','الألم والمشاعر'],['pr','تحليل القوام','القوام'],['tr','علامات اللسان','اللسان'],['er','فحص العين','العين'],['fr','قراءة الوجه','الوجه']];
+ const S=[['wres','الخلاصة','الصورة الكاملة'],['pres','خريطة الألم والتمارين المناسبة','الألم والمشاعر'],['mzres','مزاجك وحمامك الخاص','مزاجك وحمامك'],['pr','تحليل القوام','القوام'],['tr','علامات اللسان','اللسان'],['er','فحص العين','العين'],['fr','قراءة الوجه','الوجه']];
  const filled=el=>{if(!el)return false;const its=el.querySelectorAll('.item');if(!its.length)return el.textContent.trim().length>0;return [...its].some(i=>!(i.children.length===1&&i.firstElementChild.classList.contains('note')))};
  function build(){
   const d=new Date();const ds=d.toLocaleDateString('ar',{year:'numeric',month:'long',day:'numeric'});
@@ -2040,4 +2123,215 @@ render();window.__steps={render,pick};{const pr=document.getElementById('prf');i
 })();
 </script>
 
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LU='https://www.drqba.com/therapies?t=learn/';
+// ---------- questions: each option adds to dimensions ----------
+// H hot(+)/cold(-) · W moist(+)/dry(-) · TCM: bal qi yang yin damp dh blood stag sens · Tibetan: wind bile phl · Sasang: TY SY TE SE
+const Q=[
+['temp','تحس بالبرد أكثر ولا بالحر؟',[['برد أغلب الوقت',{H:-2,yang:2,SE:1,wind:1,phl:1}],['أحياناً برد',{H:-1,yang:1}],['متوازن',{bal:1}],['حر أغلب الوقت',{H:2,bile:2,SY:1,yin:1}]]],
+['hands','يدينك ورجولك؟',[['باردة غالباً',{H:-1,yang:2,SE:1}],['عادية',{bal:1}],['دافية وتحر بالليل',{H:1,yin:2}]]],
+['thirst','العطش والمشروب اللي تحبه؟',[['قليل، وأحب الدافي',{H:-1,yang:1,SE:1,phl:1}],['عادي',{bal:1}],['كثير، وأحب البارد',{H:1,W:-1,yin:1,bile:1,SY:1}]]],
+['sweat','العرق؟',[['أعرق بسهولة حتى بدون مجهود',{qi:2,TE:2,W:1}],['مع الحر والمجهود بس',{bal:1}],['قليل جداً',{W:-1,SE:1}],['أعرق بالليل وأحس حرارة',{yin:2,H:1}]]],
+['digest','الهضم بعد الأكل؟',[['ثقيل مع انتفاخ',{damp:2,phl:2,W:1,qi:1}],['سريع وأجوع بسرعة',{bile:2,SY:1,H:1}],['ضعيف وأشبع بسرعة',{SE:2,qi:1,H:-1}],['ممتاز',{bal:1,TE:1}]]],
+['appetite','الشهية؟',[['قوية وأحب الأكل الكثير',{TE:2,damp:1,phl:1}],['متقلبة',{wind:2,stag:1}],['عادية',{bal:1}],['ضعيفة',{SE:1,qi:1}]]],
+['stool','الإخراج غالباً؟',[['يميل للإمساك والناشف',{W:-2,wind:1,yin:1}],['لين وثقيل',{damp:2,phl:1,W:1}],['لين مع برد في البطن',{yang:2,H:-1,SE:1}],['لين مع حرقان أو ريحة قوية',{dh:2,H:1}],['منتظم',{bal:1}]]],
+['sleep','النوم؟',[['خفيف وأصحى بسهولة',{wind:2,yin:1,stag:1}],['عميق وثقيل وأحب النوم',{phl:2,TE:1,damp:1}],['أصحى حران أو أعرق',{yin:2,H:1}],['متوازن',{bal:1}]]],
+['frame','بنية جسمك؟',[['نحيف وصغير البنية',{SE:2,wind:1,W:-1}],['الصدر والكتفين أقوى من الحوض',{SY:2}],['كبير وعريض، ويزيد وزني بسهولة',{TE:2,phl:2,damp:1,W:1}],['الرقبة والرأس قويين والرجلين أضعف',{TY:2}],['متوسط',{bal:1}]]],
+['skin','بشرتك؟',[['ناشفة',{W:-2,yin:1,wind:1}],['دهنية وتطلع حبوب',{dh:2,damp:1,H:1}],['حساسة وتتهيج بسرعة',{sens:2}],['عادية',{bal:1}]]],
+['energy','طاقتك خلال اليوم؟',[['أتعب بسرعة وأحتاج راحة',{qi:2,SE:1}],['نشاط قوي وبعدين أطيح',{wind:1,SY:1,bile:1}],['ثقيل الصبح وأتحسن بعدين',{phl:2,damp:1,TE:1}],['ثابتة',{bal:1}]]],
+['stress','لما تتوتر؟',[['أقلق وأفكر كثير وما أنام',{wind:2,stag:1,SE:1}],['أعصب بسرعة وأحتر',{bile:2,SY:1,H:1}],['أنسحب وأحس بثقل وكسل',{phl:2,TE:1}],['أحس ضيق في الصدر وأتنهد',{stag:2}]]],
+['person','أقرب وصف لطبعك؟',[['أبادر وأقود وما أصبر',{TY:2,SY:1}],['سريع واجتماعي ومتحمس',{SY:2}],['هادي وصبور وأكمل للآخر',{TE:2}],['دقيق وحساس وأحب الترتيب',{SE:2}]]],
+['weather','أي جو يتعبك؟',[['البرد والرطوبة',{H:-1,yang:1,phl:1,damp:1}],['الحر',{H:1,bile:1}],['الهواء والجفاف',{wind:1,W:-1}],['ما يفرق',{bal:1}]]],
+['pain','إذا عندك ألم، كيف هو؟',[['ثابت وطاعن في مكان واحد',{blood:2}],['يتنقل ويتغير مع المزاج',{stag:2,wind:1}],['ثقيل مع تورم',{damp:2,phl:1}],['ما عندي ألم',{bal:1}]]],
+['allergy','حساسية أنف أو جلد أو عطاس مع تغير الجو؟',[['كثير',{sens:2}],['أحياناً',{sens:1}],['لا',{bal:1}]]]
+];
+const GOALS=[['sleep','نوم وتوتر'],['muscle','عضلات وألم'],['skin','جلد ناشف أو متهيج'],['cold','برد وثقل'],['lymph','انتفاخ وثقل الجسم'],['energy','طاقة ونشاط']];
+const FMTS=[['tea','كيس شاي للبانيو'],['salt','ملح وأعشاب'],['foot','نقع القدم']];
+const ANS={},GOAL=new Set(),FMT=new Set(['tea']);
+// ---------- school content ----------
+const UN={
+ 'دموي':{nat:'حار رطب',d:'دافي ونشيط واجتماعي ومتفائل. لما يزيد مزاجك يميل للحرارة والثقل.',help:['خضار وفواكه مبرّدة مثل الخيار والرمان والبطيخ','رياضة منتظمة تطلع العرق','نوم كافي بدون سهر طويل'],red:['اللحوم الحمراء الكثيرة والحلويات','الأكل الثقيل بالليل'],drink:'شاي الورد أو النعناع الخفيف'},
+ 'صفراوي':{nat:'حار يابس',d:'سريع وحاد وذكي، وطاقتك وحرارتك عالية. لما يزيد مزاجك تميل للعصبية والعطش والجفاف.',help:['أكل مرطّب ومبرّد: خيار، كوسة، لبن، شوربة عدس خفيفة','شرب الماء بانتظام طول اليوم','هدوء وقت الظهر وتمرين الصبح الباكر'],red:['البهارات الحارة والمقليات','القهوة الكثيرة','الشمس وقت الظهر'],drink:'بابونج أو ورد'},
+ 'بلغمي':{nat:'بارد رطب',d:'هادي وصبور وثابت. لما يزيد مزاجك يميل للثقل والخمول واحتباس السوائل.',help:['أكل دافي وخفيف: شوربات، زنجبيل، كمون، زعتر','حركة يومية تطلع العرق','نوم بدري وصحيان بدري'],red:['الألبان الباردة والحلويات','الأكل الثقيل بالليل','نوم الظهر الطويل'],drink:'زنجبيل أو زعتر أو مريمية'},
+ 'سوداوي':{nat:'بارد يابس',d:'عميق ومنظم ودقيق. لما يزيد مزاجك يميل للقلق والجفاف والإمساك والتعب.',help:['أكل دافي ومرطّب: شوربات، تمر، زيت زيتون، شوفان','روتين ثابت للنوم والأكل','مساج بزيت دافي'],red:['الأكل البارد والناشف','السهر والتفكير الزايد'],drink:'مريمية مع حبة تمر'}
+};
+const TC={
+ bal:{n:'متوازن',c:'بينغ خه',d:'جسمك ماشي بتوازن: نوم زين وهضم زين وطاقة ثابتة.',help:['حافظ على روتينك','نوّع أكلك حسب الموسم'],red:['الإفراط في أي شي']},
+ qi:{n:'نقص الطاقة',c:'تشي شو',d:'تتعب بسرعة، وتعرق مع أقل مجهود، وممكن تزكم بسهولة.',help:['أكل دافي مطبوخ: رز، شوربة دجاج، بطاطا حلوة، تمر','مشي خفيف وتاي تشي بدون إرهاق'],red:['الأكل النيء والبارد','الإجهاد والسهر']},
+ yang:{n:'برودة الجسم',c:'يانغ شو',d:'يدينك ورجولك باردة، وتحب الدفء، وهضمك يميل للين.',help:['زنجبيل وقرفة في الأكل والمشروب','دفّي بطنك وظهرك ورجولك','حركة في الشمس'],red:['الثلج والمشروبات الباردة','المكيف القوي على الجسم']},
+ yin:{n:'جفاف وحرارة داخلية',c:'ين شو',d:'تحس حرارة بالليل، وفمك وجلدك ناشف، ونومك خفيف.',help:['أكل مرطّب: كمثرى، شوفان، سمسم، شوربات','ماء على دفعات طول اليوم','نوم قبل الساعة ١١'],red:['البهارات الحارة والقهوة الكثيرة','السهر']},
+ damp:{n:'رطوبة وبلغم',c:'تان شي',d:'تحس ثقل وانتفاخ، ووزنك يزيد بسهولة، ونومك ثقيل.',help:['أكل خفيف ودافي: شعير، فاصوليا حمرا، زعتر','حركة يومية تطلع العرق'],red:['الحلويات والمقليات','الألبان الكثيرة','الأكل المتأخر']},
+ dh:{n:'رطوبة مع حرارة',c:'شي ره',d:'بشرة دهنية وحبوب، وأحياناً حرقان أو طعم مر.',help:['خضار ورقية وخيار','شاي أخضر خفيف','رياضة تعرّق'],red:['المقليات والحار والسكر']},
+ blood:{n:'ركود الدم',c:'شيويه يو',d:'ألم ثابت طاعن في مكان واحد، وكدمات بسهولة، ولون البشرة يميل للغامق.',help:['حركة يومية ومساج','كركم وزنجبيل في الأكل','الدفء'],red:['القعدة الطويلة','البرد']},
+ stag:{n:'ركود الطاقة',c:'تشي يو',d:'توتر وتنهد وضيق، ومزاج يتقلب.',help:['رياضة وتنفس بطيء','قشر الحمضيات والنعناع في المشروب','الطبيعة والجلسات الحلوة مع الناس'],red:['كتم المشاعر','الجلوس الطويل']},
+ sens:{n:'حساسية',c:'تيه بينغ',d:'حساسية أنف أو جلد، وعطاس مع تغيّر الجو.',help:['روتين ثابت','أكل بسيط','ابعد عن المسببات اللي تعرفها'],red:['العطور القوية والغبار']}
+};
+const SS={
+ TY:{n:'تاي يانغ',d:'الرأس والرقبة والجزء العلوي قوي، والرجلين أضعف. مبادر وقائد، ويحب الإنجاز وما يصبر.',help:['أكل خفيف ومبرّد: مأكولات بحرية، عنب، حنطة سوداء','تمارين تقوّي الرجلين والمشي'],red:['الأكل الدسم الثقيل والحار','العصبية والاستعجال']},
+ SY:{n:'سو يانغ',d:'الصدر والكتفين أقوى من الحوض، سريع واجتماعي ومتحمس، والحرارة عنده عالية.',help:['أكل مبرّد: شعير، خيار، بطيخ، مأكولات بحرية','سباحة ومشي، وتمارين للرجلين والحوض','وقت هادي آخر اليوم'],red:['الحار والزنجبيل الكثير والجنسنغ','الشغل المتواصل بدون راحة']},
+ TE:{n:'تاي أوم',d:'جسم كبير وخصر قوي، هادي وصبور وثابت، ووزنه يزيد بسهولة. العرق عنده علامة صحة.',help:['لحم بقري قليل الدهن، فجل، فول الصويا، جوز وكستناء','رياضة يومية تعرّق ٣٠ دقيقة'],red:['الإفراط في الأكل','القعدة الطويلة']},
+ SE:{n:'سو أوم',d:'بنية صغيرة والحوض أعرض من الصدر، دقيق وحساس، وهضمه بارد وضعيف.',help:['أكل دافي: دجاج، زنجبيل، قرفة، رز، عناب','تمارين لطيفة منتظمة'],red:['الأكل النيء والبارد','العرق الكثير والإرهاق']}
+};
+const TB={wind:{n:'الريح',t:'رلونغ',d:'طاقة الحركة والجهاز العصبي: خفيفة وباردة وناشفة. لما تزيد تجيب قلق ونوم خفيف وجفاف.',help:['أكل دافي ومغذّي وروتين ثابت','مساج بزيت دافي وحمام دافي','هدوء وتنفس بطيء'],red:['الصيام الطويل والسهر','التفكير الزايد والبرد']},
+ bile:{n:'الصفراء',t:'تريبا',d:'طاقة الحرارة والهضم والطموح. لما تزيد تجيب حرارة وعصبية وعطش.',help:['أكل مبرّد ومعتدل','راحة وقت الظهر','هدوء قبل النوم'],red:['الحار والمقليات','الغضب والشمس القوية']},
+ phl:{n:'البلغم',t:'بيكن',d:'طاقة الثبات والبرودة والثقل. لما تزيد تجيب خمول وهضم بطيء ووزن.',help:['أكل دافي وخفيف','حركة يومية','صحيان بدري'],red:['الحلويات والمشروبات الباردة','نوم الظهر الطويل']}};
+// ---------- herbs ----------
+// t temp(+warm) · d dry(+)/moist(-) · g goals · gulf · preg (avoid in pregnancy) · irr (skin irritant) · foot (foot soak only)
+const HB={
+ ginger:{n:'زنجبيل مجفف',e:'🫚',t:2,d:1,g:['cold','muscle','energy'],irr:1,amt:'ملعقة كبيرة (٥ غرام)',fx:'يدفّي ويحرّك الدورة الدموية في الجلد'},
+ mugwort:{n:'شيح (أرطماسيا)',e:'🌿',t:2,d:1,g:['cold','sleep','muscle'],preg:1,irr:1,amt:'ملعقتين كبار (٦ غرام)',fx:'عشبة «سوك» اللي يستخدمها الكوريين والصينيين للدفء والاسترخاء'},
+ thyme:{n:'زعتر',e:'🌱',t:1,d:2,g:['cold','lymph','energy'],gulf:1,irr:1,amt:'ملعقة كبيرة',fx:'دافي ومنعش، ويخفف إحساس الثقل'},
+ sage:{n:'مريمية',e:'🍃',t:1,d:2,g:['lymph','cold'],gulf:1,preg:1,amt:'ملعقة كبيرة',fx:'منعشة ومجففة، وتناسب الرطوبة والثقل'},
+ rosemary:{n:'إكليل الجبل',e:'🌿',t:1,d:1,g:['energy','muscle','lymph'],preg:1,irr:1,amt:'ملعقة كبيرة',fx:'ريحته تصحصح وتنشّط'},
+ safflower:{n:'عُصفر',e:'🌼',t:1,d:0,g:['muscle'],preg:1,amt:'ملعقة صغيرة',fx:'يستخدمه الطب الصيني لتحريك الدم مع الألم الثابت'},
+ fenugreek:{n:'حلبة مجروشة',e:'🌾',t:1,d:-1,g:['muscle','cold'],gulf:1,amt:'ملعقة كبيرة',fx:'دافية ومرخية للعضلات في الطب العربي'},
+ rose:{n:'ورد طائفي',e:'🌹',t:-1,d:-1,g:['sleep','skin'],gulf:1,amt:'٣ ملاعق كبار',fx:'يبرّد ويرطّب، وريحته تهدّي'},
+ chamomile:{n:'بابونج',e:'🌼',t:-1,d:0,g:['sleep','skin'],gulf:1,amt:'ملعقتين كبار',fx:'مهدّي ولطيف على الجلد'},
+ lavender:{n:'خزامى (لافندر)',e:'💜',t:-1,d:0,g:['sleep'],amt:'ملعقة كبيرة',fx:'ريحتها تساعد على الاسترخاء والنوم'},
+ calendula:{n:'آذريون (كاليندولا)',e:'🧡',t:-1,d:-1,g:['skin'],amt:'ملعقتين كبار',fx:'تهدّي الجلد الناشف والمتهيج'},
+ chrys:{n:'زهر الأقحوان الصيني',e:'🌼',t:-2,d:0,g:['energy'],amt:'ملعقة كبيرة',fx:'زهرة مبرّدة في الطب الصيني للحرارة'},
+ mint:{n:'نعناع',e:'🌿',t:-2,d:1,g:['energy'],irr:1,amt:'ملعقة صغيرة بس',fx:'يبرّد وينعش، بكمية قليلة'},
+ oat:{n:'شوفان مطحون',e:'🥣',t:0,d:-2,g:['skin'],amt:'٣ ملاعق كبار في الكيس',fx:'يرطّب ويهدّي الجلد الناشف'},
+ sidr:{n:'ورق سدر',e:'🍃',t:-1,d:1,g:['skin','lymph'],gulf:1,amt:'ملعقتين كبار مطحون في الكيس',fx:'سدر خليجي ينظّف وينعش الجلد'},
+ lime:{n:'لومي (ليمون أسود)',e:'🍋',t:-1,d:1,g:['energy','lymph'],gulf:1,amt:'حبتين مكسّرة',fx:'لومي خليجي منعش ويبرّد'},
+ goji:{n:'غوجي',e:'🔴',t:0,d:-1,g:['energy'],amt:'ملعقة كبيرة',fx:'يغذّي ويرطّب في الطب الصيني'},
+ cinnamon:{n:'عود قرفة',e:'🟤',t:2,d:1,g:['cold'],preg:1,irr:1,foot:1,amt:'عود واحد',fx:'يدفّي الرجول، للقدم بس'}
+};
+const NAT={warm:'دفء',cool:'نسيم',dry:'صفاء',moist:'ندى'};
+const SH={ginger:'الزنجبيل',mugwort:'الشيح',thyme:'الزعتر',sage:'المريمية',rosemary:'إكليل الجبل',safflower:'العصفر',fenugreek:'الحلبة',rose:'الورد الطائفي',chamomile:'البابونج',lavender:'الخزامى',calendula:'الآذريون',chrys:'الأقحوان',mint:'النعناع',oat:'الشوفان',sidr:'السدر',lime:'اللومي',goji:'الغوجي',cinnamon:'القرفة'};
+// ---------- signals from other tabs ----------
+function signals(){const B=window.BCS||{},s={add:{},why:[],src:[]};const add=(o)=>{for(const k in o)s.add[k]=(s.add[k]||0)+o[k]};
+ const T=B.tongue;if(T){const ks=T.ks||[];s.src.push('اللسان');const M={9:['طبقة بيضاء','برودة',{H:-1,yang:1,phl:1}],10:['طبقة صفراء','حرارة',{H:1,dh:1,bile:1}],12:['طبقة زلقة رطبة','رطوبة',{damp:2,phl:1,W:1}],8:['آثار أسنان على الأطراف','ضعف طاقة الهضم مع رطوبة',{qi:1,damp:1}],4:['لسان منتفخ','رطوبة',{damp:1,qi:1,phl:1}],7:['تشققات','جفاف',{W:-1,yin:1,wind:1}],5:['لسان نحيف','نقص الرطوبة',{yin:1,wind:1}],1:['طبقة متقشرة','جفاف',{yin:1,W:-1}],2:['لسان أحمر','حرارة',{H:1,bile:1}],6:['نقاط حمراء','حرارة',{H:1,dh:1}],3:['لون بنفسجي','ركود الدم',{blood:2}]};
+  ks.forEach(k=>{const m=M[k];if(m){add(m[2]);s.why.push('لسانك فيه '+m[0]+'، وهذا في الطب الصيني يدل على '+m[1])}});
+  const c=T.col;if(c){if(c.bc===0){add({yang:1,qi:1,H:-1});s.why.push('لون لسانك شاحب، وهذا عندهم برودة أو نقص طاقة')}else if(c.bc>=2&&c.bc<=3){add({H:1,yin:c.cov<.12?1:0});s.why.push('لون لسانك أحمر، وهذا عندهم حرارة')}else if(c.bc===4){add({blood:1})}
+   if(c.cov>=.45&&!ks.includes(12)){add({damp:1});s.why.push('الطبقة على لسانك سميكة، وهذا عندهم رطوبة')}if(c.cov>0&&c.cc==='صفراء'&&!ks.includes(10)){add({dh:1,H:1});s.why.push('لون الطبقة أصفر، وهذا عندهم حرارة')}}}
+ const F=B.face;if(F){s.src.push('الوجه');if(F.miz){const hot=/حار/.test(F.miz[1]),moi=/رطب/.test(F.miz[1]);add({H:hot?1:-1,W:moi?1:-1});s.why.push('قراءة وجهك في تبويب الوجه طلعت مزاج '+F.miz[0]+' ('+F.miz[1]+')')}
+  const sk=F.skin||[];if(sk.includes(5)){add({damp:1,phl:1});s.why.push('فيه انتفاخ تحت العين، وهذا عندهم رطوبة')}if(sk.includes(8)){add({H:1});s.why.push('فيه احمرار في الوجه، وهذا عندهم حرارة')}if(sk.includes(2)){add({yang:1});s.why.push('فيه هالات تحت العين، وهذي عندهم تعب وبرودة')}
+  const S=(F.scl||[]).filter(e=>e&&e.n>=60);if(S.length){const b=S.map(e=>e.b).sort((x,y)=>x-y)[S.length>>1],a=S.map(e=>e.a).sort((x,y)=>x-y)[S.length>>1],v=Math.max(...S.map(e=>e.ves));const yT=F.cal?12:22;
+   if(b>=yT){add({dh:1});s.why.push('بياض عينك مائل للأصفر في الصورة، وهذا في القراءة التقليدية رطوبة وحرارة (ولو الاصفرار جديد راجع طبيب)')}if(a>=(F.cal?12:17)||v>.14){add({H:1,yin:1});s.why.push('بياض عينك فيه احمرار أو عروق ظاهرة، وهذا في القراءة التقليدية حرارة أو تعب')}}}
+ const P=B.pain;if(P){s.src.push('الألم والمشاعر');if(P.sleep==='broken'||P.sleep==='little'){add({wind:1,yin:1});s.why.push('قلت إن نومك متقطع أو قليل')}if(P.stress==='yes'){add({stag:1,wind:1});s.why.push('قلت إنك متوتر هالفترة')}}
+ const V=B.vitals;if(V&&V.hr){s.src.push('النبض');if(V.hr>90){add({stag:1,bile:1});s.why.push('نبضك وقت الراحة كان '+V.hr+'، وهذا يميل للسرعة')}else if(V.hr<60){add({yang:1});}}
+ return s}
+// ---------- render quiz ----------
+function renderQ(){let h='';Q.forEach(([k,t,os],i)=>{h+='<div class="pq">'+(i+1)+'. '+esc(t)+'</div><div class="row cg" data-mq="'+k+'">'+os.map((o,j)=>'<button class="pchip" data-v="'+j+'">'+esc(o[0])+'</button>').join('')+'</div>'});$('mzqs').innerHTML=h;
+ $('mzgoals').innerHTML=GOALS.map(g=>'<button class="pchip" data-g="'+g[0]+'">'+esc(g[1])+'</button>').join('');
+ $('mzfmtc').innerHTML=FMTS.map(f=>'<button class="pchip'+(FMT.has(f[0])?' on':'')+'" data-f="'+f[0]+'">'+esc(f[1])+'</button>').join('')}
+function renderSig(){const s=signals();$('mzsig').innerHTML=s.src.length?'<div class="item"><b>بنقرأ معك نتايج: '+esc(s.src.join('، '))+'</b><span class="note">'+s.why.length+' علامة بتدخل في حساب مزاجك وخلطة حمامك.</span></div>':'<div class="item"><b>تبي نتيجة أدق؟</b><span class="note">صوّر لسانك في تبويب «اللسان» أو وجهك في تبويب «الوجه» قبل ما تكمل، ونربطها بمزاجك وحمامك. وتقدر تكمل بدونها.</span><div class="row" style="margin-top:6px"><button class="pchip" data-goto="tongue">صوّر لسانك</button><button class="pchip" data-goto="face">صوّر وجهك</button></div></div>'}
+// ---------- scoring ----------
+function score(){const S={H:0,W:0},sig=signals();let n=0;Q.forEach(([k,,os])=>{const v=ANS[k];if(v==null)return;n++;const o=os[v][1];for(const d in o)S[d]=(S[d]||0)+o[d]});for(const d in sig.add)S[d]=(S[d]||0)+sig.add[d];return {S,n,sig}}
+const top=(S,keys)=>keys.map(k=>[k,S[k]||0]).sort((a,b)=>b[1]-a[1]);
+function classify(S){const H=S.H||0,W=S.W||0;const un=H>=0?(W>=0?'دموي':'صفراوي'):(W>=0?'بلغمي':'سوداوي');
+ const tc=top(S,['qi','yang','yin','damp','dh','blood','stag','sens']);let tcm;if(tc[0][1]<2||(S.bal||0)>=tc[0][1]+3)tcm=['bal'];else{tcm=[tc[0][0]];const X=[['yin','damp'],['yang','yin'],['yang','dh'],['yin','dh']],ok=k=>!X.some(p=>(p[0]===tcm[0]&&p[1]===k)||(p[1]===tcm[0]&&p[0]===k));const s2=tc.slice(1).find(x=>ok(x[0]));if(s2&&s2[1]>=2&&s2[1]>=tc[0][1]-1)tcm.push(s2[0])}
+ let ss=top(S,['TY','SY','TE','SE']);if(ss[0][0]==='TY'&&ss[0][1]-ss[1][1]<2)ss=[ss[1],ss[0],...ss.slice(2)];
+ const tb=top(S,['wind','bile','phl']);return {H,W,un,tcm,ss,tb}}
+// ---------- bath ----------
+function bath(S,C,sig){const preg=$('mzpreg').checked,sens=$('mzsens').checked||C.tcm.includes('sens')||GOAL.has('skin'),H=C.H,W=C.W;const sc={};
+ for(const [k,h] of Object.entries(HB)){if(preg&&h.preg)continue;if(sens&&h.irr)continue;let v=0;v+=H<0?h.t*Math.min(3,-H)*.8:-h.t*Math.min(3,H)*.8;v+=W>0?h.d*Math.min(3,W)*.7:-h.d*Math.min(3,-W)*.7;h.g.forEach(g=>{if(GOAL.has(g))v+=3});
+  const T=C.tcm;if(T.includes('blood')&&k==='safflower')v+=3;if(T.includes('dh')&&['chrys','mint','sidr','lime'].includes(k))v+=2;if(T.includes('yin')&&['rose','oat','goji'].includes(k))v+=2;if(T.includes('yang')&&['ginger','mugwort','cinnamon'].includes(k))v+=2;if(T.includes('damp')&&['thyme','sage','ginger'].includes(k))v+=2;if(T.includes('stag')&&['rose','mint','lime','lavender'].includes(k))v+=2;if(T.includes('qi')&&['goji','fenugreek','ginger'].includes(k))v+=1;if(sens&&['oat','chamomile','calendula'].includes(k))v+=2;
+  if(k==='safflower'&&!T.includes('blood'))v-=3;sc[k]=v}
+ const rank=Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);let B=rank.filter(k=>!HB[k].foot).slice(0,3);if(!B.some(k=>HB[k].gulf)){const g=rank.find(k=>HB[k].gulf&&!HB[k].foot);if(g)B[2]=g}
+ let Fh=rank.slice(0,3);if(!Fh.some(k=>HB[k].gulf)){const g=rank.find(k=>HB[k].gulf);if(g)Fh[2]=g}
+ const nat=H<=-1?'warm':H>=1?'cool':W>=1?'dry':'moist';const name='حمام '+NAT[nat]+' '+SH[B[0]]+' و'+SH[B[1]];
+ return {B,Fh,nat,name,preg,sens}}
+// ---------- output helpers ----------
+const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+function progs(C){const B=window.BCS||{},regs=(B.pain&&B.pain.regs)||[],L=[];const M={neck_b:['prog-neck-posture','الرقبة والوضعية'],shoulder:['prog-shoulder','الكتف'],upback:['prog-upper-back','أعلى الظهر'],lowback:['prog-low-back','أسفل الظهر'],knee:['prog-knee','الركبة'],hip:['prog-hip','الورك'],foot:['prog-heel-foot','الكعب والقدم'],hand:['prog-wrist-hand','الرسغ واليد'],arm:['prog-tennis-elbow','الكوع']};
+ regs.forEach(r=>{if(M[r]&&!L.some(x=>x[0]===M[r][0]))L.push(M[r])});const tb=C.tb[0][0];
+ if(tb==='phl'||C.tcm.includes('damp'))L.push(['prog-strong-after-50','برنامج القوة والحركة']);else if(tb==='wind')L.push(['prog-upper-back','حركة لطيفة لأعلى الظهر']);else L.push(['prog-desk-reset','روتين المكتب']);
+ if(C.tcm.includes('blood')||GOAL.has('muscle'))L.push(['prog-arthritis','حركة لطيفة للمفاصل']);return L.slice(0,3)}
+function exTime(C){const tb=C.tb[0][0],ss=C.ss[0][0];if(tb==='phl'||ss==='TE')return 'الصبح الباكر: تمرين يعرّقك ٢٠ لـ ٣٠ دقيقة، مثل المشي السريع.';if(tb==='bile'||ss==='SY')return 'الصبح الباكر أو بعد المغرب، بعيد عن حر الظهر. السباحة والمشي يناسبونك.';return 'آخر الصبح أو العصر وقت الدفء: تمارين لطيفة منتظمة مثل اليوغا والتاي تشي والمشي، بدون إرهاق.'}
+function plan7(C,bt,P){const u=UN[C.un];return [['اليوم ١','كوب '+u.drink+' الصبح، ومشي ١٥ دقيقة'],['اليوم ٢','أول جلسة من «'+P[0][1]+'»'],['اليوم ٣',(FMT.has('foot')&&!FMT.has('tea')&&!FMT.has('salt')?'نقع القدم':'«'+bt.name+'»')+' قبل النوم بساعة إلى ساعتين'],['اليوم ٤','يوم أكل: '+u.help[0]],['اليوم ٥','تنفّس ٥ دقايق (شهيق ٤ وزفير ٦) ونوم قبل ١١'],['اليوم ٦','نقع القدم ١٥ دقيقة ومساج القدم ٣ دقايق'],['اليوم ٧','أعد «مزاجك» وقارن وش تغيّر']]}
+function footSVG(){return '<svg viewBox="0 0 200 330" role="img" aria-label="خريطة الانعكاس التقليدية في باطن القدم"><defs><clipPath id="mzft"><path d="M100 20c30 0 52 20 56 52 4 32-6 52-8 80-2 30 14 52 14 86 0 42-28 72-62 72s-58-28-58-66c0-34 14-52 12-86-2-32-16-52-10-84C50 42 70 20 100 20z"/></clipPath></defs>'+
+ '<g clip-path="url(#mzft)"><rect x="0" y="0" width="200" height="88" fill="#C8A96A55"/><rect x="0" y="88" width="200" height="62" fill="#d2553f33"/><rect x="0" y="150" width="200" height="90" fill="#0e7c6633"/><rect x="0" y="240" width="200" height="90" fill="#24403A44"/><rect x="58" y="88" width="14" height="242" fill="#2f5d8a55"/></g>'+
+ '<path d="M100 20c30 0 52 20 56 52 4 32-6 52-8 80-2 30 14 52 14 86 0 42-28 72-62 72s-58-28-58-66c0-34 14-52 12-86-2-32-16-52-10-84C50 42 70 20 100 20z" fill="none" stroke="#24403A" stroke-width="2.5"/>'+
+ [[60,6,13],[88,2,11],[112,4,10],[133,10,9],[150,22,8]].map(c=>'<circle cx="'+c[0]+'" cy="'+(c[1]+12)+'" r="'+c[2]+'" fill="#C8A96A88" stroke="#24403A" stroke-width="1.5"/>').join('')+
+ '<g font-size="12" fill="#24403A" font-weight="700" text-anchor="middle"><text x="110" y="70">الرأس والجيوب</text><text x="112" y="124">الصدر</text><text x="112" y="200">الهضم</text><text x="110" y="290">أسفل الظهر والحوض</text><text x="65" y="180" transform="rotate(-90 65 180)" font-size="10.5">العمود الفقري</text></g></svg>'}
+function hcard(k){const h=HB[k];return '<div class="mzherb"><span class="dot">'+h.e+'</span><div><b>'+esc(h.n)+'</b> <span class="note" style="display:inline">· '+esc(h.amt)+'</span><div class="note">'+esc(h.fx)+(h.preg?' · ما يناسب الحامل':'')+'</div></div></div>'}
+function bathHTML(C,bt,sig){const u=C.un,T=C.tcm.map(k=>TC[k].n).join(' و'),med=$('mzmed').checked;
+ let why='<div class="mzwhy"><b>ليش هذي الخلطة لك؟</b>';const W=sig.why.slice(0,4);if(W.length)why+='<div class="note" style="margin-top:4px">'+W.map(esc).join('. ')+'.</div>';
+ why+='<div class="note" style="margin-top:4px">ومزاجك عند ابن سينا '+esc(u)+' ('+esc(UN[u].nat)+')، وفي الطب الصيني '+esc(T)+(GOAL.size?'، وهدفك: '+esc([...GOAL].map(g=>GOALS.find(x=>x[0]===g)[1]).join('، ')):'')+'.</div>';
+ why+='<div class="note" style="margin-top:4px"><b style="display:inline">فاخترنا لك:</b> '+bt.B.map(k=>esc(HB[k].n)+': '+esc(HB[k].fx)).join('؛ ')+'.</div></div>';
+ const bT=C.H>=1?'٣٦ إلى ٣٧ درجة (فاتر، لأن جسمك حار)':'٣٧ إلى ٣٩ درجة (دافي، مو حار)';const fT='٣٨ إلى ٤٠ درجة';
+ let f='';
+ if(FMT.has('tea'))f+='<div class="mzfmt on"><b>١. كيس شاي للبانيو</b><ol><li>حط الأعشاب في كيس قطن أو شاش، المجموع تقريباً ٤ ملاعق كبار.</li><li>انقع الكيس دقيقتين في لتر ماء مغلي توه.</li><li>صب الشاي والكيس في البانيو. حرارة الماء '+bT+'، والجلد ما يحمر.</li><li>اقعد ١٥ لـ ٢٠ دقيقة.</li></ol></div>';
+ if(FMT.has('salt'))f+='<div class="mzfmt on"><b>٢. ملح وأعشاب</b><ol><li>كوب ملح إبسوم، أو نص كوب إبسوم ونص كوب ملح هيمالايا الوردي.</li><li>ملعقتين كبار من الخلطة الناشفة في كيس، عشان ما تسد المجرى.</li><li>ذوّب الملح في ماء البانيو ('+bT+') وحط الكيس.</li><li>١٥ لـ ٢٠ دقيقة.</li></ol>'+(bt.preg?'':'<span class="note">تبي ريحة أقوى؟ ٣ قطرات زيت عطري مخلوطة بملعقة زيت، للكبار بس.</span>')+'</div>';
+ if(FMT.has('foot')||!FMT.size)f+='<div class="mzfmt on"><b>٣. نقع القدم</b><ol><li>انقع ملعقة كبيرة من كل عشبة في نص لتر ماء مغلي ٥ دقايق.</li><li>صبها في طشت فيه ٤ لـ ٥ لتر ماء '+fT+'، وزيد ملعقتين ملح إبسوم.</li><li>انقع رجولك ١٥ لـ ٢٠ دقيقة.</li><li>نشّف زين بين الأصابع، وكمّل بمساج القدم تحت.</li></ol><div class="note">أعشاب نقع القدم لك: '+bt.Fh.map(k=>esc(HB[k].n)).join('، ')+'.</div></div>';
+ let h='<div class="mzbath"><div class="h"><div class="k" style="font-size:12px;letter-spacing:.1em;color:#a5844a;font-weight:700">حمامك الخاص</div><h3>'+esc(bt.name)+'</h3><div class="note">خلطة مبنية على مزاجك'+(sig.src.length?' ونتايج '+esc(sig.src.join(' و')):'')+'.</div></div><div class="b">'+why+
+ '<div><b>الخلطة</b>'+bt.B.map(hcard).join('')+'</div>'+f+
+ '<div class="item"><b>وانت في الماء: تنفّس ٥ دقايق</b><span class="note">شهيق من الأنف ٤ ثواني، وزفير بطيء ٦ ثواني. الزفير الطويل يهدّي الجهاز العصبي.</span><div class="row" style="margin-top:6px"><button class="pchip" data-goto="plan">تنفّس معي (برنامجي)</button><a class="pchip" style="display:inline-flex;align-items:center;text-decoration:none" href="'+LU+'emotional-remedies" target="_blank" rel="noopener">المشاعر والجسد</a></div></div>'+
+ '<div class="item"><b>بعد الحمام</b><span class="note">نشّف زين وتغطّى، واشرب كوب '+esc(UN[u].drink)+' أو ماء دافي، وارتاح ١٠ دقايق. أحسن وقت له قبل النوم بساعة إلى ساعتين.</span></div>'+
+ '<div class="mzfoot"><div>'+footSVG()+'<div class="note" style="text-align:center">خريطة الانعكاس التقليدية، للاسترخاء مو للتشخيص</div></div><div class="item"><b>مساج القدم ٣ دقايق بعد النقع</b><ol style="margin:4px 0;padding-inline-start:20px;font-size:14.5px"><li>امشِ بإبهامك من الكعب للإصبع الكبير على الحافة الداخلية (منطقة العمود الفقري)، ٤٥ ثانية.</li><li>دوائر صغيرة تحت أصابع القدم (منطقة الصدر)، ٣٠ ثانية.</li><li>ضغط لطيف في وسط القوس (منطقة الهضم)، ٣٠ ثانية.</li><li>اعصر كل إصبع واسحبه بلطف (منطقة الرأس)، ٣٠ ثانية.</li><li>دلّك الكعب بمفاصل أصابعك (أسفل الظهر)، ٣٠ ثانية.</li><li>دوّر الكاحل ١٥ ثانية، وبعدها القدم الثانية.</li></ol><span class="note">ضغط مريح، مو موجع. الحامل تخفف الضغط وما تضغط حول الكاحل. ولا مساج على جرح أو تورم أو دوالي.</span></div></div>'+
+ '<div class="mzsci"><b>وش يقول العلم؟</b><span class="note" style="display:block;margin-top:4px">الجلد أكبر عضو في الجسم، وشغلته الأساسية إنه حاجز يحمي. الزيوت العطرية الصغيرة في الأعشاب ممكن يعدّي منها شوي من الجلد، ونتنفس جزء منها مع البخار. وأغلب الفايدة تجي من الدفء والريحة والاسترخاء والطقس نفسه. نقع القدم بماء دافي قبل النوم عليه دراسات للنوم والاسترخاء. أما امتصاص المغنيسيوم من ملح إبسوم عن طريق الجلد فما هو مثبت زين. الحمام ما «يطلّع سموم» وما يعالج أمراض. خريطة الانعكاس وقراءة العين واللسان قراءات تقليدية، مو تشخيص.</span></div>'+
+ '<div class="mzsafe"><b>السلامة قبل كل شي</b><ul style="margin:4px 0;padding-inline-start:18px;font-size:14.5px">'+(bt.preg?'<li><b style="display:inline">انتي حامل أو ترضعين:</b> شلنا الشيح والعصفر والمريمية وإكليل الجبل والقرفة من خلطتك. خلي الماء فاتر، وبدون زيوت عطرية، واسألي طبيبتك قبل.</li>':'<li>الحامل ما تستخدم الشيح ولا العصفر ولا الزيوت العطرية القوية، وتسأل طبيبتها.</li>')+(med?'<li><b style="display:inline">قلت عندك مرض قلب أو ضغط أو سكر:</b> اسأل طبيبك قبل الحمام الحار. خلي الماء فاتر والمدة قصيرة.</li>':'<li>مرض القلب، أو الضغط العالي أو النازل: اسأل طبيبك، والماء فاتر.</li>')+'<li>السكر مع ضعف إحساس في الرجول: قيس الماء بميزان حرارة أو بكوعك، ولا تنقع رجولك إذا فيها جرح أو قرحة.</li><li>لا تستخدمه على جرح مفتوح أو أكزيما ملتهبة، ولا بالماء الحار مع الدوالي.</li><li>جرّب كل عشبة على ساعدك قبل بيوم.'+(bt.sens?' اخترنا لك أعشاب لطيفة لأن بشرتك حساسة.':'')+'</li><li>الأطفال وكبار السن مع شخص معهم. إذا دخت اطلع على طول واشرب ماء.</li></ul></div>'+
+ '<div class="row"><a class="pchip mzhb" id="mzorder" href="#" style="text-decoration:none;align-items:center">اطلب خلطتك من Remedy</a></div><div class="note">نرسل خلطتك لـ info@drqba.com، وفريق Remedy يجهّزها لك ويتواصل معك.</div>'+
+ '</div></div>';return h}
+// ---------- main ----------
+let LAST=null;
+function lsGet(){try{return JSON.parse(localStorage.getItem('bc_mizaj')||'[]')}catch(e){return []}}
+function lsPut(r){try{const L=lsGet();L.push(r);localStorage.setItem('bc_mizaj',JSON.stringify(L.slice(-20)))}catch(e){}}
+function showLast(){const L=lsGet();const el=$('mzlast');if(!el)return;if(!L.length){el.textContent='ما فيه نتيجة محفوظة على هالجهاز.';return}const r=L[L.length-1];el.innerHTML='<div class="item"><b>'+esc(r.id)+'</b><span class="note">'+esc(r.d)+' · حمامك: '+esc(r.bath)+'</span></div>'+(L.length>1?'<div class="note">عندك '+L.length+' نتايج محفوظة، وكل مرة تعيد الاختبار نقارن لك.</div>':'')}
+function run(){const {S,n,sig}=score();if(n<8){$('mzres').innerHTML='<div class="item amber"><b>جاوب ٨ أسئلة على الأقل</b><span class="note">جاوبت '+n+' من '+Q.length+'. كل ما جاوبت أكثر طلعت النتيجة أدق.</span></div>';$('mzres').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const C=classify(S),bt=bath(S,C,sig),u=UN[C.un],P=progs(C),tb0=TB[C.tb[0][0]],tb1=TB[C.tb[1][0]],ss0=SS[C.ss[0][0]];
+ const idl='مزاجك: '+UN[C.un].nat+' · '+C.un+' · '+ss0.n+' · '+tb0.n;
+ const L=lsGet(),prev=L.length?L[L.length-1]:null;
+ let h='<div class="mzsum"><div class="k">REMEDY · نتيجة مزاجك</div><h3>'+esc(idl)+'</h3><span class="note">'+esc(u.d)+'</span>'+(prev?'<div class="mzcmp" style="color:#f6efe0;border-color:#C8A96A">آخر مرة ('+esc(prev.d)+'): '+esc(prev.id)+(prev.id===idl?' · نفس النتيجة':' · تغيّر')+'</div>':'')+'</div>';
+ const tot=Math.max(1,C.tb.reduce((a,x)=>a+Math.max(0,x[1]),0));
+ h+='<div class="item" style="border:0;padding:0"><div class="mzg4">'+
+ '<div class="mzc"><div class="k">ابن سينا · الطب العربي اليوناني</div><h4>'+esc(C.un)+'</h4><div class="note">'+esc(u.nat)+'</div><p style="margin:4px 0">'+esc(u.d)+'</p><b>يساعدك</b>'+li(u.help)+'<b>خفّف</b>'+li(u.red)+'</div>'+
+ '<div class="mzc"><div class="k">الطب الصيني · نوع الجسم</div><h4>'+C.tcm.map(k=>esc(TC[k].n)).join(' + ')+'</h4><div class="note">'+C.tcm.map(k=>esc(TC[k].c)).join(' · ')+'</div>'+C.tcm.map(k=>'<p style="margin:4px 0">'+esc(TC[k].d)+'</p><b>يساعدك</b>'+li(TC[k].help)+'<b>خفّف</b>'+li(TC[k].red)).join('')+(C.tcm.includes('blood')?'<div class="note" style="color:#b0442f">ألم في الصدر، أو تورم وألم في ساق وحدة، يحتاج طبيب فوراً.</div>':'')+'</div>'+
+ '<div class="mzc prem"><div class="k">الطب الكوري · ساسانغ</div><h4>'+esc(ss0.n)+(C.ss[0][0]==='TY'?'<span class="mzrare">نادر</span>':'')+'</h4><div class="note">طب لي جيه-ما (١٨٩٤)، ومدرسة Jaseng اللي درس فيها Dr. Qasem</div><p style="margin:4px 0">'+esc(ss0.d)+'</p><b>يساعدك</b>'+li(ss0.help)+'<b>خفّف</b>'+li(ss0.red)+'<div class="note">النوع الثاني القريب منك: '+esc(SS[C.ss[1][0]].n)+'</div></div>'+
+ '<div class="mzc"><div class="k">الطب التبتي · سوا ريغبا</div><h4>'+esc(tb0.n)+' <span style="font-size:15px">('+esc(tb0.t)+')</span></h4>'+C.tb.map(x=>'<div class="note" style="display:flex;justify-content:space-between"><span>'+esc(TB[x[0]].n)+'</span><span>'+Math.round(Math.max(0,x[1])/tot*100)+'%</span></div><div class="mzbar"><i style="width:'+Math.round(Math.max(0,x[1])/tot*100)+'%"></i></div>').join('')+'<p style="margin:6px 0 4px">'+esc(tb0.d)+'</p><b>يساعدك</b>'+li(tb0.help)+'<div class="note">الطاقة الثانية: '+esc(tb1.n)+'</div></div>'+
+ '</div></div>';
+ h+='<div class="item"><b>خلاصتك</b><span class="note" style="display:block">يساعدك: '+esc(u.help[0])+'، و'+esc(TC[C.tcm[0]].help[0])+'. مشروبك: '+esc(u.drink)+'.</span><span class="note" style="display:block">خفّف: '+esc(u.red[0])+'، و'+esc(TC[C.tcm[0]].red[0])+'.</span><span class="note" style="display:block">أحسن وقت لرياضتك: '+esc(exTime(C))+'</span><div class="row" style="margin-top:6px">'+P.map(p=>'<a class="pchip" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="'+LU+p[0]+'">'+esc(p[1])+'</a>').join('')+'</div></div>';
+ h+='<div class="item"><b>خطة ٧ أيام</b><div class="mzplan" style="margin-top:6px">'+plan7(C,bt,P).map(d=>'<div><b>'+esc(d[0])+'</b>'+esc(d[1])+'</div>').join('')+'</div></div>';
+ h+=bathHTML(C,bt,sig);
+ h+='<p class="note">هذي قراءة تأمل وعافية من مدارس طب تقليدية، مبنية على إجاباتك وصورك، ومو تشخيص طبي ولا علاج. الأعشاب والمكملات ما الغرض منها تشخيص أو علاج أو منع أي مرض. إذا عندك أعراض شديدة أو جديدة راجع طبيبك.</p>';
+ $('mzres').innerHTML=h;
+ const d=new Date().toLocaleDateString('ar');LAST={d,id:idl,C,bt,u,ss0,tb0,P};lsPut({d,id:idl,bath:bt.name,un:C.un,tcm:C.tcm,ss:C.ss[0][0],tb:C.tb[0][0]});showLast();
+ (window.BCS=window.BCS||{}).mizaj={id:idl,un:C.un,tcm:C.tcm,ss:C.ss[0][0],tb:C.tb[0][0],bath:bt.name,herbs:bt.B};
+ const body='طلب خلطة حمام من Remedy\n\n'+idl+'\nالخلطة: '+bt.name+'\n'+bt.B.map(k=>'- '+HB[k].n+' ('+HB[k].amt+')').join('\n')+'\nنقع القدم: '+bt.Fh.map(k=>HB[k].n).join('، ')+'\nالطريقة: '+[...FMT].map(f=>FMTS.find(x=>x[0]===f)[1]).join('، ')+(bt.preg?'\nملاحظة: حامل أو ترضع':'')+(bt.sens?'\nملاحظة: بشرة حساسة':'')+'\n\nالاسم:\nرقم الجوال:\nالمدينة:';
+ const o=$('mzorder');if(o)o.href='mailto:info@drqba.com?subject='+encodeURIComponent('Remedy Bath Ritual order')+'&body='+encodeURIComponent(body);
+ $('mzshare').hidden=false;$('mzcopy').hidden=false;$('mzshareout').innerHTML='';$('mzres').scrollIntoView({behavior:'smooth',block:'start'})}
+function summary(){if(!LAST)return '';const {C,bt,u,ss0,tb0,P}=LAST;return ['مزاجك وحمامك — Remedy Body Check ('+LAST.d+')',LAST.id,'ابن سينا: '+C.un+' ('+u.nat+')','الطب الصيني: '+C.tcm.map(k=>TC[k].n).join(' + '),'ساسانغ: '+ss0.n,'الطب التبتي: '+tb0.n,'حمامك: '+bt.name+' — '+bt.B.map(k=>HB[k].n).join('، '),'نقع القدم: '+bt.Fh.map(k=>HB[k].n).join('، '),'برامج التمارين: '+P.map(p=>LU+p[0]).join(' | '),'ملاحظة: قراءة تقليدية للعافية، مو تشخيص.'].join('\n')}
+// ---------- share card ----------
+async function share(){if(!LAST)return;const {C,bt,u,ss0,tb0}=LAST;try{await document.fonts.ready}catch(e){}
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#24403A');g.addColorStop(1,'#16291f');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='#C8A96A';x.lineWidth=3;x.strokeRect(36,36,W-72,H-72);x.lineWidth=1;x.strokeRect(50,50,W-100,H-100);
+ x.direction='rtl';x.textAlign='center';x.fillStyle='#C8A96A';x.font='600 30px "IBM Plex Sans Arabic",sans-serif';x.fillText('REMEDY · مزاجي',W/2,130);
+ x.fillStyle='#fff';x.font='700 70px Amiri,serif';x.fillText(C.un+' · '+u.nat,W/2,235);
+ x.fillStyle='#e3d9c2';x.font='400 30px "IBM Plex Sans Arabic",sans-serif';x.fillText('نوع جسمي في أربع مدارس طب',W/2,290);
+ const rows=[['ابن سينا',C.un],['الطب الصيني',C.tcm.map(k=>TC[k].n).join(' + ')],['الطب الكوري ساسانغ',ss0.n],['الطب التبتي',tb0.n+' ('+tb0.t+')']];
+ let y=390;rows.forEach(([a,b])=>{x.fillStyle='#ffffff10';x.fillRect(110,y-58,W-220,100);x.strokeStyle='#C8A96A66';x.strokeRect(110,y-58,W-220,100);x.textAlign='right';x.fillStyle='#C8A96A';x.font='600 28px "IBM Plex Sans Arabic",sans-serif';x.fillText(a,W-140,y-14);x.fillStyle='#fff';x.font='700 40px Amiri,serif';x.fillText(b,W-140,y+30);y+=125});
+ x.textAlign='center';x.fillStyle='#C8A96A';x.font='600 30px "IBM Plex Sans Arabic",sans-serif';x.fillText('حمامي الخاص',W/2,y+20);x.fillStyle='#fff';x.font='700 52px Amiri,serif';x.fillText(bt.name,W/2,y+90);
+ x.fillStyle='#e3d9c2';x.font='400 28px "IBM Plex Sans Arabic",sans-serif';x.fillText(bt.B.map(k=>HB[k].n).join(' · '),W/2,y+140);
+ x.fillStyle='#C8A96A';x.font='600 34px "IBM Plex Sans Arabic",sans-serif';x.fillText('اكتشف مزاجك: drqba.com/check',W/2,H-150);x.fillStyle='#e3d9c2';x.font='italic 30px Amiri,serif';x.direction='ltr';x.fillText('Dr. Qasem Al Sawad · Remedy Wellness',W/2,H-95);
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],'mizaj-remedy.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'مزاجي',text:'اكتشف مزاجك: https://www.drqba.com/check'});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const url=URL.createObjectURL(blob);$('mzshareout').innerHTML='<img alt="بطاقة مزاجك" src="'+url+'"><div class="row" style="margin-top:6px"><a class="pchip" style="display:inline-flex;align-items:center;text-decoration:none" download="mizaj-remedy.png" href="'+url+'">حمّل الصورة</a></div>'}
+// ---------- wiring ----------
+function goTab(t){const b=document.querySelector('.tabs button[data-t="'+t+'"]');if(b){b.click();scrollTo({top:0,behavior:'smooth'})}}
+window.__mizajOpen=(bath)=>{goTab('mizaj');if(bath)setTimeout(()=>{const e=$('mzbathq');e&&e.scrollIntoView({behavior:'smooth',block:'center'})},300)};
+function init(){if(!$('mizaj'))return;renderQ();renderSig();showLast();
+ $('mizaj').addEventListener('click',ev=>{const t=ev.target.closest('button,a');if(!t)return;
+  if(t.dataset.goto){goTab(t.dataset.goto);return}
+  const r=t.closest('[data-mq]');if(r&&t.dataset.v!=null){ANS[r.dataset.mq]=+t.dataset.v;r.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return}
+  if(t.dataset.g){GOAL.has(t.dataset.g)?GOAL.delete(t.dataset.g):GOAL.add(t.dataset.g);t.classList.toggle('on',GOAL.has(t.dataset.g));return}
+  if(t.dataset.f){FMT.has(t.dataset.f)?FMT.delete(t.dataset.f):FMT.add(t.dataset.f);t.classList.toggle('on',FMT.has(t.dataset.f));return}});
+ $('mzgo').onclick=run;
+ $('mzreset').onclick=()=>{for(const k in ANS)delete ANS[k];GOAL.clear();FMT.clear();FMT.add('tea');['mzpreg','mzsens','mzmed'].forEach(i=>$(i).checked=false);renderQ();LAST=null;$('mzshare').hidden=true;$('mzcopy').hidden=true;$('mzshareout').innerHTML='';$('mzres').innerHTML='<div class="item"><span class="note">جاوب الأسئلة واضغط «اكشف مزاجك وحمامك».</span></div>';if(window.BCS)delete window.BCS.mizaj};
+ $('mzcopy').onclick=async()=>{const s=summary();try{await navigator.clipboard.writeText(s);$('mzcopy').textContent='انسخ ✓'}catch(e){const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();$('mzcopy').textContent='انسخ ✓'}};
+ $('mzshare').onclick=()=>{share().catch(()=>{$('mzshareout').innerHTML='<div class="note">ما قدرنا نسوي البطاقة على هالمتصفح.</div>'})};
+ document.querySelectorAll('.tabs button[data-t="mizaj"]').forEach(b=>b.addEventListener('click',renderSig));
+ // entry points
+ const hero=document.querySelector('.hero .in');if(hero&&!$('mzhero')){const b=document.createElement('button');b.id='mzhero';b.className='mzhb';b.textContent='✦ اكتشف مزاجك وحمامك';b.onclick=()=>window.__mizajOpen(false);const tabs=hero.querySelector('.tabs');hero.insertBefore(b,tabs)}
+ const wr=$('wgo')&&$('wgo').parentElement;if(wr){const b=document.createElement('button');b.className='pchip';b.textContent='مزاجك وحمامك';b.onclick=()=>window.__mizajOpen(false);wr.appendChild(b)}
+ const pc=$('pcopy');if(pc&&pc.parentElement){const b=document.createElement('button');b.className='pchip';b.style.margin='6px 6px';b.textContent='✦ اكتشف مزاجك وحمامك';b.onclick=()=>window.__mizajOpen(false);pc.after(b)}
+ const qs=location.search;if(/[?&]bath=1/.test(qs))window.__mizajOpen(true);else if(/[?&]mizaj=1/.test(qs))window.__mizajOpen(false)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </body></html>
