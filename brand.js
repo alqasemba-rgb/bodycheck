@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=6';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=7';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -35,7 +35,7 @@
     s+='</svg>';
     return '<div class="arch"><svg class="orb" viewBox="0 0 600 600" preserveAspectRatio="none"><ellipse cx="300" cy="300" rx="292" ry="110"/><ellipse cx="300" cy="300" rx="262" ry="92"/><ellipse cx="300" cy="300" rx="232" ry="74"/></svg>'+
       '<i class="carbon"></i><div class="mand">'+mandala()+'</div><i class="glow"></i><i class="band"><span>REMEDY · BODY CHECK</span></i>'+
-      '<div class="vfig"><img src="'+VIT+'" alt="Remedy Wellness — Vitruvian figure">'+s+'</div></div>'+
+      '<div class="vfig"><canvas class="vcan" width="1000" height="994" aria-label="Remedy Wellness — Vitruvian figure"></canvas>'+s+'</div></div>'+
       '<div class="acap"><em>Restore · Rebuild · Renew</em><small>REMEDY WELLNESS</small></div>';
   }
   function mandala(){
@@ -47,6 +47,31 @@
       s+='<circle class="dt" transform="rotate('+(a+11.25)+')" cx="0" cy="-169" r="2.4"/>';}
     for(var d=0;d<64;d++){s+='<circle class="dt2" transform="rotate('+(d*5.625)+')" cx="0" cy="-192" r="1"/>';}
     return s+'</g></svg>';
+  }
+  function marble(cv){
+    if(!cv||cv.dataset.done)return;cv.dataset.done=1;
+    var im=new Image();im.onload=function(){
+      var W=1000,Hh=994,c=cv.getContext('2d');
+      // 1) blue-white marble texture
+      var seed=11;function R(){seed=(seed*9301+49297)%233280;return seed/233280;}
+      c.fillStyle='#24346f';c.fillRect(0,0,W,Hh);
+      var cols=['#16225a','#2c3f8f','#4a66b8','#7f9fd6','#b9cde8','#eef4f8','#ffffff','#5b78c4'];
+      c.filter='blur(5px)';
+      for(var i=0;i<900;i++){c.globalAlpha=0.25+R()*0.6;c.fillStyle=cols[(R()*cols.length)|0];
+        c.beginPath();c.ellipse(R()*W,R()*Hh,4+R()*26,2+R()*12,R()*3.14,0,6.283);c.fill();}
+      c.filter='none';c.globalAlpha=1;
+      // 2) keep only the (thickened) figure lines
+      c.globalCompositeOperation='destination-in';
+      var off=[[0,0],[2,0],[-2,0],[0,2],[0,-2],[1.5,1.5],[-1.5,-1.5],[1.5,-1.5],[-1.5,1.5],[3,0],[-3,0],[0,3],[0,-3]];
+      var t=document.createElement('canvas');t.width=W;t.height=Hh;var tc=t.getContext('2d');
+      off.forEach(function(o){tc.drawImage(im,o[0],o[1],W,Hh);});
+      tc.globalCompositeOperation='source-in';tc.fillStyle='#000';tc.fillRect(0,0,W,Hh);
+      c.drawImage(t,0,0);
+      // 3) crisp silver highlight lines on top
+      c.globalCompositeOperation='source-over';c.globalAlpha=.7;c.filter='grayscale(1) brightness(3.2)';
+      c.drawImage(im,0,0,W,Hh);c.filter='none';c.globalAlpha=1;
+    };
+    im.src=VIT;
   }
   function band(){return '<div class="fband"><div class="seal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" class="o"/><circle cx="50" cy="50" r="41" class="i"/>'+
     leaves()+'<text x="50" y="61">R</text></svg></div></div>';}
@@ -74,6 +99,7 @@
       g.querySelector('.bgo').onclick=function(){go2('tongue');};
       g.querySelector('.bghost').onclick=function(){go2('hos','hos');};
       g.querySelectorAll('.vp').forEach(function(e){var f=function(){go2(e.getAttribute('data-go'));};e.addEventListener('click',f);e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f();}});});
+      marble(g.querySelector('.vcan'));
       var bd=document.createElement('div');bd.innerHTML=band();inn.insertBefore(bd.firstChild,g.nextSibling);
     }
     var mini=hero.querySelector('.bmini');
