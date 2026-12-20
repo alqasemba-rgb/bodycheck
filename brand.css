@@ -324,3 +324,5 @@ html.seal-b .seal::after{content:"";position:absolute;inset:16%;border-radius:50
 html.seal-b .seal{background-image:url(https://static.wixstatic.com/media/6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png);background-size:58%;background-position:center;background-repeat:no-repeat}
 html.seal-b .seal::after{z-index:-1}
 html.seal-b .seal{isolation:isolate}
+html.seal-b .seal{background-image:none;isolation:auto}
+html.seal-b .seal::after{z-index:1;inset:15%;background:url(https://static.wixstatic.com/media/6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png) center/78% no-repeat,radial-gradient(circle,#26453e,#1b322c 75%);box-shadow:inset 0 0 0 1px rgba(200,169,106,.45)}
