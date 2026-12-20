@@ -2217,7 +2217,6 @@ function signals(){const B=window.BCS||{},s={add:{},why:[],src:[]};const add=(o)
    if(b>=yT){add({dh:1});s.why.push('بياض عينك مائل للأصفر في الصورة، وهذا في القراءة التقليدية رطوبة وحرارة (ولو الاصفرار جديد راجع طبيب)')}if(a>=(F.cal?12:17)||v>.14){add({H:1,yin:1});s.why.push('بياض عينك فيه احمرار أو عروق ظاهرة، وهذا في القراءة التقليدية حرارة أو تعب')}}}
  const P=B.pain;if(P){s.src.push('الألم والمشاعر');if(P.sleep==='broken'||P.sleep==='little'){add({wind:1,yin:1});s.why.push('قلت إن نومك متقطع أو قليل')}if(P.stress==='yes'){add({stag:1,wind:1});s.why.push('قلت إنك متوتر هالفترة')}}
  const V=B.vitals;if(V&&V.hr){s.src.push('النبض');if(V.hr>90){add({stag:1,bile:1});s.why.push('نبضك وقت الراحة كان '+V.hr+'، وهذا يميل للسرعة')}else if(V.hr<60){add({yang:1});}}
- const LB=B.labs;if(LB&&LB.sig){s.src.push('التحاليل');add(LB.sig.add);LB.sig.why.forEach(w=>s.why.push(w))}
  return s}
 // ---------- render quiz ----------
 function renderQ(){let h='';Q.forEach(([k,t,os],i)=>{h+='<div class="pq">'+(i+1)+'. '+esc(t)+'</div><div class="row cg" data-mq="'+k+'">'+os.map((o,j)=>'<button class="pchip" data-v="'+j+'">'+esc(o[0])+'</button>').join('')+'</div>'});$('mzqs').innerHTML=h;
