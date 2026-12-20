@@ -276,7 +276,7 @@ window.__labsCondHTML=(cs)=>{if(!cs||!cs.length)return '';const L=window.BCS&&wi
  if(!any)return '';
  o+=L?'':'<div class="row" style="margin-top:6px"><button class="pchip" onclick="window.__labsOpen()">✦ أضف تحاليلك عشان يصير تقريرك أشمل (اختياري)</button></div>';
  return o+'</div>'};
-window.__labsSummary=()=>{if(!RESULT||!RESULT.length||!window.BCS||!window.BCS.labs)return '';const L=['','تحاليلي (قراءة توعوية'+(DATE?'، تاريخ التحليل '+DATE:'')+'، أرقام أكدها المستخدم):'];
+window.__labsResult=()=>(RESULT||[]).map(x=>({k:x.m.k,n:x.m.n,en:x.m.en,u:x.m.u,v:x.s.n.v,st:x.s.st,crit:!!x.s.crit})); window.__labsSummary=()=>{if(!RESULT||!RESULT.length||!window.BCS||!window.BCS.labs)return '';const L=['','تحاليلي (قراءة توعوية'+(DATE?'، تاريخ التحليل '+DATE:'')+'، أرقام أكدها المستخدم):'];
  RESULT.forEach(x=>L.push('- '+x.m.en+' / '+x.m.n+': '+fmt(x.s.n.v)+' '+x.m.u+' → '+STN[x.s.st]+(x.s.crit?' [عاجل]':'')));derived().forEach(d=>L.push('- '+d.n+': '+fmt(d.v)));return L.join('\n')};
 
 /* ---------- UI ---------- */
