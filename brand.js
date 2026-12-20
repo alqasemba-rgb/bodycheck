@@ -32,7 +32,7 @@
          '<rect x="'+(p.lx-75)+'" y="'+(p.ly-29)+'" width="150" height="58" rx="29"/>'+
          '<text x="'+p.lx+'" y="'+(p.ly+11)+'">'+p.n+'</text></g>';
     });
-    s+='<g class="vp vlab" data-go="labs" tabindex="0" role="button" aria-label="التحاليل"><rect x="700" y="860" width="190" height="52" rx="26"/><text x="795" y="895">✦ التحاليل</text></g>';
+    s+='<g class="vp vlab" data-go="labs" tabindex="0" role="button" aria-label="التحاليل"><rect x="110" y="860" width="200" height="56" rx="28"/><text x="210" y="897">✦ التحاليل</text></g>';
     s+='</svg>';
     return '<div class="arch"><svg class="orb" viewBox="0 0 600 600" preserveAspectRatio="none"><ellipse cx="300" cy="300" rx="292" ry="110"/><ellipse cx="300" cy="300" rx="262" ry="92"/><ellipse cx="300" cy="300" rx="232" ry="74"/></svg>'+
       '<i class="glow"></i><i class="bar b3"></i>'+
