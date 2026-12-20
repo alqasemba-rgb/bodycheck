@@ -222,3 +222,14 @@ html.brand .tabs{display:grid;grid-template-columns:auto;gap:14px;border-top:0;p
 .vp .tip{opacity:0}.vp:hover .tip,.vp:focus .tip{opacity:1}.vp .hit{fill:transparent;stroke:none}
 /* no mihrab arch: rectangular velvet label */
 .arch{border-radius:6px!important}.arch::before{border-radius:3px!important}
+
+/* v11: Socotra tree as a quiet watermark behind the hero text; its ring turns slowly */
+.btext{position:relative;isolation:isolate}
+.btext>*:not(.bwm){position:relative;z-index:1}
+.bwm{position:absolute;z-index:0;width:min(720px,135%);aspect-ratio:1;left:50%;top:50%;transform:translate(-46%,-50%);pointer-events:none;opacity:.2;
+ filter:grayscale(.55) sepia(.25) brightness(1.15) contrast(.95)}
+.bwm i{position:absolute;inset:0;background:url(tree-socotra.webp) center/cover no-repeat}
+.bwm .wtree{-webkit-mask-image:radial-gradient(circle closest-side,#000 76%,transparent 78.5%);mask-image:radial-gradient(circle closest-side,#000 76%,transparent 78.5%)}
+.bwm .wring{-webkit-mask-image:radial-gradient(circle closest-side,transparent 76.8%,#000 77.8%,#000 88.4%,transparent 89.6%);mask-image:radial-gradient(circle closest-side,transparent 76.8%,#000 77.8%,#000 88.4%,transparent 89.6%);animation:mspin 90s linear infinite}
+@media(max-width:860px){.bwm{width:150%;transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion:reduce){.bwm .wring{animation:none}}
