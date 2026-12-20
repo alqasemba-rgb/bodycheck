@@ -345,3 +345,6 @@ html.seal-c .seal::after{content:"";position:absolute;z-index:1;inset:15%;border
  html.lay-b .bwm .wfx{opacity:.6}
  html.lay-b .bman{width:270px;left:-26%;right:auto;bottom:-4%;opacity:.18}
 }
+/* v29: refined rod of Asclepius, slightly larger seal */
+html.seal-c .seal{width:108px;height:108px}
+html.seal-c .seal::after{inset:12%;background:url(rod2.svg) center/100% no-repeat,radial-gradient(circle,#26453e,#1b322c 75%)}
