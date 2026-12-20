@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=30';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=31';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -152,4 +152,4 @@
 /* layout trial: ?lay=a (both shifted toward centre) or ?lay=b (tree centred, figure in the corner) */
 (function(){var m=/[?&]lay=([ab])/.exec(location.search);document.documentElement.classList.add('lay-'+(m?m[1]:'b'));})();
 /* seal trial: ?seal=a (mini tree medallion) or ?seal=b (the logo figure inside the knot ring) */
-(function(){var m=/[?&]seal=([abc])/.exec(location.search);document.documentElement.classList.add('seal-'+(m?m[1]:'b'));})();
+(function(){var m=/[?&]seal=([abcd])/.exec(location.search);document.documentElement.classList.add('seal-'+(m?m[1]:'b'));})();

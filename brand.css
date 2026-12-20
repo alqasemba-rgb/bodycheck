@@ -348,3 +348,8 @@ html.seal-c .seal::after{content:"";position:absolute;z-index:1;inset:15%;border
 /* v29: refined rod of Asclepius, slightly larger seal */
 html.seal-c .seal{width:108px;height:108px}
 html.seal-c .seal::after{inset:12%;background:url(rod2.svg) center/100% no-repeat,radial-gradient(circle,#26453e,#1b322c 75%)}
+/* seal d: realistic gold medallion inside the knot ring */
+html.seal-d .seal{width:108px;height:108px;background:#1b322c;box-shadow:0 0 0 5px #1b322c,0 0 0 6px rgba(200,169,106,.35),0 0 30px rgba(200,169,106,.22)}
+html.seal-d .seal svg{display:none}
+html.seal-d .seal::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(tree-socotra2.webp) center/113% no-repeat;filter:saturate(.55) sepia(.2) brightness(.92);-webkit-mask-image:radial-gradient(circle closest-side,transparent 85.5%,#000 87%);mask-image:radial-gradient(circle closest-side,transparent 85.5%,#000 87%);animation:mspin 60s linear infinite}
+html.seal-d .seal::after{content:"";position:absolute;z-index:1;inset:12%;border-radius:50%;background:url(seal-rod.webp) center/100% no-repeat;filter:saturate(.85) brightness(.95);box-shadow:0 2px 8px rgba(0,0,0,.45)}
