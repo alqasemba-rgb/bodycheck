@@ -62,7 +62,13 @@
       c.filter='none';c.globalAlpha=1;
       // 2) clean speckles: keep only real line pixels (needs CORS; falls back silently)
       var b=document.createElement('canvas');b.width=W;b.height=Hh;var bc=b.getContext('2d');bc.drawImage(im,0,0,W,Hh);
-      try{var d=bc.getImageData(0,0,W,Hh),p=d.data;for(var k=3;k<p.length;k+=4){p[k]=p[k]>95?255:0;}bc.putImageData(d,0,0);}catch(e){}
+      try{var d=bc.getImageData(0,0,W,Hh),p=d.data,N=W*Hh,m=new Uint8Array(N),seen=new Uint8Array(N),st=new Int32Array(N),comp=new Int32Array(N);
+        for(var k=0;k<N;k++)m[k]=p[k*4+3]>80?1:0;
+        for(var s0=0;s0<N;s0++){if(!m[s0]||seen[s0])continue;var sp=0,cn=0;st[sp++]=s0;seen[s0]=1;
+          while(sp){var q=st[--sp];comp[cn++]=q;var x=q%W,y=(q-x)/W;
+            for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=Hh)continue;var r=yy*W+xx;if(m[r]&&!seen[r]){seen[r]=1;st[sp++]=r;}}}
+          if(cn<60)for(var z=0;z<cn;z++)m[comp[z]]=0;}
+        for(k=0;k<N;k++)p[k*4+3]=m[k]?255:0;bc.putImageData(d,0,0);}catch(e){}
       // 3) keep the marble only on the (thickened) lines
       c.globalCompositeOperation='destination-in';
       var t=document.createElement('canvas');t.width=W;t.height=Hh;var tc=t.getContext('2d');
