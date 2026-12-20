@@ -310,3 +310,5 @@ html.lay-b .bman{right:auto;left:-4%;bottom:-26%;width:460px}
 .fband::before{display:block;content:"";position:absolute;inset:0;height:auto;top:0;z-index:0;background:linear-gradient(rgba(28,52,46,.32),rgba(28,52,46,.32)),url(band-knot.webp) 0 center/auto 44px repeat-x;animation:bdrift 150s linear infinite;-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
 .fband .seal{z-index:1}
 @media (prefers-reduced-motion:reduce){.fband::before{animation:none}}
+/* v22: softer, muted band so it is easy on the eye */
+.fband::before{opacity:.42;filter:saturate(.45) sepia(.25) brightness(.95)}
