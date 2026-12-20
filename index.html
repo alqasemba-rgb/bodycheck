@@ -595,7 +595,7 @@ ul.c3e{list-style:none;padding:0!important}ul.c3e li{margin:6px 0}
 .mzbtn{background:#24403A;color:#f6efe0;border:1px solid #C8A96A}
 .mzcmp{font-size:14px;border:1px dashed #C8A96A;border-radius:10px;padding:8px 10px}
 #mzshareout img{max-width:100%;border-radius:12px;border:1px solid var(--line);margin-top:8px}
-.mzhb{display:inline-flex;margin-top:8px;background:#C8A96A;color:#24403A;border:0}
+.mzhb{display:inline-flex;margin-top:8px;background:#C8A96A;color:#24403A;border:0;justify-self:start;width:auto}
 </style>
 <section id="mizaj">
 <div class="card mzq">
@@ -2244,7 +2244,7 @@ function progs(C){const B=window.BCS||{},regs=(B.pain&&B.pain.regs)||[],L=[];con
  if(C.tcm.includes('blood')||GOAL.has('muscle'))L.push(['prog-arthritis','حركة لطيفة للمفاصل']);return L.slice(0,3)}
 function exTime(C){const tb=C.tb[0][0],ss=C.ss[0][0];if(tb==='phl'||ss==='TE')return 'الصبح الباكر: تمرين يعرّقك ٢٠ لـ ٣٠ دقيقة، مثل المشي السريع.';if(tb==='bile'||ss==='SY')return 'الصبح الباكر أو بعد المغرب، بعيد عن حر الظهر. السباحة والمشي يناسبونك.';return 'آخر الصبح أو العصر وقت الدفء: تمارين لطيفة منتظمة مثل اليوغا والتاي تشي والمشي، بدون إرهاق.'}
 function plan7(C,bt,P){const u=UN[C.un];return [['اليوم ١','كوب '+u.drink+' الصبح، ومشي ١٥ دقيقة'],['اليوم ٢','أول جلسة من «'+P[0][1]+'»'],['اليوم ٣',(FMT.has('foot')&&!FMT.has('tea')&&!FMT.has('salt')?'نقع القدم':'«'+bt.name+'»')+' قبل النوم بساعة إلى ساعتين'],['اليوم ٤','يوم أكل: '+u.help[0]],['اليوم ٥','تنفّس ٥ دقايق (شهيق ٤ وزفير ٦) ونوم قبل ١١'],['اليوم ٦','نقع القدم ١٥ دقيقة ومساج القدم ٣ دقايق'],['اليوم ٧','أعد «مزاجك» وقارن وش تغيّر']]}
-function footSVG(){return '<svg viewBox="0 0 200 330" role="img" aria-label="خريطة الانعكاس التقليدية في باطن القدم"><defs><clipPath id="mzft"><path d="M100 20c30 0 52 20 56 52 4 32-6 52-8 80-2 30 14 52 14 86 0 42-28 72-62 72s-58-28-58-66c0-34 14-52 12-86-2-32-16-52-10-84C50 42 70 20 100 20z"/></clipPath></defs>'+
+function footSVG(){return '<svg viewBox="0 0 200 330" role="img" aria-label="خريطة الانعكاس التقليدية في باطن القدم"><rect x="0" y="0" width="200" height="330" rx="16" fill="#f6efe0"/><defs><clipPath id="mzft"><path d="M100 20c30 0 52 20 56 52 4 32-6 52-8 80-2 30 14 52 14 86 0 42-28 72-62 72s-58-28-58-66c0-34 14-52 12-86-2-32-16-52-10-84C50 42 70 20 100 20z"/></clipPath></defs>'+
  '<g clip-path="url(#mzft)"><rect x="0" y="0" width="200" height="88" fill="#C8A96A55"/><rect x="0" y="88" width="200" height="62" fill="#d2553f33"/><rect x="0" y="150" width="200" height="90" fill="#0e7c6633"/><rect x="0" y="240" width="200" height="90" fill="#24403A44"/><rect x="58" y="88" width="14" height="242" fill="#2f5d8a55"/></g>'+
  '<path d="M100 20c30 0 52 20 56 52 4 32-6 52-8 80-2 30 14 52 14 86 0 42-28 72-62 72s-58-28-58-66c0-34 14-52 12-86-2-32-16-52-10-84C50 42 70 20 100 20z" fill="none" stroke="#24403A" stroke-width="2.5"/>'+
  [[60,6,13],[88,2,11],[112,4,10],[133,10,9],[150,22,8]].map(c=>'<circle cx="'+c[0]+'" cy="'+(c[1]+12)+'" r="'+c[2]+'" fill="#C8A96A88" stroke="#24403A" stroke-width="1.5"/>').join('')+
