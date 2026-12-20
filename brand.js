@@ -1,11 +1,11 @@
-// Remedy brand theme (preview): turn on with ?theme=brand, off with ?theme=off
+// Remedy brand theme: on for everyone; ?theme=off turns it off on this device, ?theme=brand turns it back on
 (function(){
-  var q=new URLSearchParams(location.search),on=false;
+  var q=new URLSearchParams(location.search),on=true;
   try{
-    if(q.get('theme')==='brand')localStorage.setItem('bc_brand','1');
-    if(q.get('theme')==='off')localStorage.removeItem('bc_brand');
-    on=localStorage.getItem('bc_brand')==='1';
-  }catch(e){on=q.get('theme')==='brand';}
+    if(q.get('theme')==='off')localStorage.setItem('bc_brand','0');
+    if(q.get('theme')==='brand')localStorage.removeItem('bc_brand');
+    on=localStorage.getItem('bc_brand')!=='0';
+  }catch(e){on=q.get('theme')!=='off';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
   var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=34';document.head.appendChild(l);
@@ -152,7 +152,7 @@
 /* layout trial: ?lay=a (both shifted toward centre) or ?lay=b (tree centred, figure in the corner) */
 (function(){var m=/[?&]lay=([ab])/.exec(location.search);document.documentElement.classList.add('lay-'+(m?m[1]:'b'));})();
 /* seal trial: ?seal=a (mini tree medallion) or ?seal=b (the logo figure inside the knot ring) */
-(function(){var m=/[?&]seal=([abcd])/.exec(location.search);document.documentElement.classList.add('seal-'+(m?m[1]:'b'));})();
+(function(){var m=/[?&]seal=([abcd])/.exec(location.search);document.documentElement.classList.add('seal-'+(m?m[1]:'d'));})();
 /* three portals: افحص / اشعر / اعرف. Each opens its own row of tabs */
 (function(){
   var P=[['I','افحص','لسانك، عينك، وجهك، قوامك، نبضك'],['II','اشعر','الألم وخريطة المشاعر'],['III','اعرف','خريطتك، تحاليلك، مزاجك، برنامجك']];
