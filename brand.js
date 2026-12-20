@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=32';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=33';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -89,7 +89,7 @@
     var hero=document.querySelector('header.hero');if(!hero)return;
     if(!document.querySelector('.bbar')){
       var bar=document.createElement('div');bar.className='bbar';
-      bar.innerHTML='<a href="https://www.drqba.com/" target="_top"><img src="'+LOGO+'" alt="Remedy Wellness"><span class="wm">REMEDY<small>العافية · ميلبيتاس</small></span></a><a class="bk" href="https://dralqasem.janeapp.com/" target="_blank" rel="noopener">BOOK</a>';
+      bar.innerHTML='<a href="https://www.drqba.com/" target="_top"><img src="'+LOGO+'" alt="Remedy Wellness"><span class="wm">REMEDY<small>العافية · ميلبيتاس</small></span></a><a class="bk" href="https://dralqasem.janeapp.com/" target="_blank" rel="noopener">احجز</a>';
       hero.parentNode.insertBefore(bar,hero);
     }
     var inn=hero.querySelector('.in'),h1=hero.querySelector('h1'),tabs=hero.querySelector('.tabs');
@@ -142,8 +142,8 @@
     var d=document.querySelector('.bwm .drops');
     if(!d){if(++k>40)clearInterval(iv);return}
     clearInterval(iv);if(d.children.length)return;
-    var h='';for(var i=0;i<22;i++){
-      var x=18+Math.random()*64,y=30+Math.random()*20,du=(3.5+Math.random()*3).toFixed(2),de=(-Math.random()*7).toFixed(2),f=(40+Math.random()*70).toFixed(0),s=(.7+Math.random()*.6).toFixed(2);
+    var h='';for(var i=0;i<9;i++){
+      var x=22+Math.random()*56,y=32+Math.random()*16,du=(7+Math.random()*4).toFixed(2),de=(-Math.random()*11).toFixed(2),f=(22+Math.random()*30).toFixed(0),s=(.6+Math.random()*.35).toFixed(2);
       h+='<b style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%;--d:'+du+'s;--l:'+de+'s;--f:'+f+'px;--s:'+s+'"></b>';
     }
     d.innerHTML=h;
@@ -153,3 +153,24 @@
 (function(){var m=/[?&]lay=([ab])/.exec(location.search);document.documentElement.classList.add('lay-'+(m?m[1]:'b'));})();
 /* seal trial: ?seal=a (mini tree medallion) or ?seal=b (the logo figure inside the knot ring) */
 (function(){var m=/[?&]seal=([abcd])/.exec(location.search);document.documentElement.classList.add('seal-'+(m?m[1]:'b'));})();
+/* three portals: افحص / اشعر / اعرف. Each opens its own row of tabs */
+(function(){
+  var P=[['I','افحص','لسانك، عينك، وجهك، قوامك، نبضك'],['II','اشعر','الألم وخريطة المشاعر'],['III','اعرف','خريطتك، تحاليلك، مزاجك، برنامجك']];
+  function setup(){
+    var tabs=document.querySelector('html.brand .hero .tabs');if(!tabs||!tabs.querySelector('.tg'))return false;
+    if(!tabs.querySelector('.portals')){
+      var d=document.createElement('div');d.className='portals';
+      d.innerHTML=P.map(function(p){return '<button type="button" class="portal" data-g="'+p[0]+'"><em>'+p[0]+'</em><b>'+p[1]+'</b><small>'+p[2]+'</small></button>';}).join('');
+      tabs.insertBefore(d,tabs.firstChild);
+      d.querySelectorAll('.portal').forEach(function(b){b.addEventListener('click',function(){
+        var g=b.dataset.g;tabs.dataset.open=g;var first=tabs.querySelector('.tg[data-g="'+g+'"] button');
+        if(first&&!tabs.querySelector('.tg[data-g="'+g+'"] button.on'))first.click();});});
+    }
+    return true;
+  }
+  function sync(){var tabs=document.querySelector('html.brand .hero .tabs');if(!tabs)return;
+    var on=tabs.querySelector('.tg button.on'),g=on&&on.closest('.tg');var k=g?g.dataset.g:'I';
+    if(tabs.dataset.open!==k)tabs.dataset.open=k;
+    tabs.querySelectorAll('.portal').forEach(function(b){b.classList.toggle('on',b.dataset.g===k);});}
+  var n=0,iv=setInterval(function(){if(setup()||++n>40){clearInterval(iv);sync();setInterval(sync,400);}},250);
+})();

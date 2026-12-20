@@ -355,3 +355,49 @@ html.seal-d .seal::before{content:"";position:absolute;inset:0;border-radius:50%
 html.seal-d .seal::after{content:"";position:absolute;z-index:1;inset:12%;border-radius:50%;background:url(seal-rod.webp) center/100% no-repeat;filter:saturate(.85) brightness(.95);box-shadow:0 2px 8px rgba(0,0,0,.45)}
 /* v32: medallion toned down to sit with the band and tree */
 html.seal-d .seal::after{filter:saturate(.68) sepia(.18) brightness(.86) contrast(.95)}
+/* ===== v33: calm and clear (ChatGPT + Kimi review) ===== */
+/* 1. calmer motion */
+.bwm .wtop{animation-duration:11s}
+@keyframes wsway{0%{transform:rotate(-.8deg) skewX(.3deg)}100%{transform:rotate(.8deg) skewX(-.3deg)}}
+.bwm .tg3{animation-duration:8s}
+.bwm .tg3 i{opacity:.2}
+.bwm .halo{animation-duration:9s}
+.bwm .drops b{width:4px;height:5px;margin-left:-2px;background:radial-gradient(circle at 40% 35%,#e9a0a6,#8e1b2b 60%,#4a0c16);box-shadow:none}
+@keyframes drip{0%{transform:translateY(0) scale(calc(var(--s)*.5));opacity:0}20%{transform:translateY(1px) scale(var(--s));opacity:.55}80%{opacity:.35}100%{transform:translateY(var(--f)) scale(var(--s));opacity:0}}
+/* 2. text sits on a soft green veil; ivory text, gold only for the title accent and the main button */
+.btext::before{content:"";position:absolute;z-index:0;inset:-36px -40px -30px -60px;background:radial-gradient(ellipse at 70% 50%,rgba(24,46,40,.78),rgba(24,46,40,.45) 50%,transparent 75%);pointer-events:none}
+.blede{color:#F3EEE3!important}
+.bnote{color:#c9d1cb;font-size:13.5px}
+html.brand .bcta .bghost{color:#FAF6EE;border-color:rgba(250,246,238,.42)}
+html.brand .bkick{font-size:12px}
+/* 3. cards: quieter frames, more air */
+.bmini{gap:16px;margin:30px 0 10px}
+.bmini>*{border-color:rgba(200,169,106,.2)!important;background:rgba(255,255,255,.025)!important;padding:16px 18px!important;font-size:14px!important;line-height:1.75}
+.bmini button,.bmini a{font-size:13.5px!important}
+.bbtns>button{border-color:rgba(200,169,106,.3)!important;color:#e9dcb8!important}
+.bbtns>button:first-child{background:rgba(200,169,106,.85)!important}
+.fband{margin:34px -18px 18px}
+/* 4. three portals */
+.tabs .portals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 6px}
+.portal{display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:baseline;text-align:right;background:rgba(255,255,255,.03)!important;border:1px solid rgba(200,169,106,.22)!important;border-radius:6px!important;padding:16px 18px!important;color:#FAF6EE!important;min-height:auto!important;font-weight:400!important}
+.portal em{grid-row:1/3;font:italic 400 26px "Bodoni Moda",serif;color:#C8A96A;align-self:center}
+.portal b{font:700 24px Amiri,serif}
+.portal small{font-size:13.5px;color:#c9d1cb}
+.portal.on{border-color:rgba(200,169,106,.7)!important;background:rgba(200,169,106,.08)!important;box-shadow:inset 0 -2px 0 #C8A96A}
+html.brand .tabs .tg{display:none;border-bottom:0;padding:8px 0 0}
+html.brand .tabs .tg .tgl{display:none}
+html.brand .tabs[data-open="I"] .tg[data-g="I"],html.brand .tabs[data-open="II"] .tg[data-g="II"],html.brand .tabs[data-open="III"] .tg[data-g="III"]{display:block}
+html.brand .tabs .tg .tgb{justify-content:flex-start;gap:10px}
+/* 5. phone */
+@media(max-width:600px){
+ .bwm .drops{display:none}
+ html.brand .bcta{display:grid!important;grid-template-columns:1fr;gap:10px}
+ html.brand .bcta button{width:100%;min-height:54px;font-size:17px;justify-content:center}
+ .blede{font-size:17px;line-height:1.8}
+ .bmini{grid-template-columns:1fr!important;gap:12px;margin-top:22px}
+ .tabs .portals{grid-template-columns:1fr;gap:10px}
+ .portal{padding:14px 16px!important}
+ html.seal-d .seal{width:84px;height:84px}
+ .btext::before{inset:-20px -16px -16px -16px;background:radial-gradient(ellipse at 50% 50%,rgba(24,46,40,.8),rgba(24,46,40,.55) 60%,transparent 85%)}
+ .bnote{font-size:13.5px}
+}
