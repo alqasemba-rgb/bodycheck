@@ -329,3 +329,5 @@ html.seal-b .seal::after{z-index:1;inset:15%;background:url(https://static.wixst
 /* v25: option B tuned: tree lower and a little left, figure higher and to the right, overlapping */
 html.lay-b .bart .bwm{left:43%;top:4%}
 html.lay-b .bman{left:5%;bottom:-18%}
+/* v26: tree moved right so its ring clears the face */
+html.lay-b .bart .bwm{left:53%}

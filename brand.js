@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=26';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=27';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -133,7 +133,7 @@
     m.style.setProperty('--tx',x.toFixed(0)+'px');m.style.setProperty('--ty',y.toFixed(0)+'px');m.style.setProperty('--tr',r.toFixed(0)+'px');
     m.classList.add('cut');return true;
   }
-  var n=0,iv=setInterval(function(){if(fit()||++n>40)clearInterval(iv)},250);
+  var n=0,iv=setInterval(function(){fit();if(++n>40)clearInterval(iv)},250);
   addEventListener('resize',fit);addEventListener('load',fit);
 })();
 /* ruby drops falling like rain from the crown */
