@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=16';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=17';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -96,7 +96,7 @@
     if(!inn||!h1||!tabs)return;
     if(!hero.querySelector('.bgrid')){
       var g=document.createElement('div');g.className='bgrid';
-      g.innerHTML='<div class="bart" aria-hidden="true"><div class="bwm"><i class="wring"></i><div class="wdisc"><i class="wtop"></i><i class="wmid"></i><div class="wroot"><i class="rbase"></i><i class="rflow"></i></div></div></div><div class="bman"><div class="cwrap"><svg class="cring" viewBox="-200 -200 400 400">'+conste()+'</svg></div><i class="mfig"></i></div></div><div class="btext"><div class="bkick">REMEDY WELLNESS · BODY CHECK</div><h1 class="bh">فحص الجسم<span>من كل الجهات.</span></h1>'+
+      g.innerHTML='<div class="bart" aria-hidden="true"><div class="bwm"><i class="wring"></i><div class="wdisc"><i class="wtop"></i><i class="wmid"></i><div class="wroot"><i class="rbase"></i><i class="rflow"></i></div></div><div class="wfx"><div class="halo"></div><div class="tg1"><div class="tg2"><div class="tg3"><i></i></div></div></div><div class="drops"></div></div></div><div class="bman"><div class="cwrap"><svg class="cring" viewBox="-200 -200 400 400">'+conste()+'</svg></div><i class="mfig"></i></div></div><div class="btext"><div class="bkick">REMEDY WELLNESS · BODY CHECK</div><h1 class="bh">فحص الجسم<span>من كل الجهات.</span></h1>'+
         '<p class="blede">لسانك، وعينك، ووجهك، وقوامك، ونبضك، ومشاعرك… تقراها لك المدرسة الصينية والكورية والعربية، على جوالك وبخصوصية كاملة.</p>'+
         '<div class="bcta"><button class="bgo">ابدأ بلسانك</button><button class="bghost">خريطتي الصحية</button></div>'+
         '<div class="bnote">صورك ما تطلع من جوالك · فحص استرشادي، مو تشخيص</div></div><div class="bvis">'+visual()+'</div>';
@@ -135,4 +135,17 @@
   }
   var n=0,iv=setInterval(function(){if(fit()||++n>40)clearInterval(iv)},250);
   addEventListener('resize',fit);addEventListener('load',fit);
+})();
+/* ruby drops falling like rain from the crown */
+(function(){
+  var k=0,iv=setInterval(function(){
+    var d=document.querySelector('.bwm .drops');
+    if(!d){if(++k>40)clearInterval(iv);return}
+    clearInterval(iv);if(d.children.length)return;
+    var h='';for(var i=0;i<22;i++){
+      var x=18+Math.random()*64,y=30+Math.random()*20,du=(3.5+Math.random()*3).toFixed(2),de=(-Math.random()*7).toFixed(2),f=(40+Math.random()*70).toFixed(0),s=(.7+Math.random()*.6).toFixed(2);
+      h+='<b style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%;--d:'+du+'s;--l:'+de+'s;--f:'+f+'px;--s:'+s+'"></b>';
+    }
+    d.innerHTML=h;
+  },250);
 })();
