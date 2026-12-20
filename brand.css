@@ -233,3 +233,6 @@ html.brand .tabs{display:grid;grid-template-columns:auto;gap:14px;border-top:0;p
 .bwm .wring{-webkit-mask-image:radial-gradient(circle closest-side,transparent 76.8%,#000 77.8%,#000 88.4%,transparent 89.6%);mask-image:radial-gradient(circle closest-side,transparent 76.8%,#000 77.8%,#000 88.4%,transparent 89.6%);animation:mspin 90s linear infinite}
 @media(max-width:860px){.bwm{width:150%;transform:translate(-50%,-50%)}}
 @media (prefers-reduced-motion:reduce){.bwm .wring{animation:none}}
+/* left panel: only the man in the turning arabesque ring (no drawn tree) */
+.scene{top:9%;left:4%;right:4%}
+.scene .tree .man{opacity:.75}

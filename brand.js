@@ -24,7 +24,7 @@
     {t:'pain', n:'الألم',   x:540,y:727,lx:780,ly:700}
   ];
   function visual(){
-    var sc=window.RemedyTree?window.RemedyTree(VIT,P):'';
+    var sc=window.RemedyTreeOption?window.RemedyTreeOption('M',VIT,P):'';
     return '<div class="arch"><i class="velvet"></i><div class="scene">'+sc+'</div><i class="band"><span>REMEDY · BODY CHECK</span></i></div>'+
       '<div class="acap"><em>Restore · Rebuild · Renew</em><small>REMEDY WELLNESS</small></div>';
   }
