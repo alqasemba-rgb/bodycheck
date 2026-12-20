@@ -261,3 +261,8 @@ html.brand .bvis{display:none}
 @media(max-width:860px){.bman{right:20%;bottom:-10%;width:360px}}
 /* v14: figure's ring disappears inside the tree's circle */
 .bman.cut{-webkit-mask-image:radial-gradient(circle at var(--tx) var(--ty),transparent calc(var(--tr) - 6px),#000 calc(var(--tr) + 34px));mask-image:radial-gradient(circle at var(--tx) var(--ty),transparent calc(var(--tr) - 6px),#000 calc(var(--tr) + 34px))}
+/* v15: the cut applies to the ring only; the figure's arms stay whole */
+.bman.cut{-webkit-mask-image:none;mask-image:none}
+.bman .cwrap{position:absolute;inset:0}
+.bman.cut .cwrap{-webkit-mask-image:radial-gradient(circle at var(--tx) var(--ty),transparent calc(var(--tr) - 6px),#000 calc(var(--tr) + 34px));mask-image:radial-gradient(circle at var(--tx) var(--ty),transparent calc(var(--tr) - 6px),#000 calc(var(--tr) + 34px));-webkit-mask-size:100% 100%;overflow:visible}
+.bman .mfig{-webkit-mask-image:radial-gradient(closest-side,#000 86%,transparent 100%);mask-image:radial-gradient(closest-side,#000 86%,transparent 100%)}

@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=14';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=15';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -96,7 +96,7 @@
     if(!inn||!h1||!tabs)return;
     if(!hero.querySelector('.bgrid')){
       var g=document.createElement('div');g.className='bgrid';
-      g.innerHTML='<div class="bart" aria-hidden="true"><div class="bwm"><i class="wring"></i><i class="wtree"></i></div><div class="bman"><svg class="cring" viewBox="-200 -200 400 400">'+conste()+'</svg><i class="mfig"></i></div></div><div class="btext"><div class="bkick">REMEDY WELLNESS · BODY CHECK</div><h1 class="bh">فحص الجسم<span>من كل الجهات.</span></h1>'+
+      g.innerHTML='<div class="bart" aria-hidden="true"><div class="bwm"><i class="wring"></i><i class="wtree"></i></div><div class="bman"><div class="cwrap"><svg class="cring" viewBox="-200 -200 400 400">'+conste()+'</svg></div><i class="mfig"></i></div></div><div class="btext"><div class="bkick">REMEDY WELLNESS · BODY CHECK</div><h1 class="bh">فحص الجسم<span>من كل الجهات.</span></h1>'+
         '<p class="blede">لسانك، وعينك، ووجهك، وقوامك، ونبضك، ومشاعرك… تقراها لك المدرسة الصينية والكورية والعربية، على جوالك وبخصوصية كاملة.</p>'+
         '<div class="bcta"><button class="bgo">ابدأ بلسانك</button><button class="bghost">خريطتي الصحية</button></div>'+
         '<div class="bnote">صورك ما تطلع من جوالك · فحص استرشادي، مو تشخيص</div></div><div class="bvis">'+visual()+'</div>';
