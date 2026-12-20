@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=17';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=18';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -149,3 +149,5 @@
     d.innerHTML=h;
   },250);
 })();
+/* layout trial: ?lay=a (both shifted toward centre) or ?lay=b (tree centred, figure in the corner) */
+(function(){var m=/[?&]lay=([ab])/.exec(location.search);if(m)document.documentElement.classList.add('lay-'+m[1]);})();

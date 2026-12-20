@@ -292,3 +292,8 @@ html.brand .bvis{display:none}
 @keyframes spike{0%{-webkit-mask-position:0 0;mask-position:0 0}100%{-webkit-mask-position:0 100%;mask-position:0 100%}}
 @keyframes halo{0%{opacity:.25}50%{opacity:1}100%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.bwm .tg3,.bwm .halo,.bwm .drops b{animation:none}.bwm .drops{display:none}}
+/* v18: layout trials */
+html.lay-a .bart .bwm{right:13%}
+html.lay-a .bman{right:44%}
+html.lay-b .bart .bwm{right:auto;left:50%;transform:translateX(-50%);top:-6%}
+html.lay-b .bman{right:auto;left:-4%;bottom:-26%;width:460px}
