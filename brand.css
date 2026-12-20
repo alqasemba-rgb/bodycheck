@@ -266,3 +266,13 @@ html.brand .bvis{display:none}
 .bman .cwrap{position:absolute;inset:0}
 .bman.cut .cwrap{-webkit-mask-image:radial-gradient(circle at var(--tx) var(--ty),transparent calc(var(--tr) - 6px),#000 calc(var(--tr) + 34px));mask-image:radial-gradient(circle at var(--tx) var(--ty),transparent calc(var(--tr) - 6px),#000 calc(var(--tr) + 34px));-webkit-mask-size:100% 100%;overflow:visible}
 .bman .mfig{-webkit-mask-image:radial-gradient(closest-side,#000 86%,transparent 100%);mask-image:radial-gradient(closest-side,#000 86%,transparent 100%)}
+/* v16: living tree. The crown sways in the wind; the roots flow down and fade */
+.bwm .wdisc{position:absolute;inset:0;-webkit-mask-image:radial-gradient(circle closest-side,#000 76%,transparent 78.5%);mask-image:radial-gradient(circle closest-side,#000 76%,transparent 78.5%)}
+.bwm .wroot{position:absolute;inset:0;-webkit-mask-image:linear-gradient(#0000 58%,#000 66%);mask-image:linear-gradient(#0000 58%,#000 66%)}
+.bwm .wtop{-webkit-mask-image:linear-gradient(#000 46%,#0000 54%);mask-image:linear-gradient(#000 46%,#0000 54%);transform-origin:50% 62%;animation:wsway 7s ease-in-out infinite alternate}
+.bwm .wmid{-webkit-mask-image:linear-gradient(#0000 44%,#000 52%,#000 62%,#0000 68%);mask-image:linear-gradient(#0000 44%,#000 52%,#000 62%,#0000 68%)}
+.bwm .rbase{opacity:.4}
+.bwm .rflow{-webkit-mask-image:linear-gradient(#000 0 44%,#0000 54%);mask-image:linear-gradient(#000 0 44%,#0000 54%);-webkit-mask-size:100% 200%;mask-size:100% 200%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:rflow 9s ease-in-out infinite}
+@keyframes wsway{0%{transform:rotate(-1.3deg) skewX(.5deg)}100%{transform:rotate(1.3deg) skewX(-.5deg)}}
+@keyframes rflow{0%{-webkit-mask-position:0 100%;mask-position:0 100%;opacity:1}60%{-webkit-mask-position:0 0;mask-position:0 0;opacity:1}100%{-webkit-mask-position:0 0;mask-position:0 0;opacity:0}}
+@media (prefers-reduced-motion:reduce){.bwm .wtop,.bwm .rflow{animation:none}}
