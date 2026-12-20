@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Remedy — خيارات الشعار</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital@1&family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Manrope:wght@600&display=swap">
-<script src="brandtree.js?v=2"></script>
+<script src="brandtree.js?v=3"></script>
 <style>
 body{margin:0;background:radial-gradient(120% 70% at 70% 0%,#2d4c45 0%,#24403A 38%,#1a2f2a 100%) fixed;color:#FAF6EE;font-family:"IBM Plex Sans Arabic",sans-serif}
 h1{font:700 34px Amiri,serif;text-align:center;margin:28px 0 4px}h1 span{color:#C8A96A}
@@ -33,10 +33,20 @@ p.s{text-align:center;color:#c9d3cd;margin:0 0 26px}
 .tree .vp .ring{fill:none;stroke:#f3dfa8;stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:vpr 2.8s ease-out infinite;animation-delay:var(--d,0s)}
 .band{position:absolute;left:0;right:0;bottom:0;height:30px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#a88a52 0%,#f4e1a9 22%,#c8a96a 48%,#8d7140 52%,#d7bd82 78%,#a88a52 100%)}
 .band span{font:600 10px Manrope,sans-serif;letter-spacing:.4em;color:#1f2d28;direction:ltr}
+
+.card2{position:relative;width:400px;aspect-ratio:4/5;border-radius:6px;border:1px solid rgba(200,169,106,.6);overflow:hidden;box-shadow:0 0 0 6px rgba(200,169,106,.06),0 26px 70px rgba(0,0,0,.4)}
+.card2 .timg{position:absolute;left:-4%;right:-4%;top:-3%;aspect-ratio:1;background:url(tree-socotra.webp) center/cover;
+ -webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%)}
+.card2 .med{position:absolute;width:44%;aspect-ratio:1;left:3%;bottom:7%;border-radius:50%;box-shadow:0 0 0 3px rgba(23,48,42,.9),0 14px 40px rgba(0,0,0,.55)}
+.card2 .med.c{left:28%;bottom:6%;width:44%}
 </style></head><body>
 <h1>شعار <span>الجذور والجسد</span> — ثلاث خيارات</h1>
 <p class="s">الحلقة العربية تدور ببطء في الثلاث · الرسمة هادية مثل صفحتك الرئيسية</p>
 <div class="row">
+ <div class="opt"><h2>ج · <b>شجرة سقطرى، والإنسان في الزاوية</b></h2><div class="card2"><i class="velvet"></i><i class="timg"></i><div class="med" data-m="M"></div><i class="band"><span>REMEDY · BODY CHECK</span></i></div><small>الشجرة اللي اخترتها فوق، والإنسان هادي داخل ميدالية بنقش عربي تدور في الزاوية.</small></div>
+ <div class="opt"><h2>ج٢ · <b>الإنسان تحت الجذور مباشرة</b></h2><div class="card2"><i class="velvet"></i><i class="timg"></i><div class="med c" data-m="M"></div><i class="band"><span>REMEDY · BODY CHECK</span></i></div><small>نفس الشجرة، والميدالية في النص تحت الجذور على طول.</small></div>
+</div>
+<div class="row" style="opacity:.75">
  <div class="opt"><h2>أ · <b>الإنسان هو الجذع</b></h2><div class="arch"><i class="velvet"></i><div class="scene sq" data-m="A"></div><i class="band"><span>REMEDY · BODY CHECK</span></i></div><small>الأغصان فوق مربع الإنسان، والجذور تحته، داخل حلقة عربية تدور. صورتين في صورة وحدة.</small></div>
  <div class="opt"><h2>ب · <b>الشجرة فوق، والإنسان تحتها</b></h2><div class="arch"><i class="velvet"></i><div class="scene" data-m="B"></div><i class="band"><span>REMEDY · BODY CHECK</span></i></div><small>شجرة كاملة في الوسط فوق، وتحتها مباشرة الإنسان داخل الحلقة اللي تدور.</small></div>
  <div class="opt"><h2>ج · <b>الشجرة كبيرة، والإنسان في الزاوية</b></h2><div class="arch"><i class="velvet"></i><div class="scene" data-m="C"></div><i class="band"><span>REMEDY · BODY CHECK</span></i></div><small>الشجرة تملي القوس، والإنسان في ميدالية صغيرة تدور في الزاوية.</small></div>
@@ -44,6 +54,6 @@ p.s{text-align:center;color:#c9d3cd;margin:0 0 26px}
 <script>
 var VIT='https://static.wixstatic.com/media/6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
 var P=[{t:'eye',n:'العين',x:472,y:226},{t:'face',n:'الوجه',x:522,y:242},{t:'tongue',n:'اللسان',x:494,y:268},{t:'emomap',n:'المشاعر',x:508,y:372},{t:'vitals',n:'النبض',x:150,y:332},{t:'posture',n:'القوام',x:494,y:470},{t:'pain',n:'الألم',x:540,y:727}];
-document.querySelectorAll('.scene').forEach(function(s){s.innerHTML=RemedyTreeOption(s.dataset.m,VIT,P);});
+document.querySelectorAll('.scene,.med').forEach(function(s){s.innerHTML=RemedyTreeOption(s.dataset.m,VIT,P);});
 </script>
 </body></html>

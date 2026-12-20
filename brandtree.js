@@ -90,6 +90,8 @@
     '<radialGradient id="tglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3dfa8" stop-opacity=".16"/><stop offset="1" stop-color="#f3dfa8" stop-opacity="0"/></radialGradient></defs>';
   window.RemedyTreeOption=function(mode,VIT,P){
     var man='<image class="man" href="'+VIT+'" x="250" y="230" width="500" height="497"/>';
+    if(mode==='M'){ // the man alone inside the turning arabesque ring (medallion)
+      return '<svg class="tree" viewBox="0 0 1000 1000">'+DEFS+'<circle cx="500" cy="500" r="498" fill="#17302a"/><g transform="translate(500 500)">'+ring()+'</g><circle cx="500" cy="500" r="430" fill="url(#tglow)"/>'+man+pointsSVG(P,250,230,.5)+'</svg>';}
     if(mode==='A'){ // tree around the man: crown above the square, roots below
       return '<svg class="tree" viewBox="0 0 1000 1000">'+DEFS+'<g transform="translate(500 500)">'+ring()+'</g><circle cx="500" cy="500" r="430" fill="url(#tglow)"/>'+
         '<g clip-path="url(#aclip)"><g transform="translate(500 330) scale(1.18) translate(-500 -330)">'+canopySVG()+'</g>'+roots()+'</g>'+man+pointsSVG(P,250,230,.5)+'</svg>';}
