@@ -1,0 +1,43 @@
+/* Remedy brand theme — matches drqba.com (ink #24403A, gold #C8A96A, ivory #FAF6EE, Bodoni Moda / Amiri / Manrope / IBM Plex Sans Arabic). Loaded only when html.brand */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Amiri:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600&display=swap');
+html.brand{color-scheme:dark;--bg:#1d352f;--pan:#24403A;--line:#4F6E65;--ink:#FAF6EE;--mut:#c9d3cd;--acc:#C8A96A;--hot:#e2c88f;--gold:#C8A96A;--gold2:#e2cc96;--paper:#24403A}
+html.brand body{background:radial-gradient(120% 70% at 70% 0%,#2d4c45 0%,#24403A 38%,#1a2f2a 100%) fixed;color:#FAF6EE}
+html.brand body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:radial-gradient(1px 1px at 12% 18%,#f3e3bd 50%,transparent 51%),radial-gradient(1px 1px at 78% 9%,#f3e3bd 50%,transparent 51%),radial-gradient(1.2px 1.2px at 44% 72%,#f3e3bd 50%,transparent 51%),radial-gradient(1px 1px at 88% 61%,#f3e3bd 50%,transparent 51%),radial-gradient(1px 1px at 23% 88%,#f3e3bd 50%,transparent 51%),radial-gradient(1px 1px at 61% 33%,#f3e3bd 50%,transparent 51%),radial-gradient(1px 1px at 5% 52%,#f3e3bd 50%,transparent 51%),radial-gradient(1px 1px at 95% 85%,#f3e3bd 50%,transparent 51%)}
+html.brand body>*{position:relative;z-index:1}
+/* brand bar */
+.bbar{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1180px;margin:0 auto;padding:14px 18px;border-bottom:1px solid rgba(200,169,106,.35)}
+.bbar a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px}
+.bbar img{height:46px;width:auto;filter:drop-shadow(0 0 10px rgba(226,204,150,.25))}
+.bbar .wm{font:400 15px/1.1 "Bodoni Moda",serif;letter-spacing:.32em;color:#FAF6EE}
+.bbar .wm small{display:block;font:400 11px/1.4 "IBM Plex Sans Arabic",sans-serif;letter-spacing:0;color:#C8A96A;margin-top:3px}
+.bbar .bk{background:#C8A96A;color:#1b2a25;font:600 12px "Manrope",sans-serif;letter-spacing:.18em;padding:11px 18px;border-radius:2px}
+/* hero */
+html.brand .hero{background:transparent;color:#FAF6EE;padding:34px 18px 18px}
+html.brand .hero .in{gap:10px}
+html.brand .bkick{font:500 11px "Manrope",sans-serif;letter-spacing:.3em;color:#C8A96A;direction:ltr;text-align:right}
+html.brand h1{font:700 clamp(36px,6vw,58px)/1.2 Amiri,serif;color:#FAF6EE}
+html.brand h1 .g{color:#C8A96A}
+html.brand .hero p{opacity:1;color:#d7ddd8;font-size:16px;line-height:1.9}
+/* the four promo rows become one tidy strip of small cards */
+.bmini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+.bmini>*{margin:0!important;border-radius:4px!important;border:1px solid rgba(200,169,106,.45)!important;background:rgba(255,255,255,.035)!important;color:#FAF6EE!important;padding:12px 14px!important;font-size:13.5px!important;display:flex!important;flex-direction:column;align-items:flex-start!important;gap:8px!important;justify-content:space-between;min-height:100%;width:auto!important}
+.bmini>* b{color:#e2cc96;font-weight:600}
+.bmini button,.bmini a{font-size:13px!important}
+.bmini>button.lbhb,.bmini>button.mzhb{justify-content:center;align-items:center!important;text-align:center;font-weight:600;color:#e2cc96!important}
+@media(max-width:860px){.bmini{grid-template-columns:1fr 1fr}}
+/* tabs */
+html.brand .tabs{gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(200,169,106,.25)}
+html.brand .tabs button{background:transparent;color:#e9e3d4;border:1px solid rgba(200,169,106,.4);border-radius:999px;font-weight:500;min-height:40px;padding:8px 16px}
+html.brand .tabs button:hover{border-color:#C8A96A;color:#fff}
+html.brand .tabs button.on{background:#C8A96A;color:#1b2a25;border-color:#C8A96A}
+/* buttons */
+html.brand button,html.brand .up{background:#C8A96A;color:#1b2a25;border-radius:3px}
+html.brand .pchip{background:transparent;color:#e9e3d4;border:1px solid rgba(200,169,106,.45);border-radius:999px}
+html.brand .pchip.on{background:#C8A96A;color:#1b2a25}
+/* cards / panels */
+html.brand .card,html.brand .res,html.brand .view{background:rgba(255,255,255,.03);border:1px solid rgba(200,169,106,.28);border-radius:6px}
+html.brand h2,html.brand h3{font-family:Amiri,serif;color:#FAF6EE}
+html.brand h2{font-weight:700}
+html.brand .note{color:#c9d3cd}
+html.brand a{color:#e2cc96}
+html.brand input,html.brand select,html.brand textarea{background:rgba(0,0,0,.18);color:#FAF6EE;border:1px solid rgba(200,169,106,.35)}
