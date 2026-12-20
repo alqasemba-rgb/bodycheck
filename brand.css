@@ -255,3 +255,7 @@ html.brand .bvis{display:none}
 .cring .nd{fill:#f3dfa8}
 @media(max-width:860px){.bgrid{min-height:520px}.bart .bwm{width:520px;right:-30%;top:-6%}.bman{width:380px;left:-18%;bottom:-6%}}
 @media (prefers-reduced-motion:reduce){.cring{animation:none}}
+/* v12b: the figure sits under the tree, overlapping its lower corner */
+.bart .bwm{right:-4%;top:-8%;width:620px;opacity:.22}
+.bman{left:auto;right:30%;bottom:-22%;width:500px;opacity:.24}
+@media(max-width:860px){.bman{right:20%;bottom:-10%;width:360px}}
