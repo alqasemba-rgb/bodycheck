@@ -135,6 +135,9 @@ h2{margin:0 0 6px;font-size:20px}
 <input type="range" id="psev" min="0" max="10" value="5" style="width:100%">
 <div class="pq">تحس المكان متيبّس وحركته محدودة؟ (مثلاً ما تقدر تلف رقبتك أو ترفع يدك)</div>
 <div class="row cg" data-q="stiff"><button class="pchip" data-v="yes">إيه</button><button class="pchip" data-v="no">لا</button></div>
+<div class="pq">عندك تشخيص معروف من طبيب؟ <span class="note">(اختياري، تقدر تختار أكثر من واحد)</span></div>
+<div class="row" id="pcond"></div>
+<div class="row" id="pcsug" hidden style="margin-top:6px"></div>
 <div class="pq">يزيد لما تتوتر أو تزعل؟</div>
 <div class="row cg" data-q="stress"><button class="pchip" data-v="yes">إيه</button><button class="pchip" data-v="some">أحياناً</button><button class="pchip" data-v="no">لا</button></div>
 <div class="pq">بدأ قريب من حدث صعب أو ضغط معيّن؟</div>
@@ -169,8 +172,148 @@ h2{margin:0 0 6px;font-size:20px}
 <p class="note">هذا القسم للتأمل والتثقيف، مو تشخيص. يجمع خمس طبقات: العلم الحديث، ومدرسة شوبنر وغوردن لألم «العقل والجسد» (عليها تجارب علمية)، والقراءة الشعورية من مدارس الطب الشعوري، وربط المشاعر بالأعضاء في الطب الصيني وعند ابن سينا. الطبقة العلمية تقول إن المشاعر تأثر على الألم؛ أما ربط مكان معيّن بشعور معيّن فهو قراءة للتأمل، ما ثبت علمياً إنه سبب.</p>
 </div>
 </section>
+<script>
+window.BCC=(()=>{
+const N='https://www.nhs.uk/conditions/';
+return {
+arth:{n:'خشونة أو التهاب المفاصل',ar:'المفاصل',prog:[['prog-arthritis','برنامج المفاصل الهادي']],hl:null,src:N+'arthritis/',
+ med:{w:'«الخشونة» تآكل وتغيّر في غضروف المفصل مع العمر والحمل عليه، وتجي عادة في الركبة والورك واليد. «الروماتويد» شي ثاني: التهاب مناعي يصيب مفاصل صغيرة في الجهتين، ومعه تيبّس الصبح يطوّل أكثر من نص ساعة.',
+  h:['الحركة والتمارين هي العلاج الأول في كل الإرشادات، حتى لو فيه ألم خفيف','نزول الوزن ولو ٥٪ يخفف الحمل على الركب والورك','مسكنات موضعية (جل) قبل الحبوب، والحرارة للتيبّس','الروماتويد يحتاج طبيب روماتيزم بدري، لأن العلاج المبكر يحمي المفاصل من التلف','تبديل المفصل يُفكّر فيه بس إذا الألم شديد والحياة اليومية تأثرت وما نفع شي'],
+  f:['مفصل حار ومنتفخ فجأة مع حرارة','تورّم في مفاصل كثيرة مع تعب وحرارة','تيبّس صباحي أكثر من ساعة مع تورّم في الأصابع']},
+ alt:[['تاي تشي ويوغا خفيفة لتحسين الحركة والتوازن','متوسط'],['الكركم (الكركمين) لألم الخشونة','متوسط'],['أوميغا ٣، وفايدته أوضح في الروماتويد','متوسط'],['الجلوكوزامين والكوندرويتين','متضارب'],['الوخز بالإبر لألم الركبة','متوسط'],['أكل متوسطي: خضار، زيت زيتون، سمك، وتقليل السكر والمقليات','متوسط'],['تعديل وتحريك المفاصل اليدوي ضمن برنامج تمارين','ضعيف']],
+ emo:{t:'مدارس الطب الشعوري تقرأ المفاصل كرمز للمرونة: قد إيش نقدر نلين ونتكيّف مع التغيير. ومن الثابت علمياً إن التوتر وقلة النوم يزيدون الإحساس بالألم والتيبّس.',q:['وين في حياتك متمسك بطريقة وحدة وصعب عليك تلين؟','هل تقسى على نفسك أكثر مما تقسى على غيرك؟'],p:'دقيقتين: افتح وسكّر كفوفك ببطء مع نفس طويل، وقل مع كل زفير «أقدر ألين».'},
+ dr:'المفصل يحب الحركة. أصغر حركة يومية منتظمة أحسن من تمرين قوي مرة بالأسبوع.'},
+knee:{n:'خشونة الركبة',ar:'الركبة',prog:[['prog-knee','برنامج الركبة ٦ أسابيع'],['prog-patellar-tendon','وتر الرضفة']],hl:'hl-knee-osteoarthritis-milpitas',src:N+'osteoarthritis/',
+ med:{w:'تغيّر في غضروف الركبة والعظم اللي تحته، يسبب ألم مع الدرج والقيام وتيبّس قصير بعد الجلوس. الأشعة ما تتطابق دايماً مع قوة الألم.',
+  h:['تقوية عضلة الفخذ والورك أقوى علاج مثبت','المشي والسباحة والدراجة أحسن من الراحة الطويلة','نزول الوزن يخفف الألم بشكل واضح','جل مسكّن موضعي، وإبرة كورتيزون أحياناً لنوبة قوية','تبديل الركبة للحالات الشديدة اللي ما نفع معها شي'],
+  f:['ركبة حارة ومنتفخة مع حرارة','الركبة «تقفل» أو ما تقدر تشيل وزنك','ألم بعد طيحة أو التواء قوي']},
+ alt:[['الوخز بالإبر','متوسط'],['تاي تشي','متوسط'],['الكركم','متوسط'],['حرارة قبل الحركة، وثلج بعد المجهود','ضعيف'],['الجلوكوزامين','متضارب'],['حذاء مريح ونعل داعم','ضعيف']],
+ emo:{t:'الركبة في الطب الشعوري ترمز للمرونة والخطوة الجاية، وأحياناً للكبرياء والخوف من التقدّم. والثابت علمياً إن الخوف من الحركة نفسه يزيد الألم والضعف.',q:['فيه خطوة تأجلها لأنك خايف منها؟','متى آخر مرة سمحت لنفسك تطلب مساعدة؟'],p:'دقيقتين: اجلس على كرسي، وقبل ما تقوم خذ نفس عميق وقل «جسمي قوي وآمن»، وقم ببطء. كررها ٥ مرات.'},
+ dr:'الركبة ما تحب الراحة الكاملة. تحرّك كل يوم، ونقوّي الفخذ مع بعض خطوة خطوة.'},
+heel:{n:'مسمار القدم والتهاب اللفافة الأخمصية',ar:'الكعب',prog:[['prog-heel-foot','برنامج الكعب والقدم']],hl:'hl-plantar-fasciitis-milpitas',src:N+'plantar-fasciitis/',
+ med:{w:'ألم تحت الكعب، أقواه أول خطوة الصبح أو بعد الجلوس. السبب تهيّج في الرباط تحت القدم. «المسمار» العظمي يطلع في الأشعة كثير بدون ما يكون هو مصدر الألم.',
+  h:['مدّ عضلة السمانة والرباط تحت القدم كل يوم','حذاء داعم ونعل طبي، وتجنّب المشي حافي على الأرض القاسية','تقليل الوقوف الطويل والجري مؤقتاً','جبيرة ليلية أحياناً','الموجات الصدمية للحالات اللي طوّلت، وإبرة الكورتيزون مؤقتة'],
+  f:['ألم مع خدر أو حرقان في القدم','تورّم واحمرار وحرارة','ألم بعد طيحة أو ما تقدر تمشي']},
+ alt:[['الموجات الصدمية (مثل SoftWave) للحالات المزمنة، بعد فحص الممارس','متوسط'],['تدليك بكرة أو قارورة مثلّجة تحت القدم','ضعيف'],['الوخز بالإبر أو الإبر الجافة','ضعيف'],['شريط لاصق داعم للقدم','ضعيف'],['تقليل الوزن إذا فيه زيادة','متوسط']],
+ emo:{t:'القدم والكعب يرمزون للثبات على الأرض والخطوة الجاية: هل أحس إني مسنود في طريقي؟ والوقوف الطويل تحت ضغط الشغل يجمع الإرهاق الجسدي والنفسي مع بعض.',q:['هل تحس إنك واقف لحالك وما أحد يسندك؟','وش الخطوة اللي تبيها بس ما تحس الأرض ثابتة تحتك؟'],p:'دقيقتين: قف حافي على سجادة، وحس بوزنك ينزل على الكعب ثم الأصابع، وتنفّس ببطء ٦ مرات.'},
+ dr:'أول خطوة الصبح هي المفتاح: مدّ القدم وأنت بالسرير قبل ما تنزل.'},
+carpal:{n:'النفق الرسغي',ar:'الرسغ واليد',prog:[['prog-wrist-hand','برنامج الرسغ واليد']],hl:'hl-carpal-tunnel-milpitas',src:N+'carpal-tunnel-syndrome/',
+ med:{w:'ضغط على العصب الأوسط في الرسغ، يسبب تنميل وخدر في الإبهام والسبابة والوسطى، ويزيد بالليل أو مع الإمساك والكتابة.',
+  h:['جبيرة للرسغ بالليل تخلّيه مستقيم','تقليل الحركات المتكررة وأخذ فواصل','إبرة كورتيزون تخفف عند كثير من الناس','العملية إذا فيه ضعف في اليد أو الأعراض قوية ومستمرة','فحص السكر والغدة والحمل لأنها تزيد الاحتمال'],
+  f:['ضعف أو ضمور في عضلة الإبهام','خدر مستمر ما يروح','خدر في اليدين الثنتين مع مشاكل في المشي أو التوازن']},
+ alt:[['تمارين انزلاق العصب والأوتار','ضعيف'],['يوغا للرسغ واليد','ضعيف'],['الوخز بالإبر','ضعيف'],['تحريك الرقبة والكتف يدوياً إذا الضغط له علاقة بالرقبة','ضعيف'],['فيتامين B6، والجرعات العالية تضر الأعصاب','ضعيف']],
+ emo:{t:'اليد والرسغ يرمزون للإمساك والتحكّم والعطاء والأخذ. كثير من الناس يحسون إنهم «ماسكين كل شي بيدهم». والشد المستمر في اليد والكتف يزيد مع التوتر.',q:['وش الشي اللي ماسكه بقوة وتخاف تفلته؟','هل تسوي كل شي بنفسك وما تفوّض أحد؟'],p:'دقيقتين: افرد أصابعك على الطاولة، ارخِ كتوفك، وخذ ٦ أنفاس بطيئة وأنت تحس اليد تثقل وترتاح.'},
+ dr:'إذا التنميل يصحّيك بالليل، الجبيرة الليلية خطوة بسيطة وتفرق كثير.'},
+elbow:{n:'كوع التنس وكوع الغولف',ar:'الكوع',prog:[['prog-tennis-elbow','برنامج الكوع']],hl:null,src:N+'tennis-elbow/',
+ med:{w:'تهيّج في وتر عضلات الساعد عند الكوع من الحمل المتكرر، مو من التنس بس. الخارجي «كوع التنس» والداخلي «كوع الغولف».',
+  h:['تقليل الحركة اللي تهيّجه بدون إيقاف كامل','تمارين تقوية تدريجية للوتر','حزام الكوع (الشريط) يخفف أثناء الشغل','أغلب الحالات تتحسن خلال سنة','إبر الكورتيزون تريح فترة قصيرة بس ممكن ترجّع الألم أقوى بعدين'],
+  f:['تورّم أو حرارة واضحة في الكوع','ما تقدر تفرد أو تثني الكوع','خدر أو ضعف ينزل للأصابع']},
+ alt:[['الموجات الصدمية (مثل SoftWave) بعد فحص الممارس','متوسط'],['تحريك المفصل يدوياً مع التمارين','متوسط'],['الوخز بالإبر','متوسط'],['تدليك الساعد','ضعيف'],['تعديل طريقة الإمساك والأدوات بالشغل','ضعيف']],
+ emo:{t:'الكوع يرمز للمرونة في تغيير الاتجاه. وكثير من حالاته تجي من «الشد» المتكرر: نشتغل بنفس الحركة ونفس الضغط بدون راحة.',q:['وين تضغط على نفسك بنفس الطريقة كل يوم بدون فاصل؟','هل تقدر تغيّر اتجاهك لما شي ما يمشي؟'],p:'دقيقتين: كل ساعة شغل، أرخِ يدك على فخذك، وهزّها بخفة وتنفّس ٣ مرات.'},
+ dr:'الوتر يتعالج بالحمل التدريجي، مو بالراحة التامة ولا بالإبر المتكررة.'},
+frozen:{n:'الكتف المتجمد',ar:'الكتف',prog:[['prog-frozen-shoulder','برنامج الكتف المتجمد']],hl:'hl-frozen-shoulder-milpitas',src:N+'frozen-shoulder/',
+ med:{w:'كبسولة الكتف تتلف وتتصلب، فيصير ألم ثم تيبّس قوي. يمر بثلاث مراحل: التجمّد ثم التصلّب ثم الذوبان، وممكن يطوّل من سنة لثلاث سنوات. أكثر عند مرضى السكر والغدة.',
+  h:['مسكنات وحرارة، وحركة لطيفة داخل حدود الألم','العلاج الطبيعي لكل مرحلة','إبرة كورتيزون في البداية تخفف الألم','توسيع الكبسولة بالسائل أو عملية للحالات اللي ما تتحسن','فحص السكر التراكمي والغدة'],
+  f:['ألم كتف مع ضيق نفس أو ألم صدر','ضعف مفاجئ بعد طيحة','حرارة مع كتف منتفخ']},
+ alt:[['تمارين حركة لطيفة يومية','متوسط'],['تحريك يدوي للكتف والظهر مع التمارين','متوسط'],['الوخز بالإبر للألم','ضعيف'],['حرارة رطبة قبل التمارين','ضعيف'],['ضبط السكر بالأكل إذا فيه سكري','متوسط']],
+ emo:{t:'الكتف يرمز لحمل المسؤوليات. والكتف المتجمد يجي كثير مع فترة تغيير كبيرة في الحياة، كأن الجسم «متجمد» في مكانه. هذا تأمل مو سبب.',q:['وش الحمل اللي شايله من فترة طويلة؟','فيه شي تبي تمد يدك له بس ماسك نفسك؟'],p:'دقيقتين: خلّي يدك تتدلى قدّامك وحرّكها دواير صغيرة (البندول)، ومع كل دورة زفير طويل.'},
+ dr:'الكتف المتجمد يطيب، بس يبيله صبر. لا تجبر الحركة، ولا توقفها.'},
+shoulder:{n:'ألم الكتف ووتر الكتف',ar:'الكتف',prog:[['prog-shoulder','برنامج الكتف'],['prog-upper-back','أعلى الظهر']],hl:null,src:N+'shoulder-pain/',
+ med:{w:'أغلب ألم الكتف من أوتار الكتف (الكفّة المدوّرة) أو الكيس اللي حولها، ويزيد مع رفع اليد فوق الراس والنوم عليه.',
+  h:['تخفيف الحركات فوق الراس فترة، مع حركة يومية','تمارين تقوية الكتف ولوح الكتف هي العلاج الأساسي','مسكنات وثلج أو حرارة','إبرة كورتيزون أحياناً','أشعة إذا فيه ضعف واضح أو إصابة قوية'],
+  f:['ألم كتف يسار مع ضيق نفس أو تعرّق','ما تقدر ترفع يدك أبداً بعد إصابة','كتف حار ومنتفخ مع حرارة']},
+ alt:[['تحريك الظهر العلوي يدوياً (أدجستمنت)','متوسط'],['الموجات الصدمية للتكلّس في الوتر','متوسط'],['الوخز بالإبر','ضعيف'],['تدليك عضلات الكتف والرقبة','ضعيف']],
+ emo:{t:'الكتوف في الطب الشعوري مكان «الحِمل»: المسؤوليات والهم. وفعلياً، التوتر يرفع الكتوف ويشد عضلاتها طول اليوم.',q:['وش اللي شايله عن غيرك؟','لو نزّلت شي واحد من على كتوفك هالأسبوع، وش بيكون؟'],p:'دقيقتين: ارفع كتوفك لأذانك مع شهيق، ونزّلها مرة وحدة مع زفير. ٦ مرات.'},
+ dr:'الكتف يحتاج قوة في لوح الكتف قبل ما نرفع اليد فوق.'},
+neck:{n:'ألم الرقبة وتيبّسها',ar:'الرقبة',prog:[['prog-neck-posture','الرقبة والوضعية'],['prog-neck-mobility','الرقبة المتيبسة']],hl:null,src:N+'neck-pain-and-stiff-neck/',
+ med:{w:'أغلب ألم الرقبة من العضلات والمفاصل الصغيرة والوضعية، ويتحسن خلال أسابيع.',
+  h:['استمر في الحركة الخفيفة بدل التثبيت','تمارين الرقبة والظهر العلوي','فواصل من الجوال والشاشة، وشاشة بمستوى العين','مخدة مناسبة','مسكنات وحرارة للتيبّس'],
+  f:['حرارة مع تيبّس رقبة وصداع','خدر أو ضعف في اليدين','ألم بعد حادث أو طيحة','مشاكل في المشي أو التوازن']},
+ alt:[['تعديل وتحريك فقرات الرقبة اليدوي (كايروبراكتيك) بعد الفحص','متوسط'],['الوخز بالإبر','متوسط'],['التدليك','ضعيف'],['حرارة رطبة','ضعيف'],['المغنيسيوم لشد العضلات','ضعيف']],
+ emo:{t:'الرقبة في الطب الشعوري ترمز للمرونة في الشوف: نقدر نشوف الموضوع من جهة ثانية؟ وكلمة «رقبتي مشدودة من الهم» فيها جزء صحيح: التوتر يشد عضلات الرقبة فعلاً.',q:['فيه موضوع تشوفه من جهة وحدة بس؟','وش الشي اللي «ماسك رقبتك» هالفترة؟'],p:'دقيقتين: لفّ راسك ببطء يمين ثم يسار، وكل مرة تلف قل «أقدر أشوف من جهة ثانية».'},
+ dr:'الرقبة تحب الحركة الصغيرة المتكررة. كل نص ساعة، حرّكها ١٠ ثواني.'},
+whiplash:{n:'إصابة الرقبة من حادث (Whiplash)',ar:'الرقبة',prog:[['prog-whiplash','برنامج الرقبة بعد الحادث'],['prog-neck-mobility','الرقبة المتيبسة']],hl:null,src:N+'whiplash/',
+ med:{w:'الرقبة تنهز قدّام وورا بسرعة في الحادث، فتتأثر العضلات والأربطة. الألم والتيبّس ممكن يبدأ بعد ساعات أو يوم، وأغلب الناس يتحسنون خلال أسابيع إلى ٣ شهور.',
+  h:['الرجوع للحركة الطبيعية بدري أحسن من الطوق والراحة الطويلة','مسكنات وحرارة','تمارين رقبة تدريجية','الأشعة بس إذا فيه علامات خطر حسب تقييم الطبيب','سجّل الأعراض والزيارات من أول يوم، تفيدك مع التأمين'],
+  f:['خدر أو ضعف في اليدين أو الرجلين','صداع قوي أو ترجيع أو دوخة بعد الحادث','ألم قوي في وسط الرقبة على العظم','حادث بسرعة عالية أو انقلاب']},
+ alt:[['تحريك الرقبة اليدوي اللطيف بعد الفحص واستبعاد الكسور','متوسط'],['التدليك والعمل على الأنسجة','ضعيف'],['الوخز بالإبر','ضعيف'],['تمارين التنفس للتوتر بعد الحادث','ضعيف']],
+ emo:{t:'بعد الحادث الجسم يبقى في وضع «الإنذار». ومن الثابت علمياً إن الخوف والتوتر بعد الحادث يبطّئون التعافي، والطمأنينة والحركة التدريجية يسرّعونه.',q:['جسمك للحين يحس إنه في خطر؟ متى تحس فيها أكثر؟','وش اللي يخليك تحس بالأمان هالفترة؟'],p:'دقيقتين: شهيق ٤ ثواني، زفير ٦ ثواني، وانت تحط يدك على صدرك وتقول «الحادث انتهى، وأنا الحين بأمان».'},
+ dr:'بعد أي حادث، افحص بدري حتى لو الألم خفيف. في Remedy نستقبل حالات الحوادث ونجهّز التقارير.'},
+tension:{n:'صداع التوتر من الرقبة',ar:'الراس والرقبة',prog:[['prog-neck-posture','صداع التوتر والرقبة'],['prog-desk-reset','روتين المكتب']],hl:'hl-migraine-milpitas',src:N+'tension-type-headaches/',
+ med:{w:'صداع مثل الحزام أو الضغط على الراس، يجي مع التوتر والسهر والشاشة وشد الرقبة. يختلف عن الشقيقة اللي يجي معها غثيان وحساسية للضوء.',
+  h:['نوم منتظم وشرب موية وأكل في وقته','فواصل من الشاشة وتمارين رقبة','المسكنات أقل من ١٠ أيام بالشهر، لأن الإكثار منها يسبب صداع','دفتر للصداع: متى وليش','الطبيب إذا الصداع تغيّر أو صار كثير'],
+  f:['أسوأ صداع في حياتك وصار فجأة','صداع مع حرارة وتيبّس رقبة','ضعف أو خدر أو تغيّر في النظر أو الكلام','صداع جديد بعد عمر ٥٠']},
+ alt:[['الوخز بالإبر لصداع التوتر','متوسط'],['تدليك وتحريك الرقبة يدوياً','ضعيف'],['زيت النعناع على الصدغين','ضعيف'],['المغنيسيوم، وفايدته أوضح في الشقيقة','ضعيف']],
+ emo:{t:'صداع التوتر اسمه يقول القصة: ضغط في الراس من كثر ما نشيل فيه. ويلاحظه الطب الشعوري عند الناس اللي يبون كل شي مثالي.',q:['وش الشي اللي «شاغل راسك» ما يطلع منه؟','هل تعطي نفسك حق تخلّص الشغل «زين» بدل «مثالي»؟'],p:'دقيقتين: دلّك الصدغين وقاعدة الراس بأطراف أصابعك، وأنت تتنفّس ببطء وترخي الفك.'},
+ dr:'الصداع اللي يتكرر رسالة. نشوف الرقبة والنوم والضغط مع بعض.'},
+lowback:{n:'ألم أسفل الظهر والديسك',ar:'أسفل الظهر',prog:[['prog-low-back','برنامج أسفل الظهر'],['prog-desk-reset','روتين المكتب']],hl:null,src:N+'back-pain/',
+ med:{w:'أغلب ألم أسفل الظهر «غير محدد»، يعني ما له سبب خطير، ويتحسن خلال أسابيع. الديسك (الانزلاق الغضروفي) كثير منه ينكمش ويتحسن لحاله مع الوقت.',
+  h:['استمر في الحركة، والراحة في السرير تأخر التعافي','التمارين هي الأساس','العلاج اليدوي ضمن برنامج تمارين','الأشعة مو روتينية، إلا مع علامات خطر','الإبر أو العملية للديسك اللي يضغط على العصب ولا يتحسن'],
+  f:['خدر بين الفخذين، أو مشكلة في التحكم بالبول أو البراز (طوارئ)','ضعف يزيد في الرجل','حرارة أو نزول وزن بدون سبب','ألم بعد طيحة قوية']},
+ alt:[['التعديل والتحريك اليدوي للفقرات (كايروبراكتيك)','متوسط'],['يوغا وتاي تشي','متوسط'],['الوخز بالإبر','متوسط'],['التدليك','ضعيف'],['لفافة حرارية','متوسط']],
+ emo:{t:'أسفل الظهر في الطب الشعوري يرمز للسند والأمان: المال، البيت، الدعم. والثابت علمياً إن الخوف من الحركة والتوتر يزيدون احتمال إن الألم يطوّل.',q:['تحس إن أحد مسندك هالفترة؟','وش الهم اللي شايله وما تكلمت عنه؟'],p:'دقيقتين: انسدح على ظهرك وركبك مثنية، وحس أسفل ظهرك يلمس الأرض مع كل زفير.'},
+ dr:'الظهر قوي ومصمم يتحرك. الخوف منه يضره أكثر من الحركة.'},
+sciatica:{n:'عرق النسا',ar:'الظهر والرجل',prog:[['prog-sciatica','برنامج عرق النسا'],['prog-low-back','أسفل الظهر']],hl:'hl-sciatica-milpitas',src:N+'sciatica/',
+ med:{w:'ألم ينزل من الظهر أو الورك للرجل، أحياناً مع تنميل، لأن جذر العصب متهيّج. أغلب الحالات تتحسن خلال ٤ إلى ٦ أسابيع.',
+  h:['استمر في الحركة الخفيفة والمشي','تمارين خاصة للعصب والظهر','مسكنات حسب وصف الطبيب','إبرة حول العصب للحالات القوية','العملية إذا الألم شديد ومستمر، أو فيه ضعف يزيد'],
+  f:['خدر بين الفخذين أو مشكلة في البول أو البراز (طوارئ)','ضعف في الرجل يزيد','عرق النسا في الرجلين الثنتين']},
+ alt:[['تحريك الظهر اليدوي','ضعيف'],['الوخز بالإبر','ضعيف'],['تمارين انزلاق العصب','ضعيف'],['حرارة على الظهر والأرداف','ضعيف']],
+ emo:{t:'الطب الشعوري يربط عرق النسا بالتردد: الإحساس إنك منشد بين اتجاهين. والثابت إن التوتر والنوم القليل يزيدون حساسية العصب.',q:['فيه قرار شادك لجهتين؟','وش اللي يسهّل عليك تختار؟'],p:'دقيقتين: امش ببطء في البيت، وركّز على إحساس رجلك على الأرض، مع زفير طويل كل ٤ خطوات.'},
+ dr:'العصب يهدى بالحركة اللطيفة. لا تجلس طويل، وقم كل نص ساعة.'},
+hip:{n:'ألم الورك',ar:'الورك',prog:[['prog-hip','برنامج الورك']],hl:null,src:N+'hip-pain/',
+ med:{w:'ألم الجنب الخارجي غالباً من أوتار عضلات الأرداف، وألم الفخذ من قدّام (الحالب) ممكن يكون من خشونة الورك، وأحياناً الألم جاي من الظهر.',
+  h:['تقوية عضلات الأرداف والورك','تجنّب النوم على الجهة اللي توجع وتقاطع الرجلين','نزول الوزن إذا فيه زيادة','إبرة أحياناً للأوتار','تبديل الورك للخشونة الشديدة'],
+  f:['طيحة وما تقدر تشيل وزنك','حرارة مع ورك حار','ألم ورك مع عرج يزيد عند الأطفال أو الشباب']},
+ alt:[['الموجات الصدمية لأوتار الورك','متوسط'],['تحريك الورك والظهر يدوياً','ضعيف'],['الوخز بالإبر','ضعيف'],['السباحة والمشي في الموية','متوسط']],
+ emo:{t:'الورك في الطب الشعوري يرمز للتقدّم في القرارات الكبيرة والتوازن بين الواجبات. والجلوس الطويل تحت الضغط يشد الورك فعلاً.',q:['فيه قرار كبير واقف قدّامك؟','هل حياتك متوازنة بين الشغل والراحة؟'],p:'دقيقتين: قف على رجل وحدة جنب الجدار، وتنفّس ببطء ٣٠ ثانية لكل جهة.'},
+ dr:'الورك القوي يحمي الظهر والركبة بعد. نقوّيه مع بعض.'},
+achilles:{n:'وتر أخيل',ar:'الكاحل',prog:[['prog-achilles','برنامج وتر أخيل'],['prog-ankle','الكاحل']],hl:null,src:'https://www.merseycare.nhs.uk/achilles-tendinopathy',
+ med:{w:'ألم وتيبّس في الوتر ورا الكاحل من الحمل الزايد، خصوصاً مع الجري أو زيادة النشاط فجأة.',
+  h:['تقليل الجري والقفز مؤقتاً بدون راحة كاملة','تمارين رفع الكعب التدريجية، وعليها أقوى دليل','حذاء مريح وكعب مرفوع شوي','لا إبر كورتيزون داخل الوتر','العلاج يطوّل أسابيع لشهور'],
+  f:['صوت «طقة» وألم مفاجئ ورا الكاحل (احتمال قطع، طوارئ)','ما تقدر تقف على أطراف أصابعك','تورّم كبير وكدمة']},
+ alt:[['الموجات الصدمية بعد فحص الممارس','متوسط'],['التدليك','ضعيف'],['الكولاجين مع فيتامين C قبل التمارين','ضعيف']],
+ emo:{t:'وتر أخيل يرمز للدفع للأمام، وكثير يصيب اللي يضغطون على نفسهم ويتجاهلون إشارة التعب.',q:['تتجاهل إشارات التعب في جسمك؟','متى آخر مرة سمحت لنفسك تخفف السرعة؟'],p:'دقيقتين: اجلس ومد رجلك، وحرّك كاحلك ببطء، وتنفّس مع كل حركة.'},
+ dr:'الوتر يقوى بالحمل الذكي. زيادة بسيطة كل أسبوع، مو قفزة.'},
+fibro:{n:'الفيبروميالجيا (الألم العضلي الليفي)',ar:'الجسم كله',prog:[['prog-fibromyalgia','برنامج الفيبروميالجيا اللطيف'],['prog-strong-after-50','قوة بعد الخمسين']],hl:'hl-fibromyalgia-milpitas',src:N+'fibromyalgia/',
+ med:{w:'ألم منتشر في الجسم مع تعب ونوم ما يريّح وتشتت في التركيز. الجهاز العصبي صار حساس ويضخّم الإشارة. التشخيص من الطبيب بعد ما يستبعد الغدة ونقص فيتامين D وغيرها.',
+  h:['حركة تدريجية منتظمة، وهي أقوى علاج','العلاج المعرفي السلوكي أو علاج القبول والالتزام','بعض أدوية الأعصاب أو الاكتئاب بجرعات صغيرة حسب الطبيب','تجنّب المسكنات القوية (الأفيونية)','تنظيم النوم'],
+  f:['تورّم في المفاصل أو حرارة','نزول وزن بدون سبب','ضعف حقيقي في العضلات']},
+ alt:[['تاي تشي ويوغا','متوسط'],['تمارين في موية دافية','متوسط'],['الوخز بالإبر','متوسط'],['التأمل واليقظة الذهنية','متوسط'],['فيتامين D إذا ناقص، والمغنيسيوم','ضعيف']],
+ emo:{t:'الفيبروميالجيا مثال واضح على جهاز عصبي في وضع الإنذار. والأبحاث تربطها بضغط طويل وتعب متراكم، وكثير من أصحابها يعطون الكل وينسون نفسهم. هذا يساعد على الفهم، مو لوم.',q:['متى آخر مرة حسيت بالأمان الكامل في جسمك؟','وش الشي اللي تعطيه للكل وما تعطيه لنفسك؟'],p:'دقيقتين: انسدح، وحط يد على صدرك ويد على بطنك، وخلّ الزفير أطول من الشهيق، ٨ مرات.'},
+ dr:'الفيبروميالجيا ألم حقيقي. نهدّي الجهاز العصبي خطوة خطوة، بدون ضغط.'},
+jaw:{n:'ألم الفك والطقطقة',ar:'الفك',prog:[['prog-jaw','برنامج الفك']],hl:null,src:N+'temporomandibular-disorder-tmd/',
+ med:{w:'ألم أو طقطقة في مفصل الفك وعضلات المضغ، كثير منه من الضغط على الأسنان أو صريرها بالليل.',
+  h:['أكل لين فترة، وتجنّب العلك وفتح الفم الواسع','حرارة على الفك وتمارين خفيفة','واقي أسنان ليلي من طبيب الأسنان إذا فيه صرير','أغلب الحالات تتحسن بدون عملية'],
+  f:['ألم فك مع مجهود أو ضيق نفس (استبعد القلب)','الفك يقفل وما يفتح','تورّم مع حرارة']},
+ alt:[['تدليك عضلة المضغ','ضعيف'],['الوخز بالإبر','ضعيف'],['تخفيف التوتر والاسترخاء','متوسط'],['المغنيسيوم','ضعيف']],
+ emo:{t:'الفك في الطب الشعوري مكان الكلام اللي ما انقال والغضب المكتوم. وشد الفك فعلاً من أشهر علامات التوتر.',q:['فيه كلام ماسكه وما قلته؟','متى تلاحظ إنك ضاغط على أسنانك؟'],p:'دقيقتين: حط لسانك على سقف الحلق، وخلّ الأسنان بعيدة عن بعض، وتنفّس ببطء.'},
+ dr:'قاعدة بسيطة: الشفايف مسكّرة، والأسنان مفتوحة، والفك مرتاح.'},
+osteo:{n:'هشاشة العظام',ar:'العظام',prog:[['prog-bone-strength','برنامج قوة العظام'],['prog-strong-after-50','قوة بعد الخمسين']],hl:null,src:N+'osteoporosis/',
+ med:{w:'العظم يصير أخف وأضعف، وما له أعراض لين يصير كسر. التشخيص بفحص كثافة العظام (DEXA).',
+  h:['تمارين حمل وزن ومقاومة','كالسيوم وفيتامين D كافيين من الأكل أو حسب الطبيب','الوقاية من الطيحات: توازن، إضاءة، حذاء ثابت','أدوية تقوية العظم حسب الطبيب','ترك التدخين وتقليل الكحول'],
+  f:['ألم ظهر مفاجئ بعد مجهود بسيط (احتمال كسر في الفقرة)','قِصَر في الطول أو انحناء جديد','أي طيحة مع ألم ما يروح']},
+ alt:[['تاي تشي للتوازن ومنع الطيحات','متوسط'],['بروتين كافي في الأكل','متوسط'],['فيتامين K2 والمغنيسيوم','ضعيف'],['تجنّب التعديل القوي للفقرات، والتحريك اللطيف بس','متوسط']],
+ emo:{t:'العظام في الطب الشعوري ترمز للبنية والسند الداخلي. والثابت إن الخوف من الطيحة يقلل الحركة، وقلة الحركة تضعف العظم أكثر.',q:['وش اللي يحسسك إنك قوي من داخل؟','هل الخوف موقفك عن أشياء تحبها؟'],p:'دقيقتين: قف ظهرك للجدار، وطوّل نفسك كأن خيط يشد راسك لفوق، وتنفّس ٦ مرات.'},
+ dr:'العظم يقوى بالحمل الآمن. نبني القوة والتوازن مع بعض.'}
+};})();
+</script>
 <style>
 #vitals .vbox{position:relative;max-width:420px;margin:10px auto;border-radius:14px;overflow:hidden;background:#000}#vitals video{width:100%;display:block;transform:scaleX(-1)}#vitals #vov{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1)}#vitals .vprog{height:6px;background:#0001;border-radius:6px;overflow:hidden}#vitals .vprog i{display:block;height:100%;width:0;background:var(--acc)}#vitals table.vt{width:100%;border-collapse:collapse;margin:6px 0}#vitals table.vt td{border-bottom:1px solid var(--line);padding:5px 4px}
+.c3{border:1px solid var(--gold2,#d9c39a);border-radius:16px;margin:12px 0;overflow:hidden;background:var(--paper,#fffdf8);box-shadow:0 10px 28px #b08d5718}
+.c3h{padding:16px 16px 10px;background:linear-gradient(135deg,#0e7c6618,#b08d5726)}.c3h h4{margin:2px 0 0;font:700 1.45rem/1.3 Amiri,serif}.c3k{font-size:.74rem;letter-spacing:.06em;color:var(--gold,#b08d57);font-weight:700}
+.c3g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;padding:12px}
+.c3p{border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:var(--pan,#fff)}.c3m{border-top:3px solid #2f5d8a}.c3a{border-top:3px solid #0e7c66}.c3e2{border-top:3px solid #b08d57}
+.c3t{font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:1.02rem}.c3t i{font-style:normal;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;background:var(--gold,#b08d57);color:#fff;font-size:.8rem;flex:none}
+.c3p p{margin:4px 0}.c3p ul{margin:4px 0;padding-inline-start:18px}.c3s{font-size:.8rem;color:var(--mut,#5d6b67);margin-top:8px;font-weight:700}
+.c3f{margin-top:8px;font-size:.86rem;padding:7px 9px;border-radius:8px;background:#d2553f14}
+ul.c3e{list-style:none;padding:0!important}ul.c3e li{margin:6px 0}
+.ev{display:inline-block;font-size:.7rem;border-radius:99px;padding:1px 8px;margin-inline-end:6px;font-weight:700;white-space:nowrap}.ev-s{background:#0e7c66;color:#fff}.ev-m{background:#0e7c6624;color:#0e7c66}.ev-w{background:#8d99a326;color:#5d6b67}.ev-x{background:#d9a52b26;color:#9a6f12}
+.c3x{margin-top:8px;padding:7px 9px;border-radius:8px;background:#b08d5718}
+.c3l{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px}.c3btn{display:inline-block;padding:6px 13px;border-radius:99px;background:var(--acc,#0e7c66);color:#fff!important;text-decoration:none!important;font-size:.85rem}.c3o{background:transparent;color:var(--acc,#0e7c66)!important;border:1px solid var(--acc,#0e7c66)}
+.c3dr{margin:0 12px 14px;padding:10px 14px;border-inline-start:3px solid var(--gold,#b08d57);font:italic 1.1rem/1.6 Amiri,serif}.c3dr span{display:block;font:700 .74rem system-ui,sans-serif;color:var(--gold,#b08d57);margin-top:4px;letter-spacing:.05em}
+.c3i{border-radius:14px;padding:12px 14px;margin:8px 0;background:linear-gradient(135deg,#0e7c6612,#b08d5718);border:1px solid var(--gold2,#d9c39a)}.c3i b{display:block;font:700 1.25rem Amiri,serif}
+#pcsug .pchip{border-style:dashed}#pcond .pchip{font-size:.85rem}
+@media print{.c3,.c3p,.c3dr{break-inside:avoid}}
 #pain .npm{display:flex;align-items:center;gap:10px;margin:2px 0 6px}#pain .npbar{flex:1;height:9px;border-radius:9px;background:#0001;position:relative;overflow:hidden}#pain .npbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--acc),#d9a52b,var(--hot));border-radius:9px}
 #pain .emr{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:7px 0;background:#fff8}#pain .emh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:2px}#pain .emt{font-size:.78rem;border-radius:99px;padding:1px 9px;background:#0e7c6618;color:var(--acc)}#pain .emq{margin:6px 0 2px;font-weight:600}#pain .emrate{gap:6px;margin-top:6px;align-items:center}#pain .emrate .pchip{padding:2px 12px;font-size:.8rem}
 #whole .wsrc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
@@ -935,19 +1078,44 @@ document.querySelectorAll('#pain .cg').forEach(g=>g.onclick=ev=>{const b=ev.targ
  if(g.dataset.multi){A[k]=A[k]||new Set();A[k].has(b.dataset.v)?A[k].delete(b.dataset.v):A[k].add(b.dataset.v);b.classList.toggle('on')}
  else{A[k]=A[k]===b.dataset.v?null:b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b&&A[k]))}});
 q('psev').oninput=()=>q('psevo').textContent=AR(q('psev').value);
+const BCC=window.BCC||{},CG=q('pcond'),CSG=q('pcsug');
+CG.innerHTML='<button class="pchip on" data-v="none">لا يوجد</button>'+Object.keys(BCC).map(k=>'<button class="pchip" data-v="'+k+'">'+E(BCC[k].n)+'</button>').join('');
+function csync(){const s=A.cond||new Set();CG.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==='none'?!s.size:s.has(b.dataset.v)))}
+function csug(){const r=new Set([...sel].map(rid)),st=A.stiff==='yes',S=[];const add=k=>{if(BCC[k]&&!S.includes(k))S.push(k)};
+ if(r.has('knee'))add('knee');if(r.has('foot'))add('heel');if(r.has('hand'))add('carpal');if(r.has('arm'))add('elbow');if(r.has('shoulder'))add(st?'frozen':'shoulder');if(r.has('neck_b'))add('neck');if(r.has('head_b')||r.has('head_f'))add('tension');
+ if(r.has('lowback')||r.has('sacrum'))add(r.has('thigh')||r.has('leg')?'sciatica':'lowback');if(r.has('hip'))add('hip');if(r.has('leg')&&r.has('foot'))add('achilles');if(r.has('jaw'))add('jaw');
+ if(['knee','hand','hip','shoulder','foot'].filter(x=>r.has(x)).length>=2&&st)add('arth');if(r.size>=5&&(A.sleep==='broken'||A.sleep==='little'))add('fibro');
+ const have=A.cond||new Set(),L=S.filter(k=>!have.has(k)).slice(0,4);CSG.hidden=!L.length;
+ CSG.innerHTML=L.length?'<span class="note" style="width:100%">ممكن يناسب مكان ألمك (اقتراح بس، مو تشخيص. اختاره إذا طبيبك قالك عنه):</span>'+L.map(k=>'<button class="pchip" data-v="'+k+'">+ '+E(BCC[k].n)+'</button>').join(''):''}
+CG.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const v=b.dataset.v;A.cond=A.cond||new Set();if(v==='none')A.cond.clear();else A.cond.has(v)?A.cond.delete(v):A.cond.add(v);csync();csug()};
+CSG.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;A.cond=A.cond||new Set();A.cond.add(b.dataset.v);csync();csug()};
+document.getElementById('pain').addEventListener('click',()=>setTimeout(csug,0));
+function condHTML(cs,lines){const U='https://www.drqba.com/therapies?t=learn/',EV={'قوي':'s','متوسط':'m','ضعيف':'w','متضارب':'x'},L=(h,t)=>'<a href="'+h+'" target="_blank" rel="noopener">'+t+'</a>';
+ let o='<div class="c3i"><b>حالتك من ثلاث نظرات</b><span class="note">جمعنا كل حالة اخترتها من ثلاث زوايا: الطب الحديث، والطب البديل والطبيعي مع قوة الدليل بكل صراحة، والطب الشعوري للتأمل. هذا تثقيف مو تشخيص، والقرار العلاجي دايماً مع طبيبك.</span></div>';
+ cs.forEach(k=>{const c=BCC[k];
+  o+='<div class="c3"><div class="c3h"><span class="c3k">'+E(c.ar)+'</span><h4>'+E(c.n)+'</h4></div><div class="c3g">'+
+  '<section class="c3p c3m"><div class="c3t"><i>١</i>النظرة الطبية</div><p>'+E(c.med.w)+'</p><div class="c3s">وش يساعد عادة</div><ul>'+c.med.h.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul><div class="c3f"><b>راجع الطبيب بسرعة إذا:</b> '+c.med.f.map(E).join('، ')+'.</div></section>'+
+  '<section class="c3p c3a"><div class="c3t"><i>٢</i>النظرة البديلة والطبيعية</div><ul class="c3e">'+c.alt.map(([t,e])=>'<li><span class="ev ev-'+(EV[e]||'w')+'">دليل '+E(e)+'</span>'+E(t)+'</li>').join('')+'</ul><p class="note">المكملات مو مقصود منها تشخيص أو علاج أو شفاء أي مرض، ولا تغني عن الطبيب. اسأل طبيبك أو الصيدلي قبلها إذا تاخذ أدوية. الإبر والحقن (مثل الببتيدات) بس بعد فحص ممارس مرخّص وموافقته.</p></section>'+
+  '<section class="c3p c3e2"><div class="c3t"><i>٣</i>النظرة الشعورية</div><p>'+E(c.emo.t)+'</p><div class="c3s">اسأل نفسك</div><ul>'+c.emo.q.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul><div class="c3x"><b>تمرين دقيقتين:</b> '+E(c.emo.p)+'</div><p class="note">قراءة للتأمل، مو سبب ولا تشخيص. للمزيد: '+L(U+'story-your-body-tells','قصة جسمك')+' · '+L(U+'emotional-remedies','العلاجات الشعورية')+'</p></section></div>'+
+  '<div class="c3l">'+c.prog.map(([s,n])=>'<a class="c3btn" href="'+U+s+'" target="_blank" rel="noopener">▶ '+E(n)+'</a>').join('')+(c.hl?'<a class="c3btn c3o" href="'+U+c.hl+'" target="_blank" rel="noopener">الدليل الكامل</a>':'')+'<a class="c3btn c3o" href="'+c.src+'" target="_blank" rel="noopener">المصدر: NHS</a></div>'+
+  '<div class="c3dr">«'+E(c.dr)+'»<span>Dr. Qasem Al Sawad</span></div></div>';
+  lines.push('حالة معروفة: '+c.n+' | البرنامج: '+c.prog.map(x=>U+x[0]).join(' ')+' | تمرين شعوري: '+c.emo.p)});
+ o+='<div class="item"><b>احجز زيارتك في Remedy Wellness</b><span>نفحص حالتك من الثلاث زوايا مع بعض ونسوي لك خطة تناسبك. 1820 Clear Lake Ave, Milpitas، CA · '+L('https://dralqasem.janeapp.com','احجز أونلاين')+' · '+L('https://www.drqba.com','drqba.com')+'</span></div>';
+ return o}
 let SUM='';
 q('pgo').onclick=()=>{
  const rf=[...document.querySelectorAll('#prf input:checked')].map(x=>RF[+x.dataset.rf]);
- let PX={np:null,emo:[]};const keys=[...sel],regs=[...new Set(keys.map(rid))],feels=[...(A.feel||[])],sev=+q('psev').value;
+ let PX={np:null,emo:[]};const CS=[...(A.cond||[])].filter(k=>BCC[k]);const keys=[...sel],regs=[...new Set(keys.map(rid))],feels=[...(A.feel||[])],sev=+q('psev').value;
  const lines=['ملخص خريطة الألم والمشاعر','الأماكن: '+(keys.map(rname).join('، ')||'—'),'المدة: '+({acute:'أقل من أسبوع',sub:'من أسبوع لـ ٣ شهور',chronic:'أكثر من ٣ شهور'}[A.dur]||'—'),'الشدة: '+sev+'/10','يزيد مع التوتر: '+({yes:'إيه',some:'أحياناً',no:'لا'}[A.stress]||'—'),'بدأ مع حدث صعب: '+({yes:'إيه',no:'لا',dk:'ما أدري'}[A.event]||'—'),'يخف مع الانشغال أو الإجازة: '+({yes:'إيه',no:'لا',dk:'ما انتبه'}[A.relief]||'—'),'النوم: '+({good:'زين',broken:'متقطع',little:'قليل'}[A.sleep]||'—'),'الشعور الغالب: '+(feels.map(k=>F[k].n).join('، ')||'—')];
  let h='';
  const rfEm=[...document.querySelectorAll('#prf input:checked')].some(x=>[0,1,2,4,5].includes(+x.dataset.rf));
  if(rf.length){
   h=(rfEm?'<div class="item flag"><b>اتصل بالإسعاف الحين</b><span>هذي ممكن تكون حالة طارئة. اتصل بالإسعاف الحين (٩١١ في أمريكا، أو رقم الطوارئ في بلدك) أو روح أقرب طوارئ، ولا تسوق بنفسك. لا تستنى ولا تسوّي تمارين.</span></div>':'')+'<div class="item flag"><b>راجع الطبيب أو الطوارئ الحين</b><span>اخترت: '+rf.map(E).join('، ')+'.<br>هذي علامات لازم تنفحص جسدياً قبل أي شي ثاني، فما راح نعرض قراءة شعورية لهالألم. إذا الألم قوي أو مفاجئ أو مع ضيق نفس، اتصل بالإسعاف.</span></div>';
   lines.push('علامات تحتاج فحص فوري: '+rf.join('، '));
- }else if(!keys.length){h='<div class="item"><span class="note">اختار مكان الألم على الرسمة أول (في وضع «مكان الألم»).</span></div>'}
+ }else if(!keys.length){h=CS.length?condHTML(CS,lines):'<div class="item"><span class="note">اختار مكان الألم على الرسمة أول (في وضع «مكان الألم»)، أو اختار تشخيصك المعروف من الأسئلة.</span></div>'}
  else{
   const warnK=keys.filter(k=>k==='chest'||k==='arm_l'||k==='hand_l'||k==='jaw');
+  if(CS.length)h+=condHTML(CS,lines);
   if(warnK.length)h+='<div class="item amber"><b>تنبيه قبل القراءة</b><span class="note">ألم '+warnK.map(rname).join(' أو ')+' أول شي نستبعد فيه القلب، خصوصاً إذا يجي مع مجهود أو ضيق نفس أو تعرّق. القراءة اللي تحت تكملة للفحص، مو بديل عنه.</span></div>';
   // science
   let s='';
@@ -1000,13 +1168,14 @@ q('pgo').onclick=()=>{
   lines.push('ربط تقليدي (طب صيني): '+regs.map(r=>R[r].n+' ← '+R[r].e.map(x=>F[x].n).join('/')).join('، '));
  }
  if(!rf.length&&keys.length){h+='<div class="item"><b>الخطوة الجاية: إعادة ضبط العضلة</b><span class="note">جرّب تمرين دقيقة ونص للعضلات المرتبطة بمكان ألمك، وقارن الحركة قبل وبعد.</span><div class="row" style="margin-top:6px"><button class="pchip" onclick="window.__reset&&window.__reset.open()">روح لإعادة الضبط</button></div></div>';q('pres').dataset.r=1}
- if(!rf.length&&regs.length){const U='https://www.drqba.com/therapies?t=learn/',st=A.stiff==='yes';const EXM={neck_b:st?[['prog-neck-mobility','رقبة متيبسة ما تلف'],['prog-neck-posture','ألم الرقبة والوضعية']]:[['prog-neck-posture','ألم الرقبة والوضعية'],['prog-neck-mobility','رقبة متيبسة ما تلف']],head_b:[['prog-neck-posture','صداع التوتر والرقبة']],head_f:[['prog-neck-posture','صداع التوتر والرقبة']],jaw:[['prog-jaw','ألم الفك والطقطقة']],shoulder:st?[['prog-frozen-shoulder','الكتف المتجمد'],['prog-shoulder','ألم الكتف ووتر الكتف']]:[['prog-shoulder','ألم الكتف ووتر الكتف'],['prog-frozen-shoulder','الكتف المتجمد']],upback:[['prog-upper-back','تيبّس أعلى الظهر'],['prog-desk-reset','روتين المكتب']],midback:[['prog-upper-back','تيبّس وسط وأعلى الظهر']],lowback:[['prog-low-back','أسفل الظهر'],['prog-sciatica','عرق النسا وألم ينزل للرجل']],sacrum:[['prog-low-back','أسفل الظهر'],['prog-hip','الورك والأرداف']],arm:[['prog-tennis-elbow','كوع التنس وكوع الغولف']],hand:[['prog-wrist-hand','الرسغ واليد والنفق الرسغي']],hip:[['prog-hip','الورك والأرداف']],thigh:[['prog-hip','الورك'],['prog-sciatica','عرق النسا']],knee:[['prog-knee','خشونة الركبة وألم الرضفة'],['prog-patellar-tendon','وتر الرضفة']],leg:[['prog-achilles','وتر أخيل'],['prog-ankle','الكاحل']],foot:[['prog-heel-foot','الكعب واللفافة الأخمصية'],['prog-achilles','وتر أخيل'],['prog-ankle','التواء الكاحل']]};const seen=new Set(),L2=[];regs.forEach(r=>(EXM[r]||[]).forEach(([s,n])=>{if(!seen.has(s)){seen.add(s);L2.push([s,n,(R[r]&&R[r].n)||''])}}));if(L2.length){h+='<div class="item"><b>تمارين تناسب مكان ألمك</b><span class="note">برامج بيتية خطوة بخطوة مع حركات متحركة، وفيها متى توقف ومتى تراجعنا. افتحها من هنا:</span><ul class="pl" style="margin:6px 0;padding-inline-start:18px">'+L2.slice(0,6).map(([s,n,r])=>'<li><a href="'+U+s+'" target="_blank" rel="noopener">'+E(n)+'</a>'+(r?' <span class="note">('+E(r)+')</span>':'')+'</li>').join('')+'</ul><a class="note" href="'+U+'exercises-by-condition" target="_blank" rel="noopener">كل التمارين حسب المشكلة</a></div>';lines.push('تمارين مقترحة: '+L2.slice(0,6).map(x=>x[1]+' '+U+x[0]).join(' | '))}}
+ if(!rf.length&&(regs.length||CS.length)){const U='https://www.drqba.com/therapies?t=learn/',st=A.stiff==='yes';const EXM={neck_b:st?[['prog-neck-mobility','رقبة متيبسة ما تلف'],['prog-neck-posture','ألم الرقبة والوضعية']]:[['prog-neck-posture','ألم الرقبة والوضعية'],['prog-neck-mobility','رقبة متيبسة ما تلف']],head_b:[['prog-neck-posture','صداع التوتر والرقبة']],head_f:[['prog-neck-posture','صداع التوتر والرقبة']],jaw:[['prog-jaw','ألم الفك والطقطقة']],shoulder:st?[['prog-frozen-shoulder','الكتف المتجمد'],['prog-shoulder','ألم الكتف ووتر الكتف']]:[['prog-shoulder','ألم الكتف ووتر الكتف'],['prog-frozen-shoulder','الكتف المتجمد']],upback:[['prog-upper-back','تيبّس أعلى الظهر'],['prog-desk-reset','روتين المكتب']],midback:[['prog-upper-back','تيبّس وسط وأعلى الظهر']],lowback:[['prog-low-back','أسفل الظهر'],['prog-sciatica','عرق النسا وألم ينزل للرجل']],sacrum:[['prog-low-back','أسفل الظهر'],['prog-hip','الورك والأرداف']],arm:[['prog-tennis-elbow','كوع التنس وكوع الغولف']],hand:[['prog-wrist-hand','الرسغ واليد والنفق الرسغي']],hip:[['prog-hip','الورك والأرداف']],thigh:[['prog-hip','الورك'],['prog-sciatica','عرق النسا']],knee:[['prog-knee','خشونة الركبة وألم الرضفة'],['prog-patellar-tendon','وتر الرضفة']],leg:[['prog-achilles','وتر أخيل'],['prog-ankle','الكاحل']],foot:[['prog-heel-foot','الكعب واللفافة الأخمصية'],['prog-achilles','وتر أخيل'],['prog-ankle','التواء الكاحل']]};const seen=new Set(),L2=[];CS.forEach(c=>BCC[c].prog.forEach(([s,n])=>{if(!seen.has(s)){seen.add(s);L2.push([s,n,BCC[c].n])}}));regs.forEach(r=>(EXM[r]||[]).forEach(([s,n])=>{if(!seen.has(s)){seen.add(s);L2.push([s,n,(R[r]&&R[r].n)||''])}}));if(L2.length){h+='<div class="item"><b>تمارين تناسب مكان ألمك</b><span class="note">برامج بيتية خطوة بخطوة مع حركات متحركة، وفيها متى توقف ومتى تراجعنا. افتحها من هنا:</span><ul class="pl" style="margin:6px 0;padding-inline-start:18px">'+L2.slice(0,6).map(([s,n,r])=>'<li><a href="'+U+s+'" target="_blank" rel="noopener">'+E(n)+'</a>'+(r?' <span class="note">('+E(r)+')</span>':'')+'</li>').join('')+'</ul><a class="note" href="'+U+'exercises-by-condition" target="_blank" rel="noopener">كل التمارين حسب المشكلة</a></div>';lines.push('تمارين مقترحة: '+L2.slice(0,6).map(x=>x[1]+' '+U+x[0]).join(' | '))}}
  lines.push('ملاحظة: أداة تأمل وتثقيف، مو تشخيص.');SUM=lines.join('\n');(window.BCS=window.BCS||{}).pain={rf,keys,regs,feels,sev,dur:A.dur,stress:A.stress,sleep:A.sleep,np:PX.np,emo:PX.emo,res:{}};
  q('pres').innerHTML=h;q('pcopy').hidden=!SUM;q('pres').scrollIntoView({behavior:'smooth',block:'start'})};
 q('pres').addEventListener('click',ev=>{const b=ev.target.closest('.emrate button');if(!b)return;const g=b.parentElement,k=g.dataset.k,v=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const P=(window.BCS||{}).pain;if(P){P.res=P.res||{};P.res[k]=v}
  try{const L=JSON.parse(localStorage.getItem('bc_resonance')||'[]');L.push({k,v,f:P?P.feels:[],np:P&&P.np?P.np.n:null,t:Date.now()});localStorage.setItem('bc_resonance',JSON.stringify(L.slice(-500)))}catch(e){}});
 q('pcopy').onclick=async()=>{try{await navigator.clipboard.writeText(SUM);q('pcopy').textContent='انسخ ✓'}catch(e){const t=document.createElement('textarea');t.value=SUM;document.body.appendChild(t);t.select();try{document.execCommand('copy');q('pcopy').textContent='انسخ ✓'}catch(_){}t.remove()}setTimeout(()=>q('pcopy').textContent='نسخ الملخص للطبيب',1800)};
 q('preset').onclick=()=>{sel.clear();if(window.BCS)delete window.BCS.pain;{const s=document.getElementById('psev');if(s)delete s.dataset.touched}for(const k in A)delete A[k];document.querySelectorAll('#pain .cg button,#prf input').forEach(x=>{x.classList.remove('on');x.checked=false});q('psev').value=5;q('psevo').textContent='٥';q('pres').innerHTML='<div class="item"><span class="note">اختار مكان الألم وجاوب الأسئلة، وبعدها اضغط «اقرأ النتيجة».</span></div>';q('pcopy').hidden=true;SUM='';paint()};
+{const _pr=q('preset').onclick;q('preset').onclick=()=>{_pr();delete A.cond;csync();csug()}}
 legend();paint();
 })();
 </script><script>(()=>{
