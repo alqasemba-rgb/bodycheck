@@ -315,3 +315,12 @@ html.lay-b .bman{right:auto;left:-4%;bottom:-26%;width:460px}
 /* v23: tree image re-centred on its ring; masks trimmed so no side shadow rides along */
 .bwm .wring{-webkit-mask-image:radial-gradient(circle closest-side,transparent 76.6%,#000 77.4%,#000 87.9%,transparent 88.7%);mask-image:radial-gradient(circle closest-side,transparent 76.6%,#000 77.4%,#000 87.9%,transparent 88.7%)}
 .bwm .wdisc{-webkit-mask-image:radial-gradient(circle closest-side,#000 76%,transparent 77.4%);mask-image:radial-gradient(circle closest-side,#000 76%,transparent 77.4%)}
+/* v24: seal trials */
+html.seal-a .seal,html.seal-b .seal{width:98px;height:98px;background:#1b322c;box-shadow:0 0 0 5px #1b322c,0 0 0 6px rgba(200,169,106,.35),0 0 30px rgba(200,169,106,.22)}
+html.seal-a .seal svg,html.seal-b .seal svg{display:none}
+html.seal-a .seal::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(tree-socotra2.webp) center/113% no-repeat;filter:saturate(.6) sepia(.2) brightness(.92)}
+html.seal-b .seal::before{content:"";position:absolute;inset:0;border-radius:50%;background:url(tree-socotra2.webp) center/113% no-repeat;filter:saturate(.55) sepia(.2) brightness(.92);-webkit-mask-image:radial-gradient(circle closest-side,transparent 85.5%,#000 87%);mask-image:radial-gradient(circle closest-side,transparent 85.5%,#000 87%);animation:mspin 60s linear infinite}
+html.seal-b .seal::after{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,#24403a,#1b322c)}
+html.seal-b .seal{background-image:url(https://static.wixstatic.com/media/6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png);background-size:58%;background-position:center;background-repeat:no-repeat}
+html.seal-b .seal::after{z-index:-1}
+html.seal-b .seal{isolation:isolate}
