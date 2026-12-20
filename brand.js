@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=3';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=4';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -29,20 +29,20 @@
       s+='<g class="vp" data-go="'+p.t+'" tabindex="0" role="button" aria-label="'+p.n+'" style="--d:'+(i*0.35)+'s">'+
          '<line x1="'+p.x+'" y1="'+p.y+'" x2="'+p.lx+'" y2="'+p.ly+'"/>'+
          '<circle class="ring" cx="'+p.x+'" cy="'+p.y+'" r="10"/><circle class="dot" cx="'+p.x+'" cy="'+p.y+'" r="8"/>'+
-         '<rect x="'+(p.lx-62)+'" y="'+(p.ly-24)+'" width="124" height="48" rx="24"/>'+
-         '<text x="'+p.lx+'" y="'+(p.ly+10)+'">'+p.n+'</text></g>';
+         '<rect x="'+(p.lx-75)+'" y="'+(p.ly-29)+'" width="150" height="58" rx="29"/>'+
+         '<text x="'+p.lx+'" y="'+(p.ly+11)+'">'+p.n+'</text></g>';
     });
     s+='<g class="vp vlab" data-go="labs" tabindex="0" role="button" aria-label="التحاليل"><rect x="700" y="860" width="190" height="52" rx="26"/><text x="795" y="895">✦ التحاليل</text></g>';
     s+='</svg>';
     return '<div class="arch"><svg class="orb" viewBox="0 0 600 600" preserveAspectRatio="none"><ellipse cx="300" cy="300" rx="292" ry="110"/><ellipse cx="300" cy="300" rx="262" ry="92"/><ellipse cx="300" cy="300" rx="232" ry="74"/></svg>'+
-      '<i class="glow"></i><i class="bar b1"></i><i class="bar b2"></i><i class="bar b3"></i>'+
+      '<i class="glow"></i><i class="bar b3"></i>'+
       '<div class="vfig"><img src="'+VIT+'" alt="Remedy Wellness — Vitruvian figure">'+s+'</div></div>'+
       '<div class="acap"><em>Restore · Rebuild · Renew</em><small>REMEDY WELLNESS</small></div>';
   }
   function band(){return '<div class="fband"><div class="seal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" class="o"/><circle cx="50" cy="50" r="41" class="i"/>'+
     leaves()+'<text x="50" y="61">R</text></svg></div></div>';}
-  function leaves(){var o='';for(var k=0;k<7;k++){var a=(200+k*17)*Math.PI/180,b=(340-k*17)*Math.PI/180;
-      o+=leaf(50+30*Math.cos(a),50-30*Math.sin(a),-(200+k*17)+90)+leaf(50+30*Math.cos(b),50-30*Math.sin(b),-(340-k*17)+90);}return o;}
+  function leaves(){var o='';for(var k=0;k<8;k++){var A=150+k*15,B=30-k*15,a=A*Math.PI/180,b=B*Math.PI/180;
+      o+=leaf(50+31*Math.cos(a),50-31*Math.sin(a),-A)+leaf(50+31*Math.cos(b),50-31*Math.sin(b),-B);}return o;}
   function leaf(x,y,r){return '<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="2.4" ry="5.2" transform="rotate('+r.toFixed(0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>';}
   var GROUPS=[['I','افحص',['tongue','eye','face','posture','vitals']],['II','اشعر',['pain','emomap']],['III','اعرف',['hos','whole','labs','mizaj','plan','reset','ready','prod']]];
   function build(){
