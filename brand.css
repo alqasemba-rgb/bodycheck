@@ -41,3 +41,9 @@ html.brand h2{font-weight:700}
 html.brand .note{color:#c9d3cd}
 html.brand a{color:#e2cc96}
 html.brand input,html.brand select,html.brand textarea{background:rgba(0,0,0,.18);color:#FAF6EE;border:1px solid rgba(200,169,106,.35)}
+
+.bmini>.bbtns{padding:10px!important;justify-content:center;align-items:stretch!important}
+.bbtns>button{margin:0!important;width:100%!important;justify-content:center;background:transparent!important;color:#e2cc96!important;border:1px solid rgba(200,169,106,.55)!important;border-radius:3px!important;font-weight:600;min-height:44px}
+.bbtns>button:first-child{background:#C8A96A!important;color:#1b2a25!important}
+html.brand .hero label.up,html.brand .hero .up{background:transparent!important;color:#e2cc96!important;border:1px solid rgba(200,169,106,.55)}
+html.brand .hero .row{color:#c9d3cd}

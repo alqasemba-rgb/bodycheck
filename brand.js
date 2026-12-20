@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=1';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=2';document.head.appendChild(l);
   var LOGO='https://static.wixstatic.com/media/6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   function build(){
     var hero=document.querySelector('header.hero');if(!hero)return;
@@ -23,7 +23,9 @@
     var tabs=hero.querySelector('.tabs');if(!inn||!tabs)return;
     var g=hero.querySelector('.bmini');
     if(!g){g=document.createElement('div');g.className='bmini';inn.insertBefore(g,tabs);}
-    ['.lbhb','.hosmini','.emomini','.rcmini','#mzhero'].forEach(function(s){var e=hero.querySelector(s);if(e&&e.parentNode!==g)g.appendChild(e);});
+    var bb=g.querySelector('.bbtns');if(!bb){bb=document.createElement('div');bb.className='bbtns';g.insertBefore(bb,g.firstChild);}
+    ['.lbhb','#mzhero'].forEach(function(s){var e=hero.querySelector(s);if(e&&e.parentNode!==bb)bb.appendChild(e);});
+    ['.hosmini','.emomini','.rcmini'].forEach(function(s){var e=hero.querySelector(s);if(e&&e.parentNode!==g)g.appendChild(e);});
   }
   function go(){build();var n=0,t=setInterval(function(){build();if(++n>20)clearInterval(t);},300);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
