@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=8';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=9';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -60,17 +60,20 @@
       for(var i=0;i<900;i++){c.globalAlpha=0.25+R()*0.6;c.fillStyle=cols[(R()*cols.length)|0];
         c.beginPath();c.ellipse(R()*W,R()*Hh,4+R()*26,2+R()*12,R()*3.14,0,6.283);c.fill();}
       c.filter='none';c.globalAlpha=1;
-      // 2) keep only the (thickened) figure lines
+      // 2) clean speckles: keep only real line pixels (needs CORS; falls back silently)
+      var b=document.createElement('canvas');b.width=W;b.height=Hh;var bc=b.getContext('2d');bc.drawImage(im,0,0,W,Hh);
+      try{var d=bc.getImageData(0,0,W,Hh),p=d.data;for(var k=3;k<p.length;k+=4){p[k]=p[k]>95?255:0;}bc.putImageData(d,0,0);}catch(e){}
+      // 3) keep the marble only on the (thickened) lines
       c.globalCompositeOperation='destination-in';
-      var off=[[0,0],[2,0],[-2,0],[0,2],[0,-2],[1.5,1.5],[-1.5,-1.5],[1.5,-1.5],[-1.5,1.5],[3,0],[-3,0],[0,3],[0,-3]];
       var t=document.createElement('canvas');t.width=W;t.height=Hh;var tc=t.getContext('2d');
-      off.forEach(function(o){tc.drawImage(im,o[0],o[1],W,Hh);});
+      [[0,0],[1.6,0],[-1.6,0],[0,1.6],[0,-1.6],[1.1,1.1],[-1.1,-1.1],[1.1,-1.1],[-1.1,1.1]].forEach(function(o){tc.drawImage(b,o[0],o[1]);});
       tc.globalCompositeOperation='source-in';tc.fillStyle='#000';tc.fillRect(0,0,W,Hh);
       c.drawImage(t,0,0);
-      // 3) crisp silver highlight lines on top
-      c.globalCompositeOperation='source-over';c.globalAlpha=.7;c.filter='grayscale(1) brightness(3.2)';
-      c.drawImage(im,0,0,W,Hh);c.filter='none';c.globalAlpha=1;
+      // 4) crisp silver highlight on top
+      c.globalCompositeOperation='source-over';c.globalAlpha=.55;c.filter='grayscale(1) brightness(3.4)';
+      c.drawImage(b,0,0);c.filter='none';c.globalAlpha=1;
     };
+    im.crossOrigin='anonymous';
     im.src=VIT;
   }
   function band(){return '<div class="fband"><div class="seal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" class="o"/><circle cx="50" cy="50" r="41" class="i"/>'+
