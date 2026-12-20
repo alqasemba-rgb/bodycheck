@@ -236,3 +236,22 @@ html.brand .tabs{display:grid;grid-template-columns:auto;gap:14px;border-top:0;p
 /* left panel: only the man in the turning arabesque ring (no drawn tree) */
 .scene{top:9%;left:4%;right:4%}
 .scene .tree .man{opacity:.75}
+
+/* v12: no four-armed figure. Background art = Socotra tree (ring turns clockwise) + homepage figure (constellation ring turns the other way), overlapping */
+html.brand .bvis{display:none}
+.bgrid{grid-template-columns:1fr;position:relative;min-height:600px;align-items:center}
+.btext{max-width:600px;margin-inline-start:0}
+.bart{position:absolute;inset:-40px -18px -20px;pointer-events:none;z-index:0;overflow:hidden}
+.btext{z-index:1}
+.bart .bwm{position:absolute;width:640px;left:auto;right:-6%;top:-4%;transform:none;opacity:.22}
+.bman{position:absolute;width:520px;aspect-ratio:1;left:2%;bottom:-14%;opacity:.3;filter:grayscale(.5) sepia(.2) brightness(1.2)}
+.bman .mfig{position:absolute;left:-14%;right:-14%;top:12%;aspect-ratio:700/484;
+ background:url(https://static.wixstatic.com/media/6bf906_3fd49c7dfd144d14a95f266e9985a3cb~mv2.png/v1/fit/w_1200,h_1200,q_85,enc_auto/remedy-figure.png) center/contain no-repeat;
+ -webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+.cring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:mspin 120s linear infinite reverse}
+.cring .c1{fill:none;stroke:#e2cc96;stroke-width:1.4;stroke-opacity:.8}
+.cring .c2{fill:none;stroke:#e2cc96;stroke-width:1;stroke-opacity:.45;stroke-dasharray:3 6}
+.cring line{stroke:#e2cc96;stroke-opacity:.28;stroke-width:.8}
+.cring .nd{fill:#f3dfa8}
+@media(max-width:860px){.bgrid{min-height:520px}.bart .bwm{width:520px;right:-30%;top:-6%}.bman{width:380px;left:-18%;bottom:-6%}}
+@media (prefers-reduced-motion:reduce){.cring{animation:none}}

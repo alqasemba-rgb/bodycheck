@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=11';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=12';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -72,6 +72,13 @@
     im.crossOrigin='anonymous';
     im.src=VIT;
   }
+  function conste(){ // constellation ring like the homepage: dashed orbit, nodes and faint links
+    var o='<g class="cr"><circle r="186" class="c1"/><circle r="168" class="c2"/><circle r="132" class="c2"/>',n=[];
+    for(var k=0;k<14;k++){var a=k*2*Math.PI/14+(k%2?.12:0),r=k%3?168:186;n.push([Math.cos(a)*r,Math.sin(a)*r]);}
+    n.forEach(function(p,i){var q=n[(i+3)%n.length];o+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'"/>';});
+    n.forEach(function(p,i){o+='<circle class="nd" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i%4?2.2:4.2)+'"/>';});
+    return o+'</g>';
+  }
   function band(){return '<div class="fband"><div class="seal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" class="o"/><circle cx="50" cy="50" r="41" class="i"/>'+
     leaves()+'<text x="50" y="61">R</text></svg></div></div>';}
   function leaves(){var o='';for(var k=0;k<8;k++){var A=150+k*15,B=30-k*15,a=A*Math.PI/180,b=B*Math.PI/180;
@@ -89,7 +96,7 @@
     if(!inn||!h1||!tabs)return;
     if(!hero.querySelector('.bgrid')){
       var g=document.createElement('div');g.className='bgrid';
-      g.innerHTML='<div class="btext"><div class="bwm" aria-hidden="true"><i class="wring"></i><i class="wtree"></i></div><div class="bkick">REMEDY WELLNESS · BODY CHECK</div><h1 class="bh">فحص الجسم<span>من كل الجهات.</span></h1>'+
+      g.innerHTML='<div class="bart" aria-hidden="true"><div class="bwm"><i class="wring"></i><i class="wtree"></i></div><div class="bman"><svg class="cring" viewBox="-200 -200 400 400">'+conste()+'</svg><i class="mfig"></i></div></div><div class="btext"><div class="bkick">REMEDY WELLNESS · BODY CHECK</div><h1 class="bh">فحص الجسم<span>من كل الجهات.</span></h1>'+
         '<p class="blede">لسانك، وعينك، ووجهك، وقوامك، ونبضك، ومشاعرك… تقراها لك المدرسة الصينية والكورية والعربية، على جوالك وبخصوصية كاملة.</p>'+
         '<div class="bcta"><button class="bgo">ابدأ بلسانك</button><button class="bghost">خريطتي الصحية</button></div>'+
         '<div class="bnote">صورك ما تطلع من جوالك · فحص استرشادي، مو تشخيص</div></div><div class="bvis">'+visual()+'</div>';
