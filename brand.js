@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=9';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=10';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -24,18 +24,8 @@
     {t:'pain', n:'الألم',   x:540,y:727,lx:780,ly:700}
   ];
   function visual(){
-    var s='<svg class="vpts" viewBox="0 0 1000 994" aria-label="نقاط الفحص">';
-    P.forEach(function(p,i){
-      s+='<g class="vp" data-go="'+p.t+'" tabindex="0" role="button" aria-label="'+p.n+'" style="--d:'+(i*0.35)+'s">'+
-         '<title>'+p.n+'</title>'+
-         '<circle class="ring" cx="'+p.x+'" cy="'+p.y+'" r="10"/><circle class="dot" cx="'+p.x+'" cy="'+p.y+'" r="8"/>'+
-         '<circle class="hit" cx="'+p.x+'" cy="'+p.y+'" r="34"/>'+
-         '<g class="tip"><rect x="'+(p.x-70)+'" y="'+(p.y-80)+'" width="140" height="50" rx="25"/><text x="'+p.x+'" y="'+(p.y-45)+'">'+p.n+'</text></g></g>';
-    });
-    s+='</svg>';
-    return '<div class="arch"><svg class="orb" viewBox="0 0 600 600" preserveAspectRatio="none"><ellipse cx="300" cy="300" rx="292" ry="110"/><ellipse cx="300" cy="300" rx="262" ry="92"/><ellipse cx="300" cy="300" rx="232" ry="74"/></svg>'+
-      '<i class="carbon"></i><div class="mand">'+mandala()+'</div><i class="glow"></i><i class="band"><span>REMEDY · BODY CHECK</span></i>'+
-      '<div class="vfig"><canvas class="vcan" width="1000" height="994" aria-label="Remedy Wellness — Vitruvian figure"></canvas>'+s+'</div></div>'+
+    var sc=window.RemedyTree?window.RemedyTree(VIT,P):'';
+    return '<div class="arch"><i class="velvet"></i><div class="scene">'+sc+'</div><i class="band"><span>REMEDY · BODY CHECK</span></i></div>'+
       '<div class="acap"><em>Restore · Rebuild · Renew</em><small>REMEDY WELLNESS</small></div>';
   }
   function mandala(){
@@ -108,7 +98,6 @@
       g.querySelector('.bgo').onclick=function(){go2('tongue');};
       g.querySelector('.bghost').onclick=function(){go2('hos','hos');};
       g.querySelectorAll('.vp').forEach(function(e){var f=function(){go2(e.getAttribute('data-go'));};e.addEventListener('click',f);e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f();}});});
-      marble(g.querySelector('.vcan'));
       var bd=document.createElement('div');bd.innerHTML=band();inn.insertBefore(bd.firstChild,g.nextSibling);
     }
     var mini=hero.querySelector('.bmini');

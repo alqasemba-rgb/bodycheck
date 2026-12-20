@@ -187,3 +187,36 @@ html.brand .tabs{display:grid;grid-template-columns:auto;gap:14px;border-top:0;p
 .arch{border-radius:235px 235px 4px 4px}
 .vfig{top:11%}
 .mand{top:10.5%}
+
+/* ===== v10: Tree of the Body — velvet green, arabesque ring, canopy above / roots below, figure as a quiet watermark ===== */
+.arch{background:#1c362f;border-color:rgba(200,169,106,.6);box-shadow:0 0 0 7px rgba(200,169,106,.06),0 30px 90px rgba(0,0,0,.35),inset 0 0 90px rgba(0,0,0,.35)}
+.arch::before{border-color:rgba(200,169,106,.25)}
+.velvet{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(60% 45% at 50% 38%,rgba(78,120,104,.55),transparent 70%),
+ radial-gradient(120% 90% at 50% 110%,rgba(8,20,16,.65),transparent 60%),
+ url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .75 0 0 0 0 .65 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+ linear-gradient(160deg,#24483f 0%,#1c3a33 45%,#15302a 100%)}
+.scene{position:absolute;left:0;right:0;top:4%;aspect-ratio:1;z-index:2}
+.tree{width:100%;height:100%;overflow:visible}
+.tree .spin{animation:mspin 140s linear infinite;transform-origin:0 0}
+.tree .rg1{fill:none;stroke:#C8A96A;stroke-width:2.2;stroke-opacity:.85}
+.tree .rg2{fill:none;stroke:#C8A96A;stroke-width:1;stroke-opacity:.5}
+.tree .ar{fill:none;stroke:#d8bd82;stroke-width:1.6;stroke-opacity:.75}
+.tree .st{fill:rgba(200,169,106,.12);stroke:#e2c88f;stroke-width:1.4}
+.tree .dt{fill:#e2c88f}.tree .dt2{fill:#C8A96A;opacity:.6}
+.tree .br{fill:none;stroke:#C8A96A;stroke-linecap:round;stroke-opacity:.62}
+.tree .lf{fill:#C8A96A;fill-opacity:.2;stroke:#e2c88f;stroke-opacity:.5;stroke-width:.7}
+.tree .rb{fill:none;stroke:#C8A96A;stroke-width:9;stroke-linecap:round;stroke-opacity:.55}
+.tree .ri{fill:none;stroke:#1b3730;stroke-width:4.5;stroke-linecap:round}
+.tree .rl{fill:none;stroke:#C8A96A;stroke-width:1.2;stroke-opacity:.38;stroke-linecap:round}
+.tree .ground{stroke:#C8A96A;stroke-opacity:.35;stroke-width:1}
+.tree .man{opacity:.62;filter:brightness(1.35) saturate(.55) sepia(.15)}
+.tree .vp .dot{fill:#f3dfa8;filter:drop-shadow(0 0 5px rgba(243,223,168,.9))}
+.tree .vp .ring{fill:none;stroke:#f3dfa8;stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:vpr 2.8s ease-out infinite;animation-delay:var(--d,0s)}
+.tree .vp .tip rect{fill:rgba(20,36,32,.9);stroke:rgba(200,169,106,.8);stroke-width:1.2}
+.tree .vp .tip text{fill:#FAF6EE;font:500 20px "IBM Plex Sans Arabic",sans-serif;text-anchor:middle}
+.band{bottom:0;height:34px;background:linear-gradient(180deg,#a88a52 0%,#f4e1a9 22%,#c8a96a 48%,#8d7140 52%,#d7bd82 78%,#a88a52 100%)}
+.band span{color:#1f2d28;text-shadow:none;font-weight:600}
+@media (prefers-reduced-motion:reduce){.tree .spin{animation:none}}
+
+.vp .tip{opacity:0}.vp:hover .tip,.vp:focus .tip{opacity:1}.vp .hit{fill:transparent;stroke:none}
