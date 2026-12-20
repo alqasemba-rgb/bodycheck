@@ -115,3 +115,36 @@ html.brand .tabs{display:grid;grid-template-columns:auto;gap:14px;border-top:0;p
  .fband{margin-inline:-18px}
 }
 @media (prefers-reduced-motion:reduce){.vp .ring{animation:none;opacity:0}}
+
+/* ===== v5: label-style figure — carbon backdrop, rotating gold lotus mandala, metallic glowing figure ===== */
+.arch{background:#14231f;overflow:hidden}
+.arch::before{z-index:6}
+.carbon{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(70% 55% at 50% 45%,rgba(40,70,62,.55),transparent 70%),
+ repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px),
+ repeating-linear-gradient(-45deg,rgba(0,0,0,.25) 0 2px,transparent 2px 5px),
+ linear-gradient(180deg,#1c302a,#121f1b)}
+.mand{position:absolute;left:-1%;right:-1%;top:12.5%;aspect-ratio:1;pointer-events:none}
+.mand svg{width:100%;height:100%;overflow:visible}
+.mand .spin{transform-origin:0 0;animation:mspin 120s linear infinite}
+.mand circle,.mand path{fill:none;stroke:#d9bd7e}
+.mand .m1{stroke-width:2.2;stroke-opacity:.9}
+.mand .m2{stroke-width:1.2;stroke-opacity:.6}
+.mand .m3{stroke-width:.8;stroke-opacity:.35;stroke-dasharray:2 5}
+.mand .pt{stroke-width:1.4;stroke-opacity:.75;fill:rgba(217,189,126,.05)}
+.mand .pt2{stroke-width:1;stroke-opacity:.45}
+.mand .dt{fill:#e9d29a;stroke:none;opacity:.9}
+.mand .dt2{fill:#e9d29a;stroke:none;opacity:.6}
+@keyframes mspin{to{transform:rotate(360deg)}}
+.glow{z-index:1;top:20%;height:60%;background:radial-gradient(closest-side,rgba(255,226,160,.20),transparent)}
+.vfig{z-index:2;left:2%;right:2%;top:14%}
+.vfig img{filter:brightness(2.1) contrast(1.6) saturate(1.4) drop-shadow(0 0 .7px #ffe7a6) drop-shadow(0 0 .7px #ffe7a6) drop-shadow(0 0 .6px #fff1c8) drop-shadow(0 0 12px rgba(255,214,130,.45))}
+.vpts{z-index:3}
+.band{position:absolute;left:0;right:0;bottom:7%;height:34px;z-index:4;pointer-events:none;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(180deg,#a88a52 0%,#f4e1a9 22%,#c8a96a 48%,#8d7140 52%,#d7bd82 78%,#a88a52 100%);
+ box-shadow:0 0 0 1px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.35)}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:3px;background:#1f3a33}
+.band::before{top:4px}.band::after{bottom:4px}
+.band span{font:600 11px "Manrope",sans-serif;letter-spacing:.42em;color:#1f2d28;direction:ltr}
+.b3{bottom:15%}
+@media (prefers-reduced-motion:reduce){.mand .spin{animation:none}}

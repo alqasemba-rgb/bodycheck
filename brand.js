@@ -8,7 +8,7 @@
   }catch(e){on=q.get('theme')==='brand';}
   if(!on)return;
   var H=document.documentElement;H.classList.add('brand');H.setAttribute('data-theme','dark');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=4';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='brand.css?v=5';document.head.appendChild(l);
   var M='https://static.wixstatic.com/media/';
   var LOGO=M+'6bf906_14ecab5869234d8b9082075b1640982c~mv2.png/v1/fit/w_300,h_300,q_90,enc_auto/remedy.png';
   var VIT=M+'6bf906_d553ccbd0c3640c38433e9d8e03586f7~mv2.png/v1/fit/w_1000,h_1000,q_85,enc_auto/vitruvian.png';
@@ -35,9 +35,19 @@
     s+='<g class="vp vlab" data-go="labs" tabindex="0" role="button" aria-label="التحاليل"><rect x="110" y="860" width="200" height="56" rx="28"/><text x="210" y="897">✦ التحاليل</text></g>';
     s+='</svg>';
     return '<div class="arch"><svg class="orb" viewBox="0 0 600 600" preserveAspectRatio="none"><ellipse cx="300" cy="300" rx="292" ry="110"/><ellipse cx="300" cy="300" rx="262" ry="92"/><ellipse cx="300" cy="300" rx="232" ry="74"/></svg>'+
-      '<i class="glow"></i><i class="bar b3"></i>'+
+      '<i class="carbon"></i><div class="mand">'+mandala()+'</div><i class="glow"></i><i class="bar b3"></i><i class="band"><span>REMEDY · BODY CHECK</span></i>'+
       '<div class="vfig"><img src="'+VIT+'" alt="Remedy Wellness — Vitruvian figure">'+s+'</div></div>'+
       '<div class="acap"><em>Restore · Rebuild · Renew</em><small>REMEDY WELLNESS</small></div>';
+  }
+  function mandala(){
+    var s='<svg viewBox="-200 -200 400 400"><g class="spin">';
+    s+='<circle r="196" class="m1"/><circle r="188" class="m2"/><circle r="150" class="m2"/><circle r="142" class="m3"/><circle r="104" class="m2"/>';
+    for(var k=0;k<16;k++){var a=k*22.5;
+      s+='<path class="pt" transform="rotate('+a+')" d="M0,-150 C26,-158 30,-176 0,-188 C-30,-176 -26,-158 0,-150Z"/>';
+      s+='<path class="pt2" transform="rotate('+(a+11.25)+')" d="M0,-142 C16,-128 18,-114 0,-104 C-18,-114 -16,-128 0,-142Z"/>';
+      s+='<circle class="dt" transform="rotate('+(a+11.25)+')" cx="0" cy="-169" r="2.4"/>';}
+    for(var d=0;d<64;d++){s+='<circle class="dt2" transform="rotate('+(d*5.625)+')" cx="0" cy="-192" r="1"/>';}
+    return s+'</g></svg>';
   }
   function band(){return '<div class="fband"><div class="seal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" class="o"/><circle cx="50" cy="50" r="41" class="i"/>'+
     leaves()+'<text x="50" y="61">R</text></svg></div></div>';}
