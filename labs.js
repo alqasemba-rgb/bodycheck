@@ -15,9 +15,9 @@ function normU(u){if(!u)return '';u=String(u).toLowerCase().replace(/\s+/g,'').r
  if(u==='miu/l'||u==='mu/l'||u==='mlu/l'||u==='uu/ml')u='uiu/ml';if(u==='mm/h'||u==='mm/1hr'||u==='mm/hour')u='mm/hr';if(u==='ml/min/1.73m²')u='ml/min/1.73m2';return u}
 /* factor converts FROM that unit TO the marker's default unit (u) */
 const M=[
- {k:'hba1c',n:'السكر التراكمي',en:'HbA1c',u:'%',units:{'%':1,'mmol/mol':v=>v/10.929+2.15},ref:[4,5.6],opt:[4.5,5.3],crit:{hi:10},
+ {k:'hba1c',n:'السكر التراكمي',en:'HbA1c',u:'%',units:{'%':1,'mmol/mol':v=>v/10.929+2.15},ref:[4,5.6],opt:[4.5,5.3],soon:{hi:10},
   re:[/hb\s*a\s*[1il]\s*c|h(a)?emoglobin\s*a\s*[1il]\s*c|glyc(at|osyl)ated\s*h|\ba[1il]c\b/i,/السكر التراكمي|سكر تراكمي|الهيموجلوبين السكري|الهيموغلوبين السكري/]},
- {k:'vitd',n:'فيتامين د',en:'Vitamin D (25-OH)',u:'ng/mL',units:{'ng/ml':1,'nmol/l':0.4,'ug/l':1},ref:[30,100],opt:[40,60],crit:{hi:150},
+ {k:'vitd',n:'فيتامين د',en:'Vitamin D (25-OH)',u:'ng/mL',units:{'ng/ml':1,'nmol/l':0.4,'ug/l':1},ref:[30,100],opt:[40,60],soon:{hi:150},
   re:[/vitamin\s*d|25[-\s]*(oh|hydroxy)|calcidiol/i,/فيتامين\s*(د|دال)|فيتامين\s*d/i]},
  {k:'b12',n:'فيتامين ب١٢',en:'Vitamin B12',u:'pg/mL',units:{'pg/ml':1,'pmol/l':1.355,'ng/l':1},ref:[200,900],opt:[500,900],
   re:[/vitamin\s*b\s*-?\s*12|\bb\s*-?12\b|cobalamin/i,/فيتامين\s*ب\s*12|ب\s*12/]},
@@ -35,27 +35,27 @@ const M=[
   re:[/h(a)?ematocrit|\bhct\b|\bpcv\b/i,/الهيماتوكريت|هيماتوكريت|حجم الخلايا المضغوطة/]},
  {k:'mcv',n:'حجم الكرية (MCV)',en:'MCV',u:'fL',units:{'fl':1},ref:[80,100],
   re:[/\bmcv\b|mean\s*corpuscular\s*volume|mean\s*cell\s*volume/i,/متوسط حجم الكرية/]},
- {k:'hb',n:'الهيموجلوبين',en:'Hemoglobin',u:'g/dL',units:{'g/dl':1,'g/l':0.1,'mmol/l':1.611},ref:[12,17.5],sex:{f:[12,15.5],m:[13.5,17.5]},crit:{lo:8,hi:20},
+ {k:'hb',n:'الهيموجلوبين',en:'Hemoglobin',u:'g/dL',units:{'g/dl':1,'g/l':0.1,'mmol/l':1.611},ref:[12,17.5],sex:{f:[12,15.5],m:[13.5,17.5]},crit:{lo:7},soon:{lo:9,hi:20},
   re:[/h(a)?emoglobin|\bhgb\b|\bhb\b/i,/الهيموجلوبين|الهيموغلوبين|خضاب الدم|هيموجلوبين/]},
  {k:'wbc',n:'كريات الدم البيضاء',en:'WBC',u:'×10³/µL',units:{'k/ul':1,'/ul':0.001,'/mm3':0.001,'cells/ul':0.001},ref:[4,11],crit:{lo:2,hi:30},
   re:[/\bwbc\b|white\s*blood|leu(k|c)ocyte|total\s*leu/i,/كريات الدم البيضاء|خلايا الدم البيضاء|الكريات البيض/]},
- {k:'plt',n:'الصفائح الدموية',en:'Platelets',u:'×10³/µL',units:{'k/ul':1,'/ul':0.001,'/mm3':0.001},ref:[150,400],crit:{lo:50,hi:1000},
+ {k:'plt',n:'الصفائح الدموية',en:'Platelets',u:'×10³/µL',units:{'k/ul':1,'/ul':0.001,'/mm3':0.001},ref:[150,400],crit:{lo:20},soon:{lo:50,hi:1000},
   re:[/platelet|\bplt\b|thrombocyte/i,/الصفائح|صفائح الدم/]},
  {k:'ins',n:'الأنسولين (صائم)',en:'Fasting insulin',u:'µIU/mL',units:{'uiu/ml':1,'pmol/l':1/6},ref:[2,20],opt:[2,8],
   re:[/insulin/i,/الأنسولين|الانسولين|انسولين/]},
- {k:'glu',n:'السكر الصائم',en:'Fasting glucose',u:'mg/dL',units:{'mg/dl':1,'mmol/l':18},ref:[70,99],opt:[75,90],crit:{lo:54,hi:300},
+ {k:'glu',n:'السكر الصائم',en:'Fasting glucose',u:'mg/dL',units:{'mg/dl':1,'mmol/l':18},ref:[70,99],opt:[75,90],crit:{lo:54,hi:400},soon:{hi:250},
   re:[/glucose|blood\s*sugar|\bfbs\b|\bfbg\b|\bfpg\b/i,/سكر صائم|السكر الصائم|سكر الصيام|الجلوكوز|الغلوكوز|سكر الدم|جلوكوز/]},
- {k:'ldl',n:'الكوليسترول الضار LDL',en:'LDL',u:'mg/dL',units:{'mg/dl':1,'mmol/l':38.67},ref:[null,99],opt:[null,99],crit:{hi:190},lip:1,
+ {k:'ldl',n:'الكوليسترول الضار LDL',en:'LDL',u:'mg/dL',units:{'mg/dl':1,'mmol/l':38.67},ref:[null,99],opt:[null,99],soon:{hi:190},lip:1,
   re:[/(?<![a-z])ldl/i,/الكوليسترول الضار|الكولسترول الضار|البروتين الدهني منخفض الكثافة/]},
  {k:'hdl',n:'الكوليسترول النافع HDL',en:'HDL',u:'mg/dL',units:{'mg/dl':1,'mmol/l':38.67},ref:[40,null],sex:{f:[50,null],m:[40,null]},opt:[60,null],lip:1,
   re:[/(?<!non[-\s]?)\bhdl/i,/الكوليسترول النافع|الكولسترول النافع|الكوليسترول الجيد|البروتين الدهني عالي الكثافة/]},
- {k:'tg',n:'الدهون الثلاثية',en:'Triglycerides',u:'mg/dL',units:{'mg/dl':1,'mmol/l':88.57},ref:[null,149],opt:[null,100],crit:{hi:500},lip:1,
+ {k:'tg',n:'الدهون الثلاثية',en:'Triglycerides',u:'mg/dL',units:{'mg/dl':1,'mmol/l':88.57},ref:[null,149],opt:[null,100],soon:{hi:500},lip:1,
   re:[/triglyc|\btrig\b|\btg\b/i,/الدهون الثلاثية|الشحوم الثلاثية|الدهون الثلاثيه/]},
  {k:'tc',n:'الكوليسترول الكلي',en:'Total cholesterol',u:'mg/dL',units:{'mg/dl':1,'mmol/l':38.67},ref:[null,199],opt:[150,200],lip:1,
   re:[/cholesterol|\bchol\b/i,/الكوليسترول|الكولسترول/]},
- {k:'crp',n:'مؤشر الالتهاب (hs-CRP)',en:'hs-CRP',u:'mg/L',units:{'mg/l':1,'mg/dl':10,'nmol/l':0.105},ref:[null,3],opt:[null,1],crit:{hi:50},
+ {k:'crp',n:'مؤشر الالتهاب (hs-CRP)',en:'hs-CRP',u:'mg/L',units:{'mg/l':1,'mg/dl':10,'nmol/l':0.105},ref:[null,3],opt:[null,1],soon:{hi:50},
   re:[/\b(hs[-\s]?)?crp\b|c[-\s]?reactive/i,/البروتين التفاعلي|بروتين سي التفاعلي|البروتين المتفاعل/]},
- {k:'esr',n:'سرعة الترسيب (ESR)',en:'ESR',u:'mm/hr',units:{'mm/hr':1},ref:[0,20],crit:{hi:100},
+ {k:'esr',n:'سرعة الترسيب (ESR)',en:'ESR',u:'mm/hr',units:{'mm/hr':1},ref:[0,20],soon:{hi:100},
   re:[/\besr\b|sed(imentation)?\s*rate/i,/سرعة الترسيب|سرعة ترسيب|الترسيب/]},
  {k:'tpo',n:'أجسام مضادة للغدة (TPO)',en:'TPO antibodies',u:'IU/mL',units:{'iu/ml':1,'kiu/l':1,'u/ml':1},ref:[null,35],
   re:[/\btpo\b|thyroid\s*peroxidase|anti[-\s]?tpo|microsomal/i,/أضداد الغدة|الأجسام المضادة للغدة|بيروكسيداز/]},
@@ -63,21 +63,21 @@ const M=[
   re:[/free\s*t\s*4|\bft\s*4\b|t\s*4\s*,?\s*free|free\s*thyrox/i,/الثايروكسين الحر|ثايروكسين حر|t4\s*الحر/i]},
  {k:'ft3',n:'هرمون الغدة T3 الحر',en:'Free T3',u:'pg/mL',units:{'pg/ml':1,'pmol/l':1/1.536},ref:[2.3,4.2],
   re:[/free\s*t\s*3|\bft\s*3\b|t\s*3\s*,?\s*free|free\s*triiodo/i,/t3\s*الحر|ترايودوثيرونين الحر/i]},
- {k:'tsh',n:'هرمون الغدة الدرقية TSH',en:'TSH',u:'mIU/L',units:{'uiu/ml':1},ref:[0.4,4.5],opt:[0.5,2.5],crit:{lo:0.1,hi:10},
+ {k:'tsh',n:'هرمون الغدة الدرقية TSH',en:'TSH',u:'mIU/L',units:{'uiu/ml':1},ref:[0.4,4.5],opt:[0.5,2.5],soon:{lo:0.1,hi:10},
   re:[/\btsh\b|thyroid\s*stimulat|thyrotropin/i,/الهرمون المنبه للغدة|المنبه للدرقية/]},
  {k:'mg',n:'المغنيسيوم',en:'Magnesium',u:'mg/dL',units:{'mg/dl':1,'mmol/l':2.431,'meq/l':1.215},ref:[1.7,2.4],opt:[2.0,2.4],crit:{lo:1.0},
   re:[/magnesium/i,/المغنيسيوم|المغنيزيوم|مغنيسيوم/]},
- {k:'ca',n:'الكالسيوم',en:'Calcium',u:'mg/dL',units:{'mg/dl':1,'mmol/l':4.008},ref:[8.5,10.2],crit:{lo:7,hi:12},
+ {k:'ca',n:'الكالسيوم',en:'Calcium',u:'mg/dL',units:{'mg/dl':1,'mmol/l':4.008},ref:[8.5,10.2],crit:{lo:6.5,hi:13},soon:{lo:7.5,hi:11.5},
   re:[/\bcalcium\b/i,/الكالسيوم|كالسيوم/]},
  {k:'k',n:'البوتاسيوم',en:'Potassium',u:'mmol/L',units:{'mmol/l':1,'meq/l':1},ref:[3.5,5.1],crit:{lo:3.0,hi:6.0},
   re:[/potassium/i,/البوتاسيوم|بوتاسيوم/]},
- {k:'na',n:'الصوديوم',en:'Sodium',u:'mmol/L',units:{'mmol/l':1,'meq/l':1},ref:[135,145],crit:{lo:125,hi:155},
+ {k:'na',n:'الصوديوم',en:'Sodium',u:'mmol/L',units:{'mmol/l':1,'meq/l':1},ref:[135,145],crit:{lo:120,hi:160},soon:{lo:130,hi:150},
   re:[/sodium/i,/الصوديوم|صوديوم/]},
  {k:'alt',n:'إنزيم الكبد ALT',en:'ALT',u:'U/L',units:{'u/l':1,'iu/l':1},ref:[7,40],opt:[null,25],
   re:[/\balt\b|alanine|\bsgpt\b|\bgpt\b/i,/الانزيم الناقل للأمين/]},
  {k:'ast',n:'إنزيم الكبد AST',en:'AST',u:'U/L',units:{'u/l':1,'iu/l':1},ref:[10,40],opt:[null,25],
   re:[/\bast\b|aspartate|\bsgot\b|\bgot\b/i,/إنزيم AST/]},
- {k:'egfr',n:'كفاءة الكلى (eGFR)',en:'eGFR',u:'mL/min/1.73m²',units:{'ml/min/1.73m2':1,'ml/min':1},ref:[90,null],crit:{lo:15},
+ {k:'egfr',n:'كفاءة الكلى (eGFR)',en:'eGFR',u:'mL/min/1.73m²',units:{'ml/min/1.73m2':1,'ml/min':1},ref:[90,null],crit:{lo:15},soon:{lo:30},
   re:[/\be\s*gfr|\bgfr\b|glomerular/i,/معدل الترشيح|الترشيح الكبيبي|كفاءة الكلى/]},
  {k:'cr',n:'الكرياتينين',en:'Creatinine',u:'mg/dL',units:{'mg/dl':1,'umol/l':1/88.4},ref:[0.6,1.3],sex:{f:[0.5,1.1],m:[0.7,1.3]},
   re:[/creatinine(?!\s*(clear|kinase|,?\s*urine))/i,/الكرياتينين|كرياتينين/]},
@@ -212,8 +212,10 @@ function refFor(m,n){let src='lab',lo=n.lo,hi=n.hi;
  return {lo,hi,src}}
 function status(m,r){const n=norm(r);if(!n.ok)return {st:'unit',n,ref:{},crit:false};const ref=refFor(m,n);const v=n.v;let st='norm';
  if(ref.lo==null&&ref.hi==null)st='na';else{if(ref.lo!=null&&v<ref.lo)st='low';if(ref.hi!=null&&v>ref.hi)st='high'}
- let crit=false;const c=m.crit||{};if(c.lo!=null&&v<c.lo)crit=true;if(c.hi!=null&&v>c.hi)crit=true;
- if(m.k==='alt'||m.k==='ast'){const up=ref.hi||40;if(v>3*up)crit=true}
+ let crit=false,soon=false;const c=m.crit||{};if(c.lo!=null&&v<c.lo)crit=true;if(c.hi!=null&&v>c.hi)crit=true;
+ const so=m.soon||{};if(so.lo!=null&&v<so.lo)soon=true;if(so.hi!=null&&v>so.hi)soon=true;
+ if(m.k==='alt'||m.k==='ast'){const up=ref.hi||40;if(v>10*up)crit=true;else if(v>3*up)soon=true}
+ if(crit)soon=false;
  let opt=null;if(m.opt){const[a,b]=m.opt;opt=((a==null||v>=a)&&(b==null||v<=b))?'in':'out'}
  let band='';
  if(m.k==='hba1c')band=v>=6.5?'سكري (إذا تأكد بفحص ثاني)':v>=5.7?'ما قبل السكري':'';
@@ -223,7 +225,7 @@ function status(m,r){const n=norm(r);if(!n.ok)return {st:'unit',n,ref:{},crit:fa
  if(m.k==='crp')band=v>10?'التهاب حاد محتمل، أعد الفحص بعد التعافي':v>3?'مرتفع، وقد يرتبط بخطر قلب أعلى إذا تكرر':v>=1?'متوسط':'';
  if(m.k==='egfr')band=v<15?'ضعف شديد':v<30?'ضعف كبير':v<45?'ضعف متوسط إلى كبير':v<60?'ضعف متوسط':v<90?'نقص بسيط (يعتمد على العمر)':'';
  if(m.k==='ldl'&&v>=190)band='عالي جداً، ويحتاج تقييم طبي';
- return {st,crit,opt,ref,n,band}}
+ return {st,crit,soon,opt,ref,n,band}}
 function getN(k){const r=ROWS.find(x=>x.k===k&&x.v!=null&&!isNaN(x.v));if(!r)return null;const n=norm(r);return n.ok?n.v:null}
 function derived(){const d=[];const g=getN('glu'),i=getN('ins'),tg=getN('tg'),hd=getN('hdl');
  if(g!=null&&i!=null&&FAST){const h=g*i/405;d.push({k:'homa',n:'مؤشر مقاومة الأنسولين (HOMA-IR)',v:h,st:h>2.5?'high':'norm',txt:h>2.5?'فوق ٢٫٥ يدل على مقاومة أنسولين. الحركة بعد الأكل وتقليل النشويات البيضاء وتمارين القوة أقوى شي.':h>1.5?'بين ١٫٥ و٢٫٥: بداية مقاومة بسيطة حسب الطب الوظيفي.':'أقل من ١٫٥: حساسية أنسولين ممتازة.',opt:'أقل من ١٫٥ (وظيفي)'})}
@@ -277,7 +279,7 @@ window.__labsCondHTML=(cs)=>{if(!cs||!cs.length)return '';const L=window.BCS&&wi
  if(!any)return '';
  o+=L?'':'<div class="row" style="margin-top:6px"><button class="pchip" onclick="window.__labsOpen()">✦ أضف تحاليلك عشان يصير تقريرك أشمل (اختياري)</button></div>';
  return o+'</div>'};
-window.__labsResult=()=>(RESULT||[]).map(x=>({k:x.m.k,n:x.m.n,en:x.m.en,u:x.m.u,v:x.s.n.v,st:x.s.st,crit:!!x.s.crit})); window.__labsSummary=()=>{if(!RESULT||!RESULT.length||!window.BCS||!window.BCS.labs)return '';const L=['','تحاليلي (قراءة توعوية'+(DATE?'، تاريخ التحليل '+DATE:'')+'، أرقام أكدها المستخدم):'];
+window.__labsResult=()=>(RESULT||[]).map(x=>({k:x.m.k,n:x.m.n,en:x.m.en,u:x.m.u,v:x.s.n.v,st:x.s.st,crit:!!x.s.crit,soon:!!x.s.soon})); window.__labsSummary=()=>{if(!RESULT||!RESULT.length||!window.BCS||!window.BCS.labs)return '';const L=['','تحاليلي (قراءة توعوية'+(DATE?'، تاريخ التحليل '+DATE:'')+'، أرقام أكدها المستخدم):'];
  RESULT.forEach(x=>L.push('- '+x.m.en+' / '+x.m.n+': '+fmt(x.s.n.v)+' '+x.m.u+' → '+STN[x.s.st]+(x.s.crit?' [عاجل]':'')));derived().forEach(d=>L.push('- '+d.n+': '+fmt(d.v)));return L.join('\n')};
 
 /* ---------- UI ---------- */
@@ -299,7 +301,8 @@ function cardHTML(x){const {m,s}=x;const kn=K[m.k]||{};const side=s.st==='low'?k
  const refT=(s.ref.lo!=null||s.ref.hi!=null)?((s.ref.lo!=null&&s.ref.hi!=null)?fmt(s.ref.lo)+' – '+fmt(s.ref.hi):s.ref.lo!=null?'أكثر من '+fmt(s.ref.lo):'أقل من '+fmt(s.ref.hi))+' '+m.u+(s.ref.src==='lab'?' (من ورقتك)':' (تقريبي للكبار)'):'ما فيه مرجع عام لهالتحليل (يعتمد على العمر والجنس أو يوم الدورة). استخدم المرجع المكتوب في ورقتك.';
  const optT=m.opt?(((m.opt[0]!=null&&m.opt[1]!=null)?fmt(m.opt[0])+' – '+fmt(m.opt[1]):m.opt[0]!=null?'أكثر من '+fmt(m.opt[0]):'أقل من '+fmt(m.opt[1]))+' '+m.u):'';
  let h='<details class="lbc lb-'+s.st+(s.crit?' lbcrit':'')+'"'+(open?' open':'')+'><summary><span class="lbnm">'+esc(m.n)+' <small dir="ltr">'+esc(m.en)+'</small></span><span class="lbval" dir="ltr">'+esc(fmt(s.n.v))+' <small>'+esc(m.u)+'</small></span><span class="lbst lb-'+s.st+'">'+(s.crit?'⚠ ':'')+esc(STN[s.st])+'</span></summary><div class="lbb"><div class="lbtag">'+(x.r.o==='file'?'📄 رقم مقاس في المختبر · قرأناه آلياً من ملفك وانت أكدته':'✍️ رقم مختبر انت دخلته')+(DATE?' · '+esc(DATE):'')+'</div>'+barHTML(m,s);
- h+='<div class="lb3"><div class="lbp"><div class="lbpt"><i>١</i>النظرة الطبية <span class="lbtag">'+(s.ref.src==='lab'?'مرجع مختبرك':'مرجع عام تقريبي')+'</span></div><p>'+(s.band?'<b style="display:inline">'+esc(s.band)+'.</b> ':'')+esc(side&&side.m?side.m:(s.st==='norm'?'ضمن الطبيعي.':s.st==='na'?'قارن الرقم بمرجع مختبرك.':''))+'</p><div class="note">المرجع: '+esc(refT)+'</div></div>';
+ h+='<div class="lb3"><div class="lbp"><div class="lbpt"><i>١</i>النظرة الطبية <span class="lbtag">'+(s.ref.src==='lab'?'مرجع مختبرك':'مرجع عام تقريبي')+'</span></div><p>'+(s.band?'<b style="display:inline">'+esc(s.band)+'.</b> ':'')+esc(side&&side.m?side.m:(s.st==='norm'?'ضمن المرجع.':s.st==='na'?'قارن الرقم بمرجع مختبرك.':''))+'</p><div class="note">المرجع: '+esc(refT)+'</div></div>';
+ if(s.crit)return h+'<div class="lbp"><p><b style="display:inline">رقم عاجل:</b> روح الطوارئ اليوم. أي نصايح أكل أو مكملات تنتظر لين يقيّمك الطبيب.</p></div></div></div></details>';
  h+='<div class="lbp"><div class="lbpt"><i>٢</i>النظرة الوظيفية والطبيعية <span class="lbtag">تقدير وظيفي</span></div>'+(optT?'<p class="note" style="margin:0 0 6px">المثالي في الطب الوظيفي: <b style="display:inline">'+esc(optT)+'</b>'+(s.opt==='in'?((s.st==='high'||s.st==='low')?' · انت على حدّه':' · انت فيه ✓'):s.opt==='out'?' · انت برّاه':'')+'. هذي نظرة وظيفية، مو تشخيص.</p>':'')+(side&&side.n&&side.n.length?'<ul class="c3e">'+side.n.map(([t,e])=>'<li><span class="ev ev-'+(EVC[e]||'w')+'">دليل '+esc(e)+'</span>'+esc(t)+'</li>').join('')+'</ul><p class="note">'+esc(SUPP)+' الإبر والحقن والهرمونات بس بعد فحص ممارس مرخّص ووصفته.</p>':'<p class="note">'+(s.st==='norm'?'استمر على اللي تسويه.':'ناقش الرقم مع طبيبك.')+'</p>')+'</div>';
  if(side&&side.e)h+='<div class="lbp"><div class="lbpt"><i>٣</i>النظرة الشعورية <span class="lbtag">نظرة تقليدية وتأملية</span></div><p>'+esc(side.e)+'</p><p class="note">للتأمل، مو سبب ولا تشخيص.</p></div>';
  return h+'</div></div></details>'}
@@ -309,8 +312,9 @@ function interpret(){readTable();ROWS=ROWS.filter(r=>r.v!=null&&!isNaN(r.v));con
  save();publish();renderTable();
  if(!L.length){$('lbres').innerHTML='<div class="item"><span class="note">دخّل قيمة وحدة على الأقل.</span></div>';return}
  const crit=L.filter(x=>x.s.crit);const ab=L.filter(x=>x.s.st==='low'||x.s.st==='high');const un=L.filter(x=>x.s.st==='unit');
- let h='<div class="lbsum"><div class="k">REMEDY · تحاليلي</div><h3>'+L.length+' تحليل · '+(ab.length?ab.length+' تحتاج انتباه':'كلها ضمن الطبيعي')+'</h3><span class="lbbadge">تقريرك أشمل وأقرب لك ✦</span> <span class="lbdate">تاريخ التحليل: '+esc(DATE||'—')+'</span></div>';
- if(crit.length)h+='<div class="lbred"><b>⚠ رقم خطير: روح الطوارئ اليوم</b><span>'+crit.map(x=>esc(x.m.n)+' = '+esc(fmt(x.s.n.v))+' '+esc(x.m.u)).join('، ')+'. هالرقم يحتاج تقييم عاجل في الطوارئ اليوم، حتى لو ما عندك أي أعراض، وما يكفي موعد عادي. إذا معه ألم صدر أو ضيق نفس أو خفقان أو إغماء أو ضعف شديد، اتصل بـ 911 أو رقم الطوارئ في بلدك الحين. هالأداة ما تراقب نتايجك وما أحد يتابعها، فلا تنتظر أحد يتصل فيك.</span></div>';
+ let h='<div class="lbsum"><div class="k">REMEDY · تحاليلي</div><h3>'+L.length+' تحليل · '+(ab.length?ab.length+' تحتاج انتباه':'كلها ضمن المرجع')+'</h3><span class="lbbadge">تقريرك أشمل وأقرب لك ✦</span> <span class="lbdate">تاريخ التحليل: '+esc(DATE||'—')+'</span></div>';
+ if(crit.length)h+='<div class="lbred"><b>⚠ رقم خطير: روح الطوارئ اليوم</b><span>'+crit.map(x=>esc(x.m.n)+' = '+esc(fmt(x.s.n.v))+' '+esc(x.m.u)).join('، ')+'. هالرقم يحتاج تقييم عاجل في الطوارئ اليوم، حتى لو ما عندك أي أعراض، وما يكفي موعد عادي. إذا معه ألم صدر أو ضيق نفس أو خفقان أو إغماء أو ضعف شديد، اتصل برقم الطوارئ في بلدك الحين (911 في أمريكا). هالأداة ما تراقب نتايجك وما أحد يتابعها، فلا تنتظر أحد يتصل فيك.</span></div>';
+ const soon=L.filter(x=>x.s.soon);if(soon.length)h+='<div class="item amber"><b>كلّم طبيبك خلال يوم أو يومين</b><span class="note">'+soon.map(x=>esc(x.m.n)+' = '+esc(fmt(x.s.n.v))+' '+esc(x.m.u)).join('، ')+'. هالرقم مو طارئ لحاله، بس ما ينتظر للموعد السنوي. إذا معه أعراض قوية روح الطوارئ.</span></div>';
  if(un.length)h+='<div class="item"><b>تأكد من الوحدة</b><span class="note">ما عرفنا نحوّل وحدة: '+un.map(x=>esc(x.m.n)).join('، ')+'. عدّلها في الجدول فوق.</span></div>';
  h+=L.filter(x=>x.s.st!=='unit').map(cardHTML).join('');
  const D=derived();if(D.length)h+='<div class="item"><b>حسبناها لك</b><div class="lbtag">🧮 محسوب من أرقامك، تقدير</div>'+D.map(d=>'<div style="margin-top:6px"><span class="lbst lb-'+d.st+'" style="float:left">'+esc(fmt(d.v))+'</span><b style="display:inline">'+esc(d.n)+'</b><div class="note">'+esc(d.txt)+' المثالي: '+esc(d.opt)+'.</div></div>').join('')+'</div>';
