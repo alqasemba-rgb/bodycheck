@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=3"></script><script>if(/[?&]selftest/.test(location.search)){var st=document.createElement('script');st.src='selftest.js?v=1';document.head.appendChild(st)}</script><script src="brandtree.js?v=3"></script><script src="brand.js?v=43"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=3"></script><script>if(/[?&]selftest/.test(location.search)){var st=document.createElement('script');st.src='selftest.js?v=2';document.head.appendChild(st)}</script><script src="brandtree.js?v=3"></script><script src="brand.js?v=43"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فحص الجسم بالذكاء الاصطناعي</title>
 <meta name="claude:search" content="A body-check screening page that runs three AI models in the browser: tongue sign detection, external eye condition screening and posture analysis from front and side photos. The person uploads photos, sees the photo annotated with boxes or a skeleton, and reads findings in Arabic with a note on reliability. Clinical dark-teal workspace with three sections, plus a product barcode and ingredient scanner that scores food and cosmetics like Yuka, a 21-day habit programme with a progress dashboard, guided breathing, balance tests and a research-readiness questionnaire.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Amiri:wght@700&display=swap">
@@ -1348,7 +1348,8 @@ function evalPat(o){const R=PAT.map(p=>{const fams={},used=[];for(const [f,sub] 
   const fk=Object.keys(fams),srcs=[...new Set(fk.map(f=>SRCN[f]))],img=fk.filter(f=>f!=='S').length,tot=fk.reduce((a,f)=>a+fams[f],0);
   const opp=p.X.filter(([f,k])=>o[f][k]).map(([f,k])=>o[f][k]),cs=opp.filter(x=>x.r>=.5).map(x=>x.n),cx=opp.filter(x=>x.r>=.4&&x.r<.5).map(x=>x.n);
   const chr=used.some(u=>u.e>=1),key=used.some(u=>p.K.includes(u.f+':'+u.k)&&u.r>=.4),ng=new Set(used.map(u=>grp(u.f,u.k))).size,npg=new Set(used.filter(u=>u.f!=='S'&&u.r>=.4).map(u=>grp(u.f,u.k))).size;
-  const X={k:2,g:4};// pattern still shows when 2+ photo signs and 4+ sign groups agree, even if the key photo sign was missedconst alt=npg>=X.k&&ng>=X.g;
+  // pattern still shows when 2+ photo signs and 4+ sign groups agree, even if the key photo sign was missed
+  const X={k:2,g:4};const alt=npg>=X.k&&ng>=X.g;
   const why=!srcs.includes('self')?'ناقصها أسئلة الألم والمشاعر':srcs.length<2?'ما فيها علامة من الصور':!key&&!alt?'ناقصها العلامة الأساسية في الصور':!chr&&!alt?'ناقصها علامة أساسية':ng<3?'العلامات قليلة':npg<(p.MP||1)?'يحتاج علامات أكثر من الصور':cs.length?'يعارضها: '+cs.join('، '):tot<1?'الأدلة ضعيفة':'';
   return{p,fams,used,tot,img,srcs,shown:!why,cx,cs,why,strong:srcs.length>=3&&!cx.length}}).sort((a,b)=>b.tot-a.tot);
  const S=R.filter(r=>r.shown);if(S.some(r=>r.p.HC==='hot')&&S.some(r=>r.p.HC==='cold'))S.forEach(r=>{if(r.p.HC){r.shown=false;r.conflict=true;r.why='علامات حرارة وبرودة مع بعض، يحددها الممارس'}});
