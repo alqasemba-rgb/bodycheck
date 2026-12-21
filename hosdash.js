@@ -19,7 +19,7 @@
     L.push({t:'posture',n:'القوام',g:'g3',done:Array.isArray(b.posture),big:Array.isArray(b.posture)?b.posture.length:'',u:'ملاحظة',s:'صورة من قدام ومن الجنب'});
     L.push({t:'face',n:'الوجه',g:'g9',done:!!b.face,big:'',u:'',s:'صورة أمامية بضوء النهار'});
     L.push({t:'vitals',n:'النبض والتنفس',g:'g4',done:!!(vit&&vit.hr),big:vit&&vit.hr?Math.round(vit.hr):'',u:'نبضة/د',s:'فيديو وجهك ٤٠ ثانية'});
-    L.push({t:'pain',n:'الألم',g:'g5',done:!!(b.pain&&b.pain.regs&&b.pain.regs.length),big:b.pain&&b.pain.regs?b.pain.regs.length:'',u:'منطقة',s:'حدد مكان الألم وشدته'});
+    L.push({t:'pain',n:'الألم',g:'g5',done:!!(b.pain&&(b.pain.none||(b.pain.regs&&b.pain.regs.length))),big:b.pain&&b.pain.regs&&b.pain.regs.length?b.pain.regs.length:'',u:'منطقة',s:b.pain&&b.pain.none?'ما عندك ألم الحين':'حدد مكان الألم وشدته'});
     L.push({t:'labs',n:'التحاليل',g:'g6',done:!!labs,big:lr.length?lr.length:'',u:lr.length?(lr.some(function(r){return r.crit})?'· فيه رقم عاجل':(off?'· '+off+' تحتاج انتباه':'كلها ضمن المرجع')):'',s:'ارفع ورقة التحاليل'});
     L.push({t:'mizaj',n:'مزاجك',g:'g7',done:!!(mz&&mz.id),big:'',u:'',s:'٤ مدارس طب في دقيقتين'});
     L.push({t:'brain',n:'الدماغ والهرمونات',g:'g8',done:false,info:true,big:'',u:'',s:'اكتشف وش يسوي كل هرمون'});
