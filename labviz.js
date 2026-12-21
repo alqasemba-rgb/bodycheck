@@ -58,7 +58,7 @@
     var box=sec.querySelector('.lv');
     if(!box){if(!document.getElementById('lvcss')){var st=document.createElement('style');st.id='lvcss';st.textContent=css;document.head.appendChild(st);}
       box=document.createElement('div');box.className='lv';sec.insertBefore(box,sec.firstChild);}
-    var D=data(),rows=D.rows,states={};S.forEach(function(s){states[s.id]=sysState(s,rows)});
+    var D=data(),rows=D.rows,states={};if(window.__lvDemo!==D.demo){window.__lvDemo=D.demo;cur=null;}S.forEach(function(s){states[s.id]=sysState(s,rows)});
     var c={ok:0,off:0,crit:0,none:0};S.forEach(function(s){c[states[s.id].st]++});
     if(!cur){var first=S.filter(function(s){return states[s.id].st==='crit'||states[s.id].st==='off'})[0];cur=(first||S[2]).id;}
     var hs=S.map(function(s){return '<button type="button" class="lvhs'+(s.id===cur?' on':'')+'" data-s="'+s.id+'" data-st="'+states[s.id].st+'" data-side="'+(s.x<50?'r':'l')+'" style="left:'+s.x+'%;top:'+s.y+'%" aria-label="'+esc(s.n)+'"><i></i><b>'+esc(s.n)+'</b></button>'}).join('');
