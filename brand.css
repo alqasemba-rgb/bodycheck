@@ -406,3 +406,6 @@ html.brand .tabs .tg .tgb{justify-content:flex-start;gap:10px}
 @media(max-width:600px){.btext::before{inset:-30px -30px -24px -30px;background:radial-gradient(closest-side,rgba(24,46,40,.7),rgba(24,46,40,.45) 60%,transparent 100%)}}
 /* v35: bigger touch targets on phones */
 @media(max-width:600px){html.brand .pchip,html.brand .tabs .tg button,html.brand #pain .cg button,html.brand .mzbtn{min-height:46px}}
+
+/* keep the hero glow from widening the page on phones */
+html.brand .hero{overflow-x:hidden;overflow-x:clip}
