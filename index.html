@@ -2305,7 +2305,7 @@ function run(){const {S,n,sig}=score();if(n<8){$('mzres').innerHTML='<div class=
  const C=classify(S),bt=bath(S,C,sig),u=UN[C.un],P=progs(C),tb0=TB[C.tb[0][0]],tb1=TB[C.tb[1][0]],ss0=SS[C.ss[0][0]];
  const idl='مزاجك: '+UN[C.un].nat+' · '+C.un+' · '+ss0.n+' · '+tb0.n;
  const L=lsGet(),prev=L.length?L[L.length-1]:null;
- let h='<div class="mzsum"><div class="k">REMEDY · نتيجة مزاجك</div><h3>'+esc(idl)+'</h3>'+(window.__labsBadge?window.__labsBadge():'')+'<span class="note">'+esc(u.d)+'</span>'+(prev?'<div class="mzcmp" style="color:#f6efe0;border-color:#C8A96A">آخر مرة ('+esc(prev.d)+'): '+esc(prev.id)+(prev.id===idl?' · نفس النتيجة':' · تغيّر')+'</div>':'')+'</div>';
+ let h='<div class="mzsum"><div class="k">REMEDY · نتيجة مزاجك</div><h3>'+esc(idl)+'</h3>'+(n<Q.length?'<span class="note" style="display:block;color:#f3c97c">قراءة أولية: جاوبت '+n+' من '+Q.length+' سؤال. كل ما جاوبت أكثر صارت أدق.</span>':'')+(window.__labsBadge?window.__labsBadge():'')+'<span class="note">'+esc(u.d)+'</span>'+(prev?'<div class="mzcmp" style="color:#f6efe0;border-color:#C8A96A">آخر مرة ('+esc(prev.d)+'): '+esc(prev.id)+(prev.id===idl?' · نفس النتيجة':' · تغيّر')+'</div>':'')+'</div>';
  const tot=Math.max(1,C.tb.reduce((a,x)=>a+Math.max(0,x[1]),0));
  h+='<div class="item" style="border:0;padding:0"><div class="mzg4">'+
  '<div class="note" style="grid-column:1/-1;margin-bottom:6px">كل مدرسة تقرا جسمك من زاوية مختلفة، فممكن نصيحة وحدة تقول «أكل مبرّد» والثانية «أكل دافي». هذا طبيعي: ابدأ باللي يرتاح له جسمك، والنسب المئوية توضح وزن كل طاقة عندك مو نسبة مرض. الدكتور يجمعها لك في خطة وحدة.</div>'+'<div class="mzc"><div class="k">ابن سينا · الطب العربي اليوناني</div><h4>'+esc(C.un)+'</h4><div class="note">'+esc(u.nat)+'</div><p style="margin:4px 0">'+esc(u.d)+'</p><b>يساعدك</b>'+li(u.help)+'<b>خفّف</b>'+li(u.red)+'</div>'+
@@ -2365,5 +2365,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="labs.js?v=21" defer></script><script src="labviz.js?v=6" defer></script><script src="brainmap.js?v=5" defer></script>
 <script src="circle.js?v=15" defer></script>
 <script src="emotions.js?v=16" defer></script>
-<script src="healthos.js?v=19" defer></script><script src="hosdash.js?v=12" defer></script>
+<script src="healthos.js?v=30" defer></script><script src="hosdash.js?v=13" defer></script>
 </body></html>

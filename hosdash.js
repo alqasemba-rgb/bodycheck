@@ -100,3 +100,23 @@
     var r=document.getElementById('pres');if(r){r.innerHTML='<div class="item"><b>تمام، سجّلنا إن ما عندك ألم الحين ✓</b><span class="note">تقدر تكمل «خريطة المشاعر» أو تروح لـ«الصورة الكاملة».</span><div class="row" style="margin-top:8px"><button type="button" class="pchip" onclick="window.__bcOpen&&__bcOpen(\'emomap\')">خريطة المشاعر</button><button type="button" class="pchip" onclick="window.__bcOpen&&__bcOpen(\'whole\')">الصورة الكاملة</button></div></div>';r.scrollIntoView({behavior:'smooth',block:'start'})}
     b.classList.add('on');});
 })();
+/* one safety gate for the whole page: an urgent lab value or a pain red flag pauses exercises and personal tips everywhere */
+(function(){
+  var GATED=['plan','mizaj','whole','reset','ready'];
+  function urgent(){var why=[];try{var r=window.__labsResult?window.__labsResult():[];r.filter(function(x){return x.crit}).forEach(function(x){why.push(x.n+' = '+x.v+' '+(x.u||''))})}catch(e){}
+    var p=(window.BCS||{}).pain;if(p&&Array.isArray(p.rf)&&p.rf.length)why.push('علامة خطر اخترتها في الألم');return why}
+  var css='.bcgate{grid-column:1/-1;border:1.5px solid #e06060;background:rgba(192,57,43,.14);border-radius:14px;padding:16px 18px;color:#FAF6EE}.bcgate b{display:block;font-size:18px;margin-bottom:6px;color:#ffb3b3}.bcgate p{margin:0;line-height:1.8}'+
+   'section.bc-urgent>*:not(.bcgate){display:none!important}#bcbar{position:sticky;top:0;z-index:50;background:#7a1f1f;color:#fff;padding:10px 14px;font-size:14.5px;line-height:1.6;text-align:center}#bcbar a{color:#fff;text-decoration:underline}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  var last='';
+  function apply(){var why=urgent(),key=why.join('|');if(key===last)return;last=key;
+    var bar=document.getElementById('bcbar');
+    if(why.length){if(!bar){bar=document.createElement('div');bar.id='bcbar';document.body.insertBefore(bar,document.body.firstChild)}
+      bar.innerHTML='⚠ عندك نتيجة عاجلة ('+why.map(function(t){return String(t).replace(/[<>&]/g,'')}).join('، ')+'). روح الطوارئ اليوم، واتصل بـ 911 إذا عندك ألم صدر أو ضيق نفس أو إغماء. وقّفنا التمارين والتوصيات لين يقيّمك الطبيب.';}
+    else if(bar)bar.remove();
+    GATED.forEach(function(id){var s=document.getElementById(id);if(!s)return;var g=s.querySelector(':scope>.bcgate');
+      if(why.length){s.classList.add('bc-urgent');if(!g){g=document.createElement('div');g.className='bcgate';s.insertBefore(g,s.firstChild)}
+        g.innerHTML='<b>⚠ وقّفنا هالقسم مؤقتاً</b><p>عندك نتيجة عاجلة: '+why.map(function(t){return String(t).replace(/[<>&]/g,'')}).join('، ')+'. التمارين والخطط والتوصيات الشخصية تنتظر لين يقيّمك الطبيب. روح الطوارئ اليوم، وإذا عندك ألم صدر أو ضيق نفس أو إغماء اتصل بـ 911 الحين.</p>';}
+      else{s.classList.remove('bc-urgent');if(g)g.remove()}});}
+  setInterval(apply,1000);addEventListener('bclabs',apply);
+})();
