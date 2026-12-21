@@ -56,13 +56,13 @@
       card='<div class="bmcard"><h3>'+esc(r.n)+'</h3><p>'+esc(r.f)+'</p><p class="w">'+esc(r.w)+'</p>'+(r.h.length?'<div class="t">هرمونات ونواقل مرتبطة فيه:</div><div class="bmchips">'+r.h.map(function(id){return '<button type="button" data-h="'+id+'">'+esc(horm(id).n)+'</button>'}).join('')+'</div>':'')+'</div>';}
     else{var h=horm(cur),rg=region(h.r),lv=h.lab?labVal(h.lab):null;
       card='<div class="bmcard"><h3>'+esc(h.n)+'</h3><div class="t">'+esc(h.t)+'</div><p>'+esc(h.m)+'</p>'+
-        '<div class="bmrow"><b>إذا ارتفع</b><span>'+esc(h.hi)+'</span></div><div class="bmrow"><b>إذا نقص</b><span>'+esc(h.lo)+'</span></div>'+
+        '<div class="bmrow"><b>قد يرتبط ارتفاعه بـ</b><span>'+esc(h.hi)+'</span></div><div class="bmrow"><b>قد يرتبط نقصه بـ</b><span>'+esc(h.lo)+'</span></div>'+
         '<div class="bmrow"><b>مكانه</b><span>'+esc(rg.n)+'</span></div>'+
         (h.lab?(lv?'<div class="bmrow"><b>تحليلك</b><span>'+esc(lv.n)+': '+esc(lv.v)+' '+esc(lv.u||'')+'</span></div>':'<span class="bmlab" data-lab="1">ينقاس في التحاليل. ارفع تحاليلك وشوف رقمك</span>'):'')+'</div>';}
-    sec.innerHTML='<div class="bm"><div><div class="bmk">BRAIN & HORMONES</div><h2 class="bmh">دماغك <span>وهرموناتك</span></h2><p class="bmsub">اضغط على أي منطقة في الدماغ تعرف وش تسوي، أو اختار هرمون تشوف وين يتصنع ووش يصير إذا ارتفع أو نقص.</p></div>'+
+    sec.innerHTML='<div class="bm"><div><div class="bmk">BRAIN & HORMONES</div><h2 class="bmh">دماغك <span>وهرموناتك</span></h2><p class="bmsub">اضغط على أي منطقة في الدماغ تعرف وش تسوي، أو اختار هرمون تشوف وين يتصنع ووش ممكن يرتبط بارتفاعه أو نقصه.</p></div>'+
       '<div class="bmgrid"><div class="bmstage"><img src="brain-holo2.webp" alt="الدماغ">'+hs+'</div><div style="display:grid;gap:14px">'+card+
       '<div><div class="bmk" style="text-align:right;margin-bottom:8px">الهرمونات</div><div class="bmchips">'+H.map(function(h){return '<button type="button" data-h="'+h.id+'" class="'+(mode==='h'&&h.id===cur?'on':'')+'">'+esc(h.n)+'</button>'}).join('')+'</div></div>'+
-      '<div class="bmfoot">معلومات توعوية عامة، مو تشخيص. الأعراض لها أسباب كثيرة، وطبيبك هو اللي يربطها بحالتك.</div></div></div></div>';
+      '<div class="bmfoot">معلومات توعوية عامة، مو تشخيص. هذي ارتباطات محتملة، والأعراض لها أسباب كثيرة وما تثبت نقص أو زيادة أي هرمون. أغلب النواقل العصبية مثل الدوبامين والسيروتونين ما تنقاس بتحليل دم عادي، وطبيبك هو اللي يربط الأعراض بحالتك.</div></div></div></div>';
     sec.querySelectorAll('[data-r]').forEach(function(b){b.addEventListener('click',function(){mode='r';cur=b.getAttribute('data-r');render();})});
     sec.querySelectorAll('[data-h]').forEach(function(b){b.addEventListener('click',function(){mode='h';cur=b.getAttribute('data-h');render();})});
     var lb=sec.querySelector('[data-lab]');if(lb)lb.addEventListener('click',function(){var t=document.querySelector('.tabs button[data-t="labs"]');if(t)t.click();scrollTo({top:0,behavior:'smooth'})});

@@ -17,9 +17,10 @@
     L.push({t:'tongue',n:'اللسان',g:'g1',done:!!(b.tongue&&b.tongue.ks),big:b.tongue&&b.tongue.ks?b.tongue.ks.length:'',u:'علامة',s:'صورة واحدة بضوء النهار'});
     L.push({t:'eye',n:'العين',g:'g2',done:!!b.eye,big:'',u:'',s:'صورة قريبة لكل عين'});
     L.push({t:'posture',n:'القوام',g:'g3',done:Array.isArray(b.posture),big:Array.isArray(b.posture)?b.posture.length:'',u:'ملاحظة',s:'صورة من قدام ومن الجنب'});
-    L.push({t:'vitals',n:'النبض والتنفس',g:'g4',done:!!(vit&&vit.hr),big:vit&&vit.hr?Math.round(vit.hr):'',u:'نبضة/د',s:'بإصبعك على الكاميرا'});
+    L.push({t:'face',n:'الوجه',g:'g9',done:!!b.face,big:'',u:'',s:'صورة أمامية بضوء النهار'});
+    L.push({t:'vitals',n:'النبض والتنفس',g:'g4',done:!!(vit&&vit.hr),big:vit&&vit.hr?Math.round(vit.hr):'',u:'نبضة/د',s:'فيديو وجهك ٤٠ ثانية'});
     L.push({t:'pain',n:'الألم',g:'g5',done:!!(b.pain&&b.pain.regs&&b.pain.regs.length),big:b.pain&&b.pain.regs?b.pain.regs.length:'',u:'منطقة',s:'حدد مكان الألم وشدته'});
-    L.push({t:'labs',n:'التحاليل',g:'g6',done:!!labs,big:lr.length?lr.length:'',u:lr.length?(off?'· '+off+' تحتاج انتباه':'كلها طبيعية'):'',s:'ارفع ورقة التحاليل'});
+    L.push({t:'labs',n:'التحاليل',g:'g6',done:!!labs,big:lr.length?lr.length:'',u:lr.length?(lr.some(function(r){return r.crit})?'· فيه رقم عاجل':(off?'· '+off+' تحتاج انتباه':'كلها ضمن المرجع')):'',s:'ارفع ورقة التحاليل'});
     L.push({t:'mizaj',n:'مزاجك',g:'g7',done:!!(mz&&mz.id),big:'',u:'',s:'٤ مدارس طب في دقيقتين'});
     L.push({t:'brain',n:'الدماغ والهرمونات',g:'g8',done:false,info:true,big:'',u:'',s:'اكتشف وش يسوي كل هرمون'});
     return L;}
@@ -28,7 +29,7 @@
    '.hdc{position:relative;overflow:hidden;border-radius:16px!important;padding:16px!important;min-height:128px!important;display:grid!important;align-content:space-between;justify-items:start;gap:8px;color:#FAF6EE!important;cursor:pointer;border:1px solid rgba(255,255,255,.08)!important;text-align:right;font:inherit;font-weight:400!important;background:#1f3832;transition:transform .2s;box-shadow:0 10px 30px rgba(0,0,0,.25)}.hdc *{color:inherit}.hdc .n,.hdc .go{color:#FAF6EE!important}'+
    '.hdc:hover{transform:translateY(-2px)}'+
    '.hdc::after{content:"";position:absolute;inset:auto -30% -60% auto;width:140%;height:120%;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.16),transparent 55%);pointer-events:none}'+
-   '.hdc.g1{background:linear-gradient(150deg,#7a2a46,#3d1a2a 70%)!important}.hdc.g2{background:linear-gradient(150deg,#2b5f6e,#173540 70%)!important}.hdc.g3{background:linear-gradient(150deg,#8a5a2b,#3d2816 70%)!important}.hdc.g4{background:linear-gradient(150deg,#8e2f3a,#3b1519 70%)!important}'+
+   '.hdc.g1{background:linear-gradient(150deg,#7a2a46,#3d1a2a 70%)!important}.hdc.g2{background:linear-gradient(150deg,#2b5f6e,#173540 70%)!important}.hdc.g9{background:linear-gradient(150deg,#6e4b2b,#2e2114 70%)!important}.hdc.g3{background:linear-gradient(150deg,#8a5a2b,#3d2816 70%)!important}.hdc.g4{background:linear-gradient(150deg,#8e2f3a,#3b1519 70%)!important}'+
    '.hdc.g5{background:linear-gradient(150deg,#5b3d7a,#271a38 70%)!important}.hdc.g6{background:linear-gradient(150deg,#2f6b55,#163428 70%)!important}.hdc.g7{background:linear-gradient(150deg,#9c7a3c,#3f3118 70%)!important}.hdc.g8{background:linear-gradient(150deg,#34507e,#18243b 70%)!important}'+
    '.hdc .n{font:700 17px "IBM Plex Sans Arabic",sans-serif}.hdc .s{font-size:13px;color:rgba(250,246,238,.75)}'+
    '.hdc .big{font:600 34px/1 "Bodoni Moda",serif;direction:ltr;text-align:right}.hdc .big small{font:500 12.5px "IBM Plex Sans Arabic",sans-serif;color:rgba(250,246,238,.8);margin-inline-start:6px}'+
@@ -45,7 +46,7 @@
    '.vsc .im{height:100%;min-height:220px;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(270deg,#000 55%,transparent);mask-image:linear-gradient(270deg,#000 55%,transparent)}'+
    '.vsc.body .im{background-image:url(body-holo2.webp);background-size:auto 165%;background-position:50% 12%}.vsc.brain .im{background-image:url(brain-holo2.webp)}'+
    '.vsc .new{position:absolute;z-index:2;top:12px;left:12px;font-size:11.5px;background:#C8A96A;color:#1d352f;border-radius:20px;padding:2px 10px;font-weight:700}'+
-   '@media(max-width:820px){.vshow{grid-template-columns:1fr}.vsc{min-height:190px}.vsc .im{min-height:190px}.vsc h3{font-size:23px}}';
+   '.bmore{margin:40px 0 0;display:grid;gap:12px}.bmore h3{margin:0;font:700 24px Amiri,serif;color:#FAF6EE}'+'@media(max-width:820px){.vshow{grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 4px}.vsc{min-height:150px!important;grid-template-columns:1fr}.vsc .im{position:absolute;inset:0;min-height:0;opacity:.45;-webkit-mask-image:linear-gradient(0deg,transparent,#000 70%);mask-image:linear-gradient(0deg,transparent,#000 70%)}.vsc .tx{padding:12px 12px 14px;align-self:end}.vsc h3{font-size:19px}.vsc p{display:none}.vsc .k{font-size:9px;letter-spacing:.18em}.vsc .b{font-size:12.5px;padding:4px 10px}}';
   function addCss(){if(!document.getElementById('hdcss')){var s=document.createElement('style');s.id='hdcss';s.textContent=css;document.head.appendChild(s);}}
   function dash(){var sec=document.getElementById('hos');if(!sec||!sec.children.length)return;addCss();
     var L=cards(),done=L.filter(function(c){return c.done}).length,tot=L.filter(function(c){return !c.info}).length;
@@ -61,11 +62,18 @@
     var d=document.createElement('div');d.className='vshow';
     d.innerHTML='<button type="button" class="vsc body" data-go="labs"><span class="new">جديد</span><div class="tx"><div class="k">LAB BODY MAP</div><h3>جسمك <span>من تحاليلك</span></h3><p>ارفع ورقة التحاليل، وتنور أعضاءك بأرقامك: الأخضر طبيعي والذهبي يحتاج انتباه.</p><span class="b">افتح الخريطة ←</span></div><div class="im"></div></button>'+
       '<button type="button" class="vsc brain" data-go="brain"><span class="new">جديد</span><div class="tx"><div class="k">BRAIN & HORMONES</div><h3>دماغك <span>وهرموناتك</span></h3><p>وش يسوي كل جزء من الدماغ، ووش يصير إذا ارتفع الكورتيزول أو نقص السيروتونين.</p><span class="b">اكتشف دماغك ←</span></div><div class="im"></div></button>';
-    mini.parentNode.insertBefore(d,mini);
+    mini.parentNode.insertBefore(d,mini);var mn=document.querySelector('main');if(mn){var wrap=document.createElement('div');wrap.className='bmore';wrap.innerHTML='<h3>اكتشف أكثر</h3>';mn.appendChild(wrap);wrap.appendChild(mini);}
     d.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){open(b.getAttribute('data-go'))}});return true;}
   function go(){var n=0,t=setInterval(function(){var ok=show();dash();if((ok&&document.querySelector('.vshow'))||++n>40)clearInterval(t)},300);
     var hos=document.getElementById('hos');if(hos&&window.MutationObserver){new MutationObserver(function(){if(!hos.querySelector('.hdash'))dash();}).observe(hos,{childList:true});}
     addEventListener('bclabs',dash);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.tabs button[data-t="hos"],#hosmini button'))setTimeout(dash,150)});
     var q=location.search;if(/[?&]brain=1/.test(q))setTimeout(function(){open('brain')},900);if(/[?&]labmap=1/.test(q))setTimeout(function(){open('labs')},900);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+/* pain red flags: warn the moment one is ticked, before any reading */
+(function(){
+  function upd(){var box=document.getElementById('prf');if(!box)return;var on=[].slice.call(box.querySelectorAll('input:checked')).map(function(i){var l=i.closest('label');return l?l.innerText.trim():''}).filter(Boolean);
+    var w=document.getElementById('prfnow');if(!w){w=document.createElement('div');w.id='prfnow';box.parentNode.insertBefore(w,box.nextSibling);}
+    w.innerHTML=on.length?'<div class="item flag" style="border-color:#c0392b;background:rgba(192,57,43,.12)"><b>⚠ هالعلامة تحتاج تقييم طبي عاجل، قبل أي قراءة</b><span class="note" style="color:inherit">اخترت: '+on.map(function(t){return t.replace(/[<>&]/g,'')}).join('، ')+'. إذا الحين عندك ألم أو ضغط في الصدر، ضيق نفس، ضعف أو تنميل مفاجئ في جهة، أو صعوبة في الكلام، اتصل بـ 911 أو رقم الطوارئ في بلدك الحين، ولا تكمل الفحص.</span></div>':'';}
+  document.addEventListener('change',function(e){if(e.target&&e.target.closest&&e.target.closest('#prf'))upd()});
 })();

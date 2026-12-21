@@ -66,13 +66,13 @@ h2{margin:0 0 6px;font-size:20px}
 <div class="card"><div class="row"><label class="up">صورة اللسان<input type="file" accept="image/*" hidden id="tf"></label><button class="calb" data-t="tf" onclick="calArm('tf')">معايرة بورقة بيضاء</button><button class="calr" onclick="calReset('tf')">إلغاء المعايرة</button></div>
 <div class="view" id="tv"><div class="ph">صوّر اللسان من قريب، بضوء النهار، واللسان ممدود كامل.</div></div></div>
 <div class="card"><h2>علامات اللسان</h2><figure class="exv"><video src="https://video.wixstatic.com/video/6bf906_5b56c042604b44dd940dde2d411632a4/file#t=12.2" data-from="12.2" autoplay muted playsinline preload="metadata"></video><figcaption><b>مثال</b> اللسان ممدود كامل ومرتخي، بضوء النهار</figcaption></figure><figure class="exv"><video src="https://video.wixstatic.com/video/6bf906_fbbea3a4b6604e4fbf07c35b152701b8/file" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>خريطة اللسان الصينية</b></figcaption><div class="exmap"><span><b>الطرف</b> القلب والرئة</span><span><b>الوسط</b> الطحال والمعدة</span><span><b>الجوانب</b> الكبد والمرارة</span><span><b>الجذر</b> الكلى والمثانة</span></div></figure><button class="rep" data-r="tr" data-v="tv" data-t="تقرير فحص اللسان" hidden style="margin:6px 0;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer">حفظ التقرير كصورة</button><div class="res" id="tr"></div>
-<p class="note">قراءة استرشادية بالذكاء الاصطناعي، والطبيب يراجعها. مو تشخيص.</p></div>
+<p class="note">قراءة آلية استرشادية، ما راجعها طبيب بعد. مو تشخيص.</p></div>
 </section>
 <section id="eye">
 <div class="card"><div class="row"><label class="up">صورة العين<input type="file" accept="image/*" hidden id="ef"></label></div>
 <div class="view" id="ev"><div class="ph">صورة قريبة للعين من الأمام، العين مفتوحة، بدون فلاش قوي. إذا لابس عدسات ملونة شيلها قبل التصوير.</div></div></div>
 <div class="card"><h2>فحص العين</h2><figure class="exv"><video src="https://video.wixstatic.com/video/6bf906_28fb32428a5949359dfe0d7e03cc0ec0/file#t=10" data-from="10" autoplay muted playsinline preload="metadata"></video><figcaption><b>مثال</b> صورة لكل عين، والجفن السفلي منزّل شوي، بدون عدسات</figcaption></figure><button class="rep" data-r="er" data-v="ev" data-t="تقرير فحص العين" hidden style="margin:6px 0;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer">حفظ التقرير كصورة</button><div class="res" id="er"></div>
-<p class="note">للطبيب فقط، وعلى صورة أصلية قريبة التقطها الطبيب بنفسه (مو لقطة شاشة أو صورة منقولة). يفرّق بين 6 حالات: النسخة الثانية (eye_v2) دقتها 95% على 208 صورة اختبار من الإنترنت، والأولى 94%. ما جُرّب على مرضى حقيقيين للحين. لا يقرأ علامات القزحية. أي نتيجة غير «طبيعي» تعني مراجعة طبيب عيون.</p></div>
+<p class="note">قراءة آلية استرشادية، ما راجعها طبيب بعد. مو تشخيص. أي ألم أو احمرار شديد أو تغيّر في النظر يحتاج طبيب عيون بسرعة.</p></div>
 </section>
 <section id="posture">
 <div class="card"><div class="row"><label class="up">صورة من الأمام<input type="file" accept="image/*" hidden id="pf"></label><label class="up">صورة من الجنب<input type="file" accept="image/*" hidden id="ps"></label><label style="font-size:.9rem">طولك (سم) <input type="number" id="ph" min="120" max="220" placeholder="مثلاً 175" style="width:90px;padding:6px;border-radius:8px;border:1px solid #ccc"></label></div>
@@ -759,7 +759,7 @@ function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('bodychec
 async function putM(k,v){try{const d=await idb();d.transaction('m','readwrite').objectStore('m').put(v,k)}catch(e){}}
 async function getM(k){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('m').objectStore('m').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
 function kindOf(name){name=name.toLowerCase();return name.includes('cls_mh')?'tclsmh':name.includes('cls320')?'tcls320':(name.includes('tongue_cls')||name.includes('tcls'))?'tcls':name.includes('tongue')?'tongue':name.includes('eye')?'eye':name.includes('pose')?'pose':name.includes('face')?'face':name.includes('skin_cls')?'scls':name.includes('skin')?'skin':null}
-function status(){const have=Object.keys(AR).filter(k=>BUF[k]);$('load').textContent=have.length?('النماذج الجاهزة: '+have.map(k=>AR[k]).join('، ')):'اختر ملفات النماذج للبدء'}
+function status(){const have=Object.keys(AR).filter(k=>BUF[k]);const pro=/[?&]clinic=/.test(location.search);$('load').textContent=pro?(have.length?('النماذج الجاهزة: '+have.map(k=>AR[k]).join('، ')):'اختر ملفات النماذج للبدء'):(have.length?'الفحص جاهز ✓':'جاري تجهيز الفحص…')}
 $('mf').onchange=async e=>{for(const f of e.target.files){const k=kindOf(f.name);if(!k)continue;const b=await f.arrayBuffer();BUF[k]=b;delete S[k];putM(k,b)}status()};
 (async()=>{for(const k of Object.keys(AR)){const b=await getM(k);if(b&&!BUF[k])BUF[k]=b}status()})();
 async function sess(n){if(!S[n]){if(!BUF[n])throw new Error('اختر ملف نموذج '+AR[n]+' أولاً من زر «تحميل ملفات النماذج»');$('load').textContent='جاري تشغيل نموذج '+AR[n]+'…';S[n]=await ort.InferenceSession.create(new Uint8Array(BUF[n]),{executionProviders:['wasm']});status()}return S[n]}
@@ -2054,7 +2054,7 @@ render();window.__steps={render,pick};{const pr=document.getElementById('prf');i
  const el=()=>document.getElementById('load');
  async function check(){if(HOSTED!==null)return HOSTED;if(!/github\.io$|drqba\.com$/.test(location.hostname)&&location.port!=='8790'){HOSTED=false;return false}try{const r=await fetch('models/manifest.json',{cache:'no-store'});if(r.ok){const mj=await r.json();SIZE=mj.sizes||{};VER=mj.ver||{};HOSTED=true}else HOSTED=false}catch(e){HOSTED=false}
   if(HOSTED&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
-  if(HOSTED){const dn=document.getElementById('devnote');if(dn)dn.textContent='النماذج تتنزّل أول مرة تفتح كل تبويب (حوالي ٢٠ إلى ٦٠ ميغا) وتنحفظ في متصفحك. صورك ما تطلع من جهازك.';const b=document.querySelector('label[for="mf"],#mfl');const mf=document.getElementById('mf');const lab=mf&&mf.closest('label');if(lab){lab.firstChild&&lab.firstChild.nodeType===3?lab.firstChild.textContent='النماذج تتحمّل تلقائياً (أو اخترها يدوياً)':0}}
+  if(HOSTED){const dn=document.getElementById('devnote');if(dn)dn.textContent=/[?&]clinic=/.test(location.search)?'النماذج تتنزّل أول مرة تفتح كل تبويب (حوالي ٢٠ إلى ٦٠ ميغا) وتنحفظ في متصفحك. صورك ما تطلع من جهازك.':'أول مرة تفتح كل فحص ياخذ ثواني يتجهز. صورك ما تطلع من جهازك.';const b=document.querySelector('label[for="mf"],#mfl');const mf=document.getElementById('mf');const lab=mf&&mf.closest('label');if(lab){lab.firstChild&&lab.firstChild.nodeType===3?lab.firstChild.textContent='النماذج تتحمّل تلقائياً (أو اخترها يدوياً)':0;if(!/[?&]clinic=/.test(location.search))lab.hidden=true}}
   return HOSTED}
  function fetchOne(k){if(PEND[k])return PEND[k];const stale=VER[k]&&lv(k)!==VER[k];if(BUF[k]&&!stale)return Promise.resolve();if(stale){delete BUF[k];if(S)delete S[k]}
   PEND[k]=(async()=>{const r=await fetch('models/'+MF[k]+(VER[k]?'?v='+VER[k]:''),VER[k]?{cache:'no-cache'}:{});if(!r.ok)throw new Error('ما قدرنا ننزّل نموذج '+AR[k]);const tot=+r.headers.get('content-length')||SIZE[MF[k]]||0;const rd=r.body.getReader();const parts=[];let got=0;
@@ -2359,8 +2359,8 @@ function init(){if(!$('mizaj'))return;renderQ();renderSig();showLast();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script src="labs.js?v=16" defer></script><script src="labviz.js?v=5" defer></script><script src="brainmap.js?v=3" defer></script>
+<script src="labs.js?v=17" defer></script><script src="labviz.js?v=6" defer></script><script src="brainmap.js?v=4" defer></script>
 <script src="circle.js?v=15" defer></script>
 <script src="emotions.js?v=15" defer></script>
-<script src="healthos.js?v=17" defer></script><script src="hosdash.js?v=2" defer></script>
+<script src="healthos.js?v=18" defer></script><script src="hosdash.js?v=3" defer></script>
 </body></html>
