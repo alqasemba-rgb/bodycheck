@@ -77,7 +77,7 @@ const M=[
   re:[/\balt\b|alanine|\bsgpt\b|\bgpt\b/i,/الانزيم الناقل للأمين/]},
  {k:'ast',n:'إنزيم الكبد AST',en:'AST',u:'U/L',units:{'u/l':1,'iu/l':1},ref:[10,40],opt:[null,25],
   re:[/\bast\b|aspartate|\bsgot\b|\bgot\b/i,/إنزيم AST/]},
- {k:'egfr',n:'كفاءة الكلى (eGFR)',en:'eGFR',u:'mL/min/1.73m²',units:{'ml/min/1.73m2':1,'ml/min':1},ref:[90,null],crit:{lo:45},
+ {k:'egfr',n:'كفاءة الكلى (eGFR)',en:'eGFR',u:'mL/min/1.73m²',units:{'ml/min/1.73m2':1,'ml/min':1},ref:[90,null],crit:{lo:15},
   re:[/\be\s*gfr|\bgfr\b|glomerular/i,/معدل الترشيح|الترشيح الكبيبي|كفاءة الكلى/]},
  {k:'cr',n:'الكرياتينين',en:'Creatinine',u:'mg/dL',units:{'mg/dl':1,'umol/l':1/88.4},ref:[0.6,1.3],sex:{f:[0.5,1.1],m:[0.7,1.3]},
   re:[/creatinine(?!\s*(clear|kinase|,?\s*urine))/i,/الكرياتينين|كرياتينين/]},

@@ -76,7 +76,7 @@
   function upd(){var box=document.getElementById('prf');if(!box)return;var on=[].slice.call(box.querySelectorAll('input:checked')).map(function(i){var l=i.closest('label');return l?l.innerText.trim():''}).filter(Boolean);
     var w=document.getElementById('prfnow');if(!w){w=document.createElement('div');w.id='prfnow';box.parentNode.insertBefore(w,box.nextSibling);}
     w.innerHTML=on.length?'<div class="item flag" style="border-color:#c0392b;background:rgba(192,57,43,.12)"><b>⚠ هالعلامة تحتاج تقييم طبي عاجل، قبل أي قراءة</b><span class="note" style="color:inherit">اخترت: '+on.map(function(t){return t.replace(/[<>&]/g,'')}).join('، ')+'. إذا الحين عندك ألم أو ضغط في الصدر، ضيق نفس، ضعف أو تنميل مفاجئ في جهة، أو صعوبة في الكلام، اتصل بـ 911 أو رقم الطوارئ في بلدك الحين، ولا تكمل الفحص.</span></div>':'';}
-  document.addEventListener('change',function(e){if(e.target&&e.target.closest&&e.target.closest('#prf'))upd()});
+  document.addEventListener('change',function(e){if(e.target&&e.target.closest&&e.target.closest('#prf')){upd();try{dispatchEvent(new Event('bclabs'))}catch(x){}}});
 })();
 /* emotional first steps card inside the emotions map */
 (function(){
@@ -105,7 +105,7 @@
 (function(){
   var GATED=['plan','mizaj','whole','reset','ready','kitchen'];
   function urgent(){var why=[];try{var r=window.__labsResult?window.__labsResult():[];r.filter(function(x){return x.crit}).forEach(function(x){why.push(x.n+' = '+x.v+' '+(x.u||''))})}catch(e){}
-    var p=(window.BCS||{}).pain;if(p&&Array.isArray(p.rf)&&p.rf.length)why.push('علامة خطر اخترتها في الألم');return why}
+    var p=(window.BCS||{}).pain;var live=document.querySelectorAll('#prf input:checked').length;if((p&&Array.isArray(p.rf)&&p.rf.length)||live)why.push('علامة خطر اخترتها في الألم');return why}
   var css='.bcgate{grid-column:1/-1;border:1.5px solid #e06060;background:rgba(192,57,43,.14);border-radius:14px;padding:16px 18px;color:#FAF6EE}.bcgate b{display:block;font-size:18px;margin-bottom:6px;color:#ffb3b3}.bcgate p{margin:0;line-height:1.8}'+
    'section.bc-urgent>*:not(.bcgate){display:none!important}#bcbar{position:sticky;top:0;z-index:50;background:#7a1f1f;color:#fff;padding:10px 14px;font-size:14.5px;line-height:1.6;text-align:center}#bcbar a{color:#fff;text-decoration:underline}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -113,11 +113,11 @@
   function apply(){var why=urgent(),key=why.join('|');if(key===last)return;last=key;
     var bar=document.getElementById('bcbar');
     if(why.length){if(!bar){bar=document.createElement('div');bar.id='bcbar';document.body.insertBefore(bar,document.body.firstChild)}
-      bar.innerHTML='⚠ عندك نتيجة عاجلة ('+why.map(function(t){return String(t).replace(/[<>&]/g,'')}).join('، ')+'). روح الطوارئ اليوم، واتصل بـ 911 إذا عندك ألم صدر أو ضيق نفس أو إغماء. وقّفنا التمارين والتوصيات لين يقيّمك الطبيب.';}
+      bar.innerHTML='⚠ عندك نتيجة عاجلة ('+why.map(function(t){return String(t).replace(/[<>&]/g,'')}).join('، ')+'). روح الطوارئ اليوم، واتصل برقم الطوارئ في بلدك (911 في أمريكا) إذا عندك ألم صدر أو ضيق نفس أو إغماء. وقّفنا التمارين والتوصيات لين يقيّمك الطبيب.';}
     else if(bar)bar.remove();
     GATED.forEach(function(id){var s=document.getElementById(id);if(!s)return;var g=s.querySelector(':scope>.bcgate');
       if(why.length){s.classList.add('bc-urgent');if(!g){g=document.createElement('div');g.className='bcgate';s.insertBefore(g,s.firstChild)}
-        g.innerHTML='<b>⚠ وقّفنا هالقسم مؤقتاً</b><p>عندك نتيجة عاجلة: '+why.map(function(t){return String(t).replace(/[<>&]/g,'')}).join('، ')+'. التمارين والخطط والتوصيات الشخصية تنتظر لين يقيّمك الطبيب. روح الطوارئ اليوم، وإذا عندك ألم صدر أو ضيق نفس أو إغماء اتصل بـ 911 الحين.</p>';}
+        g.innerHTML='<b>⚠ وقّفنا هالقسم مؤقتاً</b><p>عندك نتيجة عاجلة: '+why.map(function(t){return String(t).replace(/[<>&]/g,'')}).join('، ')+'. التمارين والخطط والتوصيات الشخصية تنتظر لين يقيّمك الطبيب. روح الطوارئ اليوم، وإذا عندك ألم صدر أو ضيق نفس أو إغماء اتصل برقم الطوارئ في بلدك الحين (911 في أمريكا).</p>';}
       else{s.classList.remove('bc-urgent');if(g)g.remove()}});}
   setInterval(apply,1000);addEventListener('bclabs',apply);
 })();

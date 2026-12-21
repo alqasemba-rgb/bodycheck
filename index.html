@@ -114,7 +114,7 @@ h2{margin:0 0 6px;font-size:20px}
 <div class="card"><h2>النبض والتنفس من كاميرا الجوال</h2>
 <p class="note">مع كل نبضة يتغيّر لون جلد الوجه شوي، والكاميرا تقدر تلتقطه. اجلس قدام شباك بضوء النهار، سند الجوال، وخل وجهك ثابت ٤٠ ثانية بدون كلام.</p>
 <div class="row"><button class="up" id="vcam">شغّل الكاميرا وابدأ</button><label class="up">أو ارفع فيديو سيلفي ٤٠ ثانية<input type="file" accept="video/*" capture="user" hidden id="vfile"></label><button class="pchip" id="vstop" disabled style="opacity:.5">وقّف واقرأ</button></div>
-<p class="note">قياس تقديري: يتأثر بالحركة والإضاءة، وما يكشف اضطراب نبض القلب، ولا يُستخدم في الطوارئ. إذا عندك ألم صدر أو ضيق نفس أو إغماء، اتصل بـ 911.</p><script>document.addEventListener("click",function(e){if(e.target&&e.target.id==="vcam"){var b=document.getElementById("vstop");if(b){b.disabled=false;b.style.opacity=""}}})</script>
+<p class="note">قياس تقديري: يتأثر بالحركة والإضاءة، وما يكشف اضطراب نبض القلب، ولا يُستخدم في الطوارئ. إذا عندك ألم صدر أو ضيق نفس أو إغماء، اتصل برقم الطوارئ في بلدك (911 في أمريكا).</p><script>document.addEventListener("click",function(e){if(e.target&&e.target.id==="vcam"){var b=document.getElementById("vstop");if(b){b.disabled=false;b.style.opacity=""}}})</script>
 <div class="vbox"><video id="vvid" playsinline muted></video><canvas id="vcv" hidden></canvas><canvas id="vov"></canvas></div>
 <div class="vprog"><i id="vbar"></i></div><p class="note"><span id="vt"></span> <span id="vnote"></span></p>
 <canvas id="vwave" width="600" height="80" style="width:100%;height:80px"></canvas><p class="note" id="vlive"></p></div>
@@ -2363,8 +2363,8 @@ function init(){if(!$('mizaj'))return;renderQ();renderSig();showLast();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script src="labs.js?v=22" defer></script><script src="labviz.js?v=6" defer></script><script src="brainmap.js?v=5" defer></script><script src="kitchen.js?v=1" defer></script>
+<script src="labs.js?v=23" defer></script><script src="labviz.js?v=6" defer></script><script src="brainmap.js?v=5" defer></script><script src="kitchen.js?v=2" defer></script>
 <script src="circle.js?v=15" defer></script>
 <script src="emotions.js?v=16" defer></script>
-<script src="healthos.js?v=31" defer></script><script src="hosdash.js?v=15" defer></script>
+<script src="healthos.js?v=32" defer></script><script src="hosdash.js?v=16" defer></script>
 </body></html>
