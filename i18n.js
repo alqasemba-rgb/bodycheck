@@ -41,5 +41,5 @@
     new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')pend.push(m.target);else for(var j=0;j<m.addedNodes.length;j++)pend.push(m.addedNodes[j]);if(m.type==='attributes')pend.push(m.target)}
       if(!sched&&pend.length){sched=true;(window.queueMicrotask||setTimeout)(flush)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
     switcher()}
-  ready(function(){fetch('i18n/'+L+'.json?v='+(window.__I18NV||'2')).then(function(r){return r.json()}).then(start).catch(function(){switcher()})});
+  ready(function(){fetch('i18n/'+L+'.json?v='+(window.__I18NV||'3')).then(function(r){return r.json()}).then(start).catch(function(){switcher()})});
 })();
