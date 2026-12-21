@@ -726,7 +726,7 @@ function sclera(D,W,H,P){if(P.length<478)return null;const EYES=[[33,7,163,144,1
  return out}
 function scleraHTML(S,q){if(!S)return '';const ok=S.filter(e=>e.n>=60&&e.open>=.2);if(!ok.length)return '<div class="item"><b>بياض العين ما ينقرا</b><span class="note">العيون صغيرة في الصورة أو شبه مغمضة. صوّر قريب وعيونك مفتوحة وتطالع الكاميرا</span></div>';
  const b=med(ok.map(e=>e.b)),a=med(ok.map(e=>e.a)),v=Math.max(...ok.map(e=>e.ves)),f=[];
- const yT=CAL?[12,18]:[22,28];if(b>=yT[1])f.push('مائل للأصفر بوضوح');else if(b>=yT[0])f.push('مائل للأصفر قليلاً');
+ const yT=CAL?[12,18,18]:[22,28,35];if(b>=yT[2])f.push('مائل للأصفر بوضوح');else if(b>=yT[1])f.push('مائل للأصفر (درجته تحتاج معايرة بالورقة البيضاء، لأن الإضاءة الدافية تزيد الأصفر)');else if(b>=yT[0])f.push('مائل للأصفر قليلاً');
  if(a>=(CAL?12:17)||v>.14)f.push('فيه احمرار أو عروق ظاهرة');const asym=ok.length===2?Math.abs(ok[0].open-ok[1].open)/Math.max(ok[0].open,ok[1].open):0;if(asym>.3&&q&&q.ok)f.push('فتحة العينين مختلفة بين اليمين واليسار');
  return '<div class="item'+(f.length?' flag':'')+'"><b>بياض العين: '+(f.length?esc(f.join('، ')):'لونه متوازن')+'</b><span class="note">قياس تقريبي: الأصفر b* = '+b.toFixed(0)+'، الاحمرار a* = '+a.toFixed(0)+'، العروق '+Math.round(v*100)+'%'+(CAL?'':' — بدون معايرة الإضاءة الدافية ممكن تبيّنه أصفر')+'. في الطب الصيني بياض العين مرتبط بالرئة. هذا وصف للون وليس فحص.<br><b>تنبيه:</b> اصفرار جديد في بياض العين، أو ألم في العين مع تغيّر في النظر، يحتاج مراجعة طبيب بسرعة.</span><br>'+calNote()+'</div>'}
 // Tongue colour: segment body vs coating inside the detected tongue box, then place on the TCM colour scale
@@ -858,7 +858,8 @@ async function pose(f,box,want){const im=await readImg(f),s=await sess('pose'),L
  [['lsh','rsh'],['lsh','lhip'],['rsh','rhip'],['lhip','rhip'],['lhip','lkn'],['lkn','lan'],['rhip','rkn'],['rkn','ran'],['lsh','lear'],['rsh','rear']].forEach(([a,b])=>{if(P[a]&&P[b]){x.strokeStyle='#ffd166';x.lineWidth=lw;x.beginPath();x.moveTo(P[a][0],P[a][1]);x.lineTo(P[b][0],P[b][1]);x.stroke()}});
  KP.forEach(k=>{if(P[k]){x.fillStyle='#d2553f';x.beginPath();x.arc(P[k][0],P[k][1],lw*2,0,7);x.fill()}});
  return rules(P,im.height,want,x,lw)}
-function rules(P,H,want,x,lw){const have=(...k)=>k.every(q=>P[q]),F=[],m={};
+function rules(P,H,want,x,lw){const have=(...k)=>k.every(q=>P[q]),F=[],m={},B=[];
+ const band=(v,T,d,f,note,nk)=>{const a=Math.abs(v);if(a>T+d)F.push(f);else if(a>=T-d){B.push(f);m[nk]=(m[nk]?m[nk]+' ':'')+note}};
  const side=['lsh','lhip','lear'].filter(k=>P[k]).length>=['rsh','rhip','rear'].filter(k=>P[k]).length?'l':'r';
  const s=P[side+'sh'],hp=P[side+'hip'],er=P[side+'ear'],kn=P[side+'kn'],an=P[side+'an'];
  if(!(s&&hp))return{ok:false,why:'الكتف والورك مو واضحين'};const torso=dist(s,hp),shw=have('lsh','rsh')?Math.abs(P.lsh[0]-P.rsh[0]):0;
@@ -868,16 +869,16 @@ function rules(P,H,want,x,lw){const have=(...k)=>k.every(q=>P[q]),F=[],m={};
  if(view!==want)return{ok:false,view,why:want==='side'?'هذي تبدو صورة من الأمام، نحتاج صورة من الجنب':'هذي تبدو صورة من الجنب، نحتاج صورة من الأمام'};
  const Hcm=+(document.getElementById('ph')||{}).value||0,ank=[P.lan,P.ran].filter(Boolean);const cm=(Hcm>=120&&P.nose&&ank.length)?Hcm*.89/Math.max(1,(ank.reduce((a,v)=>a+v[1],0)/ank.length)-P.nose[1]):0;const C=v=>(v*cm).toFixed(1)+' سم';
  if(view==='side'){const fc=P.nose&&P.nose[0]>s[0]?1:-1;if(cm&&er)m['تقدّم الرأس عن الكتف']=C(Math.max(0,(er[0]-s[0])*fc));
-  if(er){const cva=fc>0?ang(s,er):180-ang(s,er),fw=(er[0]-s[0])*fc/torso;m['زاوية الأذن فوق الكتف (٩٠° = مستقيم، وكل ما قلّت تقدّم الرأس أكثر)']=cva.toFixed(0)+'°';if(cva<48||fw>.12)F.push('forward_head')}
-  if((s[0]-hp[0])*fc/torso>.10)F.push('rounded');
-  if(an){const h=(hp[0]-an[0])*fc/torso;if(h>.12)F.push('sway');else if(h<-.12)F.push('hips_back');x.strokeStyle='#5ec8e5';x.lineWidth=lw/2;x.beginPath();x.moveTo(an[0],0);x.lineTo(an[0],H);x.stroke()}
+  if(er){const cva=fc>0?ang(s,er):180-ang(s,er),fw=(er[0]-s[0])*fc/torso;m['زاوية الأذن فوق الكتف (٩٠° = مستقيم، وكل ما قلّت تقدّم الرأس أكثر)']=cva.toFixed(0)+'°';if(cva<46||fw>.14)F.push('forward_head');else if(cva<50||fw>=.10){B.push('forward_head');m['تقدّم الرأس']='حدّي، صوّر مرة ثانية للتأكد'}}
+  {const r=(s[0]-hp[0])*fc/torso;if(r>.12)F.push('rounded');else if(r>=.08){B.push('rounded');m['استدارة الكتف']='حدّي، صوّر مرة ثانية للتأكد'}}
+  if(an){const h=(hp[0]-an[0])*fc/torso;if(h>.14)F.push('sway');else if(h<-.14)F.push('hips_back');else if(Math.abs(h)>=.10){B.push(h>0?'sway':'hips_back');m['وضع الحوض']='حدّي، صوّر مرة ثانية للتأكد'}x.strokeStyle='#5ec8e5';x.lineWidth=lw/2;x.beginPath();x.moveTo(an[0],0);x.lineTo(an[0],H);x.stroke()}
   if(kn&&an){const t=[an[0]-hp[0],an[1]-hp[1]],u=[kn[0]-hp[0],kn[1]-hp[1]],cr=t[0]*u[1]-t[1]*u[0];if(joint(hp,kn,an)>176&&(-cr*fc)<0)F.push('knee_hyper')}}
- else{if(have('lear','rear')){const t=ang(P.rear,P.lear);if(Math.abs(t)>8)F.push('head_tilt');else if(Math.abs(t)>5)m['ميل الرأس']=t.toFixed(1)+'° (بسيط، حدّي)'}
-  if(have('lsh','rsh')){const t=ang(P.rsh,P.lsh);m['ميل الكتفين']=t.toFixed(1)+'°'+(cm?' (فرق الارتفاع '+C(Math.abs(P.lsh[1]-P.rsh[1]))+')':'');if(Math.abs(t)>5)F.push('shoulder');else if(Math.abs(t)>3)m['ميل الكتفين']+=' (بسيط، حدّي)'}
-  if(have('lhip','rhip')){const t=ang(P.rhip,P.lhip);m['ميل الحوض']=t.toFixed(1)+'°'+(cm?' (فرق الارتفاع '+C(Math.abs(P.lhip[1]-P.rhip[1]))+')':'');if(Math.abs(t)>6)F.push('pelvis');else if(Math.abs(t)>3.5)m['ميل الحوض']+=' (بسيط، حدّي)'}
-  const hw=Math.abs(P.lhip[0]-P.rhip[0])||1;['l','r'].forEach(sd=>{const h=P[sd+'hip'],k=P[sd+'kn'],a=P[sd+'an'],ka=joint(h,k,a),off=(k[0]-(h[0]+a[0])/2)/hw*(sd==='r'?1:-1);if(ka<171&&off>.15)F.push('valgus');else if(ka<171&&off<-.15)F.push('varus')});
-  if(have('lan','ran')){const sh=((P.lsh[0]+P.rsh[0])/2-(P.lan[0]+P.ran[0])/2)/(Math.abs(P.lsh[0]-P.rsh[0])||1);if(Math.abs(sh)>.18)F.push('shift')}}
- return{ok:true,view,F:[...new Set(F)],m}}
+ else{if(have('lear','rear')){let t=ang(P.rear,P.lear),w=dist(P.rear,P.lear)**2;if(have('leye','reye')){const w2=dist(P.reye,P.leye)**2;t=(t*w+ang(P.reye,P.leye)*w2)/(w+w2)}m['ميل الرأس']=t.toFixed(1)+'°';band(t,8,2,'head_tilt','(حدّي، صوّر مرة ثانية للتأكد)','ميل الرأس')}
+  if(have('lsh','rsh')){const t=ang(P.rsh,P.lsh);m['ميل الكتفين']=t.toFixed(1)+'°'+(cm?' (فرق الارتفاع '+C(Math.abs(P.lsh[1]-P.rsh[1]))+')':'');band(t,5,1.5,'shoulder','(حدّي، صوّر مرة ثانية للتأكد)','ميل الكتفين')}
+  if(have('lhip','rhip')){const t=ang(P.rhip,P.lhip);m['ميل الحوض']=t.toFixed(1)+'°'+(cm?' (فرق الارتفاع '+C(Math.abs(P.lhip[1]-P.rhip[1]))+')':'');band(t,6,2,'pelvis','(حدّي، صوّر مرة ثانية للتأكد)','ميل الحوض')}
+  const hw=Math.abs(P.lhip[0]-P.rhip[0])||1;['l','r'].forEach(sd=>{const h=P[sd+'hip'],k=P[sd+'kn'],a=P[sd+'an'],ka=joint(h,k,a),off=(k[0]-(h[0]+a[0])/2)/hw*(sd==='r'?1:-1);if(ka<169&&off>.18)F.push('valgus');else if(ka<169&&off<-.18)F.push('varus');else if(ka<173&&Math.abs(off)>.12){B.push(off>0?'valgus':'varus');m['اتجاه الركبة']='حدّي، صوّر مرة ثانية للتأكد'}});
+  if(have('lan','ran')){const sh=((P.lsh[0]+P.rsh[0])/2-(P.lan[0]+P.ran[0])/2)/(Math.abs(P.lsh[0]-P.rsh[0])||1);band(sh,.18,.03,'shift','حدّي، صوّر مرة ثانية للتأكد','ميل الجذع')}}
+ return{ok:true,view,F:[...new Set(F)],B:[...new Set(B)].filter(f=>!F.includes(f)),m}}
 function showPosture(){const all=[...(PR.front&&PR.front.ok?PR.front.F:[]),...(PR.side&&PR.side.ok?PR.side.F:[])];(window.BCS=window.BCS||{}).posture=all;let h='';
  [['front','الصورة الأمامية'],['side','الصورة الجانبية']].forEach(([k,n])=>{const r=PR[k];if(r&&!r.ok)h+='<div class="item flag"><b>'+n+'</b>'+esc(r.why)+'</div>'});
  const syn=[];if(all.includes('forward_head')&&all.includes('rounded'))syn.push('نمط متلازمة التقاطع العلوي (Upper crossed)');if(all.includes('hips_back')||(all.includes('sway')&&all.includes('knee_hyper')))syn.push('نمط التقاطع السفلي / ضعف المقعدة (Lower crossed)');if(all.includes('valgus')||all.includes('pelvis'))syn.push('ضعف العضلة الألوية الوسطى (Glute medius)');
@@ -1545,12 +1546,17 @@ function analyse(fr){
   const up=4,cr=[];for(let i=0;i<bp.length-1;i++){const p0=bp[Math.max(0,i-1)],p1=bp[i],p2=bp[i+1],p3=bp[Math.min(bp.length-1,i+2)];for(let k=0;k<up;k++){const t=k/up;cr.push(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t))}}
   const bpn=bandpass(h,FS,Math.max(.6,f0-.6),Math.min(3.5,f0*2.6));const cr2=[];for(let i=0;i<bpn.length-1;i++){const p0=bpn[Math.max(0,i-1)],p1=bpn[i],p2=bpn[i+1],p3=bpn[Math.min(bpn.length-1,i+2)];for(let k=0;k<up;k++){const t=k/up;cr2.push(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t))}}
   const ibiT=peaks(cr2,FS*up,hr);const ibi=[];for(let i=1;i<ibiT.length;i++)ibi.push(ibiT[i]-ibiT[i-1]);const hv=dur>=30?hrv(ibi):null;
-  // breathing: low-frequency intensity + RSA from beat intervals
-  const g=rgb.map(x=>x[1]);const gl=bandpass(g,FS,.1,.5);const Pg=spectrum(gl,FS,16384);const rb=peakIn(Pg,.1,.5);
-  let rr=rb?rb.f*60:null,rr2=null;
+  // breathing: low-frequency intensity (all three channels, motion frames bridged) + RSA from beat intervals; keep the estimate with the clearer peak, or none
+  const mvr=resample(ts,fr.map(f=>[f.mv||0]),FS).map(x=>x[0]);const lu=rgb.map(x=>(x[0]+x[1]+x[2])/3);
+  {let last=-1;for(let i=0;i<=lu.length;i++){const bad=i<lu.length&&mvr[i]>2;if(!bad){if(i-last>1){const a=last>=0?lu[last]:(i<lu.length?lu[i]:0),b=i<lu.length?lu[i]:a;for(let j=last+1;j<i;j++)lu[j]=a+(b-a)*(j-last)/(i-last)}last=i}}}
+  const band=(P,lo,hi)=>{let s=0;for(const q of P)if(q.f>=lo&&q.f<=hi)s+=q.p;return s||1e-12};
+  const prom=(P,b)=>{if(!b)return 0;let s=0;for(const q of P)if(Math.abs(q.f-b.f)<=.03)s+=q.p;return s/band(P,.1,.5)};
+  const gl=bandpass(lu,FS,.1,.5);const Pg=spectrum(gl,FS,16384);const rb=peakIn(Pg,.1,.5);const prA=prom(Pg,rb);
+  let rr=null,rr2=null,prB=0;
   if(ibi.length>12){const t=ibiT.slice(1),uni=[];for(let s=t[0];s<t[t.length-1];s+=.25){let j=0;while(j<t.length-2&&t[j+1]<s)j++;const w=(s-t[j])/((t[j+1]-t[j])||1);uni.push(ibi[j]+(ibi[j+1]-ibi[j])*w)}
-    if(uni.length>40){const Pi=spectrum(bandpass(uni,4,.1,.5),4,4096);const r2=peakIn(Pi,.1,.5);rr2=r2?r2.f*60:null}}
-  if(rr2&&hv&&hv.kept>.85)rr=rr2;else if(rr&&rr2&&Math.abs(rr-rr2)>4)rr=(rr+rr2)/2;else if(!rr)rr=rr2;
+    if(uni.length>40){const Pi=spectrum(bandpass(uni,4,.1,.5),4,4096);const r2=peakIn(Pi,.1,.5);rr2=r2?r2.f*60:null;prB=prom(Pi,r2)}}
+  const rrA=rb?rb.f*60:null;const TH=window.__RRTH||{a:.45,b:.6};
+  if(rrA&&prA>=TH.a&&(prA>=prB||!rr2))rr=rrA;else if(rr2&&prB>=TH.b)rr=rr2;else if(rrA&&rr2&&Math.abs(rrA-rr2)<=2.5)rr=(rrA+rr2)/2;
   const qual=q>2?'جيدة':q>-1?'متوسطة':'ضعيفة';
   return {hr,q,qual,lum,mv,dur,rr,hv,wave:bp.slice(-FS*8)}}
 window.__vitalsAnalyse=analyse;
@@ -1593,7 +1599,7 @@ function show(a){window.__vframes=frames;
   if(bad){$v('vlive').textContent='';try{wave($v('vwave'),[])}catch(e){}el.innerHTML='<div class="item amber"><b>القراءة غير موثوقة</b><span class="note">'+tips.join('، ')+'. ما نعرض أرقام من تسجيل ضعيف. أعد التسجيل ٤٠ ثانية والوجه ثابت في ضوء النهار.</span></div>';(window.BCS=window.BCS||{}).vitals=null;window.__vctx=null;return}
   const rows=[];
   rows.push(['النبض',AR(Math.round(a.hr))+' نبضة/دقيقة',a.hr<60?'أقل من المعتاد وقت الراحة (٦٠–١٠٠). إذا ما تمارس رياضة كثير أو معه دوخة، تأكد عند الطبيب':a.hr>100?'أعلى من المعتاد وقت الراحة. ارتاح ٥ دقايق وأعد القياس، وتأكد منه بجهاز موثوق':'ضمن المعتاد وقت الراحة (٦٠–١٠٠)']);
-  if(a.rr)rows.push(['التنفس (تقديري)',AR(Math.round(a.rr))+' نفس/دقيقة','تقدير غير معتمد، خطأه في اختبارنا حوالي ٤ أنفاس بالدقيقة، فما نصنّفه ولا نبني عليه خطوات']);
+  if(a.rr)rows.push(['التنفس (تقديري)',AR(Math.round(a.rr))+' نفس/دقيقة','تقدير من الكاميرا، مو جهاز طبي. في اختبار المحاكاة كان ضمن ٣ أنفاس في أغلب القياسات، فما نصنّفه ولا نبني عليه خطوات']);else rows.push(['التنفس','ما انقاس','إشارة التنفس ما كانت واضحة هالمرة، فما نعرض رقم غير أكيد. اقعد ثابت وتنفّس طبيعي وأعد القياس']);
   rows.push(['تقلّب النبض ومؤشر التوتر','غير متاح','قياسهم من الكاميرا ما ثبتت دقته في اختبارنا، فما نعرضهم ولا نستخدمهم']);
   el.innerHTML=
    '<div class="item"><b>جودة الإشارة: '+a.qual+'</b><table class="vt">'+rows.map(r=>'<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td><td class="note">'+r[2]+'</td></tr>').join('')+'</table>'+
@@ -2257,7 +2263,7 @@ const top=(S,keys)=>keys.map(k=>[k,S[k]||0]).sort((a,b)=>b[1]-a[1]);
 function classify(S){const H=S.H||0,W=S.W||0;const un=H>=0?(W>=0?'دموي':'صفراوي'):(W>=0?'بلغمي':'سوداوي');
  const tc=top(S,['qi','yang','yin','damp','dh','blood','stag','sens']);let tcm;if(tc[0][1]<2||(S.bal||0)>=tc[0][1]+3)tcm=['bal'];else{tcm=[tc[0][0]];const X=[['yin','damp'],['yang','yin'],['yang','dh'],['yin','dh']],ok=k=>!X.some(p=>(p[0]===tcm[0]&&p[1]===k)||(p[1]===tcm[0]&&p[0]===k));const s2=tc.slice(1).find(x=>ok(x[0]));if(s2&&s2[1]>=2&&s2[1]>=tc[0][1]-1)tcm.push(s2[0])}
  let ss=top(S,['TY','SY','TE','SE']);if(ss[0][0]==='TY'&&ss[0][1]-ss[1][1]<2)ss=[ss[1],ss[0],...ss.slice(2)];
- const tb=top(S,['wind','bile','phl']);return {H,W,un,tcm,ss,tb}}
+ const tb=top(S,['wind','bile','phl']);const K=window.__MZK||2,aH=Math.abs(H),aW=Math.abs(W);let un2=null;if(Math.min(aH,aW)<K){const h2=aH<=aW?-H:H,w2=aH<=aW?W:-W;const g=(h,w)=>h>=0?(w>=0?'دموي':'صفراوي'):(w>=0?'بلغمي':'سوداوي');un2=g(aH<=aW&&H===0?-1:h2,aW<aH&&W===0?-1:w2);if(un2===un)un2=null}return {H,W,un,un2,tcm,ss,tb}}
 window.__QAH=Object.assign(window.__QAH||{},{mz:{get Q(){return Q},get ANS(){return ANS},score:()=>score(),classify:S=>classify(S),bath:(S,C,g)=>bath(S,C,g),get HB(){return HB}}});
 // ---------- bath ----------
 function bath(S,C,sig){const preg=$('mzpreg').checked,sens=$('mzsens').checked||C.tcm.includes('sens')||GOAL.has('skin'),H=C.H,W=C.W;const sc={};
@@ -2312,7 +2318,7 @@ function run(){const {S,n,sig}=score();if(n<8){$('mzres').innerHTML='<div class=
  let h='<div class="mzsum"><div class="k">REMEDY · نتيجة مزاجك</div><h3>'+esc(idl)+'</h3>'+(n<Q.length?'<span class="note" style="display:block;color:#f3c97c">قراءة أولية: جاوبت '+n+' من '+Q.length+' سؤال. كل ما جاوبت أكثر صارت أدق.</span>':'')+(window.__labsBadge?window.__labsBadge():'')+'<span class="note">'+esc(u.d)+'</span>'+(prev?'<div class="mzcmp" style="color:#f6efe0;border-color:#C8A96A">آخر مرة ('+esc(prev.d)+'): '+esc(prev.id)+(prev.id===idl?' · نفس النتيجة':' · تغيّر')+'</div>':'')+'</div>';
  const tot=Math.max(1,C.tb.reduce((a,x)=>a+Math.max(0,x[1]),0));
  h+='<div class="item" style="border:0;padding:0"><div class="mzg4">'+
- '<div class="note" style="grid-column:1/-1;margin-bottom:6px">كل مدرسة تقرا جسمك من زاوية مختلفة، فممكن نصيحة وحدة تقول «أكل مبرّد» والثانية «أكل دافي». هذا طبيعي: ابدأ باللي يرتاح له جسمك، والنسب المئوية توضح وزن كل طاقة عندك مو نسبة مرض. الدكتور يجمعها لك في خطة وحدة.</div>'+'<div class="mzc"><div class="k">ابن سينا · الطب العربي اليوناني</div><h4>'+esc(C.un)+'</h4><div class="note">'+esc(u.nat)+'</div><p style="margin:4px 0">'+esc(u.d)+'</p><b>يساعدك</b>'+li(u.help)+'<b>خفّف</b>'+li(u.red)+'</div>'+
+ '<div class="note" style="grid-column:1/-1;margin-bottom:6px">كل مدرسة تقرا جسمك من زاوية مختلفة، فممكن نصيحة وحدة تقول «أكل مبرّد» والثانية «أكل دافي». هذا طبيعي: ابدأ باللي يرتاح له جسمك، والنسب المئوية توضح وزن كل طاقة عندك مو نسبة مرض. الدكتور يجمعها لك في خطة وحدة.</div>'+'<div class="mzc"><div class="k">ابن سينا · الطب العربي اليوناني</div><h4>'+esc(C.un)+(C.un2?' <small style="font-size:.6em;opacity:.85">وقريب من '+esc(C.un2)+'</small>':'')+'</h4>'+(C.un2?'<div class="note">إجاباتك قريبة بين مزاجين، فخذ نصايح الاثنين باعتدال، والدكتور يحدّد لك الأقرب.</div>':'')+'<div class="note">'+esc(u.nat)+'</div><p style="margin:4px 0">'+esc(u.d)+'</p><b>يساعدك</b>'+li(u.help)+'<b>خفّف</b>'+li(u.red)+'</div>'+
  '<div class="mzc"><div class="k">الطب الصيني · نوع الجسم</div><h4>'+C.tcm.map(k=>esc(TC[k].n)).join(' + ')+'</h4><div class="note">'+C.tcm.map(k=>esc(TC[k].c)).join(' · ')+'</div>'+C.tcm.map(k=>'<p style="margin:4px 0"><span class="note" style="display:block">الصفات الشائعة لهالنمط (مو شرط كلها فيك):</span>'+esc(TC[k].d)+'</p><b>يساعدك</b>'+li(TC[k].help)+'<b>خفّف</b>'+li(TC[k].red)).join('')+(C.tcm.includes('blood')?'<div class="note" style="color:#b0442f">ألم في الصدر، أو تورم وألم في ساق وحدة، يحتاج طبيب فوراً.</div>':'')+'</div>'+
  '<div class="mzc prem"><div class="k">الطب الكوري · ساسانغ</div><h4>'+esc(ss0.n)+(C.ss[0][0]==='TY'?'<span class="mzrare">نادر</span>':'')+'</h4><div class="note">طب لي جيه-ما (١٨٩٤)، ومدرسة Jaseng اللي درس فيها Dr. Qasem</div><p style="margin:4px 0">'+esc(ss0.d)+'</p><b>يساعدك</b>'+li(ss0.help)+'<b>خفّف</b>'+li(ss0.red)+'<div class="note">النوع الثاني القريب منك: '+esc(SS[C.ss[1][0]].n)+'</div></div>'+
  '<div class="mzc"><div class="k">الطب التبتي · سوا ريغبا</div><h4>'+esc(tb0.n)+' <span style="font-size:15px">('+esc(tb0.t)+')</span></h4>'+C.tb.map(x=>'<div class="note" style="display:flex;justify-content:space-between"><span>'+esc(TB[x[0]].n)+'</span><span>'+Math.round(Math.max(0,x[1])/tot*100)+'%</span></div><div class="mzbar"><i style="width:'+Math.round(Math.max(0,x[1])/tot*100)+'%"></i></div>').join('')+'<p style="margin:6px 0 4px">'+esc(tb0.d)+'</p><b>يساعدك</b>'+li(tb0.help)+'<div class="note">الطاقة الثانية: '+esc(tb1.n)+'</div></div>'+
