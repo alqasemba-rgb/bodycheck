@@ -103,7 +103,7 @@
 })();
 /* one safety gate for the whole page: an urgent lab value or a pain red flag pauses exercises and personal tips everywhere */
 (function(){
-  var GATED=['plan','mizaj','whole','reset','ready'];
+  var GATED=['plan','mizaj','whole','reset','ready','kitchen'];
   function urgent(){var why=[];try{var r=window.__labsResult?window.__labsResult():[];r.filter(function(x){return x.crit}).forEach(function(x){why.push(x.n+' = '+x.v+' '+(x.u||''))})}catch(e){}
     var p=(window.BCS||{}).pain;if(p&&Array.isArray(p.rf)&&p.rf.length)why.push('علامة خطر اخترتها في الألم');return why}
   var css='.bcgate{grid-column:1/-1;border:1.5px solid #e06060;background:rgba(192,57,43,.14);border-radius:14px;padding:16px 18px;color:#FAF6EE}.bcgate b{display:block;font-size:18px;margin-bottom:6px;color:#ffb3b3}.bcgate p{margin:0;line-height:1.8}'+
