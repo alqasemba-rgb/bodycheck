@@ -77,3 +77,18 @@
     w.innerHTML=on.length?'<div class="item flag" style="border-color:#c0392b;background:rgba(192,57,43,.12)"><b>⚠ هالعلامة تحتاج تقييم طبي عاجل، قبل أي قراءة</b><span class="note" style="color:inherit">اخترت: '+on.map(function(t){return t.replace(/[<>&]/g,'')}).join('، ')+'. إذا الحين عندك ألم أو ضغط في الصدر، ضيق نفس، ضعف أو تنميل مفاجئ في جهة، أو صعوبة في الكلام، اتصل بـ 911 أو رقم الطوارئ في بلدك الحين، ولا تكمل الفحص.</span></div>':'';}
   document.addEventListener('change',function(e){if(e.target&&e.target.closest&&e.target.closest('#prf'))upd()});
 })();
+/* emotional first steps card inside the emotions map */
+(function(){
+  var H='<div class="card emosteps" style="grid-column:1/-1"><div class="k" style="font-size:12px;letter-spacing:.12em;color:#C8A96A;font-weight:600">البُعد الشعوري</div><h2 style="margin:4px 0 6px">٥ خطوات لما يجيك شعور قوي</h2>'+
+  '<ol style="margin:0;padding-inline-start:20px;line-height:1.9">'+
+  '<li><b>سمّ شعورك بدقة.</b> بدل «متضايق» قل مثلاً «محبط من الشغل» أو «خايف إن الموضوع ما ينحل». التسمية الدقيقة تهدّي الشعور.</li>'+
+  '<li><b>فرّق بين الإحساس والشعور.</b> الإحساس في الجسم: شد، حرارة، ثقل، خفقان. الشعور هو المعنى: خوف، حزن، غضب. لاحظ الاثنين، ووين مكانه في جسمك على الخريطة فوق.</li>'+
+  '<li><b>وش اللي حرّكه؟</b> موقف، كلمة، فكرة، أو ذكرى. اكتبها بجملة وحدة.</li>'+
+  '<li><b>وش دورك؟</b> وش الجزء اللي بيدك تسويه اليوم، ووش اللي مو بيدك وتقدر تتركه.</li>'+
+  '<li><b>إسعاف أولي وقت الصدمة:</b> تنفّس بطيء والزفير أطول من الشهيق، حس بقدمينك على الأرض، سمّ ٥ أشياء تشوفها حولك، وكلّم أحد تثق فيه.</li></ol>'+
+  '<p class="note" style="margin-top:8px">إذا الشعور قوي لدرجة يعطّل يومك أو تفكر تأذي نفسك، تواصل مع مختص أو اتصل بـ 988 (في أمريكا) أو رقم الطوارئ في بلدك.</p></div>';
+  function add(){var s=document.getElementById('emomap');if(!s||!s.children.length||s.querySelector('.emosteps'))return;var d=document.createElement('div');d.innerHTML=H;s.appendChild(d.firstChild);}
+  var n=0,t=setInterval(function(){add();if(++n>40)clearInterval(t)},500);
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.tabs button[data-t="emomap"]'))setTimeout(add,200)});
+  var s=document.getElementById('emomap');if(s&&window.MutationObserver)new MutationObserver(function(){if(!s.querySelector('.emosteps'))add()}).observe(s,{childList:true});
+})();
