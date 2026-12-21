@@ -23,13 +23,13 @@
     L.push({t:'mizaj',n:'مزاجك',g:'g7',done:!!(mz&&mz.id),big:'',u:'',s:'٤ مدارس طب في دقيقتين'});
     L.push({t:'brain',n:'الدماغ والهرمونات',g:'g8',done:false,info:true,big:'',u:'',s:'اكتشف وش يسوي كل هرمون'});
     return L;}
-  var css='.hosholo .hoshot .dot{fill:#f3e3b8;fill-opacity:.9}.hosholo .hoshot .ring{stroke-opacity:.6}.hosbwrap{background:radial-gradient(circle at 50% 40%,#21443b,#0f1d1a)}.hdash{grid-column:1/-1;display:grid;gap:12px;margin:0 0 18px}.hdash h3{margin:0;font:700 24px Amiri,serif;color:#FAF6EE}.hdash h3 span{color:#C8A96A}'+
+  var css='.hosholo .hoshot .dot{fill:#f6d98f;fill-opacity:1;stroke:#132823;stroke-width:1.5}.hosholo .hoshot .ring{fill:rgba(240,196,106,.10);stroke:#f0c46a;stroke-opacity:.8;stroke-width:1.4}.hosholo .hoshot.has .dot{fill:#7fd8b0}.hosholo .hoshot.has .ring{stroke:#7fd8b0}.hosbwrap{background:radial-gradient(circle at 50% 40%,#21443b,#0f1d1a)}.hdash{grid-column:1/-1;display:grid;gap:12px;margin:0 0 18px}.hdash h3{margin:0;font:700 24px Amiri,serif;color:#FAF6EE}.hdash h3 span{color:#C8A96A}'+
    '.hdrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}'+
-   '.hdc{position:relative;overflow:hidden;border-radius:16px;padding:16px;min-height:128px;display:grid;align-content:space-between;gap:8px;color:#FAF6EE;cursor:pointer;border:1px solid rgba(255,255,255,.08);text-align:right;font:inherit;background:#1f3832;transition:transform .2s}'+
+   '.hdc{position:relative;overflow:hidden;border-radius:16px!important;padding:16px!important;min-height:128px!important;display:grid!important;align-content:space-between;justify-items:start;gap:8px;color:#FAF6EE!important;cursor:pointer;border:1px solid rgba(255,255,255,.08)!important;text-align:right;font:inherit;font-weight:400!important;background:#1f3832;transition:transform .2s;box-shadow:0 10px 30px rgba(0,0,0,.25)}.hdc *{color:inherit}.hdc .n,.hdc .go{color:#FAF6EE!important}'+
    '.hdc:hover{transform:translateY(-2px)}'+
    '.hdc::after{content:"";position:absolute;inset:auto -30% -60% auto;width:140%;height:120%;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.16),transparent 55%);pointer-events:none}'+
-   '.hdc.g1{background:linear-gradient(150deg,#7a2a46,#3d1a2a 70%)}.hdc.g2{background:linear-gradient(150deg,#2b5f6e,#173540 70%)}.hdc.g3{background:linear-gradient(150deg,#8a5a2b,#3d2816 70%)}.hdc.g4{background:linear-gradient(150deg,#8e2f3a,#3b1519 70%)}'+
-   '.hdc.g5{background:linear-gradient(150deg,#5b3d7a,#271a38 70%)}.hdc.g6{background:linear-gradient(150deg,#2f6b55,#163428 70%)}.hdc.g7{background:linear-gradient(150deg,#9c7a3c,#3f3118 70%)}.hdc.g8{background:linear-gradient(150deg,#34507e,#18243b 70%)}'+
+   '.hdc.g1{background:linear-gradient(150deg,#7a2a46,#3d1a2a 70%)!important}.hdc.g2{background:linear-gradient(150deg,#2b5f6e,#173540 70%)!important}.hdc.g3{background:linear-gradient(150deg,#8a5a2b,#3d2816 70%)!important}.hdc.g4{background:linear-gradient(150deg,#8e2f3a,#3b1519 70%)!important}'+
+   '.hdc.g5{background:linear-gradient(150deg,#5b3d7a,#271a38 70%)!important}.hdc.g6{background:linear-gradient(150deg,#2f6b55,#163428 70%)!important}.hdc.g7{background:linear-gradient(150deg,#9c7a3c,#3f3118 70%)!important}.hdc.g8{background:linear-gradient(150deg,#34507e,#18243b 70%)!important}'+
    '.hdc .n{font:700 17px "IBM Plex Sans Arabic",sans-serif}.hdc .s{font-size:13px;color:rgba(250,246,238,.75)}'+
    '.hdc .big{font:600 34px/1 "Bodoni Moda",serif;direction:ltr;text-align:right}.hdc .big small{font:500 12.5px "IBM Plex Sans Arabic",sans-serif;color:rgba(250,246,238,.8);margin-inline-start:6px}'+
    '.hdc .st{position:absolute;top:14px;left:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:1.5px solid rgba(250,246,238,.5)}.hdc.done .st{background:#FAF6EE;color:#1d352f;border-color:#FAF6EE}'+
@@ -38,13 +38,13 @@
    '@media(max-width:820px){.hdrow{grid-template-columns:repeat(2,minmax(0,1fr))}.hdc{min-height:118px;padding:14px}.hdc .big{font-size:28px}}'+
    /* showcase on the front */
    '.vshow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 6px}'+
-   '.vsc{position:relative;overflow:hidden;border-radius:14px;border:1px solid rgba(200,169,106,.28);min-height:220px;display:grid;grid-template-columns:1fr 44%;align-items:center;background:radial-gradient(ellipse at 20% 50%,#21443b,#132823 70%);cursor:pointer;text-align:right;color:#FAF6EE;padding:0;font:inherit}'+
+   '.vsc{position:relative;overflow:hidden;border-radius:14px!important;border:1px solid rgba(200,169,106,.28)!important;min-height:220px!important;display:grid!important;grid-template-columns:1fr 44%;align-items:center;background:radial-gradient(ellipse at 20% 50%,#21443b,#132823 70%)!important;cursor:pointer;text-align:right;color:#FAF6EE!important;padding:0!important;font:inherit;font-weight:400!important;width:100%}.vsc h3,.vsc .tx{color:#FAF6EE!important}'+
    '.vsc .tx{padding:20px 22px;display:grid;gap:8px;z-index:1}.vsc .k{font:500 10.5px Manrope,sans-serif;letter-spacing:.26em;color:#C8A96A;direction:ltr;text-align:right}'+
    '.vsc h3{margin:0;font:700 26px/1.15 Amiri,serif}.vsc h3 span{color:#C8A96A}.vsc p{margin:0;font-size:14px;color:#d9dfda;line-height:1.7}'+
    '.vsc .b{justify-self:start;margin-top:4px;border:1px solid rgba(200,169,106,.6);border-radius:20px;padding:6px 14px;font-size:13.5px;color:#f3e3b8}'+
    '.vsc .im{height:100%;min-height:220px;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(270deg,#000 55%,transparent);mask-image:linear-gradient(270deg,#000 55%,transparent)}'+
    '.vsc.body .im{background-image:url(body-holo2.webp);background-size:auto 165%;background-position:50% 12%}.vsc.brain .im{background-image:url(brain-holo2.webp)}'+
-   '.vsc .new{position:absolute;top:12px;left:12px;font-size:11.5px;background:#C8A96A;color:#1d352f;border-radius:20px;padding:2px 10px;font-weight:700}'+
+   '.vsc .new{position:absolute;z-index:2;top:12px;left:12px;font-size:11.5px;background:#C8A96A;color:#1d352f;border-radius:20px;padding:2px 10px;font-weight:700}'+
    '@media(max-width:820px){.vshow{grid-template-columns:1fr}.vsc{min-height:190px}.vsc .im{min-height:190px}.vsc h3{font-size:23px}}';
   function addCss(){if(!document.getElementById('hdcss')){var s=document.createElement('style');s.id='hdcss';s.textContent=css;document.head.appendChild(s);}}
   function dash(){var sec=document.getElementById('hos');if(!sec||!sec.children.length)return;addCss();
