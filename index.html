@@ -715,8 +715,8 @@ function calReset(tab){CAL=null;if(LASTF[tab])$(tab).onchange({target:{files:[LA
 function lapVar(D,W,H,x0,y0,x1,y1,step){let s=0,s2=0,n=0;const g=i=>D[i]*.3+D[i+1]*.59+D[i+2]*.11;for(let y=Math.max(step,y0|0);y<Math.min(H-step,y1);y+=step)for(let x=Math.max(step,x0|0);x<Math.min(W-step,x1);x+=step){const i=(y*W+x)*4,o=step*4,v=4*g(i)-g(i-o)-g(i+o)-g(i-o*W)-g(i+o*W);s+=v;s2+=v*v;n++}return n?s2/n-(s/n)**2:0}
 function faceQuality(D,W,H,P){const d=(i,j)=>Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);const fw=d(234,454),yaw=Math.abs(d(1,234)-d(1,454))/(d(1,234)+d(1,454)),roll=Math.abs(Math.atan2(P[263][1]-P[33][1],P[263][0]-P[33][0])*180/Math.PI);
  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.max(0,Math.min(...xs)),x1=Math.min(W,Math.max(...xs)),y0=Math.max(0,Math.min(...ys)),y1=Math.min(H,Math.max(...ys)),st=Math.max(1,Math.round(fw/300));
- let clip=0,dark=0,n=0;for(let y=y0|0;y<y1;y+=st)for(let x=x0|0;x<x1;x+=st){const i=(y*W+x)*4;n++;if(Math.max(D[i],D[i+1],D[i+2])>=250)clip++;if(Math.max(D[i],D[i+1],D[i+2])<25)dark++}
- const blur=lapVar(D,W,H,x0,y0,x1,y1,st),w=[];if(fw<220)w.push('الوجه صغير في الصورة، قرّب الكاميرا');if(yaw>.15)w.push('الوجه مو مقابل الكاميرا');if(roll>8)w.push('الرأس مائل');if(blur<25)w.push('الصورة مهزوزة أو مو واضحة');if(clip/n>.05)w.push('فيه لمعة أو إضاءة قوية على الوجه');if(dark/n>.15)w.push('الإضاءة ضعيفة');
+ let clip=0,dark=0,n=0,sumL=0;for(let y=y0|0;y<y1;y+=st)for(let x=x0|0;x<x1;x+=st){const i=(y*W+x)*4,mx=Math.max(D[i],D[i+1],D[i+2]);n++;sumL+=mx;if(mx>=250)clip++;if(mx<25)dark++}
+ const blur=lapVar(D,W,H,x0,y0,x1,y1,st),w=[];if(fw<220)w.push('الوجه صغير في الصورة، قرّب الكاميرا');if(yaw>.15)w.push('الوجه مو مقابل الكاميرا');if(roll>8)w.push('الرأس مائل');if(blur<25)w.push('الصورة مهزوزة أو مو واضحة');if(clip/n>.05)w.push('فيه لمعة أو إضاءة قوية على الوجه');if(dark/n>.15||sumL/n<70)w.push('الإضاءة ضعيفة');
  return{ok:w.length===0,w,fw,yaw,roll,blur}}
 function sclera(D,W,H,P){if(P.length<478)return null;const EYES=[[33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246],[362,382,381,380,374,373,390,249,263,466,388,387,386,385,384,398]],IR=[[468,469,470,471,472],[473,474,475,476,477]];const out=[];
  for(const E of EYES){const poly=E.map(i=>P[i]),cx=poly.reduce((a,p)=>a+p[0],0)/poly.length,cy=poly.reduce((a,p)=>a+p[1],0)/poly.length;const ir=IR.map(r=>[P[r[0]],r.slice(1).reduce((a,i)=>a+Math.hypot(P[i][0]-P[r[0]][0],P[i][1]-P[r[0]][1]),0)/4]).sort((a,b)=>Math.hypot(a[0][0]-cx,a[0][1]-cy)-Math.hypot(b[0][0]-cx,b[0][1]-cy))[0];
@@ -724,7 +724,7 @@ function sclera(D,W,H,P){if(P.length<478)return null;const EYES=[[33,7,163,144,1
   for(let y=Math.floor(Math.min(...ys));y<=Math.ceil(Math.max(...ys));y++)for(let x=Math.floor(Math.min(...xs));x<=Math.ceil(Math.max(...xs));x++){if(x<0||y<0||x>=W||y>=H||!inPoly(x,y,poly))continue;if(Math.hypot(x-ir[0][0],y-ir[0][1])<ir[1]*1.12)continue;tot++;const i=(y*W+x)*4,l=lab(D[i],D[i+1],D[i+2]);if(l[0]>96||l[0]<45)continue;L.push(l[0]);A.push(l[1]);B.push(l[2])}
   const ma=med(A);out.push({n:L.length,L:med(L),a:ma,b:med(B),ves:A.length?A.filter(v=>v>ma+10).length/A.length:0,open:(Math.max(...ys)-Math.min(...ys))/(Math.max(...xs)-Math.min(...xs))})}
  return out}
-function scleraHTML(S,q){if(!S)return '';const ok=S.filter(e=>e.n>=60);if(!ok.length)return '<div class="item"><b>بياض العين ما ينقرا</b><span class="note">العيون صغيرة في الصورة أو شبه مغمضة. صوّر قريب وعيونك مفتوحة وتطالع الكاميرا</span></div>';
+function scleraHTML(S,q){if(!S)return '';const ok=S.filter(e=>e.n>=60&&e.open>=.2);if(!ok.length)return '<div class="item"><b>بياض العين ما ينقرا</b><span class="note">العيون صغيرة في الصورة أو شبه مغمضة. صوّر قريب وعيونك مفتوحة وتطالع الكاميرا</span></div>';
  const b=med(ok.map(e=>e.b)),a=med(ok.map(e=>e.a)),v=Math.max(...ok.map(e=>e.ves)),f=[];
  const yT=CAL?[12,18]:[22,28];if(b>=yT[1])f.push('مائل للأصفر بوضوح');else if(b>=yT[0])f.push('مائل للأصفر قليلاً');
  if(a>=(CAL?12:17)||v>.14)f.push('فيه احمرار أو عروق ظاهرة');const asym=ok.length===2?Math.abs(ok[0].open-ok[1].open)/Math.max(ok[0].open,ok[1].open):0;if(asym>.3&&q&&q.ok)f.push('فتحة العينين مختلفة بين اليمين واليسار');
@@ -736,7 +736,7 @@ function tongueColor(x,W,H,dets){if(!dets.length)return null;const b=[Math.min(.
  for(let y=0;y<ih;y+=st)for(let xx=0;xx<iw;xx+=st){if(((xx-iw/2)/(iw*.45))**2+((y-ih*.55)/(ih*.45))**2>1)continue;tot++;const i=(y*iw+xx)*4,l=lab(D[i],D[i+1],D[i+2]);if(l[0]>90){glare++;continue}if(l[0]<22)continue;px.push(l)}
  if(px.length<200)return null;let c1=[...px].sort((p,q)=>q[1]-p[1])[px.length*.2|0].slice(),c2=[...px].sort((p,q)=>p[1]-q[1])[px.length*.2|0].slice(),as=[];
  for(let it=0;it<8;it++){const s1=[0,0,0,0],s2=[0,0,0,0];as=px.map(p=>{const d1=(p[0]-c1[0])**2/4+(p[1]-c1[1])**2+(p[2]-c1[2])**2,d2=(p[0]-c2[0])**2/4+(p[1]-c2[1])**2+(p[2]-c2[2])**2;const s=d1<=d2?s1:s2;s[0]+=p[0];s[1]+=p[1];s[2]+=p[2];s[3]++;return d1<=d2});if(s1[3])c1=[s1[0]/s1[3],s1[1]/s1[3],s1[2]/s1[3]];if(s2[3])c2=[s2[0]/s2[3],s2[1]/s2[3],s2[2]/s2[3]]}
- let body=c1,coat=c2,nb=as.filter(Boolean).length;if(c2[1]>c1[1]){body=c2;coat=c1;nb=px.length-nb}let cov=1-nb/px.length;const sep=body[1]-coat[1];if(sep<6)cov=0;
+ let body=c1,coat=c2,nb=as.filter(Boolean).length;if(c2[1]>c1[1]){body=c2;coat=c1;nb=px.length-nb}let cov=1-nb/px.length;const sep=Math.max(body[1]-coat[1],(coat[0]-body[0])/1.5,coat[2]-body[2]-2);if(sep<6)cov=0;
  const ch=Math.hypot(body[1],body[2]);let bc=body[1]>=33?(CAL?3:2):body[1]>=22?2:(body[1]<10&&ch<16)?0:1;
  let cc='بيضاء',cm='طبيعي أو برودة';if(cov>0){if(coat[0]<30){cc='سوداء';cm='حرارة أو برودة شديدة'}else if(coat[0]<body[0]-12&&Math.hypot(coat[1],coat[2])<12){cc='رمادية';cm='رطوبة أو ركود'}else if(coat[2]>14&&coat[2]-body[2]>5){cc='صفراء';cm='حرارة'}}
  const th=cov<.12?'قليلة جداً أو بدون طبقة':cov<.45?'رقيقة':'سميكة';return{body,coat,bc,cov,cc,cm,th,glare:tot?glare/tot:0,size:Math.max(w,h)}}
@@ -868,15 +868,15 @@ function rules(P,H,want,x,lw){const have=(...k)=>k.every(q=>P[q]),F=[],m={};
  if(view!==want)return{ok:false,view,why:want==='side'?'هذي تبدو صورة من الأمام، نحتاج صورة من الجنب':'هذي تبدو صورة من الجنب، نحتاج صورة من الأمام'};
  const Hcm=+(document.getElementById('ph')||{}).value||0,ank=[P.lan,P.ran].filter(Boolean);const cm=(Hcm>=120&&P.nose&&ank.length)?Hcm*.89/Math.max(1,(ank.reduce((a,v)=>a+v[1],0)/ank.length)-P.nose[1]):0;const C=v=>(v*cm).toFixed(1)+' سم';
  if(view==='side'){const fc=P.nose&&P.nose[0]>s[0]?1:-1;if(cm&&er)m['تقدّم الرأس عن الكتف']=C(Math.max(0,(er[0]-s[0])*fc));
-  if(er){const cva=fc>0?ang(s,er):180-ang(s,er),fw=(er[0]-s[0])*fc/torso;m['زاوية الرأس مع الرقبة (الطبيعي ٥٠° وفوق)']=cva.toFixed(0)+'°';if(cva<48||fw>.12)F.push('forward_head')}
+  if(er){const cva=fc>0?ang(s,er):180-ang(s,er),fw=(er[0]-s[0])*fc/torso;m['زاوية الأذن فوق الكتف (٩٠° = مستقيم، وكل ما قلّت تقدّم الرأس أكثر)']=cva.toFixed(0)+'°';if(cva<48||fw>.12)F.push('forward_head')}
   if((s[0]-hp[0])*fc/torso>.10)F.push('rounded');
   if(an){const h=(hp[0]-an[0])*fc/torso;if(h>.12)F.push('sway');else if(h<-.12)F.push('hips_back');x.strokeStyle='#5ec8e5';x.lineWidth=lw/2;x.beginPath();x.moveTo(an[0],0);x.lineTo(an[0],H);x.stroke()}
   if(kn&&an){const t=[an[0]-hp[0],an[1]-hp[1]],u=[kn[0]-hp[0],kn[1]-hp[1]],cr=t[0]*u[1]-t[1]*u[0];if(joint(hp,kn,an)>176&&(-cr*fc)<0)F.push('knee_hyper')}}
- else{if(have('lear','rear')&&Math.abs(ang(P.rear,P.lear))>5)F.push('head_tilt');
-  if(have('lsh','rsh')){const t=ang(P.rsh,P.lsh);m['ميل الكتفين']=t.toFixed(1)+'°'+(cm?' (فرق الارتفاع '+C(Math.abs(P.lsh[1]-P.rsh[1]))+')':'');if(Math.abs(t)>4)F.push('shoulder')}
-  if(have('lhip','rhip')){const t=ang(P.rhip,P.lhip);m['ميل الحوض']=t.toFixed(1)+'°'+(cm?' (فرق الارتفاع '+C(Math.abs(P.lhip[1]-P.rhip[1]))+')':'');if(Math.abs(t)>4)F.push('pelvis')}
-  const hw=Math.abs(P.lhip[0]-P.rhip[0])||1;['l','r'].forEach(sd=>{const h=P[sd+'hip'],k=P[sd+'kn'],a=P[sd+'an'],ka=joint(h,k,a),off=(k[0]-(h[0]+a[0])/2)/hw*(sd==='r'?1:-1);if(ka<172&&off>.12)F.push('valgus');else if(ka<172&&off<-.12)F.push('varus')});
-  if(have('lan','ran')){const sh=((P.lsh[0]+P.rsh[0])/2-(P.lan[0]+P.ran[0])/2)/(Math.abs(P.lsh[0]-P.rsh[0])||1);if(Math.abs(sh)>.15)F.push('shift')}}
+ else{if(have('lear','rear')){const t=ang(P.rear,P.lear);if(Math.abs(t)>6)F.push('head_tilt');else if(Math.abs(t)>4)m['ميل الرأس']=t.toFixed(1)+'° (بسيط، حدّي)'}
+  if(have('lsh','rsh')){const t=ang(P.rsh,P.lsh);m['ميل الكتفين']=t.toFixed(1)+'°'+(cm?' (فرق الارتفاع '+C(Math.abs(P.lsh[1]-P.rsh[1]))+')':'');if(Math.abs(t)>5)F.push('shoulder');else if(Math.abs(t)>3)m['ميل الكتفين']+=' (بسيط، حدّي)'}
+  if(have('lhip','rhip')){const t=ang(P.rhip,P.lhip);m['ميل الحوض']=t.toFixed(1)+'°'+(cm?' (فرق الارتفاع '+C(Math.abs(P.lhip[1]-P.rhip[1]))+')':'');if(Math.abs(t)>5)F.push('pelvis');else if(Math.abs(t)>3)m['ميل الحوض']+=' (بسيط، حدّي)'}
+  const hw=Math.abs(P.lhip[0]-P.rhip[0])||1;['l','r'].forEach(sd=>{const h=P[sd+'hip'],k=P[sd+'kn'],a=P[sd+'an'],ka=joint(h,k,a),off=(k[0]-(h[0]+a[0])/2)/hw*(sd==='r'?1:-1);if(ka<171&&off>.15)F.push('valgus');else if(ka<171&&off<-.15)F.push('varus')});
+  if(have('lan','ran')){const sh=((P.lsh[0]+P.rsh[0])/2-(P.lan[0]+P.ran[0])/2)/(Math.abs(P.lsh[0]-P.rsh[0])||1);if(Math.abs(sh)>.18)F.push('shift')}}
  return{ok:true,view,F:[...new Set(F)],m}}
 function showPosture(){const all=[...(PR.front&&PR.front.ok?PR.front.F:[]),...(PR.side&&PR.side.ok?PR.side.F:[])];(window.BCS=window.BCS||{}).posture=all;let h='';
  [['front','الصورة الأمامية'],['side','الصورة الجانبية']].forEach(([k,n])=>{const r=PR[k];if(r&&!r.ok)h+='<div class="item flag"><b>'+n+'</b>'+esc(r.why)+'</div>'});
