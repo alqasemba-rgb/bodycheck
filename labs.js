@@ -182,6 +182,7 @@ function unitFactor(m,u){if(!u)return null;const nu=normU(u);if(nu===normU(m.u))
 function parseLine(raw){const line=AD(raw).replace(/\s+/g,' ').replace(/(\d):(\d)/g,'$1.$2').trim();if(line.length<3)return null;
  const mm=matchMarker(line);if(!mm)return null;const m=mm.m;
  let rest=line.slice(mm.end);
+ if(m.k==='o3i')rest=rest.replace(/^[\s\-–]*3(?![\d.,])/,' ');
  rest=rest.replace(/^[\s,:;()\-–]*((total|serum|plasma|level|fasting|direct|calc(ulated)?|ia|lc\/ms(\/ms)?|25[-\s]*(oh|hydroxy)|d\s*3|d2|hs|high\s*sensitivity)[\s,:;()\-–]*)+/gi,' ');
  let lo=null,hi=null,txt=rest;
  const R=RANGE_RE.exec(rest);
