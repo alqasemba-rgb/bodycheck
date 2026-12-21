@@ -869,10 +869,10 @@ function rules(P,H,want,x,lw){const have=(...k)=>k.every(q=>P[q]),F=[],m={},B=[]
   const a=P[sd+'sh'],b=P[sd+'hip'],c=P[sd+'kn'],e=P[sd+'an'];if(!(a[1]<b[1]&&b[1]<c[1]&&c[1]<e[1])||joint(a,b,c)<155||joint(b,c,e)<155)return{ok:false,view,why:'الشخص مو واقف مستقيم'}}
  if(view!==want)return{ok:false,view,why:want==='side'?'هذي تبدو صورة من الأمام، نحتاج صورة من الجنب':'هذي تبدو صورة من الجنب، نحتاج صورة من الأمام'};
  const Hcm=+(document.getElementById('ph')||{}).value||0,ank=[P.lan,P.ran].filter(Boolean);const cm=(Hcm>=120&&P.nose&&ank.length)?Hcm*.89/Math.max(1,(ank.reduce((a,v)=>a+v[1],0)/ank.length)-P.nose[1]):0;const C=v=>(v*cm).toFixed(1)+' سم';
- if(view==='side'){const fc=P.nose&&P.nose[0]>s[0]?1:-1;if(cm&&er)m['تقدّم الرأس عن الكتف']=C(Math.max(0,(er[0]-s[0])*fc));
-  if(er){const cva=fc>0?ang(s,er):180-ang(s,er),fw=(er[0]-s[0])*fc/torso;m['زاوية الأذن فوق الكتف (٩٠° = مستقيم، وكل ما قلّت تقدّم الرأس أكثر)']=cva.toFixed(0)+'°';if(cva<46||fw>.14)F.push('forward_head');else if(cva<50||fw>=.10){B.push('forward_head');m['تقدّم الرأس']='حدّي، صوّر مرة ثانية للتأكد'}}
-  {const r=(s[0]-hp[0])*fc/torso;if(r>.12)F.push('rounded');else if(r>=.08){B.push('rounded');m['استدارة الكتف']='حدّي، صوّر مرة ثانية للتأكد'}}
-  if(an){const h=(hp[0]-an[0])*fc/torso;if(h>.14)F.push('sway');else if(h<-.14)F.push('hips_back');else if(Math.abs(h)>=.10){B.push(h>0?'sway':'hips_back');m['وضع الحوض']='حدّي، صوّر مرة ثانية للتأكد'}x.strokeStyle='#5ec8e5';x.lineWidth=lw/2;x.beginPath();x.moveTo(an[0],0);x.lineTo(an[0],H);x.stroke()}
+ if(view==='side'){const dS=Math.max(.02,(window.__PFK!==undefined?window.__PFK:1.5)*SIG*1.414/torso);const fc=P.nose&&P.nose[0]>s[0]?1:-1;if(cm&&er)m['تقدّم الرأس عن الكتف']=C(Math.max(0,(er[0]-s[0])*fc));
+  if(er){const cva=fc>0?ang(s,er):180-ang(s,er),fw=(er[0]-s[0])*fc/torso;m['زاوية الأذن فوق الكتف (٩٠° = مستقيم، وكل ما قلّت تقدّم الرأس أكثر)']=cva.toFixed(0)+'°';if(cva<46||fw>.12+dS)F.push('forward_head');else if(cva<50||fw>=.12-dS){B.push('forward_head');m['تقدّم الرأس']='حدّي، صوّر مرة ثانية للتأكد'}}
+  {const r=(s[0]-hp[0])*fc/torso;if(r>.10+dS)F.push('rounded');else if(r>=.10-dS){B.push('rounded');m['استدارة الكتف']='حدّي، صوّر مرة ثانية للتأكد'}}
+  if(an){const h=(hp[0]-an[0])*fc/torso;if(h>.12+dS)F.push('sway');else if(h<-.12-dS)F.push('hips_back');else if(Math.abs(h)>=.12-dS){B.push(h>0?'sway':'hips_back');m['وضع الحوض']='حدّي، صوّر مرة ثانية للتأكد'}x.strokeStyle='#5ec8e5';x.lineWidth=lw/2;x.beginPath();x.moveTo(an[0],0);x.lineTo(an[0],H);x.stroke()}
   if(kn&&an){const t=[an[0]-hp[0],an[1]-hp[1]],u=[kn[0]-hp[0],kn[1]-hp[1]],cr=t[0]*u[1]-t[1]*u[0];if(joint(hp,kn,an)>176&&(-cr*fc)<0)F.push('knee_hyper')}}
  else{if(have('lear','rear')){let t=ang(P.rear,P.lear),w=dist(P.rear,P.lear)**2;if(have('leye','reye')){const w2=dist(P.reye,P.leye)**2;t=(t*w+ang(P.reye,P.leye)*w2)/(w+w2)}m['ميل الرأس']=t.toFixed(1)+'°';band(t,8,2,'head_tilt','(حدّي، صوّر مرة ثانية للتأكد)','ميل الرأس',Math.sqrt(w+(have('leye','reye')?dist(P.reye,P.leye)**2:0)))}
   if(have('lsh','rsh')){const t=ang(P.rsh,P.lsh);m['ميل الكتفين']=t.toFixed(1)+'°'+(cm?' (فرق الارتفاع '+C(Math.abs(P.lsh[1]-P.rsh[1]))+')':'');band(t,5,1.5,'shoulder','(حدّي، صوّر مرة ثانية للتأكد)','ميل الكتفين',dist(P.rsh,P.lsh))}
@@ -1459,7 +1459,9 @@ const MU={
   pos:'افتح فمك بهدوء لين أول شد، والسان مرتاح.',push:'حط قبضتك تحت ذقنك، وحاول تسكّر فمك بقوة خفيفة جداً (١٠٪) بدون ما يتحرك. إذا الفك يطقطق مع ألم، وقّف.',rel:'رخّ، وخل الفم ينفتح شوي أكثر بنفسه.'}
 };
 const POSTMAP={forward_head:['pec','traps'],rounded:['pec','lats'],shoulder:['traps','levator'],head_tilt:['traps','levator'],sway:['hipflex','hams'],hips_back:['hipflex','hams'],pelvis:['hipflex','ql']};
-function recs(){const B=window.BCS||{},sc={};((B.pain&&B.pain.regs)||[]).forEach(r=>Object.entries(MU).forEach(([k,m])=>{if(m.reg.includes(r))sc[k]=(sc[k]||0)+2}));(B.posture||[]).forEach(p=>(POSTMAP[p]||[]).forEach(k=>sc[k]=(sc[k]||0)+1));return Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,4)}
+function recs(){const B=window.BCS||{},sc={};((B.pain&&B.pain.regs)||[]).forEach(r=>Object.entries(MU).forEach(([k,m])=>{if(m.reg.includes(r))sc[k]=(sc[k]||0)+2}));const pk={};(B.posture||[]).forEach(p=>(POSTMAP[p]||[]).forEach(k=>{sc[k]=(sc[k]||0)+1;pk[k]=(pk[k]||0)+1}));const R=Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ // a posture finding always gets one of the first three places, even when pain areas fill the list
+ const pb=Object.entries(pk).sort((a,b)=>b[1]-a[1]||sc[b[0]]-sc[a[0]]).map(x=>x[0])[0];if(pb&&!R.slice(0,3).includes(pb)){R.splice(R.indexOf(pb),1);R.splice(2,0,pb)}return R.slice(0,4)}
 let CUR=null,ST={};
 function list(){const R=recs();q('rmus').innerHTML=[...R,...Object.keys(MU).filter(k=>!R.includes(k))].map(k=>`<button class="rm${R.includes(k)?' rec':''}${CUR===k?' on':''}" data-m="${k}"><b>${MU[k].n}</b><span class="note">${MU[k].sub}${R.includes(k)?' · مقترحة لك':''}</span></button>`).join('')}
 q('rmus').onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b)return;stop();CUR=b.dataset.m;ST={};list();step1()};
@@ -1545,9 +1547,11 @@ function analyse(fr){
   const hP=pos(rgb,FS);
   // pick the pulse signal with the clearest peak: POS (robust to light and motion) or the normalised green channel (less noise on a steady, poorly lit face)
   const gn=(()=>{const g=rgb.map(x=>x[1]),L=Math.round(1.6*FS),o=new Float64Array(g.length);for(let i=0;i<g.length;i++){const a=Math.max(0,i-L),b=Math.min(g.length,i+L);let sm=0;for(let j=a;j<b;j++)sm+=g[j];const m=sm/(b-a);o[i]=-(g[i]/m-1)}return Array.from(o)})();
-  const cand=[hP,gn].map(x=>{const b=bandpass(x,FS,.7,3.2),Pc=spectrum(b,FS),p=peakIn(Pc,.7,3.2);return {x,bp:b,P:Pc,pk:p,q:snr(Pc,p.f)}});
+  const cand=[hP,gn].map(x=>{const b=bandpass(x,FS,.7,3.2),Pc=spectrum(b,FS),p=peakIn(Pc,.7,3.2),Pw=spectrum(bandpass(x,FS,.7,6.4),FS);return {x,bp:b,P:Pc,Pw,pk:p,q:snr(Pc,p.f)}});
   const nz=Pc=>{const e=Pc.reduce((t,q)=>t+(q.f>=.7&&q.f<=4?q.p:0),0)||1;return Pc.map(q=>q.p/e)};const n0=nz(cand[0].P),n1=nz(cand[1].P);
-  const P=cand[0].P.map((q,k)=>({f:q.f,p:n0[k]+n1[k]}));const h=cand[0].x;const bp=cand[0].bp;const pk=peakIn(P,.7,3.2);let f0=pk.f;
+  const P=cand[0].P.map((q,k)=>({f:q.f,p:n0[k]+n1[k]}));
+  const w0=nz(cand[0].Pw),w1=nz(cand[1].Pw),PW=cand[0].Pw.map((q,k)=>w0[k]+w1[k]),df=P[1].f-P[0].f,at=f=>{let m=0;const k=Math.round(f/df);for(let j=k-1;j<=k+1;j++)if(j>=0&&j<PW.length&&PW[j]>m)m=PW[j];return m};
+  const PH=P.map((q,k)=>({f:q.f,p:PW[k]+0.3*at(2*q.f)}));const h=cand[0].x;const bp=cand[0].bp;const pk0=peakIn(PH,.7,3.2);const pk=peakIn(P,pk0.f-.05,pk0.f+.05)||peakIn(P,.7,3.2);let f0=pk.f;
   const half=peakIn(P,f0/2-.08,f0/2+.08);if(half&&f0>1.9&&half.p>.5*pk.p)f0=half.f;
   const hr=f0*60,q=snr(P,f0);
   const up=4,cr=[];for(let i=0;i<bp.length-1;i++){const p0=bp[Math.max(0,i-1)],p1=bp[i],p2=bp[i+1],p3=bp[Math.min(bp.length-1,i+2)];for(let k=0;k<up;k++){const t=k/up;cr.push(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t))}}
