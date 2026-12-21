@@ -872,9 +872,9 @@ function rules(P,H,want,x,lw){const have=(...k)=>k.every(q=>P[q]),F=[],m={};
   if((s[0]-hp[0])*fc/torso>.10)F.push('rounded');
   if(an){const h=(hp[0]-an[0])*fc/torso;if(h>.12)F.push('sway');else if(h<-.12)F.push('hips_back');x.strokeStyle='#5ec8e5';x.lineWidth=lw/2;x.beginPath();x.moveTo(an[0],0);x.lineTo(an[0],H);x.stroke()}
   if(kn&&an){const t=[an[0]-hp[0],an[1]-hp[1]],u=[kn[0]-hp[0],kn[1]-hp[1]],cr=t[0]*u[1]-t[1]*u[0];if(joint(hp,kn,an)>176&&(-cr*fc)<0)F.push('knee_hyper')}}
- else{if(have('lear','rear')){const t=ang(P.rear,P.lear);if(Math.abs(t)>6)F.push('head_tilt');else if(Math.abs(t)>4)m['ميل الرأس']=t.toFixed(1)+'° (بسيط، حدّي)'}
+ else{if(have('lear','rear')){const t=ang(P.rear,P.lear);if(Math.abs(t)>8)F.push('head_tilt');else if(Math.abs(t)>5)m['ميل الرأس']=t.toFixed(1)+'° (بسيط، حدّي)'}
   if(have('lsh','rsh')){const t=ang(P.rsh,P.lsh);m['ميل الكتفين']=t.toFixed(1)+'°'+(cm?' (فرق الارتفاع '+C(Math.abs(P.lsh[1]-P.rsh[1]))+')':'');if(Math.abs(t)>5)F.push('shoulder');else if(Math.abs(t)>3)m['ميل الكتفين']+=' (بسيط، حدّي)'}
-  if(have('lhip','rhip')){const t=ang(P.rhip,P.lhip);m['ميل الحوض']=t.toFixed(1)+'°'+(cm?' (فرق الارتفاع '+C(Math.abs(P.lhip[1]-P.rhip[1]))+')':'');if(Math.abs(t)>5)F.push('pelvis');else if(Math.abs(t)>3)m['ميل الحوض']+=' (بسيط، حدّي)'}
+  if(have('lhip','rhip')){const t=ang(P.rhip,P.lhip);m['ميل الحوض']=t.toFixed(1)+'°'+(cm?' (فرق الارتفاع '+C(Math.abs(P.lhip[1]-P.rhip[1]))+')':'');if(Math.abs(t)>6)F.push('pelvis');else if(Math.abs(t)>3.5)m['ميل الحوض']+=' (بسيط، حدّي)'}
   const hw=Math.abs(P.lhip[0]-P.rhip[0])||1;['l','r'].forEach(sd=>{const h=P[sd+'hip'],k=P[sd+'kn'],a=P[sd+'an'],ka=joint(h,k,a),off=(k[0]-(h[0]+a[0])/2)/hw*(sd==='r'?1:-1);if(ka<171&&off>.15)F.push('valgus');else if(ka<171&&off<-.15)F.push('varus')});
   if(have('lan','ran')){const sh=((P.lsh[0]+P.rsh[0])/2-(P.lan[0]+P.ran[0])/2)/(Math.abs(P.lsh[0]-P.rsh[0])||1);if(Math.abs(sh)>.18)F.push('shift')}}
  return{ok:true,view,F:[...new Set(F)],m}}
@@ -883,7 +883,7 @@ function showPosture(){const all=[...(PR.front&&PR.front.ok?PR.front.F:[]),...(P
  const syn=[];if(all.includes('forward_head')&&all.includes('rounded'))syn.push('نمط متلازمة التقاطع العلوي (Upper crossed)');if(all.includes('hips_back')||(all.includes('sway')&&all.includes('knee_hyper')))syn.push('نمط التقاطع السفلي / ضعف المقعدة (Lower crossed)');if(all.includes('valgus')||all.includes('pelvis'))syn.push('ضعف العضلة الألوية الوسطى (Glute medius)');
  h+=syn.map(s=>'<div class="item flag"><b>'+esc(s)+'</b></div>').join('');
  h+=all.map(f=>'<div class="item"><b>'+esc(P_TXT[f][0])+'</b><span class="note">'+esc(P_TXT[f][1])+'</span></div>').join('');
- const ms=[PR.front,PR.side].filter(r=>r&&r.ok).map(r=>Object.entries(r.m).map(([k,v])=>esc(k)+': '+esc(v)).join(' · ')).filter(Boolean).join(' · ');if(ms)h+='<p class="note">'+ms+(document.getElementById('ph').value?'':' · اكتب طولك فوق عشان تطلع الفروقات بالسنتيمتر')+'</p>';
+ const ms=[PR.front,PR.side].filter(r=>r&&r.ok).map(r=>Object.entries(r.m).map(([k,v])=>esc(k)+': '+esc(v)).join(' · ')).filter(Boolean).join(' · ');if(ms)h+='<p class="note">قياسات الصورة الأمامية تقريبية (ممكن تختلف ٢ لـ ٣ درجات بين صورة وثانية). للتأكد، صوّر مرتين وقارن.<br>'+ms+(document.getElementById('ph').value?'':' · اكتب طولك فوق عشان تطلع الفروقات بالسنتيمتر')+'</p>';
  if(!all.length&&[PR.front,PR.side].some(r=>r&&r.ok))h+='<div class="item"><b>ما ظهر انحراف واضح</b>القوام ضمن الحدود في الصور المرفوعة. عشان تحافظ عليه، هذي ٣ تمارين يومية خفيفة:<ul style="margin:6px 0 0;padding-inline-start:18px;line-height:1.9"><li><b>سحب الذقن:</b> ارجع ذقنك لورا بهدوء كأنك تسوي «دبل ذقن»، اثبت ٥ ثواني، ١٠ مرات.</li><li><b>فتح الصدر على الجدار:</b> ظهرك وذراعينك على الجدار، ارفعهم ونزّلهم ببطء، ١٠ مرات.</li><li><b>جسر الأرداف:</b> على ظهرك والركب مثنية، ارفع الحوض واثبت ٣ ثواني، ١٢ مرة.</li></ul><span class="note">وقّف أي تمرين يسبب ألم، واسأل الدكتور إذا عندك إصابة.</span></div>';
  h+=aromaFrom('p',all);
  $('pr').innerHTML=h}
