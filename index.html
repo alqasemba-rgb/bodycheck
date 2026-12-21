@@ -740,6 +740,7 @@ function tongueColor(x,W,H,dets){if(!dets.length)return null;const b=[Math.min(.
  const ch=Math.hypot(body[1],body[2]);let bc=body[1]>=33?(CAL?3:2):body[1]>=22?2:(body[1]<10&&ch<16)?0:1;
  let cc='بيضاء',cm='طبيعي أو برودة';if(cov>0){if(coat[0]<30){cc='سوداء';cm='حرارة أو برودة شديدة'}else if(coat[0]<body[0]-12&&Math.hypot(coat[1],coat[2])<12){cc='رمادية';cm='رطوبة أو ركود'}else if(coat[2]>14&&coat[2]-body[2]>5){cc='صفراء';cm='حرارة'}}
  const th=cov<.12?'قليلة جداً أو بدون طبقة':cov<.45?'رقيقة':'سميكة';return{body,coat,bc,cov,cc,cm,th,glare:tot?glare/tot:0,size:Math.max(w,h)}}
+window.__QAH=Object.assign(window.__QAH||{},{sclera:(...a)=>sclera(...a),scleraHTML:(...a)=>scleraHTML(...a),tongueColor:(...a)=>tongueColor(...a),tongueColorHTML:(...a)=>tongueColorHTML(...a),faceQuality:(...a)=>faceQuality(...a),lab:(...a)=>lab(...a)});
 function tongueColorHTML(T,by){if(!T)return '';if(by&&BUF.tcls){const a=T.body[1],c=Math.hypot(T.body[1],T.body[2]);T.bc=by[3]?4:by[2]?(a>=33?3:2):(a<10&&c<16?0:1);if(T.cov>0||by[9]||by[10]||by[11]){T.cc=by[11]?'سوداء':by[10]?'صفراء':'بيضاء';T.cm=by[11]?'حرارة أو برودة شديدة':by[10]?'حرارة':'طبيعي أو برودة'}}const sw=l=>{const y=(l[0]+16)/116,X=.95047*(((y+l[1]/500)**3>.008856)?(y+l[1]/500)**3:((y+l[1]/500)-16/116)/7.787),Y=(y**3>.008856)?y**3:(y-16/116)/7.787,Z=1.08883*(((y-l[2]/200)**3>.008856)?(y-l[2]/200)**3:((y-l[2]/200)-16/116)/7.787);const g=v=>{v=v>.0031308?1.055*v**(1/2.4)-.055:12.92*v;return Math.max(0,Math.min(255,Math.round(v*255)))};return 'rgb('+g(3.2406*X-1.5372*Y-.4986*Z)+','+g(-.9689*X+1.8758*Y+.0415*Z)+','+g(.0557*X-.204*Y+1.057*Z)+')'};
  if(T.bc===3&&!CAL)T.bc=2;
  const thickHide=T.cov>.6;const bt=thickHide?['غير واضح','الطبقة تغطي أغلب اللسان، فما نقدر نقرأ لون الجسم']:TBODY[T.bc],warn=[];if(T.size<250)warn.push('اللسان صغير في الصورة');if(T.glare>.15)warn.push('فيه لمعة قوية على اللسان');
@@ -2256,6 +2257,7 @@ function classify(S){const H=S.H||0,W=S.W||0;const un=H>=0?(W>=0?'دموي':'ص�
  const tc=top(S,['qi','yang','yin','damp','dh','blood','stag','sens']);let tcm;if(tc[0][1]<2||(S.bal||0)>=tc[0][1]+3)tcm=['bal'];else{tcm=[tc[0][0]];const X=[['yin','damp'],['yang','yin'],['yang','dh'],['yin','dh']],ok=k=>!X.some(p=>(p[0]===tcm[0]&&p[1]===k)||(p[1]===tcm[0]&&p[0]===k));const s2=tc.slice(1).find(x=>ok(x[0]));if(s2&&s2[1]>=2&&s2[1]>=tc[0][1]-1)tcm.push(s2[0])}
  let ss=top(S,['TY','SY','TE','SE']);if(ss[0][0]==='TY'&&ss[0][1]-ss[1][1]<2)ss=[ss[1],ss[0],...ss.slice(2)];
  const tb=top(S,['wind','bile','phl']);return {H,W,un,tcm,ss,tb}}
+window.__QAH=Object.assign(window.__QAH||{},{mz:{get Q(){return Q},get ANS(){return ANS},score:()=>score(),classify:S=>classify(S),bath:(S,C,g)=>bath(S,C,g),get HB(){return HB}}});
 // ---------- bath ----------
 function bath(S,C,sig){const preg=$('mzpreg').checked,sens=$('mzsens').checked||C.tcm.includes('sens')||GOAL.has('skin'),H=C.H,W=C.W;const sc={};
  for(const [k,h] of Object.entries(HB)){if(preg&&h.preg)continue;if(sens&&h.irr)continue;let v=0;v+=H<0?h.t*Math.min(3,-H)*.8:-h.t*Math.min(3,H)*.8;v+=W>0?h.d*Math.min(3,W)*.7:-h.d*Math.min(3,-W)*.7;h.g.forEach(g=>{if(GOAL.has(g))v+=3});
