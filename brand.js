@@ -84,7 +84,7 @@
   function leaves(){var o='';for(var k=0;k<8;k++){var A=150+k*15,B=30-k*15,a=A*Math.PI/180,b=B*Math.PI/180;
       o+=leaf(50+31*Math.cos(a),50-31*Math.sin(a),-A)+leaf(50+31*Math.cos(b),50-31*Math.sin(b),-B);}return o;}
   function leaf(x,y,r){return '<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="2.4" ry="5.2" transform="rotate('+r.toFixed(0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>';}
-  var GROUPS=[['I','افحص',['tongue','eye','face','posture','vitals']],['II','اشعر',['pain','emomap']],['III','اعرف',['hos','whole','labs','mizaj','plan','reset','ready','prod']]];
+  var GROUPS=[['I','افحص',['tongue','eye','face','posture','vitals']],['II','اشعر',['pain','emomap','brain']],['III','اعرف',['hos','whole','labs','mizaj','plan','reset','ready','prod']]];
   function build(){
     var hero=document.querySelector('header.hero');if(!hero)return;
     if(!document.querySelector('.bbar')){
@@ -155,7 +155,7 @@
 (function(){var m=/[?&]seal=([abcd])/.exec(location.search);document.documentElement.classList.add('seal-'+(m?m[1]:'d'));})();
 /* three portals: افحص / اشعر / اعرف. Each opens its own row of tabs */
 (function(){
-  var P=[['I','افحص','لسانك، عينك، وجهك، قوامك، نبضك'],['II','اشعر','الألم وخريطة المشاعر'],['III','اعرف','خريطتك، تحاليلك، مزاجك، برنامجك']];
+  var P=[['I','افحص','لسانك، عينك، وجهك، قوامك، نبضك'],['II','اشعر','الألم، المشاعر، الدماغ والهرمونات'],['III','اعرف','خريطتك، تحاليلك، مزاجك، برنامجك']];
   function setup(){
     var tabs=document.querySelector('html.brand .hero .tabs');if(!tabs||!tabs.querySelector('.tg'))return false;
     if(!tabs.querySelector('.portals')){

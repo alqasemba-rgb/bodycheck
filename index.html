@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script src="brandtree.js?v=3"></script><script src="brand.js?v=39"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head><script src="brandtree.js?v=3"></script><script src="brand.js?v=40"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فحص الجسم بالذكاء الاصطناعي</title>
 <meta name="claude:search" content="A body-check screening page that runs three AI models in the browser: tongue sign detection, external eye condition screening and posture analysis from front and side photos. The person uploads photos, sees the photo annotated with boxes or a skeleton, and reads findings in Arabic with a note on reliability. Clinical dark-teal workspace with three sections, plus a product barcode and ingredient scanner that scores food and cosmetics like Yuka, a 21-day habit programme with a progress dashboard, guided breathing, balance tests and a research-readiness questionnaire.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Amiri:wght@700&display=swap">
@@ -27,7 +27,7 @@ h1{font:700 clamp(32px,6vw,48px)/1.05 Amiri,serif;margin:0}
 <header class="hero"><div class="in">
 <h1>فحص الجسم بالذكاء الاصطناعي</h1>
 <p>نماذج تشتغل داخل المتصفح على صورك مباشرة: علامات اللسان، والعين، والقوام من صورة أمامية وجانبية، وقراءة الوجه على ثلاث مدارس: الصينية والكورية والعربية، وخريطة للألم والمشاعر في الجسم، و«الصورة الكاملة» اللي تربطهم كلهم، وتمارين «إعادة ضبط العضلة» بعد الفحص. الصور ما تطلع من جهازك. هذا فحص استرشادي، مو تشخيص.</p>
-<div class="tabs" role="tablist"><button class="on" data-t="tongue">اللسان</button><button data-t="eye">العين</button><button data-t="posture">القوام</button><button data-t="face">الوجه</button><button data-t="vitals">النبض والتنفس</button><button data-t="pain">الألم والمشاعر</button><button data-t="emomap">خريطة المشاعر</button><button data-t="prod">فحص المنتج</button><button data-t="mizaj">مزاجك وحمامك</button><button data-t="labs">تحاليلي</button><button data-t="whole">الصورة الكاملة</button><button data-t="reset">إعادة الضبط</button><button data-t="plan">برنامجي</button><button data-t="ready">الجاهزية</button></div>
+<div class="tabs" role="tablist"><button class="on" data-t="tongue">اللسان</button><button data-t="eye">العين</button><button data-t="posture">القوام</button><button data-t="face">الوجه</button><button data-t="vitals">النبض والتنفس</button><button data-t="pain">الألم والمشاعر</button><button data-t="emomap">خريطة المشاعر</button><button data-t="brain">الدماغ والهرمونات</button><button data-t="prod">فحص المنتج</button><button data-t="mizaj">مزاجك وحمامك</button><button data-t="labs">تحاليلي</button><button data-t="whole">الصورة الكاملة</button><button data-t="reset">إعادة الضبط</button><button data-t="plan">برنامجي</button><button data-t="ready">الجاهزية</button></div>
 <div class="row"><label class="up" style="background:#fff;color:var(--acc)">تحميل ملفات النماذج<input type="file" accept=".onnx,.task" multiple hidden id="mf"></label><span id="load">جاري تجهيز محرك الذكاء الاصطناعي…</span></div>
 <div class="row" style="gap:10px;flex-wrap:wrap" id="docmrow"><label style="font-size:13px"><input type="checkbox" id="docm"> وضع الطبيب (داخل العيادة)</label></div><script>(()=>{if(!/[?&]clinic=/.test(location.search)){const r=document.getElementById("docmrow");if(r)r.hidden=true}})()</script>
 <div class="card" style="font-size:13px;line-height:1.7;color:var(--ink)"><b>قبل ما تبدأ:</b> هذي الصفحة أداة تعليمية للعافية مستوحاة من الطب الصيني والكوري والعربي. تصف اللي يبان في الصورة، وما تشخّص أمراض ولا تغني عن الطبيب. الصور تتحلل على جهازك وما تنرفع لأي مكان. النتايج ممكن تكون غير دقيقة، خصوصاً مع الإضاءة الصفرا أو الصور البعيدة.<br><b>راجع الطبيب فوراً</b> إذا عندك: اصفرار جديد في العين أو الجلد، ألم في العين مع تغيّر في النظر، ألم صدر أو ضيق نفس، أو أي عرض شديد أو مفاجئ.</div>
@@ -640,6 +640,7 @@ ul.c3e{list-style:none;padding:0!important}ul.c3e li{margin:6px 0}
 </section>
 <section id="labs"></section>
 <section id="emomap"></section>
+<section id="brain"></section>
 
 </main>
 <script src="ort.wasm.min.js"></script>
@@ -2344,7 +2345,7 @@ function init(){if(!$('mizaj'))return;renderQ();renderSig();showLast();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script src="labs.js?v=16" defer></script><script src="labviz.js?v=2" defer></script>
+<script src="labs.js?v=16" defer></script><script src="labviz.js?v=3" defer></script><script src="brainmap.js?v=1" defer></script>
 <script src="circle.js?v=15" defer></script>
 <script src="emotions.js?v=15" defer></script>
 <script src="healthos.js?v=16" defer></script>

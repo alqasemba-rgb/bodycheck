@@ -2,15 +2,15 @@
    Reads window.__labsResult() from labs.js; shows a labelled example until labs are entered. */
 (function(){
   var S=[
-    {id:'brain',n:'الدماغ والأعصاب',x:50,y:6,k:['b12','folate','o3i','hcy'],d:'فيتامين B12 والفوليك والأوميغا 3 تغذي الأعصاب والذاكرة والمزاج. الهوموسيستين العالي يتعب الأعصاب والشرايين مع الوقت.'},
-    {id:'thyroid',n:'الغدة الدرقية',x:50,y:16.5,k:['tsh','ft4','ft3','tpo'],d:'الغدة الدرقية تضبط سرعة حرق الطاقة. لما تكسل تحس بتعب وبرد وزيادة وزن، ولما تنشط زيادة يجيك خفقان وتوتر ونزول وزن.'},
-    {id:'heart',n:'القلب والشرايين',x:51,y:26.5,k:['ldl','hdl','tg','tc','tghdl','crp'],d:'الدهون في الدم وعلامة الالتهاب CRP تعطي صورة عن صحة الشرايين والقلب على المدى البعيد.'},
-    {id:'blood',n:'الدم والحديد',x:70,y:31,k:['hb','hct','mcv','wbc','plt','ferritin','iron','tsat','tibc','esr'],d:'كريات الدم الحمراء تحمل الأكسجين، والحديد يصنعها، والبيضاء تحميك من الالتهابات. نقص الحديد من أشهر أسباب التعب.'},
-    {id:'liver',n:'الكبد',x:45,y:33,k:['alt','ast'],d:'إنزيمات الكبد ترتفع لما الكبد يتضايق: دهون على الكبد، أدوية، كحول، أو التهاب.'},
+    {id:'brain',n:'الدماغ والأعصاب',x:50,y:12.5,k:['b12','folate','o3i','hcy'],d:'فيتامين B12 والفوليك والأوميغا 3 تغذي الأعصاب والذاكرة والمزاج. الهوموسيستين العالي يتعب الأعصاب والشرايين مع الوقت.'},
+    {id:'thyroid',n:'الغدة الدرقية',x:50,y:21.5,k:['tsh','ft4','ft3','tpo'],d:'الغدة الدرقية تضبط سرعة حرق الطاقة. لما تكسل تحس بتعب وبرد وزيادة وزن، ولما تنشط زيادة يجيك خفقان وتوتر ونزول وزن.'},
+    {id:'heart',n:'القلب والشرايين',x:52.5,y:29,k:['ldl','hdl','tg','tc','tghdl','crp'],d:'الدهون في الدم وعلامة الالتهاب CRP تعطي صورة عن صحة الشرايين والقلب على المدى البعيد.'},
+    {id:'blood',n:'الدم والحديد',x:71,y:39,k:['hb','hct','mcv','wbc','plt','ferritin','iron','tsat','tibc','esr'],d:'كريات الدم الحمراء تحمل الأكسجين، والحديد يصنعها، والبيضاء تحميك من الالتهابات. نقص الحديد من أشهر أسباب التعب.'},
+    {id:'liver',n:'الكبد',x:45,y:33.5,k:['alt','ast'],d:'إنزيمات الكبد ترتفع لما الكبد يتضايق: دهون على الكبد، أدوية، كحول، أو التهاب.'},
     {id:'sugar',n:'السكر والبنكرياس',x:55,y:35,k:['glu','hba1c','ins','homa'],d:'البنكرياس يفرز الإنسولين اللي يدخّل السكر للخلايا. السكر التراكمي يعطي متوسط ٣ شهور، والإنسولين العالي علامة مبكرة لمقاومة الإنسولين.'},
-    {id:'kidney',n:'الكلى والأملاح',x:57,y:39.5,k:['cr','egfr','ua','k','na'],d:'الكلى تصفي الدم وتضبط الأملاح والماء. الكرياتينين ومعدل الترشيح يقيسون قوة الفلترة.'},
-    {id:'horm',n:'الهرمونات والطاقة',x:50,y:48,k:['cort','dhea','tt','ftt','e2','shbg'],d:'الكورتيزول هرمون التوتر، والتستوستيرون والإستروجين يأثرون على الطاقة والعضلات والمزاج والرغبة.'},
-    {id:'bone',n:'العظام والمعادن',x:43.5,y:67,k:['vitd','ca','mg'],d:'فيتامين د والكالسيوم والمغنيسيوم للعظام والعضلات والنوم والمناعة. نقص فيتامين د منتشر جداً عندنا.'}
+    {id:'kidney',n:'الكلى والأملاح',x:58,y:39,k:['cr','egfr','ua','k','na'],d:'الكلى تصفي الدم وتضبط الأملاح والماء. الكرياتينين ومعدل الترشيح يقيسون قوة الفلترة.'},
+    {id:'horm',n:'الهرمونات والطاقة',x:50,y:48.5,k:['cort','dhea','tt','ftt','e2','shbg'],d:'الكورتيزول هرمون التوتر، والتستوستيرون والإستروجين يأثرون على الطاقة والعضلات والمزاج والرغبة.'},
+    {id:'bone',n:'العظام والمعادن',x:44,y:70,k:['vitd','ca','mg'],d:'فيتامين د والكالسيوم والمغنيسيوم للعظام والعضلات والنوم والمناعة. نقص فيتامين د منتشر جداً عندنا.'}
   ];
   var DEMO=[{k:'vitd',n:'فيتامين د',v:18,u:'ng/mL',st:'low'},{k:'ferritin',n:'مخزون الحديد (فيريتين)',v:22,u:'ng/mL',st:'norm'},{k:'hb',n:'الهيموغلوبين',v:13.9,u:'g/dL',st:'norm'},{k:'ldl',n:'الكوليسترول الضار LDL',v:142,u:'mg/dL',st:'high'},{k:'hdl',n:'الكوليسترول النافع HDL',v:48,u:'mg/dL',st:'norm'},{k:'tg',n:'الدهون الثلاثية',v:120,u:'mg/dL',st:'norm'},{k:'hba1c',n:'السكر التراكمي',v:5.8,u:'%',st:'high'},{k:'glu',n:'سكر صائم',v:96,u:'mg/dL',st:'norm'},{k:'tsh',n:'TSH الغدة الدرقية',v:2.1,u:'mIU/L',st:'norm'},{k:'alt',n:'إنزيم الكبد ALT',v:31,u:'U/L',st:'norm'},{k:'cr',n:'الكرياتينين',v:0.9,u:'mg/dL',st:'norm'},{k:'egfr',n:'معدل ترشيح الكلى',v:104,u:'mL/min',st:'norm'},{k:'b12',n:'فيتامين B12',v:410,u:'pg/mL',st:'norm'}];
   var STN={low:'منخفض',high:'مرتفع',norm:'طبيعي',na:'بدون مرجع',unit:'راجع الوحدة'};
@@ -23,8 +23,8 @@
     if(m.some(function(r){return r.st==='low'||r.st==='high'}))return{st:'off',m:m};
     return{st:'ok',m:m};}
   var css='.lv{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;background:radial-gradient(ellipse at 30% 40%,#1f3d36,#132823 70%);border:1px solid rgba(200,169,106,.25);border-radius:14px;padding:22px;color:#FAF6EE;position:relative;overflow:hidden}'+
-  '.lvstage{position:relative;aspect-ratio:532/800;max-height:640px;margin:0 auto;width:100%;max-width:430px}'+
-  '.lvstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:saturate(.9) brightness(.95);-webkit-mask-image:radial-gradient(ellipse 70% 62% at 50% 48%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 70% 62% at 50% 48%,#000 70%,transparent 100%)}'+
+  '.lvstage{position:relative;aspect-ratio:900/1612;max-height:720px;margin:0 auto;width:100%;max-width:400px}'+
+  '.lvstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:saturate(.9) brightness(.95);-webkit-mask-image:radial-gradient(ellipse 75% 64% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 75% 64% at 50% 50%,#000 72%,transparent 100%)}'+
   '.lvscan{position:absolute;left:8%;right:8%;height:18%;top:-18%;background:linear-gradient(transparent,rgba(160,230,210,.10),transparent);animation:lvscan 7s linear infinite;pointer-events:none}'+
   '@keyframes lvscan{to{top:100%}}'+
   '.lvhs{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border:0;padding:0;background:none!important;cursor:pointer;min-height:0!important;border-radius:50%}'+
@@ -65,7 +65,7 @@
     var s=S.filter(function(x){return x.id===cur})[0],ss=states[cur];
     var col={ok:'#7fd8b0',off:'#f0b85a',crit:'#ff6b6b',none:'#8aa39b'};
     var list=ss.m.length?ss.m.map(function(r){var cl=r.crit?'crit':r.st;return '<div class="lvrow"><span>'+esc(r.n)+'</span><em>'+fmt(r.v)+' <small>'+esc(r.u||'')+'</small></em><span class="lvchip '+cl+'">'+(r.crit?'عاجل':(STN[r.st]||''))+'</span></div>'}).join(''):'<div class="lvnone">ما فيه تحاليل لهالجهاز في ورقتك.</div>';
-    box.innerHTML='<div class="lvstage"><img src="body-holo.webp" alt="جسم الإنسان"><div class="lvscan"></div>'+hs+'</div>'+
+    box.innerHTML='<div class="lvstage"><img src="body-holo2.webp" alt="جسم الإنسان"><div class="lvscan"></div>'+hs+'</div>'+
       '<div class="lvside"><div class="lvk">LAB BODY MAP</div><h2 class="lvh">جسمك <span>من تحاليلك</span></h2>'+
       (D.demo?'<div class="lvdemo">هذا مثال. ارفع تحاليلك تحت، وتنور أعضاءك بأرقامك أنت.</div>':'')+
       '<div class="lvsum"><span><i style="background:#7fd8b0"></i>طبيعي '+c.ok+'</span><span><i style="background:#f0b85a"></i>يحتاج انتباه '+(c.off+c.crit)+'</span><span><i style="background:#8aa39b"></i>ما انفحص '+c.none+'</span></div>'+
