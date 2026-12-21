@@ -27,7 +27,7 @@
   var css='.bm{display:grid;gap:18px;background:radial-gradient(ellipse at 40% 30%,#1f3d36,#132823 70%);border:1px solid rgba(200,169,106,.25);border-radius:14px;padding:22px;color:#FAF6EE;grid-column:1/-1}'+
   '.bmk{font:500 11px Manrope,sans-serif;letter-spacing:.28em;color:#C8A96A;direction:ltr;text-align:right}.bmh{font:700 30px/1.15 Amiri,serif;margin:0}.bmh span{color:#C8A96A}.bmsub{color:#d9dfda;font-size:14.5px;margin:0}'+
   '.bmgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}'+
-  '.bmstage{position:relative;aspect-ratio:1100/969;width:100%}.bmstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 76%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 76%,transparent 100%)}'+
+  '.bmstage{position:relative;aspect-ratio:1100/969;width:100%}.bmstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}'+
   '.bmhs{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border:0;padding:0;background:none!important;min-height:0!important;cursor:pointer;border-radius:50%;--c:#e9dcb8}'+
   '.bmhs::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(0,0,0,.25),0 0 12px var(--c)}'+
   '.bmhs i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;border:1.5px solid var(--c);animation:bmring 2.8s ease-out infinite}'+
@@ -60,7 +60,7 @@
         '<div class="bmrow"><b>مكانه</b><span>'+esc(rg.n)+'</span></div>'+
         (h.lab?(lv?'<div class="bmrow"><b>تحليلك</b><span>'+esc(lv.n)+': '+esc(lv.v)+' '+esc(lv.u||'')+'</span></div>':'<span class="bmlab" data-lab="1">ينقاس في التحاليل. ارفع تحاليلك وشوف رقمك</span>'):'')+'</div>';}
     sec.innerHTML='<div class="bm"><div><div class="bmk">BRAIN & HORMONES</div><h2 class="bmh">دماغك <span>وهرموناتك</span></h2><p class="bmsub">اضغط على أي منطقة في الدماغ تعرف وش تسوي، أو اختار هرمون تشوف وين يتصنع ووش يصير إذا ارتفع أو نقص.</p></div>'+
-      '<div class="bmgrid"><div class="bmstage"><img src="brain-holo.webp" alt="الدماغ">'+hs+'</div><div style="display:grid;gap:14px">'+card+
+      '<div class="bmgrid"><div class="bmstage"><img src="brain-holo2.webp" alt="الدماغ">'+hs+'</div><div style="display:grid;gap:14px">'+card+
       '<div><div class="bmk" style="text-align:right;margin-bottom:8px">الهرمونات</div><div class="bmchips">'+H.map(function(h){return '<button type="button" data-h="'+h.id+'" class="'+(mode==='h'&&h.id===cur?'on':'')+'">'+esc(h.n)+'</button>'}).join('')+'</div></div>'+
       '<div class="bmfoot">معلومات توعوية عامة، مو تشخيص. الأعراض لها أسباب كثيرة، وطبيبك هو اللي يربطها بحالتك.</div></div></div></div>';
     sec.querySelectorAll('[data-r]').forEach(function(b){b.addEventListener('click',function(){mode='r';cur=b.getAttribute('data-r');render();})});
