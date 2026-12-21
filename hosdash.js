@@ -92,3 +92,11 @@
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.tabs button[data-t="emomap"]'))setTimeout(add,200)});
   var s=document.getElementById('emomap');if(s&&window.MutationObserver)new MutationObserver(function(){if(!s.querySelector('.emosteps'))add()}).observe(s,{childList:true});
 })();
+/* "no pain right now": lets people without pain continue to the whole picture */
+(function(){
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#pnone');if(!b)return;
+    var B=(window.BCS=window.BCS||{});B.pain={rf:[],keys:[],regs:[],feels:[],sev:0,dur:null,none:true,res:{}};
+    document.querySelectorAll('#prf input').forEach(function(i){i.checked=false});var w=document.getElementById('prfnow');if(w)w.innerHTML='';
+    var r=document.getElementById('pres');if(r){r.innerHTML='<div class="item"><b>تمام، سجّلنا إن ما عندك ألم الحين ✓</b><span class="note">تقدر تكمل «خريطة المشاعر» أو تروح لـ«الصورة الكاملة».</span><div class="row" style="margin-top:8px"><button type="button" class="pchip" onclick="window.__bcOpen&&__bcOpen(\'emomap\')">خريطة المشاعر</button><button type="button" class="pchip" onclick="window.__bcOpen&&__bcOpen(\'whole\')">الصورة الكاملة</button></div></div>';r.scrollIntoView({behavior:'smooth',block:'start'})}
+    b.classList.add('on');});
+})();
