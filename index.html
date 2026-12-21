@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script src="brandtree.js?v=3"></script><script src="brand.js?v=40"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head><script src="brandtree.js?v=3"></script><script src="brand.js?v=41"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فحص الجسم بالذكاء الاصطناعي</title>
 <meta name="claude:search" content="A body-check screening page that runs three AI models in the browser: tongue sign detection, external eye condition screening and posture analysis from front and side photos. The person uploads photos, sees the photo annotated with boxes or a skeleton, and reads findings in Arabic with a note on reliability. Clinical dark-teal workspace with three sections, plus a product barcode and ingredient scanner that scores food and cosmetics like Yuka, a 21-day habit programme with a progress dashboard, guided breathing, balance tests and a research-readiness questionnaire.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Amiri:wght@700&display=swap">
@@ -113,7 +113,8 @@ h2{margin:0 0 6px;font-size:20px}
 <section id="vitals">
 <div class="card"><h2>النبض والتنفس من كاميرا الجوال</h2>
 <p class="note">مع كل نبضة يتغيّر لون جلد الوجه شوي، والكاميرا تقدر تلتقطه. اجلس قدام شباك بضوء النهار، سند الجوال، وخل وجهك ثابت ٤٠ ثانية بدون كلام.</p>
-<div class="row"><button class="up" id="vcam">شغّل الكاميرا وابدأ</button><label class="up">أو ارفع فيديو سيلفي ٤٠ ثانية<input type="file" accept="video/*" capture="user" hidden id="vfile"></label><button class="pchip" id="vstop">وقّف واقرأ</button></div>
+<div class="row"><button class="up" id="vcam">شغّل الكاميرا وابدأ</button><label class="up">أو ارفع فيديو سيلفي ٤٠ ثانية<input type="file" accept="video/*" capture="user" hidden id="vfile"></label><button class="pchip" id="vstop" disabled style="opacity:.5">وقّف واقرأ</button></div>
+<p class="note">قياس تقديري: يتأثر بالحركة والإضاءة، وما يكشف اضطراب نبض القلب، ولا يُستخدم في الطوارئ. إذا عندك ألم صدر أو ضيق نفس أو إغماء، اتصل بـ 911.</p><script>document.addEventListener("click",function(e){if(e.target&&e.target.id==="vcam"){var b=document.getElementById("vstop");if(b){b.disabled=false;b.style.opacity=""}}})</script>
 <div class="vbox"><video id="vvid" playsinline muted></video><canvas id="vcv" hidden></canvas><canvas id="vov"></canvas></div>
 <div class="vprog"><i id="vbar"></i></div><p class="note"><span id="vt"></span> <span id="vnote"></span></p>
 <canvas id="vwave" width="600" height="80" style="width:100%;height:80px"></canvas><p class="note" id="vlive"></p></div>
@@ -750,7 +751,7 @@ function tongueColorHTML(T,by){if(!T)return '';if(by&&BUF.tcls){const a=T.body[1
 document.addEventListener('click',ev=>{if(!ARM)return;const v=$(ARM==='ff'?'fv':'tv');const cv=ev.target;if(cv.tagName==='CANVAS'&&v.contains(cv))calClick(ARM,cv,ev)});
 const T_NAMES=[['لسان سليم','توازن',0],['طبقة متقشرة','نقص ين المعدة',1],['لسان أحمر','حرارة',1],['لسان بنفسجي','ركود الدم',0],['لسان منتفخ','ضعف طاقة الطحال، رطوبة',0],['لسان نحيف','نقص الين أو الدم',1],['نقاط حمراء','حرارة في الدم',0],['لسان متشقق','نقص الين، جفاف',0],['آثار أسنان','ضعف طاقة الطحال، رطوبة',0],['طبقة بيضاء','برد',1],['طبقة صفراء','حرارة',1],['طبقة سوداء','برد أو حرارة شديدة',0],['طبقة زلقة رطبة','رطوبة وبرد',0],['تجويف بسيط في منطقة الكلى','ملاحظة شكلية تُنسب تقليدياً لـعنصر الماء، وما تدل على وظيفة العضو',1],['بروز بسيط في منطقة الكلى','ملاحظة شكلية تُنسب تقليدياً لـعنصر الماء، وما تدل على وظيفة العضو',0],['تجويف بسيط في منطقة الكبد والمرارة','ملاحظة شكلية تُنسب تقليدياً لـعنصر الخشب، وما تدل على وظيفة العضو',0],['بروز بسيط في منطقة الكبد والمرارة','ملاحظة شكلية تُنسب تقليدياً لـعنصر الخشب، وما تدل على وظيفة العضو',0],['تجويف بسيط في منطقة الطحال والمعدة','ملاحظة شكلية تُنسب تقليدياً لـعنصر التراب، وما تدل على وظيفة العضو',0],['بروز بسيط في منطقة القلب والرئة','ملاحظة شكلية تُنسب تقليدياً لـالنار والمعدن، وما تدل على وظيفة العضو',0],['تجويف بسيط في منطقة القلب والرئة','ملاحظة شكلية تُنسب تقليدياً لـالنار والمعدن، وما تدل على وظيفة العضو',0]];
 const E_NAMES={0:['التهاب حافة الجفن','Blepharitis'],1:['ماء أبيض','Cataract'],2:['التهاب الملتحمة','Conjunctivitis'],3:['تدلّي الجفن','Ptosis'],4:['طبيعي','Normal'],5:['التهاب القزحية','Uveitis']};
-const P_TXT={forward_head:['الرأس متقدم للأمام','شد في عضلات الرقبة الخلفية وشبه المنحرفة العلوية، وضعف في عضلات الرقبة العميقة الأمامية'],rounded:['الكتفين مدوّرين أو تحدّب أعلى الظهر','شد في عضلات الصدر، وضعف في المعيّنية وشبه المنحرفة السفلية'],sway:['الحوض متقدم على خط الجسم','ضعف في المقعدة والبطن السفلية، وشد في أوتار الركبة الخلفية'],hips_back:['الحوض متأخر عن خط الجسم','غالباً مع ميل الحوض الأمامي: شد في ثانيات الورك وأسفل الظهر، وضعف في المقعدة والبطن'],knee_hyper:['فرط تمدد الركبة','ضعف في أوتار الركبة الخلفية والمقعدة'],head_tilt:['ميلان الرأس لجهة','عدم توازن في عضلات الرقبة الجانبية'],shoulder:['الكتفين مو على مستوى واحد','عدم توازن في شبه المنحرفة العلوية ورافعة لوح الكتف، أو انحناء جانبي'],pelvis:['الحوض مائل جانبياً','ضعف في الألوية الوسطى (Glute medius) أو فرق في طول الساقين'],valgus:['ركبة للداخل','ضعف في الألوية الوسطى والكبرى، وانهيار قوس القدم'],varus:['ركبة للخارج','يحتاج تقييم الورك والقدم'],shift:['الجذع منحرف لجهة','تعويض عن ألم أو عدم توازن بالحوض أو الظهر']};
+const P_TXT={forward_head:['الرأس متقدم للأمام','شد في عضلات الرقبة الخلفية وشبه المنحرفة العلوية، وضعف في عضلات الرقبة العميقة الأمامية'],rounded:['الكتفين مدوّرين أو تحدّب أعلى الظهر','شد في عضلات الصدر، وضعف في المعيّنية وشبه المنحرفة السفلية'],sway:['الحوض متقدم على خط الجسم','ضعف في المقعدة والبطن السفلية، وشد في أوتار الركبة الخلفية'],hips_back:['الحوض متأخر عن خط الجسم','غالباً مع ميل الحوض الأمامي: شد في ثانيات الورك وأسفل الظهر، وضعف في المقعدة والبطن'],knee_hyper:['فرط تمدد الركبة','ضعف في أوتار الركبة الخلفية والمقعدة'],head_tilt:['ميلان الرأس لجهة','عدم توازن في عضلات الرقبة الجانبية'],shoulder:['الكتفين مو على مستوى واحد','عدم توازن في شبه المنحرفة العلوية ورافعة لوح الكتف، أو انحناء جانبي'],pelvis:['الحوض مائل جانبياً','ضعف في الألوية الوسطى (Glute medius) أو فرق في طول الساقين'],valgus:['ركبة للداخل','ضعف في الألوية الوسطى والكبرى، وانهيار قوس القدم'],varus:['ركبة للخارج','يحتاج تقييم الورك والقدم'],shift:['ميل ظاهري للجذع لجهة','قد يتأثر بالوقفة وزاوية الكاميرا. لو تكرر في أكثر من صورة، يستاهل تقييم عند الدكتور']};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={};
@@ -2361,8 +2362,8 @@ function init(){if(!$('mizaj'))return;renderQ();renderSig();showLast();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script src="labs.js?v=20" defer></script><script src="labviz.js?v=6" defer></script><script src="brainmap.js?v=4" defer></script>
+<script src="labs.js?v=21" defer></script><script src="labviz.js?v=6" defer></script><script src="brainmap.js?v=5" defer></script>
 <script src="circle.js?v=15" defer></script>
-<script src="emotions.js?v=15" defer></script>
-<script src="healthos.js?v=18" defer></script><script src="hosdash.js?v=12" defer></script>
+<script src="emotions.js?v=16" defer></script>
+<script src="healthos.js?v=19" defer></script><script src="hosdash.js?v=12" defer></script>
 </body></html>

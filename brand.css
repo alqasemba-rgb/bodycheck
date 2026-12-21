@@ -404,3 +404,5 @@ html.brand .tabs .tg .tgb{justify-content:flex-start;gap:10px}
 /* v34: veil without edges */
 .btext::before{inset:-60px -80px -50px -80px;background:radial-gradient(closest-side at 60% 50%,rgba(24,46,40,.62),rgba(24,46,40,.38) 55%,transparent 100%)}
 @media(max-width:600px){.btext::before{inset:-30px -30px -24px -30px;background:radial-gradient(closest-side,rgba(24,46,40,.7),rgba(24,46,40,.45) 60%,transparent 100%)}}
+/* v35: bigger touch targets on phones */
+@media(max-width:600px){html.brand .pchip,html.brand .tabs .tg button,html.brand #pain .cg button,html.brand .mzbtn{min-height:46px}}

@@ -78,7 +78,7 @@ function clear(svgEl){TIMERS.forEach(clearTimeout);TIMERS=[];svgEl.querySelector
 function light(keys,stagger){const s=$('emosvg');if(!s)return;clear(s);keys.forEach((k,i)=>{const go=()=>{const g=s.querySelector('.emoorg [data-r="'+k+'"]');g&&g.classList.add('on')};stagger&&!RM()?TIMERS.push(setTimeout(go,i*650)):go()})}
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 function progLink(pr){return pr?A(U+pr[0],pr[1]):''}
-const LINKS=()=>A(U+'emotional-remedies','العلاجات الشعورية')+' · '+A(U+'story-your-body-tells','قصة جسمك')+' · <button type="button" class="pchip emoln" data-emo-go="mizaj">مزاجك وحمامك</button><button type="button" class="pchip emoln" data-emo-go="bath">حمام يهدّي</button>';
+const LINKS=()=>A(U+'emotional-remedies','تمارين الاسترخاء والتأمل')+' · '+A(U+'story-your-body-tells','قصة جسمك')+' · <button type="button" class="pchip emoln" data-emo-go="mizaj">مزاجك وحمامك</button><button type="button" class="pchip emoln" data-emo-go="bath">حمام يهدّي</button>';
 const GENTLE='<p class="emogentle">إذا الشعور ثقيل ومطوّل ويأثر على نومك أو شغلك أو علاقاتك، كلّم مختص نفسي أو شخص تثق فيه. طلب المساعدة قوة، مو ضعف.</p>';
 const HON='<p class="note">هالخريطة للتأمل: تجمع النظرة التقليدية (الطب الصيني) مع أبحاث تسأل الناس وين يحسون مشاعرهم. المشاعر ما «تسبب» أمراض الأعضاء، والخريطة ما تقول إن شعورك سبب ألمك، ومو تشخيص. أي ألم أو عرض مستمر يحتاج فحص طبي.</p>';
 function feelHTML(k){const f=F[k];let h='<div class="item emohead"><b>'+esc(f.n)+'</b><div class="emo2"><div><div class="emot">النظرة التقليدية (الطب الصيني)</div><p>'+esc(f.tcm)+'</p></div><div><div class="emot">العلم (إحساس يوصفه الناس + فسيولوجيا التوتر)</div><p>'+esc(f.sci)+'</p></div></div></div>';
@@ -106,7 +106,7 @@ function story(){const B=window.BCS||{};const ks=new Set(),why=[];
  const fe=(P&&P.feels||[]).map(f=>FEELMAP[f]).filter(Boolean);return {keys:[...ks],why,feels:[...new Set(fe)]}}
 function renderStory(){const st=story(),el=$('emostory');if(!el)return st;
  if(!st.keys.length&&!st.feels.length){el.innerHTML='';return st}
- el.innerHTML='<div class="item emostory"><b>✦ جسمك يمكن يحكي قصة</b><span>'+(st.keys.length?'نوّرنا أول: '+esc(st.keys.map(k=>R[k].n).join('، '))+' (من '+esc(st.why.join(' و'))+'). اضغط على أي منطقة تشوف وش ممكن تحكي.':'')+(st.feels.length?(st.keys.length?'<br>':'')+'المشاعر اللي اخترتها: '+st.feels.map(f=>'<button type="button" class="pchip" data-f2="'+f+'">'+esc(F[f].n)+'</button>').join(''):'')+'</span></div>';return st}
+ el.innerHTML='<div class="item emostory"><b>✦ جسمك يمكن يحكي قصة</b><span>'+(st.keys.length?'نوّرنا أول: '+esc(st.keys.map(k=>R[k].n).join('، '))+' (من '+esc(st.why.join(' و'))+'). اضغط على أي منطقة تشوف أسئلة للتأمل.':'')+(st.feels.length?(st.keys.length?'<br>':'')+'المشاعر اللي اخترتها: '+st.feels.map(f=>'<button type="button" class="pchip" data-f2="'+f+'">'+esc(F[f].n)+'</button>').join(''):'')+'</span></div>';return st}
 let timerT=null;
 function css(){if($('emocss'))return;const s=document.createElement('style');s.id='emocss';s.textContent=`
 .emowrap{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:16px;align-items:start}@media(max-width:760px){.emowrap{grid-template-columns:1fr}}
@@ -144,7 +144,7 @@ function css(){if($('emocss'))return;const s=document.createElement('style');s.i
 .pchip.emoln{min-height:30px;padding:2px 10px;font-size:13px;margin:2px}
 .hero .emomini{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 4px;padding:8px 12px;border-radius:12px;border:1px solid #C8A96A88;background:#24403A33;font-size:14px}.hero .emomini b{color:#C8A96A}.hero .emomini button{background:transparent;color:#C8A96A;border:1px solid #C8A96A;border-radius:99px;padding:6px 12px;font-weight:700;cursor:pointer;min-height:36px;width:auto}`;document.head.appendChild(s)}
 function build(){const sec=$('emomap');if(!sec||sec.dataset.b)return;sec.dataset.b=1;
- sec.innerHTML=`<div class="card" style="grid-column:1/-1"><div class="emohd"><div class="k">REMEDY · خريطة المشاعر والجسم</div><h2>وين تسكن مشاعرك في جسمك؟</h2><p>اختر شعور وشوف المناطق اللي تنوّر، أو اضغط على منطقة في الجسم تشوف وش ممكن تحكي. نجمع بين الطب الصيني وأبحاث الإحساس الجسدي، للتأمل مو للتشخيص.</p></div>
+ sec.innerHTML=`<div class="card" style="grid-column:1/-1"><div class="emohd"><div class="k">REMEDY · خريطة المشاعر والجسم</div><h2>وين تحس بمشاعرك في جسمك؟</h2><p>اختر شعور وشوف المناطق اللي يوصفها الناس، أو اضغط على منطقة في الجسم تشوف أسئلة للتأمل عنها. نجمع بين الطب الصيني وأبحاث الإحساس الجسدي، للتأمل مو للتشخيص.</p></div>
 <div class="emowrap"><div class="emostage">${svg('emosvg')}</div>
 <div><div id="emostory"></div>
 <div class="emomode" role="tablist"><button type="button" class="pchip on" data-mode="feel">اختر شعور</button><button type="button" class="pchip" data-mode="region">اضغط على منطقة</button></div>
