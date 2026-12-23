@@ -23,26 +23,31 @@
   var IND=/[٠-٩]/g,toW=function(s){return s.replace(IND,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/،/g,',').replace(/؛/g,';').replace(/؟/g,'?').replace(/٪/g,'%').replace(/٫/g,'.')};
   var norm=function(s){return toW(s).replace(/\s+/g,' ').trim()};
   var M=null,RX=null,AR=/[\u0600-\u06FF]/;
-  function tr(s){if(!s||!AR.test(s))return s;var lead=s.match(/^\s*/)[0],tail=s.match(/\s*$/)[0],n=norm(s);var t=M[n];if(t!=null)return lead+t+tail;
+  var MEMO=new Map();
+  function tr(s){if(!s||!AR.test(s))return s;var mm=MEMO.get(s);if(mm!==undefined)return mm;var r=tr0(s);if(MEMO.size>8000)MEMO.clear();MEMO.set(s,r);return r}
+  function tr0(s){var lead=s.match(/^\s*/)[0],tail=s.match(/\s*$/)[0],n=norm(s);var t=M[n];if(t!=null)return lead+t+tail;
     if(!RX)return s;n=n.replace(/(\d)\s*من\s*(\d)/g,'$1 '+(L==='es'?'de':'of')+' $2');
     var out=n.replace(RX,function(m,off,str){var b=str.charAt(off-1),a=str.charAt(off+m.length);
       if((AR.test(m.charAt(0))&&AR.test(b))||(AR.test(m.charAt(m.length-1))&&AR.test(a)))return m;var v=M[m];return v==null?m:v});return lead+toW(out)+tail}
   var ATTR=['placeholder','title','aria-label','alt'],SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1,CODE:1};
-  function fixDir(root){if(!root||root.nodeType!==1)return;var all=[root].concat(Array.prototype.slice.call(root.querySelectorAll('*')));for(var i=0;i<all.length;i++){var el=all[i];if(el.closest&&el.closest('[data-noi18n]'))continue;var cs=getComputedStyle(el);if(cs.textAlign==='right')el.style.textAlign='left';if(cs.direction==='rtl')el.style.direction='ltr'}}
-  function walk(root){if(!root)return;if(root.nodeType===3){var p=root.parentNode;if(p&&!SKIP[p.nodeName]&&!(p.closest&&p.closest('[data-noi18n]'))){var v=root.nodeValue;if(AR.test(v)){var w=tr(v);if(w!==v)root.nodeValue=w}else if(/[٠-٩]/.test(v))root.nodeValue=toW(v)}return}
+  var FIXED=new WeakSet();
+  function fixDir(root){if(!root||root.nodeType!==1||FIXED.has(root))return;FIXED.add(root);var kids=root.querySelectorAll('*');if(kids.length>400)kids=[];var all=[root].concat(Array.prototype.slice.call(kids));for(var i=0;i<all.length;i++){var el=all[i];if(el.closest&&el.closest('[data-noi18n]'))continue;var cs=getComputedStyle(el);if(cs.textAlign==='right')el.style.textAlign='left';if(cs.direction==='rtl')el.style.direction='ltr'}}
+  function walk(root){if(!root)return;if(root.nodeType===3){var p=root.parentNode;if(p&&!SKIP[p.nodeName]&&!(p.closest&&p.closest('[data-noi18n]'))){var v=root.nodeValue;if(AR.test(v)){var w=tr(v);if(w!==v&&guard(root))root.nodeValue=w}else if(/[٠-٩]/.test(v))root.nodeValue=toW(v)}return}
     if(root.nodeType!==1||SKIP[root.nodeName]||(root.hasAttribute&&root.hasAttribute('data-noi18n')))return;
     for(var i=0;i<ATTR.length;i++){var a=root.getAttribute(ATTR[i]);if(a&&AR.test(a))root.setAttribute(ATTR[i],tr(a))}
     if(root.nodeName==='INPUT'&&(root.type==='button'||root.type==='submit')&&AR.test(root.value))root.value=tr(root.value);
     if(root.nodeName==='OPTION'&&AR.test(root.textContent)){root.textContent=tr(root.textContent);return}
     var c=root.firstChild;while(c){var nx=c.nextSibling;walk(c);c=nx}}
-  var pend=[],sched=false;function flush(){sched=false;var P=pend;pend=[];for(var i=0;i<P.length;i++){walk(P[i]);if(P[i].nodeType===1)fixDir(P[i])}}
+  /* loop guard: if some script keeps rewriting the same text back to Arabic, stop fighting it after a few rounds instead of freezing the page */
+  var HIT=new WeakMap();function guard(n){var now=Date.now(),h=HIT.get(n);if(!h||now-h.t>3000){HIT.set(n,{t:now,c:1});return true}h.c++;if(h.c===5){try{(window.__i18nLoop=window.__i18nLoop||[]).push(((n.parentNode&&n.parentNode.id)||(n.parentNode&&n.parentNode.className)||"")+": "+String(n.nodeValue).slice(0,60))}catch(e){}}return h.c<=4}
+  var pend=new Set(),sched=false;function flush(){sched=false;var P=Array.from(pend);pend.clear();for(var i=0;i<P.length;i++){if(!P[i].isConnected)continue;walk(P[i]);if(P[i].nodeType===1)fixDir(P[i])}}
   function start(dict){M={};var keys=[];for(var k in dict){var n=norm(k);M[n]=dict[k];if(n.length>=4||(n.length>=3&&/\s/.test(n)))keys.push(n)}
     keys.sort(function(a,b){return b.length-a.length});
     /* partial matches only on whole Arabic words, so a short key never eats letters inside a longer word */
     if(keys.length){var esc=keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|');try{RX=new RegExp(esc,'g')}catch(e){RX=null}}
     document.title=tr(document.title);walk(document.body);fixDir(document.body);
-    new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')pend.push(m.target);else for(var j=0;j<m.addedNodes.length;j++)pend.push(m.addedNodes[j]);if(m.type==='attributes')pend.push(m.target)}
-      if(!sched&&pend.length){sched=true;(window.queueMicrotask||setTimeout)(flush)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+    new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')pend.add(m.target);else for(var j=0;j<m.addedNodes.length;j++)pend.add(m.addedNodes[j]);if(m.type==='attributes')pend.add(m.target)}
+      if(!sched&&pend.size){sched=true;setTimeout(flush,0)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
     switcher()}
   ready(function(){(DICT||fetch('i18n/'+L+'.json?v='+(window.__I18NV||'3')).then(function(r){return r.json()})).then(function(d){start(d);reveal()}).catch(function(){switcher();reveal()})});
 })();
