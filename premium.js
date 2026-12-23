@@ -208,7 +208,7 @@
     if(lang&&bar&&lang.parentNode!==bar){var bk=bar.querySelector('.bk');bar.insertBefore(lang,bk||null)}
     return !!(mini&&mini.closest('.pexp')&&bt.querySelector('.poffer')&&lang&&lang.parentNode===bar);
   }
-  function go(){var n=0;(function tick(){var done=false;try{done=build()}catch(e){}if(++n<40&&!done)setTimeout(tick,300);else if(done)setTimeout(build,2500)})()}
+  function go(){var n=0;(function tick(){var done=false;try{done=build()}catch(e){}if(done||document.querySelector('header.hero .poffer'))document.documentElement.classList.add('pready');if(++n<40&&!done)setTimeout(tick,120);else if(done)setTimeout(build,2500)})()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
   function tradLabels(){['tr','er','fr'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var t=(el.innerText||'').trim();if(t.length<20||el.querySelector('.ptrad'))return;
       var items=el.querySelectorAll('.item');if(items.length&&[].every.call(items,function(i){return i.children.length===1&&i.firstElementChild.classList.contains('note')}))return;
