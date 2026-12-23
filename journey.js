@@ -8,7 +8,7 @@
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var STAT=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/status';
   var S={
-    ar:{chT:'كيف تحب تسوي فحصك؟',chSub:'تقدر تتوقف أو تتخطى أي خطوة. صورك تتحلل على جوالك وما تنرفع.',
+    ar:{chT:'كيف تحب تسوي فحصك؟',chSub:'تقدر تتوقف أو تتخطى أي خطوة. صورك تتحلل على جوالك وما تنرفع.',fam:'تقدمك محفوظ على هالجوال. ولو تحب، خلّ أحد من أهلك يمسك الجوال ويساعدك.',
       qT:'الفحص السريع',qD:'اللسان والعين والوجه · ٣ صور بس',cT:'الفحص الكامل',cD:'يضيف القوام والنبض والتنفس والألم والمشاعر',
       step:'الخطوة',back:'رجوع',of:'من',next:'التالي',done:'خلصت ✓ التالي',skip:'تخطَّ',listen:'🔊 اسمع',exit:'إنهاء وشوف النتيجة',cam:'📷 صوّر الحين',eyeR:'📷 العين اليمنى',eyeL:'📷 العين اليسرى',eyeRh:'العين اليمنى',eyeLh:'العين اليسرى',
       steps:{tongue:['فحص اللسان','طلّع لسانك قدام ضوء النهار، وصوّره من قريب.'],eye:['فحص العينين','صوّر كل عين لحالها من قريب في ضوء النهار: اليمين أول، بعدين اليسار. نزّل الجفن السفلي شوي.'],
@@ -18,8 +18,8 @@
       pNote:'هذي ملاحظات عافية تثقيفية من القراءات التقليدية، مو تشخيص.',pOrder:'خلّ د. قاسم يراجع نتايجك بنفسه — ٣٩$',pOrderSub:'تقرير مكتوب خلال ٣ أيام عمل، واسترجاع كامل لو تأخر.',
       share:'شارك مع أحد تحبه',shareT:'خصصت وقت لنفسي اليوم.',shareS:'اكتشف صورة عافيتك. مجاناً.',shareBrand:'REMEDY WELLNESS · BODY CHECK',shareDone:'انحفظت الصورة ✓',
       again:'ارجع للفحوصات',track:'تقريرك',resume:'كمّل الدفع الآمن',recheck:'تحقق من حالة الدفع',resumeN:'الدفع ما تأكد للحين. نتايجك عندنا. إذا سكّرت صفحة Clover، كمّل من هنا. لا تسوي طلب ثاني. وإذا دفعت خلاص، نأكده خلال ساعة.',st:{new:'نتايجك محفوظة · بانتظار تأكيد الدفع',processed:'الدكتور يراجع نتايجك',review:'الدكتور يراجع نتايجك',sent:'تقريرك وصل إيميلك ✓',unpaid:'بانتظار الدفع',unknown:'جاري التحقق'},
-      voice:'ar-SA',urgT:'لا تنتظر التقرير',urg:'نتايجك فيها علامة تحتاج فحص طبي. روح للطبيب أو الطوارئ (٩١١) الحين، وبعدين تقدر ترجع للتقرير.',priv:'🔒 صورتك تتحلل في متصفحك وما تنرفع لأي مكان.',mb:'أول مرة بس: يتجهز حوالي {n} ميغا على جوالك. الأفضل على الواي فاي.',brand:'جسمك يستحق لحظة من اهتمامك.'},
-    en:{chT:'How would you like to do your check?',chSub:'You can pause or skip any step. Your photos are analyzed on your phone and never uploaded.',
+      voice:'ar-SA',urgT:'لا تنتظر التقرير',urg:'نتايجك فيها علامة تحتاج فحص طبي. روح للطبيب أو الطوارئ الحين (٩١١ في أمريكا، أو رقم الطوارئ في بلدك). بعد ما ينفحص وضعك تقدر ترجع لنا.',priv:'🔒 صورتك تتحلل في متصفحك وما تنرفع لأي مكان.',mb:'أول مرة بس: يتجهز حوالي {n} ميغا على جوالك. الأفضل على الواي فاي.',brand:'جسمك يستحق لحظة من اهتمامك.'},
+    en:{chT:'How would you like to do your check?',chSub:'You can pause or skip any step. Your photos are analyzed on your phone and never uploaded.',fam:'Your progress stays on this phone. If you like, ask a family member to hold the phone and help.',
       qT:'Quick check',qD:'Tongue, eyes and face · just 3 photos',cT:'Complete check',cD:'Adds posture, pulse & breathing, pain and feelings',
       step:'Step',back:'Back',of:'of',next:'Next',done:'Done ✓ Next',skip:'Skip',listen:'🔊 Listen',exit:'Finish & see my portrait',cam:'📷 Take the photo',eyeR:'📷 Right eye',eyeL:'📷 Left eye',eyeRh:'Right eye',eyeLh:'Left eye',
       steps:{tongue:['Tongue check','Stick out your tongue in daylight and take a close photo.'],eye:['Eye check','Photograph each eye on its own, close up, in daylight: right eye first, then left. Pull the lower lid down slightly.'],
@@ -29,8 +29,8 @@
       pNote:'These are educational wellness observations from traditional readings, not a diagnosis.',pOrder:'Have Dr. Qasem review your results personally — $39',pOrderSub:'Written report within 3 business days, full refund if late.',
       share:'Share with someone you care about',shareT:'I made time for myself today.',shareS:'Discover your own wellness portrait. Free.',shareBrand:'REMEDY WELLNESS · BODY CHECK',shareDone:'Image saved ✓',
       again:'Back to the checks',track:'Your report',resume:'Resume secure payment',recheck:'Check payment status',resumeN:'Payment not confirmed yet. We have your results. If you closed Clover, resume below. Please don’t create another order. If you already paid, we confirm it within the hour.',st:{new:'Results saved · awaiting payment confirmation',processed:"Doctor is reviewing your results",review:"Doctor is reviewing your results",sent:'Your report was emailed ✓',unpaid:'Awaiting payment',unknown:'Checking'},
-      voice:'en-US',urgT:'Please don’t wait for a report',urg:'Your answers include a sign that needs medical care. Please see a doctor or call 911 now. You can come back for a wellness report later.',priv:'🔒 Your photo is analyzed in this browser and is not uploaded.',mb:'First time only: prepares about {n} MB on this phone. Wi‑Fi recommended.',brand:'Your body deserves a moment of your attention.'},
-    es:{chT:'¿Cómo quiere hacer su revisión?',chSub:'Puede pausar u omitir cualquier paso. Sus fotos se analizan en su teléfono y nunca se suben.',
+      voice:'en-US',urgT:'Please don’t wait for a report',urg:'Your answers include a sign that needs medical care. Please see a doctor or call emergency services now (911 in the US, or your local emergency number). You can come back to us once you’ve been seen.',priv:'🔒 Your photo is analyzed in this browser and is not uploaded.',mb:'First time only: prepares about {n} MB on this phone. Wi‑Fi recommended.',brand:'Your body deserves a moment of your attention.'},
+    es:{chT:'¿Cómo quiere hacer su revisión?',chSub:'Puede pausar u omitir cualquier paso. Sus fotos se analizan en su teléfono y nunca se suben.',fam:'Su progreso se queda en este teléfono. Si quiere, pida a un familiar que sostenga el teléfono y le ayude.',
       qT:'Revisión rápida',qD:'Lengua, ojos y cara · solo 3 fotos',cT:'Revisión completa',cD:'Añade postura, pulso y respiración, dolor y emociones',
       step:'Paso',back:'Atrás',of:'de',next:'Siguiente',done:'Listo ✓ Siguiente',skip:'Omitir',listen:'🔊 Escuchar',exit:'Terminar y ver mi retrato',cam:'📷 Tomar la foto',eyeR:'📷 Ojo derecho',eyeL:'📷 Ojo izquierdo',eyeRh:'Ojo derecho',eyeLh:'Ojo izquierdo',
       steps:{tongue:['Revisión de la lengua','Saque la lengua con luz de día y tome una foto de cerca.'],eye:['Revisión de los ojos','Fotografíe cada ojo por separado, de cerca, con luz de día: primero el derecho y luego el izquierdo. Baje un poco el párpado inferior.'],
@@ -40,7 +40,7 @@
       pNote:'Son observaciones educativas de bienestar basadas en lecturas tradicionales, no un diagnóstico.',pOrder:'Que el Dr. Qasem revise sus resultados personalmente — $39',pOrderSub:'Informe escrito en 3 días hábiles, reembolso total si se retrasa.',
       share:'Compártalo con alguien que quiere',shareT:'Hoy me di un momento para mí.',shareS:'Descubra su retrato de bienestar. Gratis.',shareBrand:'REMEDY WELLNESS · BODY CHECK',shareDone:'Imagen guardada ✓',
       again:'Volver a las revisiones',track:'Su informe',resume:'Reanudar el pago seguro',recheck:'Verificar el estado del pago',resumeN:'El pago aún no está confirmado. Tenemos sus resultados. Si cerró Clover, reanude abajo. No cree otro pedido. Si ya pagó, lo confirmamos en una hora.',st:{new:'Resultados guardados · esperando confirmación del pago',processed:'El doctor está revisando sus resultados',review:'El doctor está revisando sus resultados',sent:'Su informe fue enviado por email ✓',unpaid:'Pago pendiente',unknown:'Verificando'},
-      voice:'es-US',urgT:'No espere un informe',urg:'Sus respuestas incluyen una señal que necesita atención médica. Vea a un médico o llame al 911 ahora. Puede volver por un informe de bienestar después.',priv:'🔒 Su foto se analiza en este navegador y no se sube.',mb:'Solo la primera vez: prepara unos {n} MB en este teléfono. Se recomienda Wi‑Fi.',brand:'Su cuerpo merece un momento de su atención.'}
+      voice:'es-US',urgT:'No espere un informe',urg:'Sus respuestas incluyen una señal que necesita atención médica. Vea a un médico o llame a emergencias ahora (911 en EE. UU. o el número de emergencias de su país). Puede volver con nosotros después de que lo atiendan.',priv:'🔒 Su foto se analiza en este navegador y no se sube.',mb:'Solo la primera vez: prepara unos {n} MB en este teléfono. Se recomienda Wi‑Fi.',brand:'Su cuerpo merece un momento de su atención.'}
   }[L];
   var PLANS={quick:['tongue','eye','face'],full:['tongue','eye','face','posture','vitals','pain']};
   var RES={tongue:'tr',eye:'er',face:'fr',posture:'pr',vitals:'vres',pain:'pres'};
@@ -68,7 +68,7 @@
   function chooser(){var d=dlg('jchoose','<h2>'+esc(S.chT)+'</h2><div class="pmeta">'+esc(S.chSub)+'</div>'+
       '<div class="jopts"><button class="jopt jfocus" type="button" data-j="quick"><b>'+esc(S.qT)+'</b><span>'+esc(S.qD)+'</span></button>'+
       '<button class="jopt" type="button" data-j="full"><b>'+esc(S.cT)+'</b><span>'+esc(S.cD)+'</span></button></div>'+
-      '<p class="jbrand">'+esc(S.brand)+'</p>');
+      '<p class="pmeta">'+esc(S.fam)+'</p><p class="jbrand">'+esc(S.brand)+'</p>');
     d.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){close(d);start(b.getAttribute('data-j'))}})}
   /* ---- the bottom bar ---- */
   function bar(){var b=document.getElementById('jbar');if(b)return b;b=document.createElement('div');b.id='jbar';b.dir=DIR;b.setAttribute('data-noi18n','1');b.setAttribute('role','region');
