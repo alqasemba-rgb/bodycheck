@@ -5,7 +5,10 @@
   var Q=new URLSearchParams(location.search),saved=null;try{saved=localStorage.getItem('bc_lang')}catch(e){}
   var L=(Q.get('lang')||saved||'ar').toLowerCase();if(['ar','en','es'].indexOf(L)<0)L='ar';
   if(Q.get('lang')){try{localStorage.setItem('bc_lang',L)}catch(e){}}
-  window.__LANG=L;var READY=true;/* set true once every string is translated, to show the switcher to everyone */
+  window.__LANG=L;var READY=true;
+  /* English/Spanish: start loading the dictionary now and keep the page hidden until it is translated (no Arabic flash); never longer than 2.5 s */
+  var DICT=null,WAIT=null;if(L!=='ar'){DICT=fetch('i18n/'+L+'.json?v='+(window.__I18NV||'3')).then(function(r){return r.json()});WAIT=document.createElement('style');WAIT.textContent='body{opacity:0!important}';(document.head||document.documentElement).appendChild(WAIT);setTimeout(reveal,2500)}
+  function reveal(){if(WAIT&&WAIT.parentNode){var w=WAIT;requestAnimationFrame(function(){w.parentNode&&w.parentNode.removeChild(w)})}WAIT=null}/* set true once every string is translated, to show the switcher to everyone */
   var NAMES={ar:'العربية',en:'English',es:'Español'};
   function switcher(){if(document.getElementById('bclang'))return;var d=document.createElement('div');d.id='bclang';d.setAttribute('data-noi18n','1');
     d.style.cssText='position:fixed;bottom:10px;'+(L==='ar'?'left':'right')+':10px;z-index:9990;display:flex;gap:4px;background:rgba(15,35,29,.88);border:1px solid rgba(200,169,106,.55);border-radius:999px;padding:3px;font:600 13px system-ui,sans-serif';
@@ -41,5 +44,5 @@
     new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')pend.push(m.target);else for(var j=0;j<m.addedNodes.length;j++)pend.push(m.addedNodes[j]);if(m.type==='attributes')pend.push(m.target)}
       if(!sched&&pend.length){sched=true;(window.queueMicrotask||setTimeout)(flush)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
     switcher()}
-  ready(function(){fetch('i18n/'+L+'.json?v='+(window.__I18NV||'3')).then(function(r){return r.json()}).then(start).catch(function(){switcher()})});
+  ready(function(){(DICT||fetch('i18n/'+L+'.json?v='+(window.__I18NV||'3')).then(function(r){return r.json()})).then(function(d){start(d);reveal()}).catch(function(){switcher();reveal()})});
 })();
