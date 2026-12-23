@@ -9,6 +9,7 @@ export async function onRequestGet({ request, env }) {
   const r = await env.SUBS.getWithMetadata(key, { type: 'stream' });
   if (!r || r.value === null) return json({ ok: true, status: 'unknown' });
   try { r.value.cancel(); } catch (e) {}
-  const st = (r.metadata && r.metadata.status) || 'new';
+  let st = (r.metadata && r.metadata.status) || 'new';
+  if ((st === 'new' || st === 'unpaid') && r.metadata && r.metadata.paid) st = 'paid';
   return json({ ok: true, status: st });
 }

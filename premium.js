@@ -160,6 +160,9 @@
     var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(obj)));
     var ek=await crypto.subtle.encrypt({name:'RSA-OAEP'},pk,await crypto.subtle.exportKey('raw',k));
     return {v:1,ek:b64(ek),iv:b64(iv),ct:b64(ct),lang:L}}
+  /* one Clover payment page per order (instant confirmation); falls back to the fixed link until Clover keys are set */
+  async function payLink(key,email){if(!key)return PAY;try{var ac=new AbortController();var tm=setTimeout(function(){ac.abort()},6000);var r=await fetch(API.replace(/submit$/,'checkout'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:key,email:email||''}),signal:ac.signal});clearTimeout(tm);var j=await r.json();if(j&&j.href&&/^https:\/\/[a-z0-9.-]*clover\.com\//i.test(j.href))return j.href}catch(e){}return PAY}
+  window.__payLink=payLink;
   async function send(form,win){var msg=document.getElementById('pmsg'),btn=document.getElementById('psend');var bail=function(){try{win&&win.close()}catch(e){}};
     var name=form.name.value.trim(),email=form.email.value.trim(),phone=form.phone.value.trim();
     if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){bail();msg.textContent=T.fNeed;msg.className='pmsg perr';return}
@@ -168,9 +171,9 @@
     try{var body=await seal({name:name,email:email,phone:phone,lang:L,consent:true,at:new Date().toISOString(),ua:navigator.userAgent.slice(0,160),sections:secs});
       var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var j=await r.json().catch(function(){return{}});
       if(!r.ok||!j.ok)throw new Error(r.status===429?'rate':(j.error||r.status));
-      try{localStorage.setItem('bc_order',j.order);if(j.key)localStorage.setItem('bc_order_key',j.key);localStorage.setItem('bc_order_at',String(Date.now()))}catch(e){}try{window.dispatchEvent(new Event('bc-order'))}catch(e){}
+      try{localStorage.setItem('bc_order',j.order);if(j.key)localStorage.setItem('bc_order_key',j.key);localStorage.setItem('bc_order_email',email);localStorage.setItem('bc_order_at',String(Date.now()))}catch(e){}try{window.dispatchEvent(new Event('bc-order'))}catch(e){}
       msg.innerHTML=esc(T.fOk)+' <b dir="ltr">'+esc(j.order)+'</b>';msg.className='pmsg pok';form.querySelectorAll('input').forEach(function(i){i.disabled=true});btn.hidden=true;
-      var pay=document.getElementById('ppay');if(win&&!win.closed){try{win.location.href=PAY}catch(e){win=null}}if(!win||win.closed){if(pay){pay.hidden=false;pay.scrollIntoView({behavior:'smooth',block:'center'})}}else if(pay)pay.hidden=false;
+      var href=await payLink(j.key,email);var pb=document.getElementById('ppaybtn');if(pb)pb.href=href;var pay=document.getElementById('ppay');if(win&&!win.closed){try{win.location.href=href}catch(e){win=null}}if(!win||win.closed){if(pay){pay.hidden=false;pay.scrollIntoView({behavior:'smooth',block:'center'})}}else if(pay)pay.hidden=false;
     }catch(e){bail();msg.textContent=(e&&e.message==='rate'&&T.fRate)?T.fRate:T.fErr;msg.className='pmsg perr';btn.disabled=false;btn.textContent=T.fSend}}
   document.addEventListener('submit',function(e){if(e.target&&e.target.id==='pform'){e.preventDefault();var f=e.target,ok=f.name.value.trim()&&/@/.test(f.email.value);var w=null;if(ok){try{w=window.open('about:blank','_blank')}catch(x){}}send(f,w)}});
   function policy(){function sec(h,a,id){return '<h3 id="'+id+'">'+esc(h)+'</h3><ul>'+li(a)+'</ul>'}
