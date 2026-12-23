@@ -99,3 +99,35 @@ html.brand .pdlg .pform label,html.brand .pdlg .pform span{color:#1b2a25}
 .pdlg .pnote{margin:2px 0 0;font-size:12.5px;line-height:1.6;color:#5b6b64}
 html.brand .pdlg .pnote{color:#5b6b64}
 .pdlg #psend{width:100%;min-height:52px;font-size:16px}
+
+/* ---- guided journey (journey.js) ---- */
+html.jmode .tabs{display:none!important}
+html.jmode body{padding-bottom:230px!important}
+#jbar{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#0f2a2e;color:#fff;padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.35);border-top:2px solid #d4af6c;font-size:18px;line-height:1.4}
+#jbar .jtop{display:flex;align-items:center;gap:10px;font-size:15px;color:#d4af6c;font-weight:600}
+#jbar .jdots{display:flex;gap:6px;flex:1}
+#jbar .jdots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);display:inline-block}
+#jbar .jdots i.d{background:#d4af6c}#jbar .jdots i.c{background:#fff;box-shadow:0 0 0 3px rgba(212,175,108,.5)}
+#jbar .jexit{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:6px 12px;font-size:15px;min-height:40px;cursor:pointer}
+#jbar .jtitle{font-size:22px;font-weight:700;margin-top:4px}
+#jbar .jtip{font-size:17px;color:rgba(255,255,255,.88);margin:2px 0 8px}
+#jbar .jbtns{display:flex;gap:10px;margin-top:8px}
+#jbar .jb{flex:1;min-height:56px;border-radius:14px;font-size:18px;font-weight:700;cursor:pointer;border:0}
+#jbar .jnext{background:#d4af6c;color:#0f2a2e}#jbar .jnext.jok{background:#4caf7a;color:#fff}
+#jbar .jskip{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);flex:.6}
+#jbar .jcam{background:#fff;color:#0f2a2e}#jbar .jlis{background:rgba(255,255,255,.12);color:#fff;flex:.6}
+#jbar .jcam[hidden]{display:none}
+.jopts{display:grid;gap:12px;margin:14px 0}
+.jopt{display:grid;gap:4px;text-align:start;padding:18px;border-radius:16px;border:2px solid #d4af6c;background:#fffaf0;color:#0f2a2e;cursor:pointer;min-height:56px;font-size:17px}
+.jopt b{font-size:21px}.jopt span{color:#555}
+.jopt:hover,.jopt:focus{background:#fff2d6;outline:3px solid rgba(212,175,108,.5)}
+.jbrand{text-align:center;color:#8a6d2e;font-style:italic;margin:6px 0 0}
+.jlist{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.jlist li{padding:12px 14px;border-radius:12px;background:#f6f3ec;border:1px solid #e8dfc8}
+.jlist li.jskipd{opacity:.6}
+.jlist .jst{float:inline-end;font-size:14px;color:#2e7d55;font-weight:600}.jlist li.jskipd .jst{color:#888}
+.jlist .jobs{margin-top:6px;font-size:15px;color:#333}
+#jtrack{position:fixed;inset-inline-end:12px;top:12px;z-index:9980;background:#0f2a2e;color:#fff;border:1px solid #d4af6c;border-radius:999px;padding:8px 14px;font-size:14px;display:flex;gap:8px;align-items:center;max-width:calc(100vw - 24px);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#jtrack .jtst{color:#d4af6c}
+#jtrack[data-st="sent"] .jtst{color:#7fe0a8}
+@media(max-width:520px){#jtrack{top:auto;bottom:14px;inset-inline-end:10px;font-size:13px}html.jmode #jtrack{display:none}}

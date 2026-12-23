@@ -13,15 +13,19 @@ export async function onRequestPost({ request, env }) {
   let b;
   try { const t = await request.text(); if (t.length > MAX) return json({ ok: false, error: 'too_large' }, 413); b = JSON.parse(t); } catch (e) { return json({ ok: false, error: 'bad_json' }, 400); }
   if (!b || b.v !== 1 || typeof b.ek !== 'string' || typeof b.iv !== 'string' || typeof b.ct !== 'string') return json({ ok: false, error: 'bad_payload' }, 400);
-  // light rate limit: 6 submissions per hour per IP (hashed)
+  // light rate limit: 10 submissions per hour per IP (hashed). Uses the edge cache, not KV, so it costs no KV writes.
   const ip = request.headers.get('cf-connecting-ip') || '0';
   const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + 'bodycheck-rl-v1')))].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
-  const rk = 'rl:' + h, n = +(await env.SUBS.get(rk) || 0);
-  if (n >= 6) return json({ ok: false, error: 'rate_limited' }, 429);
-  await env.SUBS.put(rk, String(n + 1), { expirationTtl: 3600 });
+  try {
+    const c = caches.default, ck = new Request('https://rl.bodycheck.internal/' + h);
+    const hit = await c.match(ck), n = hit ? +(await hit.text()) || 0 : 0;
+    if (n >= 10) return json({ ok: false, error: 'rate_limited' }, 429);
+    await c.put(ck, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=3600' } }));
+  } catch (e) { /* cache not available: skip rate limit */ }
   const now = new Date();
   const order = 'BC-' + now.toISOString().slice(2, 10).replace(/-/g, '') + '-' + [...crypto.getRandomValues(new Uint8Array(3))].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+  const key = 'sub:' + now.toISOString() + ':' + order;
   const rec = { order, at: now.toISOString(), lang: String(b.lang || '').slice(0, 5), ek: b.ek, iv: b.iv, ct: b.ct, v: 1 };
-  await env.SUBS.put('sub:' + now.toISOString() + ':' + order, JSON.stringify(rec), { metadata: { order, at: rec.at, status: 'new' } });
-  return json({ ok: true, order });
+  await env.SUBS.put(key, JSON.stringify(rec), { metadata: { order, at: rec.at, status: 'new' } });
+  return json({ ok: true, order, key });
 }
