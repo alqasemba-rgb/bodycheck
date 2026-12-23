@@ -4,7 +4,7 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=15';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=17';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
   var API=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/submit';
@@ -15,7 +15,7 @@
       lede:'فحص عافية خاص، خطوة بسيطة بكل مرة. ابدأ بلسانك وعيونك ووجهك، وزد القوام والنبض والمشاعر إذا تبي. تقراها لك المدارس الصينية والكورية والعربية. مجاني · بدون حساب · صورك تبقى على جوالك.',
       emerg:'للحالات الطارئة: إذا عندك ألم في الصدر، أو ضيق تنفس شديد، أو إغماء، أو علامات جلطة، اتصل بالطوارئ (٩١١ أو رقم الطوارئ في بلدك) فوراً. هذا الفحص مو للحالات الطارئة.',
       fPriv:'الخصوصية',fTerms:'الشروط',fRef:'الاسترجاع',fCont:'تواصل',
-      pT:'الخصوصية والشروط',wipe:'احذف بياناتي المحفوظة على هذا الجهاز',wipe2:'اضغط مرة ثانية للتأكيد',wiped:'انحذفت ✓',
+      pT:'الخصوصية والشروط',wipe:'احذف بياناتي المحفوظة على هذا الجهاز',valT:'كيف نختبر',valL:['قارنا نسخة النماذج الخفيفة (fp16) بالنسخة الأصلية على ٣٦٥ صورة اختبار داخلية: نفس الملاحظات في ٩٨–١٠٠٪ حسب الفحص. هذا يقيس تطابق نسختين من النموذج، مو دقة تشخيصية.','الفحص إرشاد عافية تثقيفي، والقراءات التقليدية تعرض أنماط وما تقيس وظيفة الأعضاء.'],wipe2:'اضغط مرة ثانية للتأكيد',wiped:'انحذفت ✓',
       pPriv:['الفحص المجاني يصير كله على جهازك: صورك وإجاباتك ما تنرفع لنا ولا لأي سيرفر.','إذا طلبت التقرير المدفوع، أنت اللي تختار ترسل لنا نتايجك (بدون صور)، وتتشفّر على جهازك قبل الإرسال، ونستخدمها بس عشان نكتب تقريرك وتنحفظ في ملفك عندنا.','الدفع يتم عن طريق Clover، وإحنا ما نشوف بيانات بطاقتك.','زر «احذف بياناتي» تحت يمسح اللي محفوظ على جهازك بس. أما النتايج اللي أرسلتها لنا، فتقدر تطلب حذفها في أي وقت بإيميل إلى info@drqba.com، إلا السجلات اللي يلزمنا القانون نحتفظ فيها كعيادة.'],
       pTerms:['Body Check إرشاد عافية تثقيفي مبني على مدارس الطب التقليدي وملاحظات القوام. مو تشخيص ولا علاج، وما يغني عن زيارة طبيبك.','القراءات التقليدية (اللسان والعين والمزاج) تُعرض كما وردت في مصادرها، وما هي قياسات طبية.','الخدمة للبالغين ١٨ سنة وفوق.'],
       pRef:['سعر التقرير ٣٩ دولار أمريكي.','يبدأ وقت التسليم من وصول نتايجك والدفع، ويوصلك التقرير خلال ٣ أيام عمل.','إذا ما وصلك التقرير خلال ٧ أيام عمل، نرجع لك المبلغ كامل على نفس البطاقة. اطلبه بإيميل إلى info@drqba.com.'],
@@ -28,13 +28,13 @@
       docName:'د. قاسم الصواد',docCred:'حاصل على دكتوراه في الكايروبراكتك',docRole:'يجمع بين العافية الوظيفية والشمولية · عضو معهد علوم الببتيدات',docPlace:'Remedy Wellness · ميلبيتاس، كاليفورنيا',
       ok:'مراجعة شخصية',oTitle:'تقرير عافية يراجعه الدكتور',oPrice:'$39',
       oText:'د. قاسم يراجع نتايجك بنفسه ويعتمد تقريرك المكتوب، مع إرشادات عملية للأكل والحركة والنوم. إرشاد عافية تثقيفي، مو تشخيص.',
-      oList:['يراجعه الدكتور شخصياً','يوصلك خلال ٣ أيام عمل','استرجاع كامل لو ما وصل خلال ٧ أيام عمل'],oBtn:'اطلب تقريرك',
+      oList:['يراجعه الدكتور شخصياً','خلال ٣ أيام عمل من وصول نتايجك والدفع','استرجاع كامل لو ما وصل خلال ٧ أيام عمل'],oBtn:'اطلب تقريرك',
       explore:'استكشف أكثر: التحاليل، الدماغ، صيدلية المطبخ',
       ordT:'اطلب تقريرك المكتوب',ordSub:'خطوتين قصيرة: تخلص فحصك المجاني، وبعدها ترسل نتايجك وتدفع بأمان عن طريق Clover.',
       s1:'سوّ الفحص المجاني',s1d:'كل ما زادت الأقسام اللي تسويها (اللسان، العين، القوام، النبض، المشاعر) صار التقرير أشمل.',s1b:'ابدأ الفحص',
       s2:'ادفع ٣٩ دولار',s2d:'تنفتح صفحة دفع Clover الآمنة. يظهر الدفع في كشف حسابك باسم عيادتنا: UNLTD CHIRO (Unlimited Chiropractic).',s2b:'ادفع ٣٩$ عبر Clover',
       s3:'أرسل لنا ملف نتايجك',s3d:'افتح «التقرير الكامل» واحفظه PDF، وأرسله مع إيصال الدفع إلى '+MAIL+'. لا ترسل صور ولا ملفات تحاليل؛ ملف النتايج يكفي.',s3b:'افتح التقرير الكامل',s3m:'أرسل بالإيميل',
-      s4:'يوصلك تقريرك',s4d:'تقرير مكتوب وخطة لأربعة أسابيع على إيميلك خلال ٣ أيام عمل.',
+      s4:'يوصلك تقريرك',s4d:'تقرير مكتوب وخطة لأربعة أسابيع على إيميلك خلال ٣ أيام عمل من وصول نتايجك والدفع.',
       fine:'إذا ما وصلك التقرير خلال ٧ أيام عمل نرجع لك المبلغ كامل. هذا إرشاد عافية تثقيفي يعتمد على مدارس الطب التقليدي، مو تشخيص ولا علاج، وما يغني عن زيارة طبيبك. إذا شفنا في نتايجك شي يحتاج طبيب، نقولك بوضوح.',
       mailSubj:'Body Check — طلب تقرير يراجعه الدكتور',mailBody:'السلام عليكم،\nمرفق ملف نتايجي (PDF) وإيصال الدفع.\nالاسم:\nرقم الإيصال:\n',
       more:'أدوات عافية أكثر',less:'أقل',urgT:'لا تنتظر التقرير',urg:'نتايجك فيها علامة تحتاج فحص طبي. روح للطبيب أو الطوارئ الحين (٩١١ في أمريكا، أو رقم الطوارئ في بلدك). بعد ما ينفحص وضعك، راسلنا على info@drqba.com ونكمّل معك.',tradL:'قراءة تقليدية — الأعضاء المذكورة هنا حسب المدارس التقليدية، وهالقراءة ما تقيس وظيفة أي عضو. مو تشخيص.',smT:'نموذج تقرير',smPdf:'حمّل نموذج التقرير الكامل (PDF)',smTag:'نموذج · بيانات شخص افتراضي',smMeta:'هذا شكل التقرير اللي يوصلك. الأرقام والملاحظات هنا تجريبية.',
@@ -50,7 +50,7 @@
       lede:'A private wellness check, one simple step at a time. Start with your tongue, eyes and face; add posture, pulse and feelings only if you want. Read through the Chinese, Korean and Arabic traditions. Free · No account · Photos stay on your phone.',
       emerg:'Emergencies: if you have chest pain, severe shortness of breath, fainting or signs of a stroke, call 911 (or your local emergency number) now. This check is not for emergencies.',
       fPriv:'Privacy',fTerms:'Terms',fRef:'Refunds',fCont:'Contact',
-      pT:'Privacy & terms',wipe:'Delete my data saved on this phone',wipe2:'Tap again to confirm',wiped:'Deleted ✓',
+      pT:'Privacy & terms',wipe:'Delete my data saved on this phone',valT:'How we test',valL:['Model-version comparison: the lighter FP16 models produced the same findings as the original FP32 models on 98–100% of 365 internal test images, depending on the check. This measures agreement between model versions — not diagnostic accuracy.','Body Check is educational wellness guidance; traditional readings describe patterns and do not measure organ function.'],wipe2:'Tap again to confirm',wiped:'Deleted ✓',
       pPriv:['The free check runs entirely on your device: your photos and answers are not uploaded to us or to any server.','If you order the paid report, you choose to send us your results (no photos). They are encrypted on your device before sending, used only to write your report, and kept in your clinic file.','Payment is handled by Clover; we never see your card details.','The “Delete my data” button below clears only what is saved on this phone. To delete results you sent us, email info@drqba.com at any time — except clinic records we are required by law to keep.'],
       pTerms:['Body Check is educational wellness guidance based on traditional medicine schools and posture observations. It is not a diagnosis or treatment and does not replace seeing your doctor.','Traditional readings (tongue, eye, temperament) are presented as their sources describe them; they are not medical measurements.','For adults 18 and over.'],
       pRef:['The report costs $39 USD.','Delivery time starts when your results and payment arrive; your report arrives within 3 business days.','If your report has not arrived within 7 business days, we refund you in full to the same card. Ask by emailing info@drqba.com.'],
@@ -63,13 +63,13 @@
       docName:'Dr. Qasem Al Sawad',docCred:'Holder of a Doctorate of Chiropractic (D.C.)',docRole:'Integrating functional and holistic wellness · Peptide Science Institute member',docPlace:'Remedy Wellness · Milpitas, California',
       ok:'Personal review',oTitle:'Doctor-reviewed wellness report',oPrice:'$39',
       oText:'Dr. Qasem personally reviews your results and approves your written wellness report, with practical food, movement and sleep guidance. Educational wellness guidance, not a diagnosis.',
-      oList:['Reviewed by the doctor personally','Delivered within 3 business days','Full refund if not delivered in 7 business days'],oBtn:'Order my report',
+      oList:['Reviewed by the doctor personally','Within 3 business days after your results and payment are received','Full refund if not delivered in 7 business days'],oBtn:'Order my report',
       explore:'Explore more: labs, brain, kitchen pharmacy',
       ordT:'Order your written report',ordSub:'Two short steps: complete your free check, then send your results and pay securely on Clover.',
       s1:'Do the free check',s1d:'The more sections you complete (tongue, eye, posture, pulse, emotions), the fuller your report.',s1b:'Start the check',
       s2:'Pay $39',s2d:'Clover’s secure payment page opens. The charge shows on your statement under our clinic’s name: UNLTD CHIRO (Unlimited Chiropractic).',s2b:'Pay $39 with Clover',
       s3:'Send us your results file',s3d:'Open “Full report”, save it as PDF and email it with your payment receipt to '+MAIL+'. Please don’t send photos or lab files — the results file is enough.',s3b:'Open full report',s3m:'Send by email',
-      s4:'Receive your report',s4d:'A written report and a four-week plan in your inbox within 3 business days.',
+      s4:'Receive your report',s4d:'A written report and a four-week plan in your inbox within 3 business days after your results and payment are received.',
       fine:'If your report hasn’t arrived within 7 business days, we refund you in full. This is educational wellness guidance drawn from traditional medicine schools — not a diagnosis or treatment, and not a substitute for seeing your doctor. If we see anything in your results that needs a physician, we’ll tell you clearly.',
       mailSubj:'Body Check — doctor-reviewed report order',mailBody:'Hello,\nAttached are my results (PDF) and my payment receipt.\nName:\nReceipt number:\n',
       more:'More wellness tools',less:'Fewer',urgT:'Please don’t wait for a report',urg:'Your answers include a sign that needs medical care. Please see a doctor or call emergency services now (911 in the US, or your local emergency number). Once you’ve been seen, email info@drqba.com and we’ll continue with you.',tradL:'Traditional interpretation — organs mentioned here follow traditional schools; this reading does not measure how any organ works. Not a diagnosis.',smT:'Sample report',smPdf:'Download the full sample report (PDF)',smTag:'Sample · fictional person',smMeta:'This is what your report looks like. The numbers and notes here are made up.',
@@ -85,7 +85,7 @@
       lede:'Una revisión de bienestar privada, un paso sencillo a la vez. Empiece con su lengua, sus ojos y su cara; añada postura, pulso y emociones solo si quiere. Leídos según las tradiciones china, coreana y árabe. Gratis · Sin cuenta · Sus fotos se quedan en su teléfono.',
       emerg:'Emergencias: si tienes dolor de pecho, falta de aire intensa, desmayo o signos de un derrame cerebral, llama al 911 (o al número de emergencias de tu país) ahora. Este chequeo no es para emergencias.',
       fPriv:'Privacidad',fTerms:'Términos',fRef:'Reembolsos',fCont:'Contacto',
-      pT:'Privacidad y términos',wipe:'Borrar mis datos guardados en este teléfono',wipe2:'Toque otra vez para confirmar',wiped:'Borrado ✓',
+      pT:'Privacidad y términos',wipe:'Borrar mis datos guardados en este teléfono',valT:'Cómo lo probamos',valL:['Comparación de versiones del modelo: los modelos FP16 más ligeros dieron los mismos hallazgos que los FP32 originales en el 98–100% de 365 imágenes de prueba internas, según la revisión. Esto mide la coincidencia entre versiones del modelo, no la precisión diagnóstica.','Body Check es orientación educativa de bienestar; las lecturas tradicionales describen patrones y no miden la función de los órganos.'],wipe2:'Toque otra vez para confirmar',wiped:'Borrado ✓',
       pPriv:['El chequeo gratis se hace por completo en tu dispositivo: tus fotos y respuestas no se suben a nosotros ni a ningún servidor.','Si pides el informe de pago, tú decides enviarnos tus resultados (sin fotos). Se cifran en tu dispositivo antes de enviarse, solo se usan para escribir tu informe y se guardan en tu expediente de la clínica.','El pago lo gestiona Clover; nunca vemos los datos de tu tarjeta.','El botón “Borrar mis datos” solo borra lo guardado en este teléfono. Para borrar los resultados que nos envió, escriba a info@drqba.com en cualquier momento, salvo los registros clínicos que la ley nos obliga a conservar.'],
       pTerms:['Body Check es orientación educativa de bienestar basada en escuelas de medicina tradicional y observaciones de la postura. No es un diagnóstico ni un tratamiento y no sustituye la visita a tu médico.','Las lecturas tradicionales (lengua, ojo, temperamento) se presentan como las describen sus fuentes; no son mediciones médicas.','Para adultos de 18 años o más.'],
       pRef:['El informe cuesta $39 USD.','El plazo de entrega empieza cuando llegan tus resultados y el pago; tu informe llega en 3 días hábiles.','Si tu informe no ha llegado en 7 días hábiles, te devolvemos el importe completo a la misma tarjeta. Pídelo escribiendo a info@drqba.com.'],
@@ -98,13 +98,13 @@
       docName:'Dr. Qasem Al Sawad',docCred:'Titular de un Doctorado en Quiropráctica (D.C.)',docRole:'Integra el bienestar funcional y holístico · Miembro del Peptide Science Institute',docPlace:'Remedy Wellness · Milpitas, California',
       ok:'Revisión personal',oTitle:'Informe de bienestar revisado por el doctor',oPrice:'$39',
       oText:'El Dr. Qasem revisa personalmente sus resultados y aprueba su informe escrito de bienestar, con orientación práctica sobre alimentación, movimiento y sueño. Orientación educativa, no un diagnóstico.',
-      oList:['Revisado por el doctor en persona','Entrega en 3 días hábiles','Reembolso total si no llega en 7 días hábiles'],oBtn:'Pedir mi informe',
+      oList:['Revisado por el doctor en persona','En 3 días hábiles después de recibir sus resultados y el pago','Reembolso total si no llega en 7 días hábiles'],oBtn:'Pedir mi informe',
       explore:'Explorar más: análisis, cerebro, farmacia de cocina',
       ordT:'Pide tu informe escrito',ordSub:'Dos pasos cortos: complete su chequeo gratis y luego envíe sus resultados y pague de forma segura con Clover.',
       s1:'Haz el chequeo gratis',s1d:'Cuantas más secciones completes (lengua, ojo, postura, pulso, emociones), más completo será tu informe.',s1b:'Empezar el chequeo',
       s2:'Paga $39',s2d:'Se abre la página de pago segura de Clover. El cargo aparece en tu estado de cuenta con el nombre de nuestra clínica: UNLTD CHIRO (Unlimited Chiropractic).',s2b:'Pagar $39 con Clover',
       s3:'Envíanos tu archivo de resultados',s3d:'Abre «Informe completo», guárdalo en PDF y envíalo con tu recibo de pago a '+MAIL+'. No envíes fotos ni archivos de laboratorio: el archivo de resultados es suficiente.',s3b:'Abrir informe completo',s3m:'Enviar por correo',
-      s4:'Recibe tu informe',s4d:'Un informe escrito y un plan de cuatro semanas en tu correo en 3 días hábiles.',
+      s4:'Recibe tu informe',s4d:'Un informe escrito y un plan de cuatro semanas en su correo en 3 días hábiles después de recibir sus resultados y el pago.',
       fine:'Si tu informe no llega en 7 días hábiles, te devolvemos el importe completo. Es orientación educativa de bienestar basada en escuelas de medicina tradicional: no es un diagnóstico ni un tratamiento, y no sustituye la visita a tu médico. Si vemos algo en tus resultados que necesite un médico, te lo diremos claramente.',
       mailSubj:'Body Check — pedido de informe revisado por el doctor',mailBody:'Hola:\nAdjunto mis resultados (PDF) y el recibo de pago.\nNombre:\nNúmero de recibo:\n',
       more:'Más herramientas de bienestar',less:'Menos',urgT:'No espere un informe',urg:'Sus respuestas incluyen una señal que necesita atención médica. Vea a un médico o llame a emergencias ahora (911 en EE. UU. o el número de emergencias de su país). Después de que lo atiendan, escriba a info@drqba.com y seguimos con usted.',tradL:'Interpretación tradicional — los órganos mencionados siguen escuelas tradicionales; esta lectura no mide la función de ningún órgano. No es un diagnóstico.',smT:'Informe de muestra',smPdf:'Descargar el informe de muestra completo (PDF)',smTag:'Muestra · persona ficticia',smMeta:'Así se ve tu informe. Los números y notas de aquí son inventados.',
@@ -128,7 +128,7 @@
   function show(d){lastFocus=document.activeElement;d.hidden=false;document.body.style.overflow='hidden';var b=d.querySelector('.px');if(b)b.focus()}
   function hide(d){d.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
   document.addEventListener('keydown',function(e){var o=document.querySelector('.pdlg:not([hidden])');if(!o)return;
-    if(e.key==='Escape'){if(o.classList.contains('jdlg')){o.remove();document.body.style.overflow=''}else hide(o);return}
+    if(e.key==='Escape'){if(o.classList.contains('jdlg')){o.remove();document.body.style.overflow='';try{window.__jInert&&window.__jInert(false)}catch(x){}}else hide(o);return}
     if(e.key!=='Tab')return;var f=[].filter.call(o.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'),function(x){return !x.disabled&&x.offsetParent!==null});if(!f.length)return;
     var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!o.contains(document.activeElement)){e.preventDefault();a.focus()}});
   function sample(){return dlg('psample',
@@ -174,7 +174,7 @@
     }catch(e){bail();msg.textContent=(e&&e.message==='rate'&&T.fRate)?T.fRate:T.fErr;msg.className='pmsg perr';btn.disabled=false;btn.textContent=T.fSend}}
   document.addEventListener('submit',function(e){if(e.target&&e.target.id==='pform'){e.preventDefault();var f=e.target,ok=f.name.value.trim()&&/@/.test(f.email.value);var w=null;if(ok){try{w=window.open('about:blank','_blank')}catch(x){}}send(f,w)}});
   function policy(){function sec(h,a,id){return '<h3 id="'+id+'">'+esc(h)+'</h3><ul>'+li(a)+'</ul>'}
-    return dlg('ppolicy','<h2>'+esc(T.pT)+'</h2>'+sec(T.fPriv,T.pPriv,'pp-priv')+'<div class="prow"><button class="pa" type="button" id="pwipe">'+esc(T.wipe)+'</button></div>'+sec(T.fTerms,T.pTerms,'pp-terms')+sec(T.fRef,T.pRef,'pp-ref')+sec(T.fCont,T.pCont,'pp-cont')+'<div class="pemerg">'+esc(T.emerg)+'</div>')}
+    return dlg('ppolicy','<h2>'+esc(T.pT)+'</h2>'+sec(T.fPriv,T.pPriv,'pp-priv')+'<div class="prow"><button class="pa" type="button" id="pwipe">'+esc(T.wipe)+'</button></div>'+sec(T.fTerms,T.pTerms,'pp-terms')+sec(T.fRef,T.pRef,'pp-ref')+sec(T.fCont,T.pCont,'pp-cont')+sec(T.valT,T.valL,'pp-val')+'<div class="pemerg">'+esc(T.emerg)+'</div>')}
   function footer(){if(document.getElementById('pfooter'))return;var f=document.createElement('footer');f.id='pfooter';f.setAttribute('data-noi18n','1');f.dir=DIR;
     f.innerHTML=[['priv',T.fPriv],['terms',T.fTerms],['ref',T.fRef],['cont',T.fCont]].map(function(x){return '<button type="button" data-p="pol" data-s="pp-'+x[0]+'">'+esc(x[1])+'</button>'}).join('<span>·</span>')+'<p>'+esc(T.emerg)+'</p>';
     document.body.appendChild(f)}
