@@ -2,7 +2,8 @@
 const ADMIN_HASH = 'af340744aae31c92eecf2d2b9b514621e76094a6d2807441040bb1422738def0';
 // GET  /api/admin/list            -> pending orders (metadata only)
 // GET  /api/admin/get?key=...     -> one encrypted record
-// POST /api/admin/done?key=...    -> delete a record once it is safely in Jane
+// POST /api/admin/mark?key=...&status=processed|unpaid|review -> keep the record, change its status
+// POST /api/admin/done?key=...    -> delete a record (only when Dr. Qasem asks)
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 async function ok(request) { const a = request.headers.get('authorization') || ''; if (!a.startsWith('Bearer ')) return false; const d = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(a.slice(7))))].map(x => x.toString(16).padStart(2, '0')).join(''); return d === ADMIN_HASH; }
 export async function onRequest({ request, env, params }) {
@@ -16,6 +17,13 @@ export async function onRequest({ request, env, params }) {
   }
   if (!key.startsWith('sub:')) return json({ ok: false, error: 'bad_key' }, 400);
   if (p === 'get' && request.method === 'GET') { const v = await env.SUBS.get(key); return v ? new Response(v, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } }) : json({ ok: false, error: 'not_found' }, 404); }
+  if (p === 'mark' && request.method === 'POST') {
+    const st = (u.searchParams.get('status') || '').toLowerCase();
+    if (!/^(new|processed|unpaid|review)$/.test(st)) return json({ ok: false, error: 'bad_status' }, 400);
+    const r = await env.SUBS.getWithMetadata(key); if (!r.value) return json({ ok: false, error: 'not_found' }, 404);
+    await env.SUBS.put(key, r.value, { metadata: { ...(r.metadata || {}), status: st, marked: new Date().toISOString() } });
+    return json({ ok: true, status: st });
+  }
   if (p === 'done' && request.method === 'POST') { await env.SUBS.delete(key); return json({ ok: true }); }
   return json({ ok: false, error: 'not_found' }, 404);
 }
