@@ -5,6 +5,7 @@
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
   var SITE='drqba-bodycheck.pages.dev';
+  var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var STAT=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/status';
   var S={
     ar:{chT:'كيف تحب تسوي فحصك؟',chSub:'تقدر تتوقف أو تتخطى أي خطوة. صورك تتحلل على جوالك وما تنرفع.',
@@ -16,8 +17,8 @@
       pT:'صورة عافيتك',pSub:'لحظة تفهم فيها جسمك أكثر.',pDone:'سوّيت',pSkipped:'ما سوّيت',pNone:'ما فيه نتايج بعد. سوّ فحص واحد على الأقل.',
       pNote:'هذي ملاحظات عافية تثقيفية من القراءات التقليدية، مو تشخيص.',pOrder:'خلّ د. قاسم يراجع نتايجك بنفسه — ٣٩$',pOrderSub:'تقرير مكتوب خلال ٣ أيام عمل، واسترجاع كامل لو تأخر.',
       share:'شارك مع أحد تحبه',shareT:'خصصت وقت لنفسي اليوم.',shareS:'اكتشف صورة عافيتك. مجاناً.',shareBrand:'REMEDY WELLNESS · BODY CHECK',shareDone:'انحفظت الصورة ✓',
-      again:'ارجع للفحوصات',track:'تقريرك',st:{new:'وصلت نتايجك · نتأكد من الدفع',processed:'الدكتور يراجع نتايجك',review:'الدكتور يراجع نتايجك',sent:'تقريرك وصل إيميلك ✓',unpaid:'بانتظار الدفع',unknown:'جاري التحقق'},
-      voice:'ar-SA',priv:'🔒 صورتك تتحلل في متصفحك وما تنرفع لأي مكان.',brand:'جسمك يستحق لحظة من اهتمامك.'},
+      again:'ارجع للفحوصات',track:'تقريرك',resume:'كمّل الدفع ٣٩$',resumeN:'نتايجك محفوظة. كمّل الدفع وقت ما تبي. إذا دفعت خلاص، لا تدفع مرة ثانية — نأكده خلال ساعة.',st:{new:'نتايجك محفوظة · بانتظار تأكيد الدفع',processed:'الدكتور يراجع نتايجك',review:'الدكتور يراجع نتايجك',sent:'تقريرك وصل إيميلك ✓',unpaid:'بانتظار الدفع',unknown:'جاري التحقق'},
+      voice:'ar-SA',urgT:'لا تنتظر التقرير',urg:'نتايجك فيها علامة تحتاج فحص طبي. روح للطبيب أو الطوارئ (٩١١) الحين، وبعدين تقدر ترجع للتقرير.',priv:'🔒 صورتك تتحلل في متصفحك وما تنرفع لأي مكان.',brand:'جسمك يستحق لحظة من اهتمامك.'},
     en:{chT:'How would you like to do your check?',chSub:'You can pause or skip any step. Your photos are analyzed on your phone and never uploaded.',
       qT:'Quick check',qD:'Tongue, eyes and face · just 3 photos',cT:'Complete check',cD:'Adds posture, pulse & breathing, pain and feelings',
       step:'Step',of:'of',next:'Next',done:'Done ✓ Next',skip:'Skip',listen:'🔊 Listen',exit:'Finish',cam:'📷 Take the photo',
@@ -27,8 +28,8 @@
       pT:'Your Wellness Portrait',pSub:'A moment to understand yourself better.',pDone:'Done',pSkipped:'Not done',pNone:'No results yet. Do at least one check.',
       pNote:'These are educational wellness observations from traditional readings, not a diagnosis.',pOrder:'Have Dr. Qasem review your results personally — $39',pOrderSub:'Written report within 3 business days, full refund if late.',
       share:'Share with someone you care about',shareT:'I made time for myself today.',shareS:'Discover your own wellness portrait. Free.',shareBrand:'REMEDY WELLNESS · BODY CHECK',shareDone:'Image saved ✓',
-      again:'Back to the checks',track:'Your report',st:{new:'Results received · confirming payment',processed:"Doctor is reviewing your results",review:"Doctor is reviewing your results",sent:'Your report was emailed ✓',unpaid:'Awaiting payment',unknown:'Checking'},
-      voice:'en-US',priv:'🔒 Your photo is analyzed in this browser and is not uploaded.',brand:'Your body deserves a moment of your attention.'},
+      again:'Back to the checks',track:'Your report',resume:'Complete payment · $39',resumeN:'Your results are saved. Complete your $39 payment when you’re ready. If you already paid, please don’t pay again — we confirm it within the hour.',st:{new:'Results saved · awaiting payment confirmation',processed:"Doctor is reviewing your results",review:"Doctor is reviewing your results",sent:'Your report was emailed ✓',unpaid:'Awaiting payment',unknown:'Checking'},
+      voice:'en-US',urgT:'Please don’t wait for a report',urg:'Your answers include a sign that needs medical care. Please see a doctor or call 911 now. You can come back for a wellness report later.',priv:'🔒 Your photo is analyzed in this browser and is not uploaded.',brand:'Your body deserves a moment of your attention.'},
     es:{chT:'¿Cómo quiere hacer su revisión?',chSub:'Puede pausar u omitir cualquier paso. Sus fotos se analizan en su teléfono y nunca se suben.',
       qT:'Revisión rápida',qD:'Lengua, ojos y cara · solo 3 fotos',cT:'Revisión completa',cD:'Añade postura, pulso y respiración, dolor y emociones',
       step:'Paso',of:'de',next:'Siguiente',done:'Listo ✓ Siguiente',skip:'Omitir',listen:'🔊 Escuchar',exit:'Terminar',cam:'📷 Tomar la foto',
@@ -38,8 +39,8 @@
       pT:'Su Retrato de Bienestar',pSub:'Un momento para conocerse mejor.',pDone:'Hecho',pSkipped:'No hecho',pNone:'Aún no hay resultados. Haga al menos una revisión.',
       pNote:'Son observaciones educativas de bienestar basadas en lecturas tradicionales, no un diagnóstico.',pOrder:'Que el Dr. Qasem revise sus resultados personalmente — $39',pOrderSub:'Informe escrito en 3 días hábiles, reembolso total si se retrasa.',
       share:'Compártalo con alguien que quiere',shareT:'Hoy me di un momento para mí.',shareS:'Descubra su retrato de bienestar. Gratis.',shareBrand:'REMEDY WELLNESS · BODY CHECK',shareDone:'Imagen guardada ✓',
-      again:'Volver a las revisiones',track:'Su informe',st:{new:'Resultados recibidos · confirmando el pago',processed:'El doctor está revisando sus resultados',review:'El doctor está revisando sus resultados',sent:'Su informe fue enviado por email ✓',unpaid:'Pago pendiente',unknown:'Verificando'},
-      voice:'es-US',priv:'🔒 Su foto se analiza en este navegador y no se sube.',brand:'Su cuerpo merece un momento de su atención.'}
+      again:'Volver a las revisiones',track:'Su informe',resume:'Completar el pago · $39',resumeN:'Sus resultados están guardados. Complete el pago de $39 cuando quiera. Si ya pagó, no pague otra vez — lo confirmamos en una hora.',st:{new:'Resultados guardados · esperando confirmación del pago',processed:'El doctor está revisando sus resultados',review:'El doctor está revisando sus resultados',sent:'Su informe fue enviado por email ✓',unpaid:'Pago pendiente',unknown:'Verificando'},
+      voice:'es-US',urgT:'No espere un informe',urg:'Sus respuestas incluyen una señal que necesita atención médica. Vea a un médico o llame al 911 ahora. Puede volver por un informe de bienestar después.',priv:'🔒 Su foto se analiza en este navegador y no se sube.',brand:'Su cuerpo merece un momento de su atención.'}
   }[L];
   var PLANS={quick:['tongue','eye','face'],full:['tongue','eye','face','posture','vitals','pain']};
   var RES={tongue:'tr',eye:'er',face:'fr',posture:'pr',vitals:'vres',pain:'pres'};
@@ -89,13 +90,16 @@
   function finish(){var plan=J?J.plan:PLANS.full;if(J&&hasResult(J.plan[J.i]))J.done[J.plan[J.i]]=1;
     document.documentElement.classList.remove('jmode');var b=document.getElementById('jbar');if(b)b.remove();
     portrait(plan);J=null}
+  function redFlag(){try{var bp=(window.BCS||{}).pain;if(bp&&(Array.isArray(bp.rf)?bp.rf.length>0:!!bp.rf))return true}catch(e){}
+    var re=/(الطوارئ|٩١١|911|emergenc|urgencias)/i;return ['pres','wres','vres','tr','er','fr','pr'].some(function(id){var el=document.getElementById(id);return el&&[].some.call(el.querySelectorAll('.item.flag'),function(i){return re.test(i.innerText||'')})})}
+  window.__bcRedFlag=redFlag;
   function firstLines(t){var el=document.getElementById(RES[t]);if(!el)return '';var it=el.querySelector('.item b, .item, li, p');var s=((it&&it.innerText)||el.innerText||'').replace(/\s+/g,' ').trim();return s.length>150?s.slice(0,147)+'…':s}
   function portrait(plan){var all=['tongue','eye','face','posture','vitals','pain'];var any=false;
     var rows=all.filter(function(t){return plan.indexOf(t)>=0||hasResult(t)}).map(function(t){var ok=hasResult(t);if(ok)any=true;
       return '<li class="'+(ok?'jdone':'jskipd')+'"><b>'+esc(S.steps[t][0])+'</b><span class="jst">'+esc(ok?S.pDone:S.pSkipped)+'</span>'+(ok?'<div class="jobs">'+esc(firstLines(t))+'</div>':'')+'</li>'}).join('');
     var d=dlg('jportrait','<span class="ptag">REMEDY WELLNESS</span><h2>'+esc(S.pT)+'</h2><div class="pmeta">'+esc(S.pSub)+'</div>'+
       (any?'<ul class="jlist">'+rows+'</ul><p class="pnote">'+esc(S.pNote)+'</p>':'<p class="pnote">'+esc(S.pNone)+'</p>')+
-      (any?'<div class="prow"><button class="pa pri jfocus" type="button" id="jorder">'+esc(S.pOrder)+'</button></div><div class="pmeta">'+esc(S.pOrderSub)+'</div>':'')+
+      (redFlag()?'<div class="pemerg jurg"><b>'+esc(S.urgT)+'</b><br>'+esc(S.urg)+'</div>':any?'<div class="prow"><button class="pa pri jfocus" type="button" id="jorder">'+esc(S.pOrder)+'</button></div><div class="pmeta">'+esc(S.pOrderSub)+'</div>':'')+
       '<div class="prow"><button class="pa" type="button" id="jshare">'+esc(S.share)+'</button><button class="pa" type="button" id="jback">'+esc(S.again)+'</button></div><div class="pmsg" id="jsmsg" role="status"></div>');
     var o=d.querySelector('#jorder');if(o)o.onclick=function(){close(d);if(window.__premium){window.__premium.show(window.__premium.order())}};
     d.querySelector('#jshare').onclick=function(){shareCard()};
@@ -123,9 +127,9 @@
   /* ---- track my report ---- */
   function track(){var key=null,order=null;try{key=localStorage.getItem('bc_order_key');order=localStorage.getItem('bc_order')}catch(e){}if(!key||!order)return;
     var chip=document.getElementById('jtrack');if(!chip){chip=document.createElement('button');chip.type='button';chip.id='jtrack';chip.dir=DIR;chip.setAttribute('data-noi18n','1');document.body.appendChild(chip);
-      chip.onclick=function(){chip.classList.toggle('open')}}
+      chip.onclick=function(){chip.classList.toggle('open');var rp=document.getElementById('jresume');if(rp)rp.classList.toggle('show',chip.classList.contains('open'))}}
     chip.innerHTML='<b>'+esc(S.track)+'</b> <span dir="ltr">'+esc(order)+'</span><span class="jtst">'+esc(S.st.unknown)+'</span>';
-    fetch(STAT+'?key='+encodeURIComponent(key),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var st=(j&&j.status)||'unknown';var e=chip.querySelector('.jtst');if(e)e.textContent=S.st[st]||S.st.unknown;chip.setAttribute('data-st',st)}).catch(function(){})}
+    fetch(STAT+'?key='+encodeURIComponent(key),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var st=(j&&j.status)||'unknown';var e=chip.querySelector('.jtst');if(e)e.textContent=S.st[st]||S.st.unknown;chip.setAttribute('data-st',st);var rp=document.getElementById('jresume');if(st==='new'||st==='unpaid'){if(!rp){rp=document.createElement('div');rp.id='jresume';rp.dir=DIR;rp.setAttribute('data-noi18n','1');rp.innerHTML='<p>'+esc(S.resumeN)+'</p><a class="pa pri" href="'+PAY+'" target="_blank" rel="noopener">'+esc(S.resume)+'</a>';document.body.appendChild(rp)}}else if(rp)rp.remove()}).catch(function(){})}
   window.addEventListener('bc-order',function(){setTimeout(track,400)});
   /* ---- hook the hero start button ---- */
   function hook(){var go=document.querySelector('header.hero .bgo');if(!go||go.getAttribute('data-j'))return !!go;go.setAttribute('data-j','1');

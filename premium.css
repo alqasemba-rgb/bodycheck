@@ -148,3 +148,7 @@ html.jmode body{padding-bottom:230px!important}
   #jbar .jexit{min-height:36px;padding:4px 10px}
   html.jmode body{padding-bottom:280px!important}
 }
+#jresume{display:none;position:fixed;inset-inline-end:12px;top:60px;z-index:9981;max-width:min(360px,calc(100vw - 24px));background:#fffaf0;color:#1d2b2c;border:2px solid #d4af6c;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:16px}
+#jresume.show{display:block}#jresume p{margin:0 0 10px}#jresume .pa{display:flex;justify-content:center;min-height:48px}
+@media(max-width:520px){#jresume{top:auto;bottom:66px}}
+.jurg{margin:12px 0}
