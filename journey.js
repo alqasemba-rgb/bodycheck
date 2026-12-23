@@ -82,8 +82,8 @@
     b.querySelector('#jskip').onclick=function(){J.skipped[J.plan[J.i]]=1;step(J.i+1)};
     b.querySelector('#jexit').onclick=function(){finish()};
     b.querySelector('#jprev').onclick=function(){if(J&&J.i>0)step(J.i-1)};
-    b.querySelector('#jlis').onclick=function(){var bt=this;try{if(window.speechSynthesis&&window.speechSynthesis.speaking){window.speechSynthesis.cancel();bt.querySelector('.jlt').textContent=S.listen;return}}catch(e){}var s=S.steps[J.plan[J.i]];speak(s[0]+'. '+s[1]);bt.querySelector('.jlt').textContent=S.stopL;var iv=setInterval(function(){try{if(!window.speechSynthesis.speaking){bt.querySelector('.jlt').textContent=S.listen;clearInterval(iv)}}catch(e){clearInterval(iv)}},500)};
-    b.querySelector('#jcam').onclick=function(){var id=INP[J.plan[J.i]];var inp=id&&document.getElementById(id);if(J.plan[J.i]==='eye'&&EYE.side==='done'){EYE={side:'R',R:null,L:null,busy:false}}if(J.plan[J.i]==='eye')EYE.busy=true;if(inp){inp.value='';inp.click();return}
+    b.querySelector('#jlis').onclick=function(){var bt=this;window.__jSpeak=true;try{if(window.speechSynthesis&&window.speechSynthesis.speaking){window.speechSynthesis.cancel();bt.querySelector('.jlt').textContent=S.listen;return}}catch(e){}var s=S.steps[J.plan[J.i]];speak(s[0]+'. '+s[1]);bt.querySelector('.jlt').textContent=S.stopL;var iv=setInterval(function(){try{if(!window.speechSynthesis.speaking){bt.querySelector('.jlt').textContent=S.listen;clearInterval(iv)}}catch(e){clearInterval(iv)}},500)};
+    b.querySelector('#jcam').onclick=function(){var id=INP[J.plan[J.i]];var inp=id&&document.getElementById(id);if(J.plan[J.i]==='eye'&&EYE.side==='done'){EYE={side:'R',R:null,L:null,busy:false}}if(J.plan[J.i]==='eye')EYE.busy=true;if(inp){inp.value='';if(window.__coach&&window.__coach.open(J.plan[J.i],inp,EYE.side))return;inp.click();return}
       if(J.plan[J.i]==='vitals'){var v=document.getElementById('vcam');if(v){v.click();v.scrollIntoView({behavior:'smooth',block:'center'})}return}
       var sec=document.getElementById(J.plan[J.i]);sec&&sec.scrollIntoView({behavior:'smooth',block:'start'})};
     return b}
