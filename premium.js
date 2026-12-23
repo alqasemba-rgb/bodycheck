@@ -4,14 +4,14 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=3';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=4';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
   var PHOTO='dr-qasem.webp';
   var T={
     ar:{
       go:'ابدأ فحصك المجاني',sample:'شوف نموذج التقرير',
-      docName:'د. قاسم الصواد',docRole:'الطب الوظيفي والتكاملي والتجديدي · عضو معهد علوم الببتيدات',docPlace:'Remedy Wellness · ميلبيتاس، كاليفورنيا',
+      docName:'د. قاسم الصواد',docCred:'حاصل على دكتوراه في الكايروبراكتك',docRole:'الطب الوظيفي والتكاملي والتجديدي · عضو معهد علوم الببتيدات',docPlace:'Remedy Wellness · ميلبيتاس، كاليفورنيا',
       ok:'مراجعة شخصية',oTitle:'تقرير عافية يراجعه الدكتور',oPrice:'$39',
       oText:'د. قاسم يقرا نتايج فحصك بنفسه ويكتب لك تقرير وخطة عملية للأكل والحركة والنوم. إرشاد عافية تثقيفي، مو تشخيص.',
       oList:['يراجعه الدكتور شخصياً','يوصلك خلال ٣ أيام عمل','استرجاع كامل لو ما وصل خلال ٧ أيام عمل'],oBtn:'اطلب تقريرك',
@@ -28,13 +28,13 @@
       h2:'وش لاحظنا',l2:['اللسان: طبقة بيضاء خفيفة وأطراف عليها آثار أسنان. في الطب الصيني التقليدي تُقرأ كإشارة لبطء الهضم والرطوبة.','القوام: الرأس متقدم للأمام شوي والكتف اليمين أعلى من اليسار.','النبض: نبض الراحة ٧٨، ضمن الطبيعي.','المشاعر: ضغط شغل مستمر، والتوتر يتجمع في الرقبة.'],
       h3:'خطتك لأربعة أسابيع',l3:['الأكل: فطور دافي (شوربة أو شوفان بالزنجبيل)، وتقليل البارد والسكر بالليل.','الحركة: تمرين سحب الذقن للخلف ١٠ مرات، ٣ مرات باليوم، ومشي ٢٠ دقيقة بعد الغدا.','النوم: آخر شاشة قبل النوم بساعة، ونفس موعد النوم كل يوم.','بعد أسبوعين: أعد الفحص وقارن.'],
       h4:'متى تراجع طبيب',p4:'إذا صار ألم الرقبة ينزل للذراع، أو فيه خدر أو ضعف، أو تعب ما يتحسن، راجع طبيبك.',
-      sig:'د. قاسم الصواد',sigSub:'Remedy Wellness · ميلبيتاس',
+      sig:'د. قاسم الصواد',sigSub:'دكتوراه في الكايروبراكتك · Remedy Wellness، ميلبيتاس',
       smFine:'إرشاد عافية تثقيفي مبني على مدارس الطب التقليدي (الصيني والكوري والعربي) وعلى ملاحظات القوام، مو تشخيص ولا علاج.',
       smBtn:'اطلب تقريرك — ٣٩$',close:'إغلاق'
     },
     en:{
       go:'Start my free check',sample:'See a sample report',
-      docName:'Dr. Qasem Al Sawad',docRole:'Functional & integrative medicine · Peptide Science Institute member',docPlace:'Remedy Wellness · Milpitas, California',
+      docName:'Dr. Qasem Al Sawad',docCred:'Holds a Doctorate of Chiropractic (D.C.)',docRole:'Functional, integrative & regenerative wellness · Peptide Science Institute member',docPlace:'Remedy Wellness · Milpitas, California',
       ok:'Personal review',oTitle:'Doctor-reviewed wellness report',oPrice:'$39',
       oText:'Dr. Qasem reads your check results himself and writes you a report with a practical food, movement and sleep plan. Educational wellness guidance, not a diagnosis.',
       oList:['Reviewed by the doctor personally','Delivered within 3 business days','Full refund if not delivered in 7 business days'],oBtn:'Order my report',
@@ -51,13 +51,13 @@
       h2:'What we noticed',l2:['Tongue: a thin white coating with scalloped edges. Traditional Chinese medicine reads this as a sign of sluggish digestion and dampness.','Posture: head slightly forward, right shoulder higher than the left.','Pulse: resting pulse 78, within the normal range.','Emotions: ongoing work stress, with tension collecting in the neck.'],
       h3:'Your four-week plan',l3:['Food: a warm breakfast (soup or oats with ginger), and less cold food and sugar at night.','Movement: chin tucks, 10 reps 3 times a day, plus a 20-minute walk after lunch.','Sleep: last screen an hour before bed, and the same bedtime every day.','After two weeks: repeat the check and compare.'],
       h4:'When to see a doctor',p4:'If neck pain spreads into the arm, or there’s numbness, weakness, or fatigue that doesn’t improve, see your doctor.',
-      sig:'Dr. Qasem Al Sawad',sigSub:'Remedy Wellness · Milpitas',
+      sig:'Dr. Qasem Al Sawad',sigSub:'Doctorate of Chiropractic · Remedy Wellness, Milpitas',
       smFine:'Educational wellness guidance based on traditional medicine schools (Chinese, Korean and Arabic) and posture observations — not a diagnosis or treatment.',
       smBtn:'Order my report — $39',close:'Close'
     },
     es:{
       go:'Empezar mi chequeo gratis',sample:'Ver un informe de muestra',
-      docName:'Dr. Qasem Al Sawad',docRole:'Medicina funcional e integrativa · Miembro del Peptide Science Institute',docPlace:'Remedy Wellness · Milpitas, California',
+      docName:'Dr. Qasem Al Sawad',docCred:'Doctorado en Quiropráctica (D.C.)',docRole:'Bienestar funcional, integrativo y regenerativo · Miembro del Peptide Science Institute',docPlace:'Remedy Wellness · Milpitas, California',
       ok:'Revisión personal',oTitle:'Informe de bienestar revisado por el doctor',oPrice:'$39',
       oText:'El Dr. Qasem lee personalmente los resultados de tu chequeo y te escribe un informe con un plan práctico de alimentación, movimiento y sueño. Orientación educativa de bienestar, no un diagnóstico.',
       oList:['Revisado por el doctor en persona','Entrega en 3 días hábiles','Reembolso total si no llega en 7 días hábiles'],oBtn:'Pedir mi informe',
@@ -74,7 +74,7 @@
       h2:'Lo que observamos',l2:['Lengua: una capa blanca fina con bordes dentados. La medicina china tradicional lo lee como señal de digestión lenta y humedad.','Postura: cabeza ligeramente adelantada, hombro derecho más alto que el izquierdo.','Pulso: pulso en reposo de 78, dentro de lo normal.','Emociones: estrés laboral constante, con la tensión acumulada en el cuello.'],
       h3:'Tu plan de cuatro semanas',l3:['Comida: un desayuno caliente (sopa o avena con jengibre) y menos comida fría y azúcar por la noche.','Movimiento: retracción de barbilla, 10 repeticiones 3 veces al día, y caminar 20 minutos después del almuerzo.','Sueño: última pantalla una hora antes de dormir y la misma hora de acostarte cada día.','A las dos semanas: repite el chequeo y compara.'],
       h4:'Cuándo ver a un médico',p4:'Si el dolor de cuello baja al brazo, o hay entumecimiento, debilidad o un cansancio que no mejora, consulta a tu médico.',
-      sig:'Dr. Qasem Al Sawad',sigSub:'Remedy Wellness · Milpitas',
+      sig:'Dr. Qasem Al Sawad',sigSub:'Doctorado en Quiropráctica · Remedy Wellness, Milpitas',
       smFine:'Orientación educativa de bienestar basada en escuelas de medicina tradicional (china, coreana y árabe) y en observaciones de la postura: no es un diagnóstico ni un tratamiento.',
       smBtn:'Pedir mi informe — $39',close:'Cerrar'
     }
@@ -115,7 +115,7 @@
       if(go){go.textContent=T.go;go.setAttribute('data-noi18n','1')}
       if(gh){gh.textContent=T.sample;gh.setAttribute('data-noi18n','1');gh.onclick=function(ev){ev.preventDefault();show(sample())}}
       var w=document.createElement('div');w.setAttribute('data-noi18n','1');w.dir=DIR;w.style.display='grid';w.style.gap='14px';
-      w.innerHTML='<div class="pdoc">'+av()+'<div><b>'+esc(T.docName)+'</b><small>'+esc(T.docRole)+'</small><small>'+esc(T.docPlace)+'</small></div></div>'+'<div class="poffer"><div class="pk">'+esc(T.ok)+'</div><div class="pt"><b>'+esc(T.oTitle)+'</b><span>'+esc(T.oPrice)+'</span></div><p>'+esc(T.oText)+'</p><ul>'+li(T.oList)+'</ul><button class="pbtn" type="button" data-p="order">'+esc(T.oBtn)+'</button></div>';
+      w.innerHTML='<div class="pdoc">'+av()+'<div><b>'+esc(T.docName)+'</b><small class="pcred">'+esc(T.docCred)+'</small><small>'+esc(T.docRole)+'</small><small>'+esc(T.docPlace)+'</small></div></div>'+'<div class="poffer"><div class="pk">'+esc(T.ok)+'</div><div class="pt"><b>'+esc(T.oTitle)+'</b><span>'+esc(T.oPrice)+'</span></div><p>'+esc(T.oText)+'</p><ul>'+li(T.oList)+'</ul><button class="pbtn" type="button" data-p="order">'+esc(T.oBtn)+'</button></div>';
 
       var note=bt.querySelector('.bnote');bt.insertBefore(w,note?note.nextSibling:null);
     }
