@@ -4,9 +4,11 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=5';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=6';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
+  var API=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/submit';
+  var PUBKEY='MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwTq8UcpS1ThErjoQGprDRYUe5iekbJ6LzRaMtE6HjqVA1Pey0/80dK6TP43ZSyn5/0srJPg2cSxlvpOctxYYv/+AL+3J5ZoprxzyQupFJ2TWDQ+OeDyXqixmuBVtDIYj9eU7lpKlsd51PeE6wa+jEAhOk+yZX4rNa9lDJbewgrQiHh5Vuc4RuInHBhsDgxLV0cu5memxgPq7dMnSJR742+Kn1tpJXhfM8Euxdy1srX6F9eMg7B90Hx8cEkjUy/JKgaqqZmuTd+gblAAtuzzWBvBGGIL3mbh3PcIE5zVweUvtJ39ovIlVUvDWnSo/qF2P+zz9BU9o+my+5AnwQMKw1VTGCRyl9sknWnLJ5l4K2sb5x8+pdHd+wLBN7F001EGAUmma3wBTDFN8PZX/PJTVShZwMx9g24vna7qSrvFkd5ySqdQIwU2QGdhzmU2y1FPAes6XbGexG6H5+8SyNklf1/vE7U+kcbFh8kiY3CN54TE+k51nL1cgDNQDMlc/cipnAgMBAAE=';
   var PHOTO='dr-qasem.webp';
   var T={
     ar:{
@@ -14,17 +16,21 @@
       emerg:'للحالات الطارئة: إذا عندك ألم في الصدر، أو ضيق تنفس شديد، أو إغماء، أو علامات جلطة، اتصل بالطوارئ (٩١١ أو رقم الطوارئ في بلدك) فوراً. هذا الفحص مو للحالات الطارئة.',
       fPriv:'الخصوصية',fTerms:'الشروط',fRef:'الاسترجاع',fCont:'تواصل',
       pT:'الخصوصية والشروط',
-      pPriv:['الفحص المجاني يصير كله على جهازك: صورك وإجاباتك ما تنرفع لنا ولا لأي سيرفر.','إذا طلبت التقرير المدفوع، أنت اللي تختار ترسل لنا ملف نتايجك بالإيميل، ونستخدمه بس عشان نكتب تقريرك.','الدفع يتم عن طريق Clover، وإحنا ما نشوف بيانات بطاقتك.','تقدر تطلب حذف ملفك وتقريرك في أي وقت بإيميل إلى info@drqba.com.'],
+      pPriv:['الفحص المجاني يصير كله على جهازك: صورك وإجاباتك ما تنرفع لنا ولا لأي سيرفر.','إذا طلبت التقرير المدفوع، أنت اللي تختار ترسل لنا نتايجك (بدون صور)، وتتشفّر على جهازك قبل الإرسال، ونستخدمها بس عشان نكتب تقريرك وتنحفظ في ملفك عندنا.','الدفع يتم عن طريق Clover، وإحنا ما نشوف بيانات بطاقتك.','تقدر تطلب حذف ملفك وتقريرك في أي وقت بإيميل إلى info@drqba.com.'],
       pTerms:['Body Check إرشاد عافية تثقيفي مبني على مدارس الطب التقليدي وملاحظات القوام. مو تشخيص ولا علاج، وما يغني عن زيارة طبيبك.','القراءات التقليدية (اللسان والعين والمزاج) تُعرض كما وردت في مصادرها، وما هي قياسات طبية.','الخدمة للبالغين ١٨ سنة وفوق.'],
-      pRef:['سعر التقرير ٣٩ دولار أمريكي.','يبدأ وقت التسليم من وصول ملف نتايجك وإيصال الدفع، ويوصلك التقرير خلال ٣ أيام عمل.','إذا ما وصلك التقرير خلال ٧ أيام عمل، نرجع لك المبلغ كامل على نفس البطاقة. اطلبه بإيميل إلى info@drqba.com.'],
+      pRef:['سعر التقرير ٣٩ دولار أمريكي.','يبدأ وقت التسليم من وصول نتايجك والدفع، ويوصلك التقرير خلال ٣ أيام عمل.','إذا ما وصلك التقرير خلال ٧ أيام عمل، نرجع لك المبلغ كامل على نفس البطاقة. اطلبه بإيميل إلى info@drqba.com.'],
       pCont:['Remedy Wellness · 1820 Clear Lake Ave، ميلبيتاس، كاليفورنيا','الإيميل: info@drqba.com'],
+      sx:'أرسل نتايجك للدكتور',sxd:'نتايجك تتشفّر على جهازك قبل ما تطلع، وما يقدر يفتحها إلا فريق الدكتور. الصور ما تنرسل.',
+      fName:'الاسم',fEmail:'الإيميل (يوصلك عليه التقرير)',fPhone:'الجوال أو واتساب (اختياري)',fConsent:'بالضغط على الزر، توافق إننا نستلم نتايجك (بدون صور) عشان نكتب تقريرك. بعدها تنفتح صفحة الدفع الآمنة من Clover، ويظهر الدفع باسم عيادتنا UNLTD CHIRO.',fSend:'أرسل نتايجي وادفع ٣٩$',fSending:'جاري الإرسال…',
+      fNeed:'اكتب اسمك وإيميلك.',fEmpty:'ما لقينا نتايج. سوّ قسم واحد على الأقل من الفحص المجاني أول.',fErr:'ما قدرنا نرسل الحين. جرّب بعد شوي أو راسلنا على '+'info@drqba.com',fOk:'وصلت نتايجك ✓ كمّل الدفع في الصفحة اللي انفتحت. رقم طلبك:',
+      s3p:'ادفع ٣٩ دولار',s3pd:'تنفتح صفحة دفع Clover الآمنة. اكتب نفس اسمك عشان نربط الدفع بطلبك. يظهر الدفع في كشف حسابك باسم عيادتنا: UNLTD CHIRO (Unlimited Chiropractic).',s3pb:'ادفع ٣٩$ عبر Clover',
       go:'ابدأ فحصك المجاني',sample:'شوف نموذج التقرير',
       docName:'د. قاسم الصواد',docCred:'حاصل على دكتوراه في الكايروبراكتك',docRole:'يجمع بين العافية الوظيفية والشمولية · عضو معهد علوم الببتيدات',docPlace:'Remedy Wellness · ميلبيتاس، كاليفورنيا',
       ok:'مراجعة شخصية',oTitle:'تقرير عافية يراجعه الدكتور',oPrice:'$39',
       oText:'د. قاسم يقرا نتايج فحصك بنفسه ويكتب لك تقرير وخطة عملية للأكل والحركة والنوم. إرشاد عافية تثقيفي، مو تشخيص.',
       oList:['يراجعه الدكتور شخصياً','يوصلك خلال ٣ أيام عمل','استرجاع كامل لو ما وصل خلال ٧ أيام عمل'],oBtn:'اطلب تقريرك',
       explore:'استكشف أكثر: التحاليل، الدماغ، صيدلية المطبخ',
-      ordT:'اطلب تقريرك المكتوب',ordSub:'أربع خطوات بسيطة. الدفع آمن عبر Clover.',
+      ordT:'اطلب تقريرك المكتوب',ordSub:'خطوتين بس: فحصك المجاني، وبعدها ترسل نتايجك وتدفع بضغطة وحدة.',
       s1:'سوّ الفحص المجاني',s1d:'كل ما زادت الأقسام اللي تسويها (اللسان، العين، القوام، النبض، المشاعر) صار التقرير أشمل.',s1b:'ابدأ الفحص',
       s2:'ادفع ٣٩ دولار',s2d:'تنفتح صفحة دفع Clover الآمنة. يظهر الدفع في كشف حسابك باسم عيادتنا: UNLTD CHIRO (Unlimited Chiropractic).',s2b:'ادفع ٣٩$ عبر Clover',
       s3:'أرسل لنا ملف نتايجك',s3d:'افتح «التقرير الكامل» واحفظه PDF، وأرسله مع إيصال الدفع إلى '+MAIL+'. لا ترسل صور ولا ملفات تحاليل؛ ملف النتايج يكفي.',s3b:'افتح التقرير الكامل',s3m:'أرسل بالإيميل',
@@ -45,17 +51,21 @@
       emerg:'Emergencies: if you have chest pain, severe shortness of breath, fainting or signs of a stroke, call 911 (or your local emergency number) now. This check is not for emergencies.',
       fPriv:'Privacy',fTerms:'Terms',fRef:'Refunds',fCont:'Contact',
       pT:'Privacy & terms',
-      pPriv:['The free check runs entirely on your device: your photos and answers are not uploaded to us or to any server.','If you order the paid report, you choose to email us your results file, and we use it only to write your report.','Payment is handled by Clover; we never see your card details.','You can ask us to delete your file and report at any time by emailing info@drqba.com.'],
+      pPriv:['The free check runs entirely on your device: your photos and answers are not uploaded to us or to any server.','If you order the paid report, you choose to send us your results (no photos). They are encrypted on your device before sending, used only to write your report, and kept in your clinic file.','Payment is handled by Clover; we never see your card details.','You can ask us to delete your file and report at any time by emailing info@drqba.com.'],
       pTerms:['Body Check is educational wellness guidance based on traditional medicine schools and posture observations. It is not a diagnosis or treatment and does not replace seeing your doctor.','Traditional readings (tongue, eye, temperament) are presented as their sources describe them; they are not medical measurements.','For adults 18 and over.'],
-      pRef:['The report costs $39 USD.','Delivery time starts when your results file and payment receipt arrive; your report arrives within 3 business days.','If your report has not arrived within 7 business days, we refund you in full to the same card. Ask by emailing info@drqba.com.'],
+      pRef:['The report costs $39 USD.','Delivery time starts when your results and payment arrive; your report arrives within 3 business days.','If your report has not arrived within 7 business days, we refund you in full to the same card. Ask by emailing info@drqba.com.'],
       pCont:['Remedy Wellness · 1820 Clear Lake Ave, Milpitas, California','Email: info@drqba.com'],
+      sx:'Send your results to the doctor',sxd:'Your results are encrypted on your device before they leave it, and only the doctor’s team can open them. Photos are not sent.',
+      fName:'Name',fEmail:'Email (your report goes here)',fPhone:'Mobile or WhatsApp (optional)',fConsent:'By tapping the button you agree that we receive your results (no photos) to write your report. Clover’s secure payment page then opens; the charge shows under our clinic’s name, UNLTD CHIRO.',fSend:'Send my results & pay $39',fSending:'Sending…',
+      fNeed:'Please enter your name and email.',fEmpty:'We couldn’t find any results. Please complete at least one section of the free check first.',fErr:'We couldn’t send right now. Please try again shortly or write to info@drqba.com',fOk:'Your results arrived ✓ Finish paying in the page that opened. Your order number:',
+      s3p:'Pay $39',s3pd:'Clover’s secure payment page opens. Use the same name so we can match your payment to your order. The charge shows on your statement under our clinic’s name: UNLTD CHIRO (Unlimited Chiropractic).',s3pb:'Pay $39 with Clover',
       go:'Start my free check',sample:'See a sample report',
       docName:'Dr. Qasem Al Sawad',docCred:'Holder of a Doctorate of Chiropractic (D.C.)',docRole:'Integrating functional and holistic wellness · Peptide Science Institute member',docPlace:'Remedy Wellness · Milpitas, California',
       ok:'Personal review',oTitle:'Doctor-reviewed wellness report',oPrice:'$39',
       oText:'Dr. Qasem reads your check results himself and writes you a report with a practical food, movement and sleep plan. Educational wellness guidance, not a diagnosis.',
       oList:['Reviewed by the doctor personally','Delivered within 3 business days','Full refund if not delivered in 7 business days'],oBtn:'Order my report',
       explore:'Explore more: labs, brain, kitchen pharmacy',
-      ordT:'Order your written report',ordSub:'Four simple steps. Secure payment through Clover.',
+      ordT:'Order your written report',ordSub:'Just two steps: your free check, then send your results and pay in one tap.',
       s1:'Do the free check',s1d:'The more sections you complete (tongue, eye, posture, pulse, emotions), the fuller your report.',s1b:'Start the check',
       s2:'Pay $39',s2d:'Clover’s secure payment page opens. The charge shows on your statement under our clinic’s name: UNLTD CHIRO (Unlimited Chiropractic).',s2b:'Pay $39 with Clover',
       s3:'Send us your results file',s3d:'Open “Full report”, save it as PDF and email it with your payment receipt to '+MAIL+'. Please don’t send photos or lab files — the results file is enough.',s3b:'Open full report',s3m:'Send by email',
@@ -76,17 +86,21 @@
       emerg:'Emergencias: si tienes dolor de pecho, falta de aire intensa, desmayo o signos de un derrame cerebral, llama al 911 (o al número de emergencias de tu país) ahora. Este chequeo no es para emergencias.',
       fPriv:'Privacidad',fTerms:'Términos',fRef:'Reembolsos',fCont:'Contacto',
       pT:'Privacidad y términos',
-      pPriv:['El chequeo gratis se hace por completo en tu dispositivo: tus fotos y respuestas no se suben a nosotros ni a ningún servidor.','Si pides el informe de pago, tú decides enviarnos por correo tu archivo de resultados, y solo lo usamos para escribir tu informe.','El pago lo gestiona Clover; nunca vemos los datos de tu tarjeta.','Puedes pedir que borremos tu archivo e informe en cualquier momento escribiendo a info@drqba.com.'],
+      pPriv:['El chequeo gratis se hace por completo en tu dispositivo: tus fotos y respuestas no se suben a nosotros ni a ningún servidor.','Si pides el informe de pago, tú decides enviarnos tus resultados (sin fotos). Se cifran en tu dispositivo antes de enviarse, solo se usan para escribir tu informe y se guardan en tu expediente de la clínica.','El pago lo gestiona Clover; nunca vemos los datos de tu tarjeta.','Puedes pedir que borremos tu archivo e informe en cualquier momento escribiendo a info@drqba.com.'],
       pTerms:['Body Check es orientación educativa de bienestar basada en escuelas de medicina tradicional y observaciones de la postura. No es un diagnóstico ni un tratamiento y no sustituye la visita a tu médico.','Las lecturas tradicionales (lengua, ojo, temperamento) se presentan como las describen sus fuentes; no son mediciones médicas.','Para adultos de 18 años o más.'],
-      pRef:['El informe cuesta $39 USD.','El plazo de entrega empieza cuando llegan tu archivo de resultados y el recibo de pago; tu informe llega en 3 días hábiles.','Si tu informe no ha llegado en 7 días hábiles, te devolvemos el importe completo a la misma tarjeta. Pídelo escribiendo a info@drqba.com.'],
+      pRef:['El informe cuesta $39 USD.','El plazo de entrega empieza cuando llegan tus resultados y el pago; tu informe llega en 3 días hábiles.','Si tu informe no ha llegado en 7 días hábiles, te devolvemos el importe completo a la misma tarjeta. Pídelo escribiendo a info@drqba.com.'],
       pCont:['Remedy Wellness · 1820 Clear Lake Ave, Milpitas, California','Correo: info@drqba.com'],
+      sx:'Envía tus resultados al doctor',sxd:'Tus resultados se cifran en tu dispositivo antes de salir y solo el equipo del doctor puede abrirlos. Las fotos no se envían.',
+      fName:'Nombre',fEmail:'Correo (aquí llega tu informe)',fPhone:'Móvil o WhatsApp (opcional)',fConsent:'Al tocar el botón aceptas que recibamos tus resultados (sin fotos) para escribir tu informe. Después se abre la página de pago segura de Clover; el cargo aparece con el nombre de nuestra clínica, UNLTD CHIRO.',fSend:'Enviar mis resultados y pagar $39',fSending:'Enviando…',
+      fNeed:'Escribe tu nombre y tu correo.',fEmpty:'No encontramos resultados. Completa primero al menos una sección del chequeo gratis.',fErr:'No pudimos enviar ahora. Inténtalo en un momento o escribe a info@drqba.com',fOk:'Tus resultados llegaron ✓ Termina el pago en la página que se abrió. Tu número de pedido:',
+      s3p:'Paga $39',s3pd:'Se abre la página de pago segura de Clover. Usa el mismo nombre para que podamos unir tu pago a tu pedido. El cargo aparece en tu estado de cuenta con el nombre de nuestra clínica: UNLTD CHIRO (Unlimited Chiropractic).',s3pb:'Pagar $39 con Clover',
       go:'Empezar mi chequeo gratis',sample:'Ver un informe de muestra',
       docName:'Dr. Qasem Al Sawad',docCred:'Titular de un Doctorado en Quiropráctica (D.C.)',docRole:'Integra el bienestar funcional y holístico · Miembro del Peptide Science Institute',docPlace:'Remedy Wellness · Milpitas, California',
       ok:'Revisión personal',oTitle:'Informe de bienestar revisado por el doctor',oPrice:'$39',
       oText:'El Dr. Qasem lee personalmente los resultados de tu chequeo y te escribe un informe con un plan práctico de alimentación, movimiento y sueño. Orientación educativa de bienestar, no un diagnóstico.',
       oList:['Revisado por el doctor en persona','Entrega en 3 días hábiles','Reembolso total si no llega en 7 días hábiles'],oBtn:'Pedir mi informe',
       explore:'Explorar más: análisis, cerebro, farmacia de cocina',
-      ordT:'Pide tu informe escrito',ordSub:'Cuatro pasos sencillos. Pago seguro con Clover.',
+      ordT:'Pide tu informe escrito',ordSub:'Solo dos pasos: tu chequeo gratis y luego envías tus resultados y pagas con un toque.',
       s1:'Haz el chequeo gratis',s1d:'Cuantas más secciones completes (lengua, ojo, postura, pulso, emociones), más completo será tu informe.',s1b:'Empezar el chequeo',
       s2:'Paga $39',s2d:'Se abre la página de pago segura de Clover. El cargo aparece en tu estado de cuenta con el nombre de nuestra clínica: UNLTD CHIRO (Unlimited Chiropractic).',s2b:'Pagar $39 con Clover',
       s3:'Envíanos tu archivo de resultados',s3d:'Abre «Informe completo», guárdalo en PDF y envíalo con tu recibo de pago a '+MAIL+'. No envíes fotos ni archivos de laboratorio: el archivo de resultados es suficiente.',s3b:'Abrir informe completo',s3m:'Enviar por correo',
@@ -119,12 +133,43 @@
     '<h3>'+esc(T.h1)+'</h3><p>'+esc(T.p1)+'</p><h3>'+esc(T.h2)+'</h3><ul>'+li(T.l2)+'</ul><h3>'+esc(T.h3)+'</h3><ol>'+li(T.l3)+'</ol>'+
     '<h3>'+esc(T.h4)+'</h3><p>'+esc(T.p4)+'</p><div class="psig">'+av()+'<div><b>'+esc(T.sig)+'</b><div class="pmeta">'+esc(T.sigSub)+'</div></div></div>'+
     '<div class="prow"><button class="pa pri" type="button" data-p="order">'+esc(T.smBtn)+'</button></div><div class="pfoot">'+esc(T.smFine)+'</div><div class="pemerg">'+esc(T.emerg)+'</div>')}
-  function order(){var mail='mailto:'+MAIL+'?subject='+encodeURIComponent(T.mailSubj)+'&body='+encodeURIComponent(T.mailBody);
+  function order(){
     return dlg('porder','<h2>'+esc(T.ordT)+'</h2><div class="pmeta">'+esc(T.ordSub)+'</div><ol class="psteps">'+
     '<li><b>'+esc(T.s1)+'</b>'+esc(T.s1d)+'<div class="prow"><button class="pa" type="button" data-p="start">'+esc(T.s1b)+'</button></div></li>'+
-    '<li><b>'+esc(T.s2)+'</b>'+esc(T.s2d)+'<div class="prow"><a class="pa pri" href="'+PAY+'" target="_blank" rel="noopener">'+esc(T.s2b)+'</a></div></li>'+
-    '<li><b>'+esc(T.s3)+'</b>'+esc(T.s3d)+'<div class="prow"><button class="pa" type="button" data-p="full">'+esc(T.s3b)+'</button><a class="pa" href="'+mail+'">'+esc(T.s3m)+'</a></div></li>'+
+    '<li><b>'+esc(T.sx)+'</b>'+esc(T.sxd)+'<form class="pform" id="pform" novalidate>'+
+      '<label>'+esc(T.fName)+'<input name="name" autocomplete="name" required maxlength="80"></label>'+
+      '<label>'+esc(T.fEmail)+'<input name="email" type="email" autocomplete="email" required maxlength="120" dir="ltr"></label>'+
+      '<label>'+esc(T.fPhone)+'<input name="phone" type="tel" autocomplete="tel" maxlength="30" dir="ltr"></label>'+
+      '<p class="pnote">'+esc(T.fConsent)+'</p>'+
+      '<div class="prow"><button class="pa pri" type="submit" id="psend">'+esc(T.fSend)+'</button></div><div class="pmsg" id="pmsg" role="status"></div></form></li>'+
+    '<li id="ppay" hidden><b>'+esc(T.s3p)+'</b>'+esc(T.s3pd)+'<div class="prow"><a class="pa pri" id="ppaybtn" href="'+PAY+'" target="_blank" rel="noopener">'+esc(T.s3pb)+'</a></div></li>'+
     '<li><b>'+esc(T.s4)+'</b>'+esc(T.s4d)+'</li></ol><div class="pfoot">'+esc(T.fine)+'</div><div class="pemerg">'+esc(T.emerg)+'</div>')}
+  var SECS=['wres','pres','mzres','lbres','emres','pr','tr','er','fr'];
+  function clean(html){var d=document.createElement('div');d.innerHTML=html;d.querySelectorAll('img,canvas,video,audio,script,style,iframe,input,button').forEach(function(x){x.remove()});
+    d.querySelectorAll('*').forEach(function(el){[].slice.call(el.attributes).forEach(function(a){if(/^on/i.test(a.name)||/^data:/i.test(a.value)||a.name==='style'&&a.value.length>300)el.removeAttribute(a.name)})});return d.innerHTML}
+  function collect(){var out=[];SECS.forEach(function(id){var el=document.getElementById(id);if(!el)return;var t=(el.innerText||'').trim();if(t.length<8)return;
+      var items=el.querySelectorAll('.item');if(items.length&&[].every.call(items,function(i){return i.children.length===1&&i.firstElementChild.classList.contains('note')}))return;
+      out.push({id:id,text:t.slice(0,20000),html:clean(el.innerHTML).slice(0,60000)})});return out}
+  function b64(buf){var a=new Uint8Array(buf),s='';for(var i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)}
+  async function seal(obj){var raw=Uint8Array.from(atob(PUBKEY),function(c){return c.charCodeAt(0)});
+    var pk=await crypto.subtle.importKey('spki',raw,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+    var k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
+    var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(obj)));
+    var ek=await crypto.subtle.encrypt({name:'RSA-OAEP'},pk,await crypto.subtle.exportKey('raw',k));
+    return {v:1,ek:b64(ek),iv:b64(iv),ct:b64(ct),lang:L}}
+  async function send(form,win){var msg=document.getElementById('pmsg'),btn=document.getElementById('psend');var bail=function(){try{win&&win.close()}catch(e){}};
+    var name=form.name.value.trim(),email=form.email.value.trim(),phone=form.phone.value.trim();
+    if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){bail();msg.textContent=T.fNeed;msg.className='pmsg perr';return}
+    var secs=collect();if(!secs.length){bail();msg.textContent=T.fEmpty;msg.className='pmsg perr';return}
+    btn.disabled=true;btn.textContent=T.fSending;msg.textContent='';msg.className='pmsg';
+    try{var body=await seal({name:name,email:email,phone:phone,lang:L,consent:true,at:new Date().toISOString(),ua:navigator.userAgent.slice(0,160),sections:secs});
+      var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var j=await r.json().catch(function(){return{}});
+      if(!r.ok||!j.ok)throw new Error(j.error||r.status);
+      try{localStorage.setItem('bc_order',j.order)}catch(e){}
+      msg.innerHTML=esc(T.fOk)+' <b dir="ltr">'+esc(j.order)+'</b>';msg.className='pmsg pok';form.querySelectorAll('input').forEach(function(i){i.disabled=true});btn.hidden=true;
+      var pay=document.getElementById('ppay');if(win&&!win.closed){try{win.location.href=PAY}catch(e){win=null}}if(!win||win.closed){if(pay){pay.hidden=false;pay.scrollIntoView({behavior:'smooth',block:'center'})}}else if(pay)pay.hidden=false;
+    }catch(e){bail();msg.textContent=T.fErr;msg.className='pmsg perr';btn.disabled=false;btn.textContent=T.fSend}}
+  document.addEventListener('submit',function(e){if(e.target&&e.target.id==='pform'){e.preventDefault();var f=e.target,ok=f.name.value.trim()&&/@/.test(f.email.value);var w=null;if(ok){try{w=window.open('about:blank','_blank')}catch(x){}}send(f,w)}});
   function policy(){function sec(h,a,id){return '<h3 id="'+id+'">'+esc(h)+'</h3><ul>'+li(a)+'</ul>'}
     return dlg('ppolicy','<h2>'+esc(T.pT)+'</h2>'+sec(T.fPriv,T.pPriv,'pp-priv')+sec(T.fTerms,T.pTerms,'pp-terms')+sec(T.fRef,T.pRef,'pp-ref')+sec(T.fCont,T.pCont,'pp-cont')+'<div class="pemerg">'+esc(T.emerg)+'</div>')}
   function footer(){if(document.getElementById('pfooter'))return;var f=document.createElement('footer');f.id='pfooter';f.setAttribute('data-noi18n','1');f.dir=DIR;
