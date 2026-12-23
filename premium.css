@@ -152,3 +152,4 @@ html.jmode body{padding-bottom:230px!important}
 #jresume.show{display:block}#jresume p{margin:0 0 10px}#jresume .pa{display:flex;justify-content:center;min-height:48px}
 @media(max-width:520px){#jresume{top:auto;bottom:66px}}
 .jurg{margin:12px 0}
+#jbar .jexit[hidden]{display:none}

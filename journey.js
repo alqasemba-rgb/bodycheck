@@ -10,7 +10,7 @@
   var S={
     ar:{chT:'كيف تحب تسوي فحصك؟',chSub:'تقدر تتوقف أو تتخطى أي خطوة. صورك تتحلل على جوالك وما تنرفع.',
       qT:'الفحص السريع',qD:'اللسان والعين والوجه · ٣ صور بس',cT:'الفحص الكامل',cD:'يضيف القوام والنبض والتنفس والألم والمشاعر',
-      step:'الخطوة',of:'من',next:'التالي',done:'خلصت ✓ التالي',skip:'تخطَّ',listen:'🔊 اسمع',exit:'إنهاء',cam:'📷 صوّر الحين',
+      step:'الخطوة',back:'رجوع',of:'من',next:'التالي',done:'خلصت ✓ التالي',skip:'تخطَّ',listen:'🔊 اسمع',exit:'إنهاء',cam:'📷 صوّر الحين',
       steps:{tongue:['فحص اللسان','طلّع لسانك قدام ضوء النهار، وصوّره من قريب.'],eye:['فحص العينين','افتح عيونك الثنتين زين وطالع للكاميرا، وصوّرهم من قريب في ضوء النهار. لا تغطي أي عين.'],
         face:['قراءة الوجه','صوّر وجهك من قدام، بدون نظارة، في ضوء طبيعي.'],posture:['القوام','خلّ أحد يصوّرك واقف من قدام ومن الجنب، من الراس لين الرجول.'],
         vitals:['النبض والتنفس','حط وجهك قدام الكاميرا واجلس ثابت نص دقيقة.'],pain:['الألم والمشاعر','اختار مكان الألم إذا فيه، وجاوب على الأسئلة القصيرة.']},
@@ -21,7 +21,7 @@
       voice:'ar-SA',urgT:'لا تنتظر التقرير',urg:'نتايجك فيها علامة تحتاج فحص طبي. روح للطبيب أو الطوارئ (٩١١) الحين، وبعدين تقدر ترجع للتقرير.',priv:'🔒 صورتك تتحلل في متصفحك وما تنرفع لأي مكان.',brand:'جسمك يستحق لحظة من اهتمامك.'},
     en:{chT:'How would you like to do your check?',chSub:'You can pause or skip any step. Your photos are analyzed on your phone and never uploaded.',
       qT:'Quick check',qD:'Tongue, eyes and face · just 3 photos',cT:'Complete check',cD:'Adds posture, pulse & breathing, pain and feelings',
-      step:'Step',of:'of',next:'Next',done:'Done ✓ Next',skip:'Skip',listen:'🔊 Listen',exit:'Finish',cam:'📷 Take the photo',
+      step:'Step',back:'Back',of:'of',next:'Next',done:'Done ✓ Next',skip:'Skip',listen:'🔊 Listen',exit:'Finish',cam:'📷 Take the photo',
       steps:{tongue:['Tongue check','Stick out your tongue in daylight and take a close photo.'],eye:['Eye check','Open both eyes wide, look at the camera and take a close photo in daylight. Keep both eyes uncovered.'],
         face:['Face reading','Take a front photo of your face, without glasses, in natural light.'],posture:['Posture','Ask someone to photograph you standing, from the front and the side, head to feet.'],
         vitals:['Pulse & breathing','Keep your face in front of the camera and sit still for half a minute.'],pain:['Pain & feelings','Choose where it hurts, if anywhere, and answer a few short questions.']},
@@ -32,7 +32,7 @@
       voice:'en-US',urgT:'Please don’t wait for a report',urg:'Your answers include a sign that needs medical care. Please see a doctor or call 911 now. You can come back for a wellness report later.',priv:'🔒 Your photo is analyzed in this browser and is not uploaded.',brand:'Your body deserves a moment of your attention.'},
     es:{chT:'¿Cómo quiere hacer su revisión?',chSub:'Puede pausar u omitir cualquier paso. Sus fotos se analizan en su teléfono y nunca se suben.',
       qT:'Revisión rápida',qD:'Lengua, ojos y cara · solo 3 fotos',cT:'Revisión completa',cD:'Añade postura, pulso y respiración, dolor y emociones',
-      step:'Paso',of:'de',next:'Siguiente',done:'Listo ✓ Siguiente',skip:'Omitir',listen:'🔊 Escuchar',exit:'Terminar',cam:'📷 Tomar la foto',
+      step:'Paso',back:'Atrás',of:'de',next:'Siguiente',done:'Listo ✓ Siguiente',skip:'Omitir',listen:'🔊 Escuchar',exit:'Terminar',cam:'📷 Tomar la foto',
       steps:{tongue:['Revisión de la lengua','Saque la lengua con luz de día y tome una foto de cerca.'],eye:['Revisión de los ojos','Abra bien los dos ojos, mire a la cámara y tome una foto de cerca con luz de día. No se tape ningún ojo.'],
         face:['Lectura del rostro','Tome una foto de frente de su cara, sin lentes, con luz natural.'],posture:['Postura','Pida a alguien que le fotografíe de pie, de frente y de lado, de la cabeza a los pies.'],
         vitals:['Pulso y respiración','Mantenga la cara frente a la cámara y quédese quieto medio minuto.'],pain:['Dolor y emociones','Elija dónde le duele, si le duele, y conteste unas preguntas cortas.']},
@@ -64,7 +64,7 @@
     d.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){close(d);start(b.getAttribute('data-j'))}})}
   /* ---- the bottom bar ---- */
   function bar(){var b=document.getElementById('jbar');if(b)return b;b=document.createElement('div');b.id='jbar';b.dir=DIR;b.setAttribute('data-noi18n','1');b.setAttribute('role','region');
-    b.innerHTML='<div class="jtop"><span class="jstep" id="jstep"></span><span class="jdots" id="jdots"></span><button type="button" class="jexit" id="jexit">'+esc(S.exit)+'</button></div>'+
+    b.innerHTML='<div class="jtop"><button type="button" class="jexit" id="jprev">'+esc(S.back)+'</button><span class="jstep" id="jstep"></span><span class="jdots" id="jdots"></span><button type="button" class="jexit" id="jexit">'+esc(S.exit)+'</button></div>'+
       '<div class="jtitle" id="jtitle"></div><div class="jtip" id="jtip"></div><div class="jpriv" id="jpriv">'+esc(S.priv)+'</div>'+
       '<div class="jbtns"><button type="button" class="jb jcam" id="jcam">'+esc(S.cam)+'</button><button type="button" class="jb jlis" id="jlis">'+esc(S.listen)+'</button></div>'+
       '<div class="jbtns"><button type="button" class="jb jskip" id="jskip">'+esc(S.skip)+'</button><button type="button" class="jb jnext" id="jnext">'+esc(S.next)+'</button></div>';
@@ -72,6 +72,7 @@
     b.querySelector('#jnext').onclick=function(){if(hasResult(J.plan[J.i]))J.done[J.plan[J.i]]=1;step(J.i+1)};
     b.querySelector('#jskip').onclick=function(){J.skipped[J.plan[J.i]]=1;step(J.i+1)};
     b.querySelector('#jexit').onclick=function(){finish()};
+    b.querySelector('#jprev').onclick=function(){if(J&&J.i>0)step(J.i-1)};
     b.querySelector('#jlis').onclick=function(){var s=S.steps[J.plan[J.i]];speak(s[0]+'. '+s[1])};
     b.querySelector('#jcam').onclick=function(){var id=INP[J.plan[J.i]];var inp=id&&document.getElementById(id);if(inp){inp.click();return}
       if(J.plan[J.i]==='vitals'){var v=document.getElementById('vcam');if(v){v.click();v.scrollIntoView({behavior:'smooth',block:'center'})}return}
@@ -82,7 +83,7 @@
     document.getElementById('jdots').innerHTML=J.plan.map(function(p,k){return '<i class="'+(k<J.i?'d':k===J.i?'c':'')+'"></i>'}).join('');
     document.getElementById('jtitle').textContent=s[0];document.getElementById('jtip').textContent=s[1];
     var nx=document.getElementById('jnext');nx.textContent=ok?S.done:S.next;nx.classList.toggle('jok',ok);
-    var cam=document.getElementById('jcam');cam.hidden=!(INP[t]||t==='vitals');document.getElementById('jpriv').hidden=!(INP[t]||t==='vitals'||t==='posture');}
+    document.getElementById('jprev').hidden=J.i===0;var cam=document.getElementById('jcam');cam.hidden=!(INP[t]||t==='vitals');document.getElementById('jpriv').hidden=!(INP[t]||t==='vitals'||t==='posture');}
   function start(plan){J={plan:PLANS[plan]||PLANS.quick,i:0,done:{},skipped:{},kind:plan};try{localStorage.setItem('bc_journey',plan)}catch(e){}
     document.documentElement.classList.add('jmode');bar();step(0)}
   function step(i){if(i>=J.plan.length){finish();return}J.i=i;tab(J.plan[i]);paint();try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}
