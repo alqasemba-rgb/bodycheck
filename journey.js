@@ -10,8 +10,8 @@
   var S={
     ar:{chT:'كيف تحب تسوي فحصك؟',chSub:'تقدر تتوقف أو تتخطى أي خطوة. صورك تتحلل على جوالك وما تنرفع.',
       qT:'الفحص السريع',qD:'اللسان والعين والوجه · ٣ صور بس',cT:'الفحص الكامل',cD:'يضيف القوام والنبض والتنفس والألم والمشاعر',
-      step:'الخطوة',back:'رجوع',of:'من',next:'التالي',done:'خلصت ✓ التالي',skip:'تخطَّ',listen:'🔊 اسمع',exit:'إنهاء وشوف النتيجة',cam:'📷 صوّر الحين',
-      steps:{tongue:['فحص اللسان','طلّع لسانك قدام ضوء النهار، وصوّره من قريب.'],eye:['فحص العينين','افتح عيونك الثنتين زين وطالع للكاميرا، وصوّرهم من قريب في ضوء النهار. لا تغطي أي عين.'],
+      step:'الخطوة',back:'رجوع',of:'من',next:'التالي',done:'خلصت ✓ التالي',skip:'تخطَّ',listen:'🔊 اسمع',exit:'إنهاء وشوف النتيجة',cam:'📷 صوّر الحين',eyeR:'📷 العين اليمنى',eyeL:'📷 العين اليسرى',eyeRh:'العين اليمنى',eyeLh:'العين اليسرى',
+      steps:{tongue:['فحص اللسان','طلّع لسانك قدام ضوء النهار، وصوّره من قريب.'],eye:['فحص العينين','صوّر كل عين لحالها من قريب في ضوء النهار: اليمين أول، بعدين اليسار. نزّل الجفن السفلي شوي.'],
         face:['قراءة الوجه','صوّر وجهك من قدام، بدون نظارة، في ضوء طبيعي.'],posture:['القوام','خلّ أحد يصوّرك واقف من قدام ومن الجنب، من الراس لين الرجول.'],
         vitals:['النبض والتنفس','حط وجهك قدام الكاميرا واجلس ثابت نص دقيقة.'],pain:['الألم والمشاعر','اختار مكان الألم إذا فيه، وجاوب على الأسئلة القصيرة.']},
       pT:'صورة عافيتك',pSub:'لحظة تفهم فيها جسمك أكثر.',pDone:'سوّيت',pSkipped:'ما سوّيت',pNone:'ما سوّيت أي فحص بعد. صوّر صورة وحدة على الأقل عشان تطلع صورة عافيتك.',noneGo:'سوّ فحص اللسان',home:'ارجع للصفحة الرئيسية',
@@ -21,8 +21,8 @@
       voice:'ar-SA',urgT:'لا تنتظر التقرير',urg:'نتايجك فيها علامة تحتاج فحص طبي. روح للطبيب أو الطوارئ (٩١١) الحين، وبعدين تقدر ترجع للتقرير.',priv:'🔒 صورتك تتحلل في متصفحك وما تنرفع لأي مكان.',mb:'أول مرة بس: يتجهز حوالي {n} ميغا على جوالك. الأفضل على الواي فاي.',brand:'جسمك يستحق لحظة من اهتمامك.'},
     en:{chT:'How would you like to do your check?',chSub:'You can pause or skip any step. Your photos are analyzed on your phone and never uploaded.',
       qT:'Quick check',qD:'Tongue, eyes and face · just 3 photos',cT:'Complete check',cD:'Adds posture, pulse & breathing, pain and feelings',
-      step:'Step',back:'Back',of:'of',next:'Next',done:'Done ✓ Next',skip:'Skip',listen:'🔊 Listen',exit:'Finish & see my portrait',cam:'📷 Take the photo',
-      steps:{tongue:['Tongue check','Stick out your tongue in daylight and take a close photo.'],eye:['Eye check','Open both eyes wide, look at the camera and take a close photo in daylight. Keep both eyes uncovered.'],
+      step:'Step',back:'Back',of:'of',next:'Next',done:'Done ✓ Next',skip:'Skip',listen:'🔊 Listen',exit:'Finish & see my portrait',cam:'📷 Take the photo',eyeR:'📷 Right eye',eyeL:'📷 Left eye',eyeRh:'Right eye',eyeLh:'Left eye',
+      steps:{tongue:['Tongue check','Stick out your tongue in daylight and take a close photo.'],eye:['Eye check','Photograph each eye on its own, close up, in daylight: right eye first, then left. Pull the lower lid down slightly.'],
         face:['Face reading','Take a front photo of your face, without glasses, in natural light.'],posture:['Posture','Ask someone to photograph you standing, from the front and the side, head to feet.'],
         vitals:['Pulse & breathing','Keep your face in front of the camera and sit still for half a minute.'],pain:['Pain & feelings','Choose where it hurts, if anywhere, and answer a few short questions.']},
       pT:'Your Wellness Portrait',pSub:'A moment to understand yourself better.',pDone:'Done',pSkipped:'Not done',pNone:'No checks completed yet. Add one photo to create your Wellness Portrait.',noneGo:'Complete the tongue check',home:'Return home',
@@ -32,8 +32,8 @@
       voice:'en-US',urgT:'Please don’t wait for a report',urg:'Your answers include a sign that needs medical care. Please see a doctor or call 911 now. You can come back for a wellness report later.',priv:'🔒 Your photo is analyzed in this browser and is not uploaded.',mb:'First time only: prepares about {n} MB on this phone. Wi‑Fi recommended.',brand:'Your body deserves a moment of your attention.'},
     es:{chT:'¿Cómo quiere hacer su revisión?',chSub:'Puede pausar u omitir cualquier paso. Sus fotos se analizan en su teléfono y nunca se suben.',
       qT:'Revisión rápida',qD:'Lengua, ojos y cara · solo 3 fotos',cT:'Revisión completa',cD:'Añade postura, pulso y respiración, dolor y emociones',
-      step:'Paso',back:'Atrás',of:'de',next:'Siguiente',done:'Listo ✓ Siguiente',skip:'Omitir',listen:'🔊 Escuchar',exit:'Terminar y ver mi retrato',cam:'📷 Tomar la foto',
-      steps:{tongue:['Revisión de la lengua','Saque la lengua con luz de día y tome una foto de cerca.'],eye:['Revisión de los ojos','Abra bien los dos ojos, mire a la cámara y tome una foto de cerca con luz de día. No se tape ningún ojo.'],
+      step:'Paso',back:'Atrás',of:'de',next:'Siguiente',done:'Listo ✓ Siguiente',skip:'Omitir',listen:'🔊 Escuchar',exit:'Terminar y ver mi retrato',cam:'📷 Tomar la foto',eyeR:'📷 Ojo derecho',eyeL:'📷 Ojo izquierdo',eyeRh:'Ojo derecho',eyeLh:'Ojo izquierdo',
+      steps:{tongue:['Revisión de la lengua','Saque la lengua con luz de día y tome una foto de cerca.'],eye:['Revisión de los ojos','Fotografíe cada ojo por separado, de cerca, con luz de día: primero el derecho y luego el izquierdo. Baje un poco el párpado inferior.'],
         face:['Lectura del rostro','Tome una foto de frente de su cara, sin lentes, con luz natural.'],posture:['Postura','Pida a alguien que le fotografíe de pie, de frente y de lado, de la cabeza a los pies.'],
         vitals:['Pulso y respiración','Mantenga la cara frente a la cámara y quédese quieto medio minuto.'],pain:['Dolor y emociones','Elija dónde le duele, si le duele, y conteste unas preguntas cortas.']},
       pT:'Su Retrato de Bienestar',pSub:'Un momento para conocerse mejor.',pDone:'Hecho',pSkipped:'No hecho',pNone:'Aún no ha completado ninguna revisión. Añada una foto para crear su Retrato de Bienestar.',noneGo:'Hacer la revisión de la lengua',home:'Volver al inicio',
@@ -46,14 +46,18 @@
   var RES={tongue:'tr',eye:'er',face:'fr',posture:'pr',vitals:'vres',pain:'pres'};
   var INP={tongue:'tf',eye:'ef',face:'ff'};
   var MB={tongue:29,eye:24,face:26,posture:12,vitals:4};
-  var J=null;/* {plan:[...], i:0, done:{}, skipped:{}} */
+  var J=null,EYE={side:'R',R:null,L:null,busy:false};
+  function eyeBusy(){var el=document.getElementById('er');var t=(el&&el.innerText)||'';return /جاري التحليل|Analyzing|Analizando/.test(t)}
+  function eyeTick(){if(!J||J.plan[J.i]!=='eye'||!EYE.busy||eyeBusy())return;var el=document.getElementById('er');if(!el||!hasResult('eye'))return;EYE.busy=false;
+    var strip=function(h){var d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('.ptrad').forEach(function(x){x.remove()});return d.innerHTML};if(EYE.side==='R'){EYE.R=strip(el.innerHTML);EYE.side='L'}else{EYE.L=strip(el.innerHTML);EYE.side='done';el.innerHTML='<h4 class="jeyeh">'+esc(S.eyeRh)+'</h4>'+EYE.R+'<h4 class="jeyeh">'+esc(S.eyeLh)+'</h4>'+EYE.L}}
+  setInterval(eyeTick,700);/* {plan:[...], i:0, done:{}, skipped:{}} */
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   /* switch the visible section without the tab click, so the site does not pre-download every model for steps the person may skip;
      models download when the photo is chosen */
   function stopVitals(){var v=document.querySelector('section#vitals.on');var b=document.getElementById('vstop');if(v&&b&&!b.hidden&&!b.disabled)try{b.click()}catch(e){}}
   function tab(t){if(t!=='vitals')stopVitals();document.querySelectorAll('.tabs button[data-t]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-t')===t)});document.querySelectorAll('section').forEach(function(x){x.classList.toggle('on',x.id===t)});var el=document.getElementById(t);if(el)setTimeout(function(){var y=el.getBoundingClientRect().top+scrollY-12;scrollTo({top:Math.max(0,y),behavior:'smooth'})},90)}
   function hasResult(t){var el=document.getElementById(RES[t]);if(!el)return false;var txt=(el.innerText||'').trim();if(txt.length<20)return false;
-    var items=el.querySelectorAll('.item');if(items.length&&[].every.call(items,function(i){return i.children.length===1&&i.firstElementChild.classList.contains('note')}))return false;return true}
+    var items=el.querySelectorAll('.item');if(items.length&&[].every.call(items,function(i){return i.children.length===1&&i.firstElementChild.classList.contains('note')||(INP[t]&&(i.classList.contains('flag')||i.classList.contains('amber')))}))return false;return true}
   function speak(text){try{var s=window.speechSynthesis;if(!s)return;s.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=S.voice;u.rate=.92;
       var v=(s.getVoices()||[]).filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(S.voice.slice(0,2))===0})[0];if(v)u.voice=v;s.speak(u)}catch(e){}}
   /* ---- dialogs (reuse premium.js dialog look) ---- */
@@ -78,7 +82,7 @@
     b.querySelector('#jexit').onclick=function(){finish()};
     b.querySelector('#jprev').onclick=function(){if(J&&J.i>0)step(J.i-1)};
     b.querySelector('#jlis').onclick=function(){var s=S.steps[J.plan[J.i]];speak(s[0]+'. '+s[1])};
-    b.querySelector('#jcam').onclick=function(){var id=INP[J.plan[J.i]];var inp=id&&document.getElementById(id);if(inp){inp.click();return}
+    b.querySelector('#jcam').onclick=function(){var id=INP[J.plan[J.i]];var inp=id&&document.getElementById(id);if(J.plan[J.i]==='eye'&&EYE.side==='done'){EYE={side:'R',R:null,L:null,busy:false}}if(J.plan[J.i]==='eye')EYE.busy=true;if(inp){inp.value='';inp.click();return}
       if(J.plan[J.i]==='vitals'){var v=document.getElementById('vcam');if(v){v.click();v.scrollIntoView({behavior:'smooth',block:'center'})}return}
       var sec=document.getElementById(J.plan[J.i]);sec&&sec.scrollIntoView({behavior:'smooth',block:'start'})};
     return b}
@@ -87,7 +91,7 @@
     document.getElementById('jdots').innerHTML=J.plan.map(function(p,k){return '<i class="'+(k<J.i?'d':k===J.i?'c':'')+'"></i>'}).join('');
     document.getElementById('jtitle').textContent=s[0];document.getElementById('jtip').textContent=s[1];
     var nx=document.getElementById('jnext');nx.textContent=ok?S.done:S.next;nx.classList.toggle('jok',ok);nx.disabled=!ok;nx.setAttribute('aria-disabled',String(!ok));
-    document.getElementById('jprev').hidden=J.i===0;var cam=document.getElementById('jcam');cam.hidden=!(INP[t]||t==='vitals');var pv=document.getElementById('jpriv');pv.hidden=!(INP[t]||t==='vitals'||t==='posture');var mb=MB[t];pv.textContent=S.priv+(mb&&!seen(t)?' '+S.mb.replace('{n}',L==='ar'?String(mb).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}):mb):'');}
+    document.getElementById('jprev').hidden=J.i===0;var cam=document.getElementById('jcam');cam.hidden=!(INP[t]||t==='vitals');cam.textContent=t==='eye'?(EYE.side==='L'?S.eyeL:EYE.side==='done'?'✓ '+S.eyeRh+' · '+S.eyeLh:S.eyeR):S.cam;var pv=document.getElementById('jpriv');pv.hidden=!(INP[t]||t==='vitals'||t==='posture');var mb=MB[t];pv.textContent=S.priv+(mb&&!seen(t)?' '+S.mb.replace('{n}',L==='ar'?String(mb).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}):mb):'');}
   function seen(t){try{var k={tongue:'tongue',eye:'eye',face:'skin',posture:'pose',vitals:'face'}[t];return !!localStorage.getItem('bc_mdl_'+k)}catch(e){return false}}
   function start(plan){J={plan:PLANS[plan]||PLANS.quick,i:0,done:{},skipped:{},kind:plan};try{localStorage.setItem('bc_journey',plan)}catch(e){}
     document.documentElement.classList.add('jmode');bar();step(0)}

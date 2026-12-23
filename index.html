@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=4"></script><script>if(/[?&]selftest/.test(location.search)){var st=document.createElement('script');st.src='selftest.js?v=2';document.head.appendChild(st)}</script><script src="brandtree.js?v=3"></script><script src="brand.js?v=43"></script><style>html.brand:not(.pready) body{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add('pready')},2500)</script><script src="premium.js?v=13" defer></script><script src="journey.js?v=7" defer></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=4"></script><script>if(/[?&]selftest/.test(location.search)){var st=document.createElement('script');st.src='selftest.js?v=2';document.head.appendChild(st)}</script><script src="brandtree.js?v=3"></script><script src="brand.js?v=43"></script><style>html.brand:not(.pready) body{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add('pready')},2500)</script><script src="premium.js?v=14" defer></script><script src="journey.js?v=8" defer></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فحص الجسم بالذكاء الاصطناعي</title>
 <meta name="claude:search" content="A body-check screening page that runs three AI models in the browser: tongue sign detection, external eye condition screening and posture analysis from front and side photos. The person uploads photos, sees the photo annotated with boxes or a skeleton, and reads findings in Arabic with a note on reliability. Clinical dark-teal workspace with three sections, plus a product barcode and ingredient scanner that scores food and cosmetics like Yuka, a 21-day habit programme with a progress dashboard, guided breathing, balance tests and a research-readiness questionnaire.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Amiri:wght@700&display=swap">
@@ -70,7 +70,7 @@ h2{margin:0 0 6px;font-size:20px}
 </section>
 <section id="eye">
 <div class="card"><div class="row"><label class="up">صورة العين<input type="file" accept="image/*" hidden id="ef"></label></div>
-<div class="view" id="ev"><div class="ph">صورة قريبة للعينين الثنتين من الأمام، العينين مفتوحة، بدون فلاش قوي. إذا لابس عدسات ملونة شيلها قبل التصوير.</div></div></div>
+<div class="view" id="ev"><div class="ph">صورة قريبة للعين من الأمام، العين مفتوحة، بدون فلاش قوي. إذا لابس عدسات ملونة شيلها قبل التصوير.</div></div></div>
 <div class="card"><h2>فحص العين</h2><figure class="exv"><video src="https://video.wixstatic.com/video/6bf906_28fb32428a5949359dfe0d7e03cc0ec0/file#t=10" data-from="10" autoplay muted playsinline preload="metadata"></video><figcaption><b>مثال</b> صورة لكل عين، والجفن السفلي منزّل شوي، بدون عدسات</figcaption></figure><button class="rep" data-r="er" data-v="ev" data-t="تقرير فحص العين" hidden style="margin:6px 0;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer">حفظ التقرير كصورة</button><div class="res" id="er"></div>
 <p class="note">قراءة آلية استرشادية، ما راجعها طبيب بعد. مو تشخيص. أي ألم أو احمرار شديد أو تغيّر في النظر يحتاج طبيب عيون بسرعة.</p></div>
 </section>
@@ -985,7 +985,7 @@ $('ff').onchange=async e=>{const f=e.target.files[0];if(!f)return;LASTF.ff=f;$('
    h+='<div class="item"><b>البشرة (نموذج ذكاء اصطناعي)</b><span class="note">'+(ks.length?ks.map(k=>esc(SK[k][0])).join(' · '):'ما ظهرت علامات واضحة')+(uns.length?'<br>غير واضح في هالصورة: '+uns.map(k=>esc(SK[k][0])).join('، '):'')+' — يقرأ الهالات والانتفاخ وتهدّل الجفن والاحمرار والتجاعيد والحبوب'+(cp?' (نموذجين مع بعض)':'')+'، والإضاءة تأثر عليه</span></div>'}catch(e){}}
   const SKC=window.__skinCnt||{};(window.BCS=window.BCS||{}).face={flags,lip:lipTxt[2],miz,skin:Object.keys(SKC).map(Number),scl:SCL,cal:!!CAL};h+=aromaFrom('f',{flags,miz,skin:SKC});window.__skinCnt=null;
   $('fr').innerHTML=h;FR={flags,lip:lipTxt,prop,miz}}
- catch(err){$('fr').innerHTML='<div class="item flag"><b>ما قدرنا نحلل الصورة</b>'+esc(err.message||err)+'</div>'}};
+ catch(err){const gm=/activeTexture|webgl|WebGL|getContext|emscripten/i.test(String(err&&err.message||err));$('fr').innerHTML='<div class="item flag"><b>ما قدرنا نحلل الصورة</b>'+esc(gm?'ما قدرنا نشغّل تحليل الوجه على هالجهاز. جرّب من جوالك أو من Chrome أو Safari محدّث، وكمّل باقي الفحوصات.':(err.message||err))+'</div>'}};
 window.__BC={sess,letterbox,decode,rules};
 }
 </script><script>(()=>{
