@@ -170,3 +170,5 @@ html.jmode body{padding-bottom:230px!important}
   #jbar .jlis{flex:0 0 64px}#jbar .jlis .jlt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   #jbar .jpriv{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
+.jdlg .jopt{background:#fffaf0!important;color:#0f2a2e!important;border:2px solid #d4af6c!important}
+.jdlg .jopt:hover,.jdlg .jopt:focus-visible{background:#fff2d6!important}
