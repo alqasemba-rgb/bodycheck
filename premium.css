@@ -153,3 +153,11 @@ html.jmode body{padding-bottom:230px!important}
 @media(max-width:520px){#jresume{top:auto;bottom:66px}}
 .jurg{margin:12px 0}
 #jbar .jexit[hidden]{display:none}
+#jbar .jnext:disabled{opacity:.45;cursor:not-allowed}
+.jnone{font-size:17px;margin:14px 0}
+#jresume .pa{width:100%;margin-top:8px}
+@media (max-width:400px){
+  #jbar .jdots{display:none}#jbar .jtop{justify-content:space-between}#jbar .jexit{font-size:13px;padding:4px 8px}
+  #jbar .jtip{font-size:15px}#jbar .jpriv{font-size:12px}#jbar .jtitle{font-size:19px}
+  #jbar .jb{min-height:50px;font-size:16.5px}
+}

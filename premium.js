@@ -4,7 +4,7 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=12';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=14';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
   var API=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/submit';
@@ -12,7 +12,7 @@
   var PHOTO='dr-qasem.webp';
   var T={
     ar:{
-      lede:'لسانك، وعينك، ووجهك، وقوامك، ونبضك، ومشاعرك… تقراها لك المدرسة الصينية والكورية والعربية. صورك تتحلل على جوالك وما تنرفع لأي مكان.',
+      lede:'فحص عافية خاص، خطوة بسيطة بكل مرة. ابدأ بلسانك وعيونك ووجهك، وزد القوام والنبض والمشاعر إذا تبي. تقراها لك المدارس الصينية والكورية والعربية. مجاني · بدون حساب · صورك تبقى على جوالك.',
       emerg:'للحالات الطارئة: إذا عندك ألم في الصدر، أو ضيق تنفس شديد، أو إغماء، أو علامات جلطة، اتصل بالطوارئ (٩١١ أو رقم الطوارئ في بلدك) فوراً. هذا الفحص مو للحالات الطارئة.',
       fPriv:'الخصوصية',fTerms:'الشروط',fRef:'الاسترجاع',fCont:'تواصل',
       pT:'الخصوصية والشروط',wipe:'احذف بياناتي المحفوظة على هذا الجهاز',wipe2:'اضغط مرة ثانية للتأكيد',wiped:'انحذفت ✓',
@@ -27,10 +27,10 @@
       go:'ابدأ فحصك المجاني',sample:'شوف نموذج التقرير',
       docName:'د. قاسم الصواد',docCred:'حاصل على دكتوراه في الكايروبراكتك',docRole:'يجمع بين العافية الوظيفية والشمولية · عضو معهد علوم الببتيدات',docPlace:'Remedy Wellness · ميلبيتاس، كاليفورنيا',
       ok:'مراجعة شخصية',oTitle:'تقرير عافية يراجعه الدكتور',oPrice:'$39',
-      oText:'د. قاسم يقرا نتايج فحصك بنفسه ويكتب لك تقرير وخطة عملية للأكل والحركة والنوم. إرشاد عافية تثقيفي، مو تشخيص.',
+      oText:'د. قاسم يراجع نتايجك بنفسه ويعتمد تقريرك المكتوب، مع إرشادات عملية للأكل والحركة والنوم. إرشاد عافية تثقيفي، مو تشخيص.',
       oList:['يراجعه الدكتور شخصياً','يوصلك خلال ٣ أيام عمل','استرجاع كامل لو ما وصل خلال ٧ أيام عمل'],oBtn:'اطلب تقريرك',
       explore:'استكشف أكثر: التحاليل، الدماغ، صيدلية المطبخ',
-      ordT:'اطلب تقريرك المكتوب',ordSub:'خطوتين بس: فحصك المجاني، وبعدها ترسل نتايجك وتدفع بضغطة وحدة.',
+      ordT:'اطلب تقريرك المكتوب',ordSub:'خطوتين قصيرة: تخلص فحصك المجاني، وبعدها ترسل نتايجك وتدفع بأمان عن طريق Clover.',
       s1:'سوّ الفحص المجاني',s1d:'كل ما زادت الأقسام اللي تسويها (اللسان، العين، القوام، النبض، المشاعر) صار التقرير أشمل.',s1b:'ابدأ الفحص',
       s2:'ادفع ٣٩ دولار',s2d:'تنفتح صفحة دفع Clover الآمنة. يظهر الدفع في كشف حسابك باسم عيادتنا: UNLTD CHIRO (Unlimited Chiropractic).',s2b:'ادفع ٣٩$ عبر Clover',
       s3:'أرسل لنا ملف نتايجك',s3d:'افتح «التقرير الكامل» واحفظه PDF، وأرسله مع إيصال الدفع إلى '+MAIL+'. لا ترسل صور ولا ملفات تحاليل؛ ملف النتايج يكفي.',s3b:'افتح التقرير الكامل',s3m:'أرسل بالإيميل',
@@ -47,7 +47,7 @@
       smBtn:'اطلب تقريرك — ٣٩$',close:'إغلاق'
     },
     en:{
-      lede:'Your tongue, eye, face, posture, pulse and emotions… read for you by the Chinese, Korean and Arabic schools. Your photos are analysed on your phone and never uploaded.',
+      lede:'A private wellness check, one simple step at a time. Start with your tongue, eyes and face; add posture, pulse and feelings only if you want. Read through the Chinese, Korean and Arabic traditions. Free · No account · Photos stay on your phone.',
       emerg:'Emergencies: if you have chest pain, severe shortness of breath, fainting or signs of a stroke, call 911 (or your local emergency number) now. This check is not for emergencies.',
       fPriv:'Privacy',fTerms:'Terms',fRef:'Refunds',fCont:'Contact',
       pT:'Privacy & terms',wipe:'Delete my data saved on this phone',wipe2:'Tap again to confirm',wiped:'Deleted ✓',
@@ -62,10 +62,10 @@
       go:'Start my free check',sample:'See a sample report',
       docName:'Dr. Qasem Al Sawad',docCred:'Holder of a Doctorate of Chiropractic (D.C.)',docRole:'Integrating functional and holistic wellness · Peptide Science Institute member',docPlace:'Remedy Wellness · Milpitas, California',
       ok:'Personal review',oTitle:'Doctor-reviewed wellness report',oPrice:'$39',
-      oText:'Dr. Qasem reads your check results himself and writes you a report with a practical food, movement and sleep plan. Educational wellness guidance, not a diagnosis.',
+      oText:'Dr. Qasem personally reviews your results and approves your written wellness report, with practical food, movement and sleep guidance. Educational wellness guidance, not a diagnosis.',
       oList:['Reviewed by the doctor personally','Delivered within 3 business days','Full refund if not delivered in 7 business days'],oBtn:'Order my report',
       explore:'Explore more: labs, brain, kitchen pharmacy',
-      ordT:'Order your written report',ordSub:'Just two steps: your free check, then send your results and pay in one tap.',
+      ordT:'Order your written report',ordSub:'Two short steps: complete your free check, then send your results and pay securely on Clover.',
       s1:'Do the free check',s1d:'The more sections you complete (tongue, eye, posture, pulse, emotions), the fuller your report.',s1b:'Start the check',
       s2:'Pay $39',s2d:'Clover’s secure payment page opens. The charge shows on your statement under our clinic’s name: UNLTD CHIRO (Unlimited Chiropractic).',s2b:'Pay $39 with Clover',
       s3:'Send us your results file',s3d:'Open “Full report”, save it as PDF and email it with your payment receipt to '+MAIL+'. Please don’t send photos or lab files — the results file is enough.',s3b:'Open full report',s3m:'Send by email',
@@ -82,7 +82,7 @@
       smBtn:'Order my report — $39',close:'Close'
     },
     es:{
-      lede:'Tu lengua, tu ojo, tu rostro, tu postura, tu pulso y tus emociones… leídos por las escuelas china, coreana y árabe. Tus fotos se analizan en tu teléfono y nunca se suben.',
+      lede:'Una revisión de bienestar privada, un paso sencillo a la vez. Empiece con su lengua, sus ojos y su cara; añada postura, pulso y emociones solo si quiere. Leídos según las tradiciones china, coreana y árabe. Gratis · Sin cuenta · Sus fotos se quedan en su teléfono.',
       emerg:'Emergencias: si tienes dolor de pecho, falta de aire intensa, desmayo o signos de un derrame cerebral, llama al 911 (o al número de emergencias de tu país) ahora. Este chequeo no es para emergencias.',
       fPriv:'Privacidad',fTerms:'Términos',fRef:'Reembolsos',fCont:'Contacto',
       pT:'Privacidad y términos',wipe:'Borrar mis datos guardados en este teléfono',wipe2:'Toque otra vez para confirmar',wiped:'Borrado ✓',
@@ -97,10 +97,10 @@
       go:'Empezar mi chequeo gratis',sample:'Ver un informe de muestra',
       docName:'Dr. Qasem Al Sawad',docCred:'Titular de un Doctorado en Quiropráctica (D.C.)',docRole:'Integra el bienestar funcional y holístico · Miembro del Peptide Science Institute',docPlace:'Remedy Wellness · Milpitas, California',
       ok:'Revisión personal',oTitle:'Informe de bienestar revisado por el doctor',oPrice:'$39',
-      oText:'El Dr. Qasem lee personalmente los resultados de tu chequeo y te escribe un informe con un plan práctico de alimentación, movimiento y sueño. Orientación educativa de bienestar, no un diagnóstico.',
+      oText:'El Dr. Qasem revisa personalmente sus resultados y aprueba su informe escrito de bienestar, con orientación práctica sobre alimentación, movimiento y sueño. Orientación educativa, no un diagnóstico.',
       oList:['Revisado por el doctor en persona','Entrega en 3 días hábiles','Reembolso total si no llega en 7 días hábiles'],oBtn:'Pedir mi informe',
       explore:'Explorar más: análisis, cerebro, farmacia de cocina',
-      ordT:'Pide tu informe escrito',ordSub:'Solo dos pasos: tu chequeo gratis y luego envías tus resultados y pagas con un toque.',
+      ordT:'Pide tu informe escrito',ordSub:'Dos pasos cortos: complete su chequeo gratis y luego envíe sus resultados y pague de forma segura con Clover.',
       s1:'Haz el chequeo gratis',s1d:'Cuantas más secciones completes (lengua, ojo, postura, pulso, emociones), más completo será tu informe.',s1b:'Empezar el chequeo',
       s2:'Paga $39',s2d:'Se abre la página de pago segura de Clover. El cargo aparece en tu estado de cuenta con el nombre de nuestra clínica: UNLTD CHIRO (Unlimited Chiropractic).',s2b:'Pagar $39 con Clover',
       s3:'Envíanos tu archivo de resultados',s3d:'Abre «Informe completo», guárdalo en PDF y envíalo con tu recibo de pago a '+MAIL+'. No envíes fotos ni archivos de laboratorio: el archivo de resultados es suficiente.',s3b:'Abrir informe completo',s3m:'Enviar por correo',
@@ -127,7 +127,10 @@
     d.querySelector('.px').onclick=function(){hide(d)};d.addEventListener('click',function(e){if(e.target===d)hide(d)});return d}
   function show(d){lastFocus=document.activeElement;d.hidden=false;document.body.style.overflow='hidden';var b=d.querySelector('.px');if(b)b.focus()}
   function hide(d){d.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
-  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o=document.querySelector('.pdlg:not([hidden])');if(o)hide(o)});
+  document.addEventListener('keydown',function(e){var o=document.querySelector('.pdlg:not([hidden])');if(!o)return;
+    if(e.key==='Escape'){if(o.classList.contains('jdlg')){o.remove();document.body.style.overflow=''}else hide(o);return}
+    if(e.key!=='Tab')return;var f=[].filter.call(o.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'),function(x){return !x.disabled&&x.offsetParent!==null});if(!f.length)return;
+    var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!o.contains(document.activeElement)){e.preventDefault();a.focus()}});
   function sample(){return dlg('psample',
     '<span class="ptag">'+esc(T.smTag)+'</span><h2>'+esc(T.smT)+'</h2><div class="pmeta">'+esc(T.smMeta)+'</div>'+
     '<h3>'+esc(T.h1)+'</h3><p>'+esc(T.p1)+'</p><h3>'+esc(T.h2)+'</h3><ul>'+li(T.l2)+'</ul><h3>'+esc(T.h3)+'</h3><ol>'+li(T.l3)+'</ol>'+
