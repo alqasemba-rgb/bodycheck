@@ -15,7 +15,7 @@ export async function onRequestPost({ request, env }) {
   if (!b || b.v !== 1 || typeof b.ek !== 'string' || typeof b.iv !== 'string' || typeof b.ct !== 'string') return json({ ok: false, error: 'bad_payload' }, 400);
   // light rate limit: 6 submissions per hour per IP (hashed)
   const ip = request.headers.get('cf-connecting-ip') || '0';
-  const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + (env.ADMIN_TOKEN || ''))))].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
+  const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + 'bodycheck-rl-v1')))].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
   const rk = 'rl:' + h, n = +(await env.SUBS.get(rk) || 0);
   if (n >= 6) return json({ ok: false, error: 'rate_limited' }, 429);
   await env.SUBS.put(rk, String(n + 1), { expirationTtl: 3600 });

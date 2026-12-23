@@ -1,11 +1,12 @@
-// Admin API for the review agent. Needs header  Authorization: Bearer <ADMIN_TOKEN>.
+// Admin API for the review agent. Needs header  Authorization: Bearer <token>; only the token's SHA-256 is stored here.
+const ADMIN_HASH = 'af340744aae31c92eecf2d2b9b514621e76094a6d2807441040bb1422738def0';
 // GET  /api/admin/list            -> pending orders (metadata only)
 // GET  /api/admin/get?key=...     -> one encrypted record
 // POST /api/admin/done?key=...    -> delete a record once it is safely in Jane
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
-function ok(request, env) { const a = request.headers.get('authorization') || ''; return env.ADMIN_TOKEN && a === 'Bearer ' + env.ADMIN_TOKEN; }
+async function ok(request) { const a = request.headers.get('authorization') || ''; if (!a.startsWith('Bearer ')) return false; const d = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(a.slice(7))))].map(x => x.toString(16).padStart(2, '0')).join(''); return d === ADMIN_HASH; }
 export async function onRequest({ request, env, params }) {
-  if (!ok(request, env)) return json({ ok: false, error: 'unauthorized' }, 401);
+  if (!(await ok(request))) return json({ ok: false, error: 'unauthorized' }, 401);
   if (!env.SUBS) return json({ ok: false, error: 'storage_not_configured' }, 503);
   const p = (params.path || []).join('/'), u = new URL(request.url), key = u.searchParams.get('key') || '';
   if (p === 'list' && request.method === 'GET') {
