@@ -217,7 +217,7 @@
   function go(){var n=0;(function tick(){var done=false;try{done=build()}catch(e){}if(done||document.querySelector('header.hero .poffer'))document.documentElement.classList.add('pready');if(++n<40&&!done)setTimeout(tick,120);else if(done)setTimeout(build,2500)})()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
   function tradLabels(){['tr','er','fr'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var t=(el.innerText||'').trim();if(t.length<20||el.querySelector('.ptrad'))return;
-      var items=el.querySelectorAll('.item');if(items.length&&[].every.call(items,function(i){return i.children.length===1&&i.firstElementChild.classList.contains('note')}))return;
+      var items=el.querySelectorAll('.item');if(items.length&&[].every.call(items,function(i){return i.children.length===1&&i.firstElementChild.classList.contains('note')||i.classList.contains('amber')||i.classList.contains('flag')}))return;
       var d=document.createElement('div');d.className='ptrad';d.setAttribute('data-noi18n','1');d.dir=DIR;d.textContent=T.tradL;el.insertBefore(d,el.firstChild)})}
   setInterval(tradLabels,1500);
   window.__premium={show:show,hide:hide,order:order,sample:sample,collect:collect};

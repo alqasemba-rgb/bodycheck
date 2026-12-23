@@ -45,7 +45,7 @@
   var PLANS={quick:['tongue','eye','face'],full:['tongue','eye','face','posture','vitals','pain']};
   var RES={tongue:'tr',eye:'er',face:'fr',posture:'pr',vitals:'vres',pain:'pres'};
   var INP={tongue:'tf',eye:'ef',face:'ff'};
-  var MB={tongue:57,eye:41,face:48,posture:12,vitals:4};
+  var MB={tongue:29,eye:24,face:26,posture:12,vitals:4};
   var J=null;/* {plan:[...], i:0, done:{}, skipped:{}} */
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   /* switch the visible section without the tab click, so the site does not pre-download every model for steps the person may skip;
