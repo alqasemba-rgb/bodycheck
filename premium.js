@@ -4,7 +4,7 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=7';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=9';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
   var API=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/submit';
@@ -15,13 +15,13 @@
       lede:'لسانك، وعينك، ووجهك، وقوامك، ونبضك، ومشاعرك… تقراها لك المدرسة الصينية والكورية والعربية. صورك تتحلل على جوالك وما تنرفع لأي مكان.',
       emerg:'للحالات الطارئة: إذا عندك ألم في الصدر، أو ضيق تنفس شديد، أو إغماء، أو علامات جلطة، اتصل بالطوارئ (٩١١ أو رقم الطوارئ في بلدك) فوراً. هذا الفحص مو للحالات الطارئة.',
       fPriv:'الخصوصية',fTerms:'الشروط',fRef:'الاسترجاع',fCont:'تواصل',
-      pT:'الخصوصية والشروط',
+      pT:'الخصوصية والشروط',wipe:'احذف بياناتي المحفوظة على هذا الجهاز',wipe2:'اضغط مرة ثانية للتأكيد',wiped:'انحذفت ✓',
       pPriv:['الفحص المجاني يصير كله على جهازك: صورك وإجاباتك ما تنرفع لنا ولا لأي سيرفر.','إذا طلبت التقرير المدفوع، أنت اللي تختار ترسل لنا نتايجك (بدون صور)، وتتشفّر على جهازك قبل الإرسال، ونستخدمها بس عشان نكتب تقريرك وتنحفظ في ملفك عندنا.','الدفع يتم عن طريق Clover، وإحنا ما نشوف بيانات بطاقتك.','تقدر تطلب حذف ملفك وتقريرك في أي وقت بإيميل إلى info@drqba.com.'],
       pTerms:['Body Check إرشاد عافية تثقيفي مبني على مدارس الطب التقليدي وملاحظات القوام. مو تشخيص ولا علاج، وما يغني عن زيارة طبيبك.','القراءات التقليدية (اللسان والعين والمزاج) تُعرض كما وردت في مصادرها، وما هي قياسات طبية.','الخدمة للبالغين ١٨ سنة وفوق.'],
       pRef:['سعر التقرير ٣٩ دولار أمريكي.','يبدأ وقت التسليم من وصول نتايجك والدفع، ويوصلك التقرير خلال ٣ أيام عمل.','إذا ما وصلك التقرير خلال ٧ أيام عمل، نرجع لك المبلغ كامل على نفس البطاقة. اطلبه بإيميل إلى info@drqba.com.'],
       pCont:['Remedy Wellness · 1820 Clear Lake Ave، ميلبيتاس، كاليفورنيا','الإيميل: info@drqba.com'],
       sx:'أرسل نتايجك للدكتور',sxd:'نتايجك تتشفّر على جهازك قبل ما تطلع، وما يقدر يفتحها إلا فريق الدكتور. الصور ما تنرسل.',
-      fName:'الاسم',fEmail:'الإيميل (يوصلك عليه التقرير)',fPhone:'الجوال أو واتساب (اختياري)',fConsent:'بالضغط على الزر، توافق إننا نستلم نتايجك (بدون صور) عشان نكتب تقريرك. بعدها تنفتح صفحة الدفع الآمنة من Clover، ويظهر الدفع باسم عيادتنا UNLTD CHIRO.',fSend:'أرسل نتايجي وادفع ٣٩$',fSending:'جاري الإرسال…',
+      fName:'الاسم',fEmail:'الإيميل (يوصلك عليه التقرير)',fPhone:'الجوال أو واتساب (اختياري)',fConsent:'بالضغط على الزر، توافق إننا نستلم نتايجك (بدون صور) عشان نكتب تقريرك. بعدها تنفتح صفحة الدفع الآمنة من Clover، ويظهر الدفع باسم عيادتنا UNLTD CHIRO. طلبك ينحفظ قبل ما تنفتح صفحة الدفع، فلو انقطع شي ما يضيع.',fSend:'أرسل نتايجي وكمّل للدفع · ٣٩$',fSending:'جاري الإرسال…',
       fNeed:'اكتب اسمك وإيميلك.',fEmpty:'ما لقينا نتايج. سوّ قسم واحد على الأقل من الفحص المجاني أول.',fRate:'أرسلت طلبات كثيرة من نفس الجهاز. جرّب بعد ساعة أو راسلنا على info@drqba.com',fErr:'ما قدرنا نرسل الحين. جرّب بعد شوي أو راسلنا على '+'info@drqba.com',fOk:'وصلت نتايجك ✓ كمّل الدفع في الصفحة اللي انفتحت. رقم طلبك:',
       s3p:'ادفع ٣٩ دولار',s3pd:'تنفتح صفحة دفع Clover الآمنة. اكتب نفس اسمك عشان نربط الدفع بطلبك. يظهر الدفع في كشف حسابك باسم عيادتنا: UNLTD CHIRO (Unlimited Chiropractic).',s3pb:'ادفع ٣٩$ عبر Clover',
       go:'ابدأ فحصك المجاني',sample:'شوف نموذج التقرير',
@@ -37,7 +37,7 @@
       s4:'يوصلك تقريرك',s4d:'تقرير مكتوب وخطة لأربعة أسابيع على إيميلك خلال ٣ أيام عمل.',
       fine:'إذا ما وصلك التقرير خلال ٧ أيام عمل نرجع لك المبلغ كامل. هذا إرشاد عافية تثقيفي يعتمد على مدارس الطب التقليدي، مو تشخيص ولا علاج، وما يغني عن زيارة طبيبك. إذا شفنا في نتايجك شي يحتاج طبيب، نقولك بوضوح.',
       mailSubj:'Body Check — طلب تقرير يراجعه الدكتور',mailBody:'السلام عليكم،\nمرفق ملف نتايجي (PDF) وإيصال الدفع.\nالاسم:\nرقم الإيصال:\n',
-      smT:'نموذج تقرير',smTag:'نموذج · بيانات شخص افتراضي',smMeta:'هذا شكل التقرير اللي يوصلك. الأرقام والملاحظات هنا تجريبية.',
+      tradL:'قراءة تقليدية — الأعضاء المذكورة هنا حسب المدارس التقليدية، وهالقراءة ما تقيس وظيفة أي عضو. مو تشخيص.',smT:'نموذج تقرير',smPdf:'حمّل نموذج التقرير الكامل (PDF)',smTag:'نموذج · بيانات شخص افتراضي',smMeta:'هذا شكل التقرير اللي يوصلك. الأرقام والملاحظات هنا تجريبية.',
       h1:'الخلاصة',p1:'نمط عام: تعب آخر النهار، شد في الرقبة والكتفين، وهضم ثقيل بعد الأكل. النمط ظهر في أكثر من مصدر: اللسان والقوام والأسئلة.',
       h2:'وش لاحظنا',l2:['اللسان: طبقة بيضاء خفيفة وأطراف عليها آثار أسنان. في الطب الصيني التقليدي تُقرأ كإشارة لبطء الهضم والرطوبة.','القوام: الرأس متقدم للأمام شوي والكتف اليمين أعلى من اليسار.','النبض: نبض الراحة ٧٨، ضمن الطبيعي.','المشاعر: ضغط شغل مستمر، والتوتر يتجمع في الرقبة.'],
       h3:'خطتك لأربعة أسابيع',l3:['الأكل: فطور دافي (شوربة أو شوفان بالزنجبيل)، وتقليل البارد والسكر بالليل.','الحركة: تمرين سحب الذقن للخلف ١٠ مرات، ٣ مرات باليوم، ومشي ٢٠ دقيقة بعد الغدا.','النوم: آخر شاشة قبل النوم بساعة، ونفس موعد النوم كل يوم.','بعد أسبوعين: أعد الفحص وقارن.'],
@@ -50,13 +50,13 @@
       lede:'Your tongue, eye, face, posture, pulse and emotions… read for you by the Chinese, Korean and Arabic schools. Your photos are analysed on your phone and never uploaded.',
       emerg:'Emergencies: if you have chest pain, severe shortness of breath, fainting or signs of a stroke, call 911 (or your local emergency number) now. This check is not for emergencies.',
       fPriv:'Privacy',fTerms:'Terms',fRef:'Refunds',fCont:'Contact',
-      pT:'Privacy & terms',
+      pT:'Privacy & terms',wipe:'Delete my data saved on this phone',wipe2:'Tap again to confirm',wiped:'Deleted ✓',
       pPriv:['The free check runs entirely on your device: your photos and answers are not uploaded to us or to any server.','If you order the paid report, you choose to send us your results (no photos). They are encrypted on your device before sending, used only to write your report, and kept in your clinic file.','Payment is handled by Clover; we never see your card details.','You can ask us to delete your file and report at any time by emailing info@drqba.com.'],
       pTerms:['Body Check is educational wellness guidance based on traditional medicine schools and posture observations. It is not a diagnosis or treatment and does not replace seeing your doctor.','Traditional readings (tongue, eye, temperament) are presented as their sources describe them; they are not medical measurements.','For adults 18 and over.'],
       pRef:['The report costs $39 USD.','Delivery time starts when your results and payment arrive; your report arrives within 3 business days.','If your report has not arrived within 7 business days, we refund you in full to the same card. Ask by emailing info@drqba.com.'],
       pCont:['Remedy Wellness · 1820 Clear Lake Ave, Milpitas, California','Email: info@drqba.com'],
       sx:'Send your results to the doctor',sxd:'Your results are encrypted on your device before they leave it, and only the doctor’s team can open them. Photos are not sent.',
-      fName:'Name',fEmail:'Email (your report goes here)',fPhone:'Mobile or WhatsApp (optional)',fConsent:'By tapping the button you agree that we receive your results (no photos) to write your report. Clover’s secure payment page then opens; the charge shows under our clinic’s name, UNLTD CHIRO.',fSend:'Send my results & pay $39',fSending:'Sending…',
+      fName:'Name',fEmail:'Email (your report goes here)',fPhone:'Mobile or WhatsApp (optional)',fConsent:'By tapping the button you agree that we receive your results (no photos) to write your report. Clover’s secure payment page then opens; the charge shows under our clinic’s name, UNLTD CHIRO. Your order is saved before Clover opens, so nothing is lost if you’re interrupted.',fSend:'Send results & continue to payment · $39',fSending:'Sending…',
       fNeed:'Please enter your name and email.',fEmpty:'We couldn’t find any results. Please complete at least one section of the free check first.',fRate:'Too many requests from this device. Please try again in an hour or write to info@drqba.com',fErr:'We couldn’t send right now. Please try again shortly or write to info@drqba.com',fOk:'Your results arrived ✓ Finish paying in the page that opened. Your order number:',
       s3p:'Pay $39',s3pd:'Clover’s secure payment page opens. Use the same name so we can match your payment to your order. The charge shows on your statement under our clinic’s name: UNLTD CHIRO (Unlimited Chiropractic).',s3pb:'Pay $39 with Clover',
       go:'Start my free check',sample:'See a sample report',
@@ -72,7 +72,7 @@
       s4:'Receive your report',s4d:'A written report and a four-week plan in your inbox within 3 business days.',
       fine:'If your report hasn’t arrived within 7 business days, we refund you in full. This is educational wellness guidance drawn from traditional medicine schools — not a diagnosis or treatment, and not a substitute for seeing your doctor. If we see anything in your results that needs a physician, we’ll tell you clearly.',
       mailSubj:'Body Check — doctor-reviewed report order',mailBody:'Hello,\nAttached are my results (PDF) and my payment receipt.\nName:\nReceipt number:\n',
-      smT:'Sample report',smTag:'Sample · fictional person',smMeta:'This is what your report looks like. The numbers and notes here are made up.',
+      tradL:'Traditional interpretation — organs mentioned here follow traditional schools; this reading does not measure how any organ works. Not a diagnosis.',smT:'Sample report',smPdf:'Download the full sample report (PDF)',smTag:'Sample · fictional person',smMeta:'This is what your report looks like. The numbers and notes here are made up.',
       h1:'Summary',p1:'Overall pattern: afternoon fatigue, tight neck and shoulders, and heavy digestion after meals. The pattern showed up in more than one source: tongue, posture and questionnaire.',
       h2:'What we noticed',l2:['Tongue: a thin white coating with scalloped edges. Traditional Chinese medicine reads this as a sign of sluggish digestion and dampness.','Posture: head slightly forward, right shoulder higher than the left.','Pulse: resting pulse 78, within the normal range.','Emotions: ongoing work stress, with tension collecting in the neck.'],
       h3:'Your four-week plan',l3:['Food: a warm breakfast (soup or oats with ginger), and less cold food and sugar at night.','Movement: chin tucks, 10 reps 3 times a day, plus a 20-minute walk after lunch.','Sleep: last screen an hour before bed, and the same bedtime every day.','After two weeks: repeat the check and compare.'],
@@ -85,13 +85,13 @@
       lede:'Tu lengua, tu ojo, tu rostro, tu postura, tu pulso y tus emociones… leídos por las escuelas china, coreana y árabe. Tus fotos se analizan en tu teléfono y nunca se suben.',
       emerg:'Emergencias: si tienes dolor de pecho, falta de aire intensa, desmayo o signos de un derrame cerebral, llama al 911 (o al número de emergencias de tu país) ahora. Este chequeo no es para emergencias.',
       fPriv:'Privacidad',fTerms:'Términos',fRef:'Reembolsos',fCont:'Contacto',
-      pT:'Privacidad y términos',
+      pT:'Privacidad y términos',wipe:'Borrar mis datos guardados en este teléfono',wipe2:'Toque otra vez para confirmar',wiped:'Borrado ✓',
       pPriv:['El chequeo gratis se hace por completo en tu dispositivo: tus fotos y respuestas no se suben a nosotros ni a ningún servidor.','Si pides el informe de pago, tú decides enviarnos tus resultados (sin fotos). Se cifran en tu dispositivo antes de enviarse, solo se usan para escribir tu informe y se guardan en tu expediente de la clínica.','El pago lo gestiona Clover; nunca vemos los datos de tu tarjeta.','Puedes pedir que borremos tu archivo e informe en cualquier momento escribiendo a info@drqba.com.'],
       pTerms:['Body Check es orientación educativa de bienestar basada en escuelas de medicina tradicional y observaciones de la postura. No es un diagnóstico ni un tratamiento y no sustituye la visita a tu médico.','Las lecturas tradicionales (lengua, ojo, temperamento) se presentan como las describen sus fuentes; no son mediciones médicas.','Para adultos de 18 años o más.'],
       pRef:['El informe cuesta $39 USD.','El plazo de entrega empieza cuando llegan tus resultados y el pago; tu informe llega en 3 días hábiles.','Si tu informe no ha llegado en 7 días hábiles, te devolvemos el importe completo a la misma tarjeta. Pídelo escribiendo a info@drqba.com.'],
       pCont:['Remedy Wellness · 1820 Clear Lake Ave, Milpitas, California','Correo: info@drqba.com'],
       sx:'Envía tus resultados al doctor',sxd:'Tus resultados se cifran en tu dispositivo antes de salir y solo el equipo del doctor puede abrirlos. Las fotos no se envían.',
-      fName:'Nombre',fEmail:'Correo (aquí llega tu informe)',fPhone:'Móvil o WhatsApp (opcional)',fConsent:'Al tocar el botón aceptas que recibamos tus resultados (sin fotos) para escribir tu informe. Después se abre la página de pago segura de Clover; el cargo aparece con el nombre de nuestra clínica, UNLTD CHIRO.',fSend:'Enviar mis resultados y pagar $39',fSending:'Enviando…',
+      fName:'Nombre',fEmail:'Correo (aquí llega tu informe)',fPhone:'Móvil o WhatsApp (opcional)',fConsent:'Al tocar el botón aceptas que recibamos tus resultados (sin fotos) para escribir tu informe. Después se abre la página de pago segura de Clover; el cargo aparece con el nombre de nuestra clínica, UNLTD CHIRO. Tu pedido se guarda antes de abrir Clover, así que no se pierde nada si se interrumpe.',fSend:'Enviar resultados y continuar al pago · $39',fSending:'Enviando…',
       fNeed:'Escribe tu nombre y tu correo.',fEmpty:'No encontramos resultados. Completa primero al menos una sección del chequeo gratis.',fRate:'Demasiadas solicitudes desde este dispositivo. Intente de nuevo en una hora o escriba a info@drqba.com',fErr:'No pudimos enviar ahora. Inténtalo en un momento o escribe a info@drqba.com',fOk:'Tus resultados llegaron ✓ Termina el pago en la página que se abrió. Tu número de pedido:',
       s3p:'Paga $39',s3pd:'Se abre la página de pago segura de Clover. Usa el mismo nombre para que podamos unir tu pago a tu pedido. El cargo aparece en tu estado de cuenta con el nombre de nuestra clínica: UNLTD CHIRO (Unlimited Chiropractic).',s3pb:'Pagar $39 con Clover',
       go:'Empezar mi chequeo gratis',sample:'Ver un informe de muestra',
@@ -107,7 +107,7 @@
       s4:'Recibe tu informe',s4d:'Un informe escrito y un plan de cuatro semanas en tu correo en 3 días hábiles.',
       fine:'Si tu informe no llega en 7 días hábiles, te devolvemos el importe completo. Es orientación educativa de bienestar basada en escuelas de medicina tradicional: no es un diagnóstico ni un tratamiento, y no sustituye la visita a tu médico. Si vemos algo en tus resultados que necesite un médico, te lo diremos claramente.',
       mailSubj:'Body Check — pedido de informe revisado por el doctor',mailBody:'Hola:\nAdjunto mis resultados (PDF) y el recibo de pago.\nNombre:\nNúmero de recibo:\n',
-      smT:'Informe de muestra',smTag:'Muestra · persona ficticia',smMeta:'Así se ve tu informe. Los números y notas de aquí son inventados.',
+      tradL:'Interpretación tradicional — los órganos mencionados siguen escuelas tradicionales; esta lectura no mide la función de ningún órgano. No es un diagnóstico.',smT:'Informe de muestra',smPdf:'Descargar el informe de muestra completo (PDF)',smTag:'Muestra · persona ficticia',smMeta:'Así se ve tu informe. Los números y notas de aquí son inventados.',
       h1:'Resumen',p1:'Patrón general: cansancio por la tarde, tensión en cuello y hombros y digestión pesada después de comer. El patrón apareció en más de una fuente: lengua, postura y cuestionario.',
       h2:'Lo que observamos',l2:['Lengua: una capa blanca fina con bordes dentados. La medicina china tradicional lo lee como señal de digestión lenta y humedad.','Postura: cabeza ligeramente adelantada, hombro derecho más alto que el izquierdo.','Pulso: pulso en reposo de 78, dentro de lo normal.','Emociones: estrés laboral constante, con la tensión acumulada en el cuello.'],
       h3:'Tu plan de cuatro semanas',l3:['Comida: un desayuno caliente (sopa o avena con jengibre) y menos comida fría y azúcar por la noche.','Movimiento: retracción de barbilla, 10 repeticiones 3 veces al día, y caminar 20 minutos después del almuerzo.','Sueño: última pantalla una hora antes de dormir y la misma hora de acostarte cada día.','A las dos semanas: repite el chequeo y compara.'],
@@ -132,9 +132,9 @@
     '<span class="ptag">'+esc(T.smTag)+'</span><h2>'+esc(T.smT)+'</h2><div class="pmeta">'+esc(T.smMeta)+'</div>'+
     '<h3>'+esc(T.h1)+'</h3><p>'+esc(T.p1)+'</p><h3>'+esc(T.h2)+'</h3><ul>'+li(T.l2)+'</ul><h3>'+esc(T.h3)+'</h3><ol>'+li(T.l3)+'</ol>'+
     '<h3>'+esc(T.h4)+'</h3><p>'+esc(T.p4)+'</p><div class="psig">'+av()+'<div><b>'+esc(T.sig)+'</b><div class="pmeta">'+esc(T.sigSub)+'</div></div></div>'+
-    '<div class="prow"><button class="pa pri" type="button" data-p="order">'+esc(T.smBtn)+'</button></div><div class="pfoot">'+esc(T.smFine)+'</div><div class="pemerg">'+esc(T.emerg)+'</div>')}
+    '<div class="prow"><a class="pa" href="sample/BodyCheck-Sample-Report-'+L+'.pdf" target="_blank" rel="noopener" download>'+esc(T.smPdf)+'</a></div><div class="prow"><button class="pa pri" type="button" data-p="order">'+esc(T.smBtn)+'</button></div><div class="pfoot">'+esc(T.smFine)+'</div><div class="pemerg">'+esc(T.emerg)+'</div>')}
   function order(){
-    return dlg('porder','<h2>'+esc(T.ordT)+'</h2><div class="pmeta">'+esc(T.ordSub)+'</div><ol class="psteps">'+
+    return dlg('porder','<h2>'+esc(T.ordT)+'</h2><div class="pmeta">'+esc(T.ordSub)+' <button type="button" class="plink" data-p="sample">'+esc(T.sample)+'</button></div><ol class="psteps">'+
     '<li><b>'+esc(T.s1)+'</b>'+esc(T.s1d)+'<div class="prow"><button class="pa" type="button" data-p="start">'+esc(T.s1b)+'</button></div></li>'+
     '<li><b>'+esc(T.sx)+'</b>'+esc(T.sxd)+'<form class="pform" id="pform" novalidate>'+
       '<label>'+esc(T.fName)+'<input name="name" autocomplete="name" required maxlength="80"></label>'+
@@ -171,11 +171,16 @@
     }catch(e){bail();msg.textContent=(e&&e.message==='rate'&&T.fRate)?T.fRate:T.fErr;msg.className='pmsg perr';btn.disabled=false;btn.textContent=T.fSend}}
   document.addEventListener('submit',function(e){if(e.target&&e.target.id==='pform'){e.preventDefault();var f=e.target,ok=f.name.value.trim()&&/@/.test(f.email.value);var w=null;if(ok){try{w=window.open('about:blank','_blank')}catch(x){}}send(f,w)}});
   function policy(){function sec(h,a,id){return '<h3 id="'+id+'">'+esc(h)+'</h3><ul>'+li(a)+'</ul>'}
-    return dlg('ppolicy','<h2>'+esc(T.pT)+'</h2>'+sec(T.fPriv,T.pPriv,'pp-priv')+sec(T.fTerms,T.pTerms,'pp-terms')+sec(T.fRef,T.pRef,'pp-ref')+sec(T.fCont,T.pCont,'pp-cont')+'<div class="pemerg">'+esc(T.emerg)+'</div>')}
+    return dlg('ppolicy','<h2>'+esc(T.pT)+'</h2>'+sec(T.fPriv,T.pPriv,'pp-priv')+'<div class="prow"><button class="pa" type="button" id="pwipe">'+esc(T.wipe)+'</button></div>'+sec(T.fTerms,T.pTerms,'pp-terms')+sec(T.fRef,T.pRef,'pp-ref')+sec(T.fCont,T.pCont,'pp-cont')+'<div class="pemerg">'+esc(T.emerg)+'</div>')}
   function footer(){if(document.getElementById('pfooter'))return;var f=document.createElement('footer');f.id='pfooter';f.setAttribute('data-noi18n','1');f.dir=DIR;
     f.innerHTML=[['priv',T.fPriv],['terms',T.fTerms],['ref',T.fRef],['cont',T.fCont]].map(function(x){return '<button type="button" data-p="pol" data-s="pp-'+x[0]+'">'+esc(x[1])+'</button>'}).join('<span>·</span>')+'<p>'+esc(T.emerg)+'</p>';
     document.body.appendChild(f)}
   setInterval(function(){try{document.documentElement.classList.toggle('pcal',typeof CAL!=='undefined'&&!!CAL||!!document.querySelector('.calb.on'))}catch(e){}},700);
+  document.addEventListener('click',function(e){var w=e.target.closest&&e.target.closest('#pwipe');if(!w)return;
+    if(!w.getAttribute('data-arm')){w.setAttribute('data-arm','1');w.textContent=T.wipe2;return}
+    try{Object.keys(localStorage).filter(function(k){return /^(bc_|bcs|qa_)/i.test(k)}).forEach(function(k){localStorage.removeItem(k)});sessionStorage.clear()}catch(x){}
+    try{if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){if(/^bc-(data|user)/.test(k))caches.delete(k)})})}catch(x){}
+    w.textContent=T.wiped;w.disabled=true;setTimeout(function(){location.reload()},900)});
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-p]');if(!b)return;var k=b.getAttribute('data-p');
     var open=document.querySelector('.pdlg:not([hidden])');
     if(k==='order'){if(open)hide(open);show(order())}
@@ -205,6 +210,10 @@
   }
   function go(){var n=0;(function tick(){var done=false;try{done=build()}catch(e){}if(++n<40&&!done)setTimeout(tick,300);else if(done)setTimeout(build,2500)})()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  function tradLabels(){['tr','er','fr'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var t=(el.innerText||'').trim();if(t.length<20||el.querySelector('.ptrad'))return;
+      var items=el.querySelectorAll('.item');if(items.length&&[].every.call(items,function(i){return i.children.length===1&&i.firstElementChild.classList.contains('note')}))return;
+      var d=document.createElement('div');d.className='ptrad';d.setAttribute('data-noi18n','1');d.dir=DIR;d.textContent=T.tradL;el.insertBefore(d,el.firstChild)})}
+  setInterval(tradLabels,1500);
   window.__premium={show:show,hide:hide,order:order,sample:sample,collect:collect};
   if(/[?&]order\b/.test(location.search))setTimeout(function(){show(order())},1200);
 })();

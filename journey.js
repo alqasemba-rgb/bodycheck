@@ -17,7 +17,7 @@
       pNote:'هذي ملاحظات عافية تثقيفية من القراءات التقليدية، مو تشخيص.',pOrder:'خلّ د. قاسم يراجع نتايجك بنفسه — ٣٩$',pOrderSub:'تقرير مكتوب خلال ٣ أيام عمل، واسترجاع كامل لو تأخر.',
       share:'شارك مع أحد تحبه',shareT:'خصصت وقت لنفسي اليوم.',shareS:'اكتشف صورة عافيتك. مجاناً.',shareBrand:'REMEDY WELLNESS · BODY CHECK',shareDone:'انحفظت الصورة ✓',
       again:'ارجع للفحوصات',track:'تقريرك',st:{new:'وصلت نتايجك · نتأكد من الدفع',processed:'الدكتور يراجع نتايجك',review:'الدكتور يراجع نتايجك',sent:'تقريرك وصل إيميلك ✓',unpaid:'بانتظار الدفع',unknown:'جاري التحقق'},
-      voice:'ar-SA',brand:'جسمك يستحق لحظة من اهتمامك.'},
+      voice:'ar-SA',priv:'🔒 صورتك تتحلل في متصفحك وما تنرفع لأي مكان.',brand:'جسمك يستحق لحظة من اهتمامك.'},
     en:{chT:'How would you like to do your check?',chSub:'You can pause or skip any step. Your photos are analyzed on your phone and never uploaded.',
       qT:'Quick check',qD:'Tongue, eyes and face · just 3 photos',cT:'Complete check',cD:'Adds posture, pulse & breathing, pain and feelings',
       step:'Step',of:'of',next:'Next',done:'Done ✓ Next',skip:'Skip',listen:'🔊 Listen',exit:'Finish',cam:'📷 Take the photo',
@@ -28,7 +28,7 @@
       pNote:'These are educational wellness observations from traditional readings, not a diagnosis.',pOrder:'Have Dr. Qasem review your results personally — $39',pOrderSub:'Written report within 3 business days, full refund if late.',
       share:'Share with someone you care about',shareT:'I made time for myself today.',shareS:'Discover your own wellness portrait. Free.',shareBrand:'REMEDY WELLNESS · BODY CHECK',shareDone:'Image saved ✓',
       again:'Back to the checks',track:'Your report',st:{new:'Results received · confirming payment',processed:"Doctor is reviewing your results",review:"Doctor is reviewing your results",sent:'Your report was emailed ✓',unpaid:'Awaiting payment',unknown:'Checking'},
-      voice:'en-US',brand:'Your body deserves a moment of your attention.'},
+      voice:'en-US',priv:'🔒 Your photo is analyzed in this browser and is not uploaded.',brand:'Your body deserves a moment of your attention.'},
     es:{chT:'¿Cómo quiere hacer su revisión?',chSub:'Puede pausar u omitir cualquier paso. Sus fotos se analizan en su teléfono y nunca se suben.',
       qT:'Revisión rápida',qD:'Lengua, ojos y cara · solo 3 fotos',cT:'Revisión completa',cD:'Añade postura, pulso y respiración, dolor y emociones',
       step:'Paso',of:'de',next:'Siguiente',done:'Listo ✓ Siguiente',skip:'Omitir',listen:'🔊 Escuchar',exit:'Terminar',cam:'📷 Tomar la foto',
@@ -39,7 +39,7 @@
       pNote:'Son observaciones educativas de bienestar basadas en lecturas tradicionales, no un diagnóstico.',pOrder:'Que el Dr. Qasem revise sus resultados personalmente — $39',pOrderSub:'Informe escrito en 3 días hábiles, reembolso total si se retrasa.',
       share:'Compártalo con alguien que quiere',shareT:'Hoy me di un momento para mí.',shareS:'Descubra su retrato de bienestar. Gratis.',shareBrand:'REMEDY WELLNESS · BODY CHECK',shareDone:'Imagen guardada ✓',
       again:'Volver a las revisiones',track:'Su informe',st:{new:'Resultados recibidos · confirmando el pago',processed:'El doctor está revisando sus resultados',review:'El doctor está revisando sus resultados',sent:'Su informe fue enviado por email ✓',unpaid:'Pago pendiente',unknown:'Verificando'},
-      voice:'es-US',brand:'Su cuerpo merece un momento de su atención.'}
+      voice:'es-US',priv:'🔒 Su foto se analiza en este navegador y no se sube.',brand:'Su cuerpo merece un momento de su atención.'}
   }[L];
   var PLANS={quick:['tongue','eye','face'],full:['tongue','eye','face','posture','vitals','pain']};
   var RES={tongue:'tr',eye:'er',face:'fr',posture:'pr',vitals:'vres',pain:'pres'};
@@ -64,7 +64,7 @@
   /* ---- the bottom bar ---- */
   function bar(){var b=document.getElementById('jbar');if(b)return b;b=document.createElement('div');b.id='jbar';b.dir=DIR;b.setAttribute('data-noi18n','1');b.setAttribute('role','region');
     b.innerHTML='<div class="jtop"><span class="jstep" id="jstep"></span><span class="jdots" id="jdots"></span><button type="button" class="jexit" id="jexit">'+esc(S.exit)+'</button></div>'+
-      '<div class="jtitle" id="jtitle"></div><div class="jtip" id="jtip"></div>'+
+      '<div class="jtitle" id="jtitle"></div><div class="jtip" id="jtip"></div><div class="jpriv" id="jpriv">'+esc(S.priv)+'</div>'+
       '<div class="jbtns"><button type="button" class="jb jcam" id="jcam">'+esc(S.cam)+'</button><button type="button" class="jb jlis" id="jlis">'+esc(S.listen)+'</button></div>'+
       '<div class="jbtns"><button type="button" class="jb jskip" id="jskip">'+esc(S.skip)+'</button><button type="button" class="jb jnext" id="jnext">'+esc(S.next)+'</button></div>';
     document.body.appendChild(b);
@@ -81,7 +81,7 @@
     document.getElementById('jdots').innerHTML=J.plan.map(function(p,k){return '<i class="'+(k<J.i?'d':k===J.i?'c':'')+'"></i>'}).join('');
     document.getElementById('jtitle').textContent=s[0];document.getElementById('jtip').textContent=s[1];
     var nx=document.getElementById('jnext');nx.textContent=ok?S.done:S.next;nx.classList.toggle('jok',ok);
-    var cam=document.getElementById('jcam');cam.hidden=!(INP[t]||t==='vitals');}
+    var cam=document.getElementById('jcam');cam.hidden=!(INP[t]||t==='vitals');document.getElementById('jpriv').hidden=!(INP[t]||t==='vitals'||t==='posture');}
   function start(plan){J={plan:PLANS[plan]||PLANS.quick,i:0,done:{},skipped:{},kind:plan};try{localStorage.setItem('bc_journey',plan)}catch(e){}
     document.documentElement.classList.add('jmode');bar();step(0)}
   function step(i){if(i>=J.plan.length){finish();return}J.i=i;tab(J.plan[i]);paint();try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}

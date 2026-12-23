@@ -131,3 +131,20 @@ html.jmode body{padding-bottom:230px!important}
 #jtrack .jtst{color:#d4af6c}
 #jtrack[data-st="sent"] .jtst{color:#7fe0a8}
 @media(max-width:520px){#jtrack{top:auto;bottom:14px;inset-inline-end:10px;font-size:13px}html.jmode #jtrack{display:none}}
+
+/* ---- tap targets for older users (Kimi audit: some controls were 36–40px) ---- */
+@media (max-width:820px){
+  .bbar .bk,#bclang button,.tabs button,.bcta button,.bcta a,.pchip,.up,label.up,.rep,.calb,.calr,.pbtn,.pa,.vshow a,.vshow button,#pfooter button,.hoshead button,.hos button{min-height:48px}
+  #bclang button{min-width:44px}
+  .bcta .bgo{min-height:56px;font-size:18px}
+}
+#jbar .jpriv{font-size:14px;color:#cfe8d8;margin:0 0 4px}#jbar .jpriv[hidden]{display:none}
+.plink{background:none;border:0;color:#8a6d2e;text-decoration:underline;font:inherit;cursor:pointer;padding:4px 2px;min-height:44px}
+.ptrad{background:#f6ecd7;color:#6b4f12;border:1px solid #e3cf9f;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.5;margin:0 0 10px}
+@media (max-height:720px){
+  #jbar{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  #jbar .jtitle{font-size:19px;margin-top:2px}#jbar .jtip{font-size:15px;margin:0 0 4px}#jbar .jpriv{font-size:12.5px;margin:0}
+  #jbar .jbtns{margin-top:6px;gap:8px}#jbar .jb{min-height:48px;font-size:17px}
+  #jbar .jexit{min-height:36px;padding:4px 10px}
+  html.jmode body{padding-bottom:280px!important}
+}
