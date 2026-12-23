@@ -1,0 +1,71 @@
+/* Premium layer: doctor card, $39 offer, sample report, order steps, "explore more", mobile polish */
+.pdoc{display:flex;align-items:center;gap:12px;margin-top:4px}
+.pdoc .pav{width:54px;height:54px;border-radius:50%;overflow:hidden;flex:none;border:1px solid rgba(200,169,106,.7);background:#1d3a31;display:grid;place-items:center;color:#e2cc96;font:600 18px "Cormorant Garamond",Georgia,serif}
+.pdoc .pav img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.pdoc b{display:block;color:#FAF6EE;font-weight:600;font-size:15px}
+.pdoc small{display:block;color:#aebbb4;font-size:12.5px;line-height:1.5}
+.poffer{border:1px solid rgba(200,169,106,.55);background:linear-gradient(180deg,rgba(200,169,106,.09),rgba(255,255,255,.02));border-radius:6px;padding:16px 18px;display:grid;gap:8px}
+.poffer .pk{color:#C8A96A;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase}
+.poffer .pt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.poffer .pt b{color:#FAF6EE;font-size:17px;font-weight:600}
+.poffer .pt span{color:#e2cc96;font:600 26px "Cormorant Garamond",Georgia,serif}
+.poffer p{margin:0;color:#cfd8d2;font-size:13.5px;line-height:1.6}
+.poffer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;color:#cfd8d2;font-size:12.5px}
+.poffer li:before{content:"✓ ";color:#C8A96A}
+.poffer .pbtn{justify-self:start;min-height:48px;padding:12px 22px;border:0;border-radius:2px;background:#FAF6EE;color:#13261f;font:600 15px "IBM Plex Sans Arabic",system-ui,sans-serif;cursor:pointer}
+.poffer .pbtn:hover{background:#fff}
+.pexp{margin:10px 0 4px}
+.pexp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid rgba(200,169,106,.35);border-radius:4px;color:#e2cc96;font-weight:600;font-size:14px}
+.pexp>summary::-webkit-details-marker{display:none}
+.pexp>summary:after{content:"＋";font-weight:400}
+.pexp[open]>summary:after{content:"−"}
+.pexp[open]>summary{margin-bottom:10px}
+/* dialogs */
+.pdlg{position:fixed;inset:0;z-index:9995;background:rgba(6,14,11,.72);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:28px 14px}
+.pdlg[hidden]{display:none}
+.pdlg .pbox{background:#FAF6EE;color:#1b2a25;max-width:760px;width:100%;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.45);padding:30px 34px;position:relative;font:15.5px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif}
+.pdlg .px{position:absolute;top:10px;inset-inline-end:10px;min-width:44px;min-height:44px;border:0;background:transparent;font-size:22px;cursor:pointer;color:#1b2a25}
+.pdlg h2{margin:0 0 4px;font:600 26px "Cormorant Garamond","Amiri",Georgia,serif;color:#13261f}
+.pdlg h3{margin:20px 0 6px;font-size:15px;color:#7a5f2a;letter-spacing:.04em}
+.pdlg .pmeta{color:#5b6b64;font-size:13px}
+.pdlg .ptag{display:inline-block;background:#13261f;color:#e2cc96;font-size:11.5px;padding:3px 10px;border-radius:999px;letter-spacing:.06em}
+.pdlg ul,.pdlg ol{margin:0;padding-inline-start:20px}
+.pdlg li{margin:3px 0}
+.pdlg .pfoot{margin-top:22px;padding-top:14px;border-top:1px solid #e2d8c3;color:#5b6b64;font-size:12.5px}
+.pdlg .prow{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pdlg .pa{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:2px;border:1px solid #13261f;color:#13261f;background:transparent;text-decoration:none;font:600 14px "IBM Plex Sans Arabic",system-ui,sans-serif;cursor:pointer}
+.pdlg .pa.pri{background:#13261f;color:#FAF6EE}
+.pdlg .psteps{counter-reset:s;list-style:none;padding:0;display:grid;gap:14px;margin-top:14px}
+.pdlg .psteps>li{counter-increment:s;position:relative;padding-inline-start:44px}
+.pdlg .psteps>li:before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:#13261f;color:#e2cc96;display:grid;place-items:center;font-weight:600;font-size:14px}
+.pdlg .psteps b{display:block}
+.pdlg .psig{display:flex;align-items:center;gap:10px;margin-top:16px}
+.pdlg .psig .pav{width:46px;height:46px;border-radius:50%;overflow:hidden;background:#13261f;color:#e2cc96;display:grid;place-items:center;flex:none}
+.pdlg .psig .pav img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+/* language switcher sits in the top bar */
+.bbar #bclang{position:static!important;bottom:auto!important;left:auto!important;right:auto!important;margin-inline-start:auto;transform:scale(.92)}
+.bbar{display:flex;align-items:center;gap:10px}
+@media(max-width:600px){
+  .pdlg{padding:0}
+  .pdlg .pbox{border-radius:0;min-height:100%;padding:58px 20px 28px;font-size:16px}
+  html.brand .fband .seal{display:none}
+  html.brand .bnote{font-size:13.5px;line-height:1.6}
+  html.brand .blede{font-size:16px}
+  .poffer{padding:14px}
+  .poffer .pbtn{justify-self:stretch}
+  .bbar .wm{display:none}
+  .bbar #bclang{transform:none;padding:2px!important;gap:2px!important}
+  .bbar #bclang button{min-width:34px!important;min-height:34px!important;font-size:12px!important}
+  .pexp .vshow{margin-top:0}
+  html.brand .tabs button{min-height:44px}
+}
+/* beat brand.css (html.brand body>*{position:relative} and light heading colors) */
+html.brand body>.pdlg{position:fixed;z-index:9995}
+html.brand .pdlg .pbox,html.brand .pdlg .pbox p,html.brand .pdlg .pbox li,html.brand .pdlg .pbox b{color:#1b2a25}
+html.brand .pdlg h2{color:#13261f}
+html.brand .pdlg h3{color:#7a5f2a}
+html.brand .pdlg .pmeta,html.brand .pdlg .pfoot{color:#5b6b64}
+html.brand .pdlg .pa{color:#13261f}
+html.brand .pdlg .pa.pri{color:#FAF6EE}
+html.brand .pdlg .psig .pav{color:#e2cc96}
+html.brand .pdlg .ptag{color:#e2cc96}
