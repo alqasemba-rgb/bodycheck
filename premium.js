@@ -4,17 +4,17 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=2';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=3';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
-  var PHOTO='https://assets-jane-usw2-68.janeapp.net/pub/W1siZiIsImRyYWdvbmZseS84MDMxMC91c2VyL3Bob3RvLzIwMjYtMTEtMTYvMDEwMzUyLzE4OGQ3MTNlLWQ0YTAtNDFjNy04ODNhLTBjZTA3ZmVjNjQyMS9kci1xYXNlbS1hbC1zYXdhZC5qcGciXSxbInAiLCJ0aHVtYiIsIjIwMHgyNjAjIl1d';
+  var PHOTO='dr-qasem.webp';
   var T={
     ar:{
       go:'ابدأ فحصك المجاني',sample:'شوف نموذج التقرير',
       docName:'د. قاسم الصواد',docRole:'الطب الوظيفي والتكاملي والتجديدي · عضو معهد علوم الببتيدات',docPlace:'Remedy Wellness · ميلبيتاس، كاليفورنيا',
       ok:'مراجعة شخصية',oTitle:'تقرير عافية يراجعه الدكتور',oPrice:'$39',
       oText:'د. قاسم يقرا نتايج فحصك بنفسه ويكتب لك تقرير وخطة عملية للأكل والحركة والنوم. إرشاد عافية تثقيفي، مو تشخيص.',
-      oList:['يراجعه الدكتور شخصياً','يوصلك خلال ٣ أيام عمل','استرجاع كامل لو تأخر'],oBtn:'اطلب تقريرك',
+      oList:['يراجعه الدكتور شخصياً','يوصلك خلال ٣ أيام عمل','استرجاع كامل لو ما وصل خلال ٧ أيام عمل'],oBtn:'اطلب تقريرك',
       explore:'استكشف أكثر: التحاليل، الدماغ، صيدلية المطبخ',
       ordT:'اطلب تقريرك المكتوب',ordSub:'أربع خطوات بسيطة. الدفع آمن عبر Clover.',
       s1:'سوّ الفحص المجاني',s1d:'كل ما زادت الأقسام (اللسان، العين، القوام، النبض، المشاعر) صار التقرير أدق.',s1b:'ابدأ الفحص',
@@ -37,7 +37,7 @@
       docName:'Dr. Qasem Al Sawad',docRole:'Functional & integrative medicine · Peptide Science Institute member',docPlace:'Remedy Wellness · Milpitas, California',
       ok:'Personal review',oTitle:'Doctor-reviewed wellness report',oPrice:'$39',
       oText:'Dr. Qasem reads your check results himself and writes you a report with a practical food, movement and sleep plan. Educational wellness guidance, not a diagnosis.',
-      oList:['Reviewed by the doctor personally','Delivered within 3 business days','Full refund if late'],oBtn:'Order my report',
+      oList:['Reviewed by the doctor personally','Delivered within 3 business days','Full refund if not delivered in 7 business days'],oBtn:'Order my report',
       explore:'Explore more: labs, brain, kitchen pharmacy',
       ordT:'Order your written report',ordSub:'Four simple steps. Secure payment through Clover.',
       s1:'Do the free check',s1d:'The more sections you complete (tongue, eye, posture, pulse, emotions), the more precise your report.',s1b:'Start the check',
@@ -60,7 +60,7 @@
       docName:'Dr. Qasem Al Sawad',docRole:'Medicina funcional e integrativa · Miembro del Peptide Science Institute',docPlace:'Remedy Wellness · Milpitas, California',
       ok:'Revisión personal',oTitle:'Informe de bienestar revisado por el doctor',oPrice:'$39',
       oText:'El Dr. Qasem lee personalmente los resultados de tu chequeo y te escribe un informe con un plan práctico de alimentación, movimiento y sueño. Orientación educativa de bienestar, no un diagnóstico.',
-      oList:['Revisado por el doctor en persona','Entrega en 3 días hábiles','Reembolso total si se retrasa'],oBtn:'Pedir mi informe',
+      oList:['Revisado por el doctor en persona','Entrega en 3 días hábiles','Reembolso total si no llega en 7 días hábiles'],oBtn:'Pedir mi informe',
       explore:'Explorar más: análisis, cerebro, farmacia de cocina',
       ordT:'Pide tu informe escrito',ordSub:'Cuatro pasos sencillos. Pago seguro con Clover.',
       s1:'Haz el chequeo gratis',s1d:'Cuantas más secciones completes (lengua, ojo, postura, pulso, emociones), más preciso será tu informe.',s1b:'Empezar el chequeo',
