@@ -13,5 +13,10 @@
  "ver": {
   "tcls": "2",
   "eye": "2"
+ },
+ "parts": {
+  "tongue_v2.onnx": 2,
+  "eye_v2.onnx": 2,
+  "skin_v1.onnx": 2
  }
 }

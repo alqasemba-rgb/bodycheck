@@ -1,0 +1,8 @@
+/models/*
+  Cache-Control: public, max-age=2592000
+/lib/*
+  Cache-Control: public, max-age=2592000
+/mp/*
+  Cache-Control: public, max-age=2592000
+/*.webp
+  Cache-Control: public, max-age=604800

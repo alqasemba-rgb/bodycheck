@@ -2076,15 +2076,16 @@ render();window.__steps={render,pick};{const pr=document.getElementById('prf');i
  const MF={tongue:'tongue_v2.onnx',tcls:'tongue_cls_v1.onnx',tcls320:'tongue_cls320_v1.onnx',tclsmh:'tongue_cls_mh_v1.onnx',eye:'eye_v2.onnx',pose:'pose.onnx',face:'face_landmarker.task',skin:'skin_v1.onnx',scls:'skin_cls_v2.onnx'};
  const GRP={tongue:['tongue','tcls','tcls320','tclsmh'],eye:['eye','tcls'],posture:['pose'],face:['face','skin','scls'],vitals:['face'],reset:['face']};
  const INP={tf:'tongue',ef:'eye',pf:'posture',ps:'posture',ff:'face',vfile:'vitals'};
- let HOSTED=null,SIZE={};const PEND={};
+ let HOSTED=null,SIZE={},PARTS={};const PEND={};
  const el=()=>document.getElementById('load');
- async function check(){if(HOSTED!==null)return HOSTED;if(!/github\.io$|drqba\.com$/.test(location.hostname)&&location.port!=='8790'){HOSTED=false;return false}try{const r=await fetch('models/manifest.json',{cache:'no-store'});if(r.ok){const mj=await r.json();SIZE=mj.sizes||{};VER=mj.ver||{};HOSTED=true}else HOSTED=false}catch(e){HOSTED=false}
+ async function check(){if(HOSTED!==null)return HOSTED;if(!/github\.io$|drqba\.com$|pages\.dev$/.test(location.hostname)&&location.port!=='8790'&&location.port!=='8765'){HOSTED=false;return false}try{const r=await fetch('models/manifest.json',{cache:'no-store'});if(r.ok){const mj=await r.json();SIZE=mj.sizes||{};VER=mj.ver||{};PARTS=mj.parts||{};HOSTED=true}else HOSTED=false}catch(e){HOSTED=false}
   if(HOSTED&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
   if(HOSTED){const dn=document.getElementById('devnote');if(dn)dn.textContent=/[?&]clinic=/.test(location.search)?'النماذج تتنزّل أول مرة تفتح كل تبويب (حوالي ٢٠ إلى ٦٠ ميغا) وتنحفظ في متصفحك. صورك ما تطلع من جهازك.':'أول مرة تفتح كل فحص ياخذ ثواني يتجهز. صورك ما تطلع من جهازك.';const b=document.querySelector('label[for="mf"],#mfl');const mf=document.getElementById('mf');const lab=mf&&mf.closest('label');if(lab){lab.firstChild&&lab.firstChild.nodeType===3?lab.firstChild.textContent='النماذج تتحمّل تلقائياً (أو اخترها يدوياً)':0;if(!/[?&]clinic=/.test(location.search))lab.hidden=true}}
   return HOSTED}
  function fetchOne(k){if(PEND[k])return PEND[k];const stale=VER[k]&&lv(k)!==VER[k];if(BUF[k]&&!stale)return Promise.resolve();if(stale){delete BUF[k];if(S)delete S[k]}
-  PEND[k]=(async()=>{const r=await fetch('models/'+MF[k]+(VER[k]?'?v='+VER[k]:''),VER[k]?{cache:'no-cache'}:{});if(!r.ok)throw new Error('ما قدرنا ننزّل نموذج '+AR[k]);const tot=+r.headers.get('content-length')||SIZE[MF[k]]||0;const rd=r.body.getReader();const parts=[];let got=0;
-   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(el())el().textContent='جاري تنزيل نموذج '+AR[k]+(tot?' '+Math.round(100*got/tot)+'٪':'')+' (مرة وحدة بس، بعدها يتحفظ في جهازك)'}
+  PEND[k]=(async()=>{const nm=MF[k],np=+PARTS[nm]||0,urls=np?Array.from({length:np},(_,i)=>'models/'+nm+'.part'+i):['models/'+nm];const parts=[];let got=0,tot=SIZE[nm]||0;
+   for(const url of urls){const r=await fetch(url+(VER[k]?'?v='+VER[k]:''),VER[k]?{cache:'no-cache'}:{});if(!r.ok)throw new Error('ما قدرنا ننزّل نموذج '+AR[k]);if(!tot&&!np)tot=+r.headers.get('content-length')||0;const rd=r.body.getReader();
+   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(el())el().textContent='جاري تنزيل نموذج '+AR[k]+(tot?' '+Math.min(100,Math.round(100*got/tot))+'٪':'')+' (مرة وحدة بس، بعدها يتحفظ في جهازك)'}}
    const u=new Uint8Array(got);let o=0;for(const p of parts){u.set(p,o);o+=p.length}BUF[k]=u.buffer;try{if(S)delete S[k]}catch(e){}try{if(VER[k])localStorage.setItem('bc_mver_'+k,VER[k])}catch(e){}try{await putM(k,u.buffer)}catch(e){}status()})().finally(()=>{delete PEND[k]});return PEND[k]}
  async function ensure(g){if(!(await check()))return;const ks=GRP[g]||[];for(const k of ks)await fetchOne(k)}
  window.__ensureModels=ensure;
