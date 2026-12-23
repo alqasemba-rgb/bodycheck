@@ -45,7 +45,7 @@
   var PLANS={quick:['tongue','eye','face'],full:['tongue','eye','face','posture','vitals','pain']};
   var RES={tongue:'tr',eye:'er',face:'fr',posture:'pr',vitals:'vres',pain:'pres'};
   var INP={tongue:'tf',eye:'ef',face:'ff'};
-  var MB={tongue:29,eye:24,face:26,posture:12,vitals:4};
+  var MB={tongue:57,eye:41,face:48,posture:12,vitals:4};
   var J=null,EYE={side:'R',R:null,L:null,busy:false};
   function eyeBusy(){var el=document.getElementById('er');var t=(el&&el.innerText)||'';return /جاري التحليل|Analyzing|Analizando/.test(t)}
   function eyeTick(){if(!J||J.plan[J.i]!=='eye'||!EYE.busy||eyeBusy())return;var el=document.getElementById('er');if(!el||!hasResult('eye'))return;EYE.busy=false;
