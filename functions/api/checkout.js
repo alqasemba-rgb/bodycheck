@@ -33,6 +33,8 @@ export async function onRequestPost({ request, env }) {
   let res, j;
   try {
     res = await call(body);
+    // Clover allows ~16 requests/second per token: on 429 wait (retry-after, else 1s, 2s) and try again, up to 3 times
+    for (let i = 0; i < 3 && res.status === 429; i++) { const ra = Math.min(5, +res.headers.get('retry-after') || (i + 1)); await new Promise(z => setTimeout(z, ra * 1000)); res = await call(body); }
     if (res.status === 400) { const { redirectUrls, ...rest } = body; res = await call(rest); } // older accounts: redirects are set in the dashboard
     j = await res.json().catch(() => ({}));
   } catch (e) { return json({ ok: false, error: 'clover_unreachable', fallback: true }, 502); }
