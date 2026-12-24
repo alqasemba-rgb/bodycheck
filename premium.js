@@ -4,7 +4,7 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=18';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=19';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
   var API=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/submit';
@@ -12,6 +12,7 @@
   var PHOTO='dr-qasem.webp';
   var T={
     ar:{
+      doneT:'خلّصت %n من ٨ أقسام في الفحص المجاني.',doneMore:'تقدر تطلب الحين، بس كل ما زادت الأقسام (خصوصاً صور اللسان والعين والوجه) صار تقريرك أشمل.',doneAll:'ممتاز، تقريرك بيكون شامل.',doneNone:'ما خلّصت ولا قسم للحين. سوّ قسم واحد على الأقل من الفحص المجاني أول.',polL:'الخصوصية والشروط',
       lede:'فحص عافية خاص، خطوة بسيطة بكل مرة. ابدأ بلسانك وعيونك ووجهك، وزد القوام والنبض والمشاعر إذا تبي. تقراها لك المدارس الصينية والكورية والعربية. مجاني · بدون حساب · صورك تبقى على جوالك.',
       emerg:'للحالات الطارئة: إذا عندك ألم في الصدر، أو ضيق تنفس شديد، أو إغماء، أو علامات جلطة، اتصل بالطوارئ (٩١١ أو رقم الطوارئ في بلدك) فوراً. هذا الفحص مو للحالات الطارئة.',
       fPriv:'الخصوصية',fTerms:'الشروط',fRef:'الاسترجاع',fCont:'تواصل',
@@ -47,6 +48,7 @@
       smBtn:'اطلب تقريرك — ٣٩$',close:'إغلاق'
     },
     en:{
+      doneT:'You finished %n of 8 sections of the free check.',doneMore:'You can order now, but the more sections you do (especially the tongue, eye and face photos), the fuller your report.',doneAll:'Great, your report will be complete.',doneNone:'You haven’t finished any section yet. Please do at least one section of the free check first.',polL:'Privacy & terms',
       lede:'A private wellness check, one simple step at a time. Start with your tongue, eyes and face; add posture, pulse and feelings only if you want. Read through the Chinese, Korean and Arabic traditions. Free · No account · Photos stay on your phone.',
       emerg:'Emergencies: if you have chest pain, severe shortness of breath, fainting or signs of a stroke, call 911 (or your local emergency number) now. This check is not for emergencies.',
       fPriv:'Privacy',fTerms:'Terms',fRef:'Refunds',fCont:'Contact',
@@ -82,6 +84,7 @@
       smBtn:'Order my report — $39',close:'Close'
     },
     es:{
+      doneT:'Terminaste %n de 8 secciones de la revisión gratuita.',doneMore:'Puedes pedirlo ya, pero cuantas más secciones hagas (sobre todo las fotos de lengua, ojos y cara), más completo será tu informe.',doneAll:'Excelente, tu informe será completo.',doneNone:'Aún no terminaste ninguna sección. Haz al menos una sección de la revisión gratuita primero.',polL:'Privacidad y términos',
       lede:'Una revisión de bienestar privada, un paso sencillo a la vez. Empiece con su lengua, sus ojos y su cara; añada postura, pulso y emociones solo si quiere. Leídos según las tradiciones china, coreana y árabe. Gratis · Sin cuenta · Sus fotos se quedan en su teléfono.',
       emerg:'Emergencias: si tienes dolor de pecho, falta de aire intensa, desmayo o signos de un derrame cerebral, llama al 911 (o al número de emergencias de tu país) ahora. Este chequeo no es para emergencias.',
       fPriv:'Privacidad',fTerms:'Términos',fRef:'Reembolsos',fCont:'Contacto',
@@ -125,7 +128,8 @@
   function dlg(id,html){var d=document.getElementById(id);if(d)return d;d=document.createElement('div');d.id=id;d.className='pdlg';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('data-noi18n','1');d.dir=DIR;
     d.innerHTML='<div class="pbox"><button class="px" type="button" aria-label="'+esc(T.close)+'">×</button>'+html+'</div>';document.body.appendChild(d);
     d.querySelector('.px').onclick=function(){hide(d)};d.addEventListener('click',function(e){if(e.target===d)hide(d)});return d}
-  function show(d){lastFocus=document.activeElement;d.hidden=false;document.body.style.overflow='hidden';var b=d.querySelector('.px');if(b)b.focus()}
+  function doneBox(){var b=document.getElementById('pdone');if(!b)return;var M=['tr','er','fr','pr','vres','pres','lbres','mzres'],ids={};try{collect().forEach(function(x){ids[x.id]=1})}catch(e){}var n=M.filter(function(k){return ids[k]}).length;var nn=L==='ar'?String(n).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c]}):String(n);b.innerHTML='<b>'+esc(T.doneT.replace('%n',nn))+'</b> '+esc(n===0?T.doneNone:(n>=6?T.doneAll:T.doneMore));b.className='pdone'+(n===0?' pdz':'')}
+  function show(d){lastFocus=document.activeElement;if(d.id==='porder')doneBox();d.hidden=false;document.body.style.overflow='hidden';var b=d.querySelector('.px');if(b)b.focus()}
   function hide(d){d.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
   document.addEventListener('keydown',function(e){var o=document.querySelector('.pdlg:not([hidden])');if(!o)return;
     if(e.key==='Escape'){if(o.classList.contains('jdlg')){o.remove();document.body.style.overflow='';try{window.__jInert&&window.__jInert(false)}catch(x){}}else hide(o);return}
@@ -137,13 +141,13 @@
     '<h3>'+esc(T.h4)+'</h3><p>'+esc(T.p4)+'</p><div class="psig">'+av()+'<div><b>'+esc(T.sig)+'</b><div class="pmeta">'+esc(T.sigSub)+'</div></div></div>'+
     '<div class="prow"><a class="pa" href="sample/BodyCheck-Sample-Report-'+L+'.pdf" target="_blank" rel="noopener" download>'+esc(T.smPdf)+'</a></div><div class="prow"><button class="pa pri" type="button" data-p="order">'+esc(T.smBtn)+'</button></div><div class="pfoot">'+esc(T.smFine)+'</div><div class="pemerg">'+esc(T.emerg)+'</div>')}
   function order(){
-    return dlg('porder','<h2>'+esc(T.ordT)+'</h2><div class="pmeta">'+esc(T.ordSub)+' <button type="button" class="plink" data-p="sample">'+esc(T.sample)+'</button></div><ol class="psteps">'+
+    return dlg('porder','<h2>'+esc(T.ordT)+'</h2><div class="pmeta">'+esc(T.ordSub)+' <button type="button" class="plink" data-p="sample">'+esc(T.sample)+'</button></div><div class="pdone" id="pdone"></div><ol class="psteps">'+
     '<li><b>'+esc(T.s1)+'</b>'+esc(T.s1d)+'<div class="prow"><button class="pa" type="button" data-p="start">'+esc(T.s1b)+'</button></div></li>'+
     '<li><b>'+esc(T.sx)+'</b>'+esc(T.sxd)+'<form class="pform" id="pform" novalidate>'+
       '<label>'+esc(T.fName)+'<input name="name" autocomplete="name" required maxlength="80"></label>'+
       '<label>'+esc(T.fEmail)+'<input name="email" type="email" autocomplete="email" required maxlength="120" dir="ltr"></label>'+
       '<label>'+esc(T.fPhone)+'<input name="phone" type="tel" autocomplete="tel" maxlength="30" dir="ltr"></label>'+
-      '<p class="pnote">'+esc(T.fConsent)+'</p>'+
+      '<p class="pnote">'+esc(T.fConsent)+' <button type="button" class="plink" data-p="pol" data-s="pp-priv">'+esc(T.polL)+'</button></p>'+
       '<div class="prow"><button class="pa pri" type="submit" id="psend">'+esc(T.fSend)+'</button></div><div class="pmsg" id="pmsg" role="status"></div></form></li>'+
     '<li id="ppay" hidden><b>'+esc(T.s3p)+'</b>'+esc(T.s3pd)+'<div class="prow"><a class="pa pri" id="ppaybtn" href="'+PAY+'" target="_blank" rel="noopener">'+esc(T.s3pb)+'</a></div></li>'+
     '<li><b>'+esc(T.s4)+'</b>'+esc(T.s4d)+'</li></ol><div class="pfoot">'+esc(T.fine)+'</div><div class="pemerg">'+esc(T.emerg)+'</div>')}

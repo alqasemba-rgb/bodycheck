@@ -41,7 +41,7 @@
   '.lvk{font:500 11px Manrope,sans-serif;letter-spacing:.28em;color:#C8A96A;direction:ltr;text-align:right}'+
   '.lvh{font:700 30px/1.15 Amiri,serif;margin:0}.lvh span{color:#C8A96A}'+
   '.lvsum{display:flex;gap:8px;flex-wrap:wrap}.lvsum span{border:1px solid rgba(200,169,106,.3);border-radius:20px;padding:4px 12px;font-size:13.5px}.lvsum i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}'+
-  '.lvdemo{font-size:13.5px;color:#e9dcb8;background:rgba(200,169,106,.1);border:1px dashed rgba(200,169,106,.45);border-radius:10px;padding:8px 12px}'+
+  '.lvdemo{font-size:16px;line-height:1.6;color:#fbe9c0;background:rgba(200,169,106,.18);border:2px dashed rgba(240,184,90,.8);border-radius:12px;padding:10px 14px}.lvdemo b{color:#ffd27a}.lvwm{position:absolute;inset:0;display:grid;place-items:center;font:800 72px/1 sans-serif;color:rgba(255,255,255,.16);transform:rotate(-18deg);pointer-events:none;letter-spacing:.08em}.lv.demo .lvsum,.lv.demo .lvcard{opacity:.72}'+
   '.lvcard{background:rgba(255,255,255,.035);border:1px solid rgba(200,169,106,.22);border-radius:12px;padding:16px 18px}'+
   '.lvcard h3{margin:0 0 6px;font:700 22px Amiri,serif;display:flex;align-items:center;gap:10px}.lvcard h3 i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}'+
   '.lvcard p{margin:0 0 10px;color:#d9dfda;font-size:14.5px;line-height:1.8}'+
@@ -65,9 +65,9 @@
     var s=S.filter(function(x){return x.id===cur})[0],ss=states[cur];
     var col={ok:'#7fd8b0',off:'#f0b85a',crit:'#ff6b6b',none:'#8aa39b'};
     var list=ss.m.length?ss.m.map(function(r){var cl=r.crit?'crit':r.st;return '<div class="lvrow"><span>'+esc(r.n)+'</span><em>'+fmt(r.v)+' <small>'+esc(r.u||'')+'</small></em><span class="lvchip '+cl+'">'+(r.crit?'عاجل':(STN[r.st]||''))+'</span></div>'}).join(''):'<div class="lvnone">ما فيه تحاليل لهالجهاز في ورقتك.</div>';
-    box.innerHTML='<div class="lvstage"><img src="body-holo2.webp" alt="جسم الإنسان"><div class="lvscan"></div>'+hs+'</div>'+
+    box.classList.toggle('demo',!!D.demo);box.innerHTML='<div class="lvstage"><img src="body-holo2.webp" alt="جسم الإنسان"><div class="lvscan"></div>'+hs+(D.demo?'<div class="lvwm">مثال</div>':'')+'</div>'+
       '<div class="lvside"><div class="lvk">LAB BODY MAP</div><h2 class="lvh">جسمك <span>من تحاليلك</span></h2>'+
-      (D.demo?'<div class="lvdemo">هذا مثال. ارفع تحاليلك تحت، وتنور أعضاءك بأرقامك أنت.</div>':'')+
+      (D.demo?'<div class="lvdemo"><b>مثال توضيحي، مو نتايجك.</b> ارفع تحاليلك تحت، وتنور أعضاءك بأرقامك أنت.</div>':'')+
       '<div class="lvsum">'+(c.crit?'<span style="border-color:#ff6b6b;color:#ffb3b3"><i style="background:#ff6b6b"></i>عاجل '+c.crit+'</span>':'')+'<span><i style="background:#7fd8b0"></i>ضمن المرجع '+c.ok+'</span><span><i style="background:#f0b85a"></i>يحتاج انتباه '+c.off+'</span><span><i style="background:#8aa39b"></i>ما انفحص '+c.none+'</span></div>'+
       '<div class="lvcard" style="--c:'+col[ss.st]+'"><h3><i></i>'+esc(s.n)+'</h3><p>'+esc(s.d)+'</p>'+list+(ss.st==='ok'?'<div class="lvfoot" style="margin-top:8px">القيم المتوفرة ضمن المرجع. هذا ما يعني إن الجهاز كله سليم، يعني بس إن هالأرقام طبيعية.</div>':'')+(ss.st==='crit'?'<div class="lvfoot" style="margin-top:8px;color:#ffb3b3">فيه رقم خطير هنا: روح الطوارئ اليوم حتى لو ما عندك أعراض.</div>':'')+'</div>'+
       '<div class="lvlist">'+S.map(function(x){return '<button type="button" data-s="'+x.id+'" class="'+(x.id===cur?'on':'')+'" style="--c:'+col[states[x.id].st]+'"><i></i> '+esc(x.n)+'</button>'}).join('')+'</div>'+

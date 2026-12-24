@@ -13,13 +13,13 @@ export async function onRequestPost({ request, env }) {
   let b;
   try { const t = await request.text(); if (t.length > MAX) return json({ ok: false, error: 'too_large' }, 413); b = JSON.parse(t); } catch (e) { return json({ ok: false, error: 'bad_json' }, 400); }
   if (!b || b.v !== 1 || typeof b.ek !== 'string' || typeof b.iv !== 'string' || typeof b.ct !== 'string') return json({ ok: false, error: 'bad_payload' }, 400);
-  // light rate limit: 10 submissions per hour per IP (hashed). Uses the edge cache, not KV, so it costs no KV writes.
+  // light rate limit: 200 submissions per hour per IP (clinic events share one network) (hashed). Uses the edge cache, not KV, so it costs no KV writes.
   const ip = request.headers.get('cf-connecting-ip') || '0';
   const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + 'bodycheck-rl-v1')))].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
   try {
     const c = caches.default, ck = new Request('https://rl.bodycheck.internal/' + h);
     const hit = await c.match(ck), n = hit ? +(await hit.text()) || 0 : 0;
-    if (n >= 10) return json({ ok: false, error: 'rate_limited' }, 429);
+    if (n >= 200) return json({ ok: false, error: 'rate_limited' }, 429);
     await c.put(ck, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=3600' } }));
   } catch (e) { /* cache not available: skip rate limit */ }
   const now = new Date();

@@ -7,7 +7,7 @@
   if(Q.get('lang')){try{localStorage.setItem('bc_lang',L)}catch(e){}}
   window.__LANG=L;var READY=true;
   /* English/Spanish: start loading the dictionary now and keep the page hidden until it is translated (no Arabic flash); never longer than 2.5 s */
-  var DICT=null,WAIT=null;if(L!=='ar'){DICT=fetch('i18n/'+L+'.json?v='+(window.__I18NV||'3')).then(function(r){return r.json()});WAIT=document.createElement('style');WAIT.textContent='body{opacity:0!important}';(document.head||document.documentElement).appendChild(WAIT);setTimeout(reveal,2500)}
+  var DICT=null,WAIT=null;if(L!=='ar'){DICT=fetch('i18n/'+L+'.json?v='+(window.__I18NV||'4')).then(function(r){return r.json()});WAIT=document.createElement('style');WAIT.textContent='body{opacity:0!important}';(document.head||document.documentElement).appendChild(WAIT);setTimeout(reveal,2500)}
   function reveal(){if(WAIT&&WAIT.parentNode){var w=WAIT;requestAnimationFrame(function(){w.parentNode&&w.parentNode.removeChild(w)})}WAIT=null}/* set true once every string is translated, to show the switcher to everyone */
   var NAMES={ar:'العربية',en:'English',es:'Español'};
   function switcher(){if(document.getElementById('bclang'))return;var d=document.createElement('div');d.id='bclang';d.setAttribute('data-noi18n','1');
@@ -27,8 +27,13 @@
   function tr(s){if(!s||!AR.test(s))return s;var mm=MEMO.get(s);if(mm!==undefined)return mm;var r=tr0(s);if(MEMO.size>8000)MEMO.clear();MEMO.set(s,r);return r}
   function tr0(s){var lead=s.match(/^\s*/)[0],tail=s.match(/\s*$/)[0],n=norm(s);var t=M[n];if(t!=null)return lead+t+tail;
     if(!RX)return s;n=n.replace(/(\d)\s*من\s*(\d)/g,'$1 '+(L==='es'?'de':'of')+' $2');
-    var out=n.replace(RX,function(m,off,str){var b=str.charAt(off-1),a=str.charAt(off+m.length);
-      if((AR.test(m.charAt(0))&&AR.test(b))||(AR.test(m.charAt(m.length-1))&&AR.test(a)))return m;var v=M[m];return v==null?m:v});return lead+toW(out)+tail}
+    /* a match that would cut into a word is skipped one letter at a time, so it never hides a shorter key that fits */
+    var out='',pos=0,mt;RX.lastIndex=0;
+    while((mt=RX.exec(n))){var m=mt[0],off=mt.index,b=n.charAt(off-1),a=n.charAt(off+m.length),v=M[m];
+      if(!m.length){RX.lastIndex=off+1;continue}
+      if((AR.test(m.charAt(0))&&AR.test(b))||(AR.test(m.charAt(m.length-1))&&AR.test(a))||v==null){RX.lastIndex=off+1;continue}
+      out+=n.slice(pos,off)+v;pos=off+m.length;RX.lastIndex=pos}
+    out+=n.slice(pos);return lead+toW(out)+tail}
   var ATTR=['placeholder','title','aria-label','alt'],SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1,CODE:1};
   var FIXED=new WeakSet();
   function fixDir(root){if(!root||root.nodeType!==1||FIXED.has(root))return;FIXED.add(root);var kids=root.querySelectorAll('*');if(kids.length>400)kids=[];var all=[root].concat(Array.prototype.slice.call(kids));for(var i=0;i<all.length;i++){var el=all[i];if(el.closest&&el.closest('[data-noi18n]'))continue;var cs=getComputedStyle(el);if(cs.textAlign==='right')el.style.textAlign='left';if(cs.direction==='rtl')el.style.direction='ltr'}}
@@ -41,7 +46,7 @@
   /* loop guard: if some script keeps rewriting the same text back to Arabic, stop fighting it after a few rounds instead of freezing the page */
   var HIT=new WeakMap();function guard(n){var now=Date.now(),h=HIT.get(n);if(!h||now-h.t>3000){HIT.set(n,{t:now,c:1});return true}h.c++;if(h.c===5){try{(window.__i18nLoop=window.__i18nLoop||[]).push(((n.parentNode&&n.parentNode.id)||(n.parentNode&&n.parentNode.className)||"")+": "+String(n.nodeValue).slice(0,60))}catch(e){}}return h.c<=4}
   var pend=new Set(),sched=false;function flush(){sched=false;var P=Array.from(pend);pend.clear();for(var i=0;i<P.length;i++){if(!P[i].isConnected)continue;walk(P[i]);if(P[i].nodeType===1)fixDir(P[i])}}
-  function start(dict){M={};var keys=[];for(var k in dict){var n=norm(k);M[n]=dict[k];if(n.length>=4||(n.length>=3&&/\s/.test(n)))keys.push(n)}
+  function start(dict){M={};var keys=[];for(var k in dict){var n=norm(k);M[n]=dict[k];if(n.length>=3)keys.push(n)}
     keys.sort(function(a,b){return b.length-a.length});
     /* partial matches only on whole Arabic words, so a short key never eats letters inside a longer word */
     if(keys.length){var esc=keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|');try{RX=new RegExp(esc,'g')}catch(e){RX=null}}
@@ -49,5 +54,5 @@
     new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')pend.add(m.target);else for(var j=0;j<m.addedNodes.length;j++)pend.add(m.addedNodes[j]);if(m.type==='attributes')pend.add(m.target)}
       if(!sched&&pend.size){sched=true;setTimeout(flush,0)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
     switcher()}
-  ready(function(){(DICT||fetch('i18n/'+L+'.json?v='+(window.__I18NV||'3')).then(function(r){return r.json()})).then(function(d){start(d);reveal()}).catch(function(){switcher();reveal()})});
+  ready(function(){(DICT||fetch('i18n/'+L+'.json?v='+(window.__I18NV||'4')).then(function(r){return r.json()})).then(function(d){start(d);reveal()}).catch(function(){switcher();reveal()})});
 })();

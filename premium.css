@@ -172,3 +172,7 @@ html.jmode body{padding-bottom:230px!important}
 }
 .jdlg .jopt{background:#fffaf0!important;color:#0f2a2e!important;border:2px solid #d4af6c!important}
 .jdlg .jopt:hover,.jdlg .jopt:focus-visible{background:#fff2d6!important}
+
+.pdone{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(200,169,106,.14);border:1px solid rgba(200,169,106,.45);font-size:15px;line-height:1.6}.pdone.pdz{background:rgba(192,57,43,.14);border-color:#e06060}.pdone b{display:block}
+@media(max-width:600px){#pform #psend{position:sticky;bottom:10px;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.45)}}
+.pnote .plink{background:none!important;border:0!important;padding:0!important;min-height:0!important;color:inherit!important;text-decoration:underline;font:inherit;font-weight:700}

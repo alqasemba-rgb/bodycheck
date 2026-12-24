@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=5"></script><script>if(/[?&]selftest/.test(location.search)){var st=document.createElement('script');st.src='selftest.js?v=2';document.head.appendChild(st)}</script><script src="brandtree.js?v=3"></script><script src="brand.js?v=43"></script><style>html.brand:not(.pready) body{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add('pready')},2500)</script><script src="premium.js?v=21" defer></script><script src="imgfix.js?v=1" defer></script><script src="coach.js?v=2" defer></script><script src="journey.js?v=17" defer></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=6"></script><script>if(/[?&]selftest/.test(location.search)){var st=document.createElement('script');st.src='selftest.js?v=2';document.head.appendChild(st)}</script><script src="brandtree.js?v=3"></script><script src="brand.js?v=43"></script><style>html.brand:not(.pready) body{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add('pready')},2500)</script><script src="premium.js?v=22" defer></script><script src="imgfix.js?v=1" defer></script><script src="coach.js?v=2" defer></script><script src="journey.js?v=17" defer></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فحص الجسم بالذكاء الاصطناعي</title>
 <meta name="claude:search" content="A body-check screening page that runs three AI models in the browser: tongue sign detection, external eye condition screening and posture analysis from front and side photos. The person uploads photos, sees the photo annotated with boxes or a skeleton, and reads findings in Arabic with a note on reliability. Clinical dark-teal workspace with three sections, plus a product barcode and ingredient scanner that scores food and cosmetics like Yuka, a 21-day habit programme with a progress dashboard, guided breathing, balance tests and a research-readiness questionnaire.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Amiri:wght@700&display=swap">
@@ -79,6 +79,7 @@ h2{margin:0 0 6px;font-size:20px}
 <div class="pair" style="margin-top:10px"><div class="view" id="pfv"><div class="ph">واقف مستقيم، الجسم كامل من الرأس للقدم، الكاميرا على مستوى الخصر.</div></div><div class="view" id="psv"><div class="ph">من الجنب، نفس الوقفة، الذراعين مرتخية.</div></div></div></div>
 <div class="card"><h2>تحليل القوام</h2><figure class="exv"><video src="https://video.wixstatic.com/video/6bf906_3e8324e96b484fca9f97542ce4344adb/file" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>مثال</b> الجسم كامل في الصورة، جدار سادة، ملابس ضيقة، والذراعين مرتخية</figcaption></figure><button class="rep" data-r="pr" data-v="pfv,psv" data-t="تقرير فحص القوام" hidden style="margin:6px 0;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer">حفظ التقرير كصورة</button><div class="res" id="pr"></div>
 <p class="note">يعتمد على نموذج جاهز لتحديد مفاصل الجسم وقواعد قياس معروفة. استرشادي، والتقييم الفعلي بالفحص اليدوي.</p></div>
+<div class="card" style="border:1.5px solid rgba(200,169,106,.6)"><h2>تحليل الحركة بالفيديو</h2><p style="margin:4px 0 10px;line-height:1.7">صوّر نفسك ٥–١٠ ثواني وانت تسوي سكوات، أو رافع يدينك، أو واقف. الذكاء الاصطناعي يتتبع ٣٣ نقطة في جسمك ويقيس العمق والزوايا والتوازن، ويقول لك وين أداءك يحتاج تعديل قبل التمرين.</p><a class="up" href="move.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 18px;text-decoration:none">ابدأ تحليل الحركة ←</a></div>
 </section>
 <section id="face">
 <div class="card"><div class="row"><label class="up">صورة الوجه<input type="file" accept="image/*" hidden id="ff"></label><button class="calb" data-t="ff" onclick="calArm('ff')">معايرة بورقة بيضاء</button><button class="calr" onclick="calReset('ff')">إلغاء المعايرة</button></div>
@@ -1188,6 +1189,7 @@ q('pmode').onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b)return;mode=
 // ---------- form ----------
 const RF=['ألم أو ضغط في الصدر، أو ضيق نفس','ألم يمتد لليد اليسرى أو الفك أو الظهر مع تعرّق أو دوخة','صداع مفاجئ وشديد جداً (أسوأ صداع في حياتك)','تغيّر مفاجئ في النظر، أو عين حمرا مع ألم','ضعف أو خدر في جهة من الجسم، أو صعوبة في الكلام','حرارة مع تيبّس في الرقبة','ألم يصحّيك من النوم، أو نزول وزن بدون سبب','ألم ظهر مع خدر بين الفخذين أو مشكلة في التحكم بالبول','إصابة أو طيحة قريبة','ألم بطن شديد ومفاجئ أو مع ترجيع مستمر','صعوبة في البلع'];
 q('prf').innerHTML=RF.map((t,i)=>`<label><input type="checkbox" data-rf="${i}">${t}</label>`).join('');
+{const st=document.createElement('style');st.textContent='#prf label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 2px;font-size:16px;line-height:1.5}#prf input{width:22px;height:22px;flex:none;margin-top:2px}';document.head.appendChild(st)}
 document.querySelector('.cg[data-q=feel]').innerHTML=FEEL.map(k=>`<button class="pchip" data-v="${k}">${F[k].n}</button>`).join('');
 const A={};
 document.querySelectorAll('#pain .cg').forEach(g=>g.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const k=g.dataset.q;
@@ -2390,8 +2392,8 @@ function init(){if(!$('mizaj'))return;renderQ();renderSig();showLast();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script src="labs.js?v=26" defer></script><script src="labviz.js?v=6" defer></script><script src="brainmap.js?v=6" defer></script><script src="kitchen_trad.js?v=2" defer></script><script src="kitchen.js?v=5" defer></script>
+<script src="labs.js?v=27" defer></script><script src="labviz.js?v=7" defer></script><script src="brainmap.js?v=6" defer></script><script src="kitchen_trad.js?v=2" defer></script><script src="kitchen.js?v=5" defer></script>
 <script src="circle.js?v=15" defer></script>
 <script src="emotions.js?v=16" defer></script>
-<script src="healthos.js?v=33" defer></script><script src="hosdash.js?v=16" defer></script>
+<script src="healthos.js?v=33" defer></script><script src="hosdash.js?v=17" defer></script>
 </body></html>
