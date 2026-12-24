@@ -1,4 +1,4 @@
-const C='bc-shell-v65';
+const C='bc-shell-v66';
 const SHELL=['./','./index.html','./ort.wasm.min.js','./ort-wasm-simd-threaded.mjs','./ort-wasm-simd-threaded.wasm','./mp/vision_bundle.mjs','./mp/vision_wasm_internal.js','./mp/vision_wasm_internal.wasm'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
