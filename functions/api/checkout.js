@@ -12,6 +12,8 @@ export async function onRequestPost({ request, env }) {
   if (!env.SUBS) return json({ ok: false, fallback: true });
   let b; try { b = await request.json(); } catch (e) { return json({ ok: false, error: 'bad_json', fallback: true }, 400); }
   const key = String((b && b.key) || ''), email = String((b && b.email) || '').trim().slice(0, 120);
+  const nm = String((b && b.name) || '').trim().replace(/\s+/g, ' ').slice(0, 80), sp = nm.indexOf(' ');
+  const firstName = sp > 0 ? nm.slice(0, sp) : nm, lastName = sp > 0 ? nm.slice(sp + 1) : '';
   if (!KEY_RE.test(key)) return json({ ok: false, error: 'bad_key', fallback: true }, 400);
   const r = await env.SUBS.getWithMetadata(key, { type: 'stream' });
   if (!r || r.value === null) return json({ ok: false, error: 'not_found', fallback: true }, 404);
@@ -22,7 +24,7 @@ export async function onRequestPost({ request, env }) {
   const site = new URL(request.url).origin;
   const host = env.CLOVER_API_BASE || (env.CLOVER_ENV === 'sandbox' ? 'https://apisandbox.dev.clover.com' : 'https://api.clover.com');
   const body = {
-    customer: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? { email } : { firstName: order },
+    customer: Object.assign(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? { email } : {}, firstName ? { firstName } : {}, lastName ? { lastName } : {}, (email || firstName) ? {} : { firstName: order }),
     shoppingCart: { lineItems: [{ name: 'Body Check written wellness report', note: order, price: 3900, unitQty: 1 }] },
     redirectUrls: { success: site + '/?paid=' + encodeURIComponent(order), failure: site + '/?payfail=1', cancel: site + '/?paycancel=1' }
   };
