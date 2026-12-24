@@ -20,6 +20,7 @@ export async function onRequestPost({ request, env }) {
   try { r.value.cancel(); } catch (e) {}
   const md = r.metadata || {};
   if (md.paid) return json({ ok: false, paid: true });
+  if (md.cs && md.csHref && md.csExp && +md.csExp - Date.now() > 60000 && /^https:\/\/[a-z0-9.-]*clover\.com\//i.test(md.csHref)) return json({ ok: true, href: md.csHref, expires: +md.csExp, reused: true });
   const order = md.order || key.split(':').pop();
   const site = new URL(request.url).origin;
   const host = env.CLOVER_API_BASE || (env.CLOVER_ENV === 'sandbox' ? 'https://apisandbox.dev.clover.com' : 'https://api.clover.com');
@@ -39,6 +40,9 @@ export async function onRequestPost({ request, env }) {
   // remember which order this payment session belongs to (index key, kept 3 days) — the webhook uses it
   try {
     await env.SUBS.put('cs:' + j.checkoutSessionId, key, { expirationTtl: 3 * 86400 });
+    // remember the open session on the order itself so a second tap reuses it instead of opening a second payment
+    const cur = await env.SUBS.getWithMetadata(key);
+    if (cur && cur.value !== null) await env.SUBS.put(key, cur.value, { metadata: { ...(cur.metadata || {}), cs: j.checkoutSessionId, csHref: j.href, csExp: String(j.expirationTime || (Date.now() + 14 * 60000)) } });
   } catch (e) { return json({ ok: false, error: 'storage', fallback: true }, 503); }
   return json({ ok: true, href: j.href, expires: j.expirationTime || null });
 }

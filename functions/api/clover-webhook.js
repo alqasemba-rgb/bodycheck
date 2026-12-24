@@ -24,8 +24,16 @@ export async function onRequestPost({ request, env }) {
   const r = await env.SUBS.getWithMetadata(key);
   if (!r || r.value === null) return json({ ok: true, ignored: 'order_gone' });
   const md = r.metadata || {};
-  if (md.paid) return json({ ok: true, already: true });
+  const payId = String(g('id') || '').slice(0, 40);
+  if (md.paid) {
+    // same payment retried by Clover: nothing to do. A different approved payment for the same order: flag it so the doctor refunds one.
+    if (payId && md.payId && payId !== md.payId && !String(md.dupPay || '').includes(payId)) {
+      await env.SUBS.put(key, r.value, { metadata: { ...md, dup: true, dupPay: String(((md.dupPay ? md.dupPay + ',' : '') + payId)).slice(0, 200) } });
+      return json({ ok: true, duplicate: true, order: md.order });
+    }
+    return json({ ok: true, already: true });
+  }
   const amount = (String(g('message') || '').match(/(\d+)/) || [])[1] || '';
-  await env.SUBS.put(key, r.value, { metadata: { ...md, paid: true, paidAt: new Date().toISOString(), payId: String(g('id') || '').slice(0, 40), amount } });
+  await env.SUBS.put(key, r.value, { metadata: { ...md, paid: true, paidAt: new Date().toISOString(), payId, amount } });
   return json({ ok: true, order: md.order });
 }

@@ -9,13 +9,13 @@
   var T={
     ar:{t:{tongue:'طلّع لسانك كامل داخل الإطار',face:'خلّ وجهك داخل الإطار',eyeR:'قرّب عينك اليمنى داخل الدائرة',eyeL:'قرّب عينك اليسرى داخل الدائرة'},
       start:'جاري فتح الكاميرا…',dark:'تبي ضوء أكثر — قرّب من الشباك',glare:'فيه لمعة قوية — ابعد عن الضوء المباشر',move:'ثبّت الجوال شوي',blur:'الصورة مو واضحة — ثبّت الجوال',far:'قرّب شوي',near:'بعّد شوي',center:'خلّ وجهك في النص',
-      ok:'ممتاز، ثبّت…',n:'نصوّر بعد {n}',shot:'📷 صوّر الحين',x:'إلغاء',flip:'🔄 بدّل الكاميرا',nat:'كاميرا الجوال',auto:'نصوّر لحالنا لما تكون الصورة واضحة',fail:'ما قدرنا نفتح الكاميرا هنا. اضغط الزر تحت وتنفتح كاميرا جوالك.',priv:'🔒 الصورة تبقى على جوالك',voice:'ar-SA'},
+      ok:'ممتاز، ثبّت…',n:'نصوّر بعد {n}',shot:'📷 صوّر الحين',x:'إلغاء',flip:'🔄 بدّل الكاميرا',nat:'كاميرا الجوال',auto:'نصوّر لحالنا لما تكون الصورة واضحة',fail:'ما قدرنا نفتح الكاميرا هنا. اضغط الزر تحت وتنفتح كاميرا جوالك. (في الآيفون: الإعدادات ‹ Safari ‹ الكاميرا ‹ سماح)',manual:'أو اضغط الزر الأصفر وصوّر بنفسك',stopc:'وقفنا العد. اضغط الزر الأصفر لما تكون جاهز',priv:'🔒 الصورة تبقى على جوالك',voice:'ar-SA'},
     en:{t:{tongue:'Stick your whole tongue out inside the frame',face:'Keep your face inside the frame',eyeR:'Bring your right eye close, inside the circle',eyeL:'Bring your left eye close, inside the circle'},
       start:'Opening the camera…',dark:'More light please — move closer to a window',glare:'Too much glare — step away from direct light',move:'Hold the phone a little steadier',blur:'Not sharp yet — hold the phone still',far:'Come a little closer',near:'Move back a little',center:'Center your face',
-      ok:'Great, hold still…',n:'Taking the photo in {n}',shot:'📷 Take the photo now',x:'Cancel',flip:'🔄 Switch camera',nat:'Phone camera',auto:'We take the photo for you when it looks clear',fail:"We couldn't open the camera here. Tap the button below to use your phone's camera.",priv:'🔒 The photo stays on your phone',voice:'en-US'},
+      ok:'Great, hold still…',n:'Taking the photo in {n}',shot:'📷 Take the photo now',x:'Cancel',flip:'🔄 Switch camera',nat:'Phone camera',auto:'We take the photo for you when it looks clear',fail:"We couldn't open the camera here. Tap the button below to use your phone's camera. (iPhone: Settings › Safari › Camera › Allow)",manual:'Or tap the yellow button to take it yourself',stopc:'Countdown stopped. Tap the yellow button when you are ready',priv:'🔒 The photo stays on your phone',voice:'en-US'},
     es:{t:{tongue:'Saque toda la lengua dentro del marco',face:'Mantenga la cara dentro del marco',eyeR:'Acerque el ojo derecho dentro del círculo',eyeL:'Acerque el ojo izquierdo dentro del círculo'},
       start:'Abriendo la cámara…',dark:'Necesita más luz — acérquese a una ventana',glare:'Hay mucho brillo — aléjese de la luz directa',move:'Sostenga el teléfono más firme',blur:'Aún no está nítida — no mueva el teléfono',far:'Acérquese un poco',near:'Aléjese un poco',center:'Centre la cara',
-      ok:'Muy bien, no se mueva…',n:'Tomamos la foto en {n}',shot:'📷 Tomar la foto ahora',x:'Cancelar',flip:'🔄 Cambiar cámara',nat:'Cámara del teléfono',auto:'Tomamos la foto solos cuando se vea clara',fail:'No pudimos abrir la cámara aquí. Toque el botón de abajo para usar la cámara del teléfono.',priv:'🔒 La foto se queda en su teléfono',voice:'es-US'}
+      ok:'Muy bien, no se mueva…',n:'Tomamos la foto en {n}',shot:'📷 Tomar la foto ahora',x:'Cancelar',flip:'🔄 Cambiar cámara',nat:'Cámara del teléfono',auto:'Tomamos la foto solos cuando se vea clara',fail:'No pudimos abrir la cámara aquí. Toque el botón de abajo para usar la cámara del teléfono. (iPhone: Ajustes › Safari › Cámara › Permitir)',manual:'O toque el botón amarillo y tómela usted',stopc:'Cuenta detenida. Toque el botón amarillo cuando esté listo',priv:'🔒 La foto se queda en su teléfono',voice:'es-US'}
   }[L];
   var DIR=L==='ar'?'rtl':'ltr';
   var css='#bccoach{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;flex-direction:column;color:#fff;font-family:inherit}'+
@@ -30,7 +30,7 @@
     '#bccoach .cbig{min-height:60px;font-size:1.3rem;font-weight:800;border:0;border-radius:16px;background:#f2c14e;color:#111;cursor:pointer}'+
     '#bccoach .crow{display:flex;gap:8px}#bccoach .crow button{flex:1;min-height:48px;font-size:1rem;border-radius:14px;border:1px solid #555;background:#222;color:#fff;cursor:pointer}'+
     '#bccoach .cs{font-size:.85rem;opacity:.8;text-align:center}';
-  var st=null,raf=0,timer=0,el=null,cur=null,facing='user',prev=null,goodSince=0,count=0,countT=0,counting=false,lastSaid='',lastSaidAt=0,fd=null;
+  var st=null,raf=0,timer=0,el=null,cur=null,facing='user',prev=null,goodSince=0,count=0,countT=0,counting=false,openAt=0,pauseUntil=0,lastSaid='',lastSaidAt=0,fd=null;
   function $(s){return el&&el.querySelector(s)}
   function addCss(){if(document.getElementById('bccoachcss'))return;var s=document.createElement('style');s.id='bccoachcss';s.textContent=css;document.head.appendChild(s)}
   function say(t){if(!window.__jSpeak)return;var now=Date.now();if(t===lastSaid&&now-lastSaidAt<6000)return;if(now-lastSaidAt<2200)return;lastSaid=t;lastSaidAt=now;
@@ -54,13 +54,14 @@
     faceCheck(v).then(function(f){busy=false;if(!el||counting)return;var bad=null;
       if(m.mean<70||m.dark>.35)bad=T.dark;else if(m.clip>.12||m.mean>232)bad=T.glare;else if(m.move>9)bad=T.move;else if(m.lap<10)bad=T.blur;
       else if(f&&!f.none){if(f.w<.28)bad=T.far;else if(f.w>.8)bad=T.near;else if(f.off>.18)bad=T.center}
-      if(bad){goodSince=0;hint(bad,false);return}
+      if(bad){goodSince=0;hint(Date.now()-openAt>15000?bad+' — '+T.manual:bad,false);return}
+      if(Date.now()<pauseUntil){hint(T.stopc,true);return}
       if(!goodSince)goodSince=Date.now();hint(T.ok,true);if(Date.now()-goodSince>1100)countdown()})}
   function countdown(){counting=true;count=3;var num=$('.cnum');var step=function(){if(!el)return;if(count<=0){num.textContent='';shoot();return}var ds=L==='ar'?'٠١٢٣٤٥٦٧٨٩'[count]:String(count);num.textContent=ds;hint(T.n.replace('{n}',ds),true);count--;countT=setTimeout(step,750)};step()}
   function shoot(){var v=$('video');if(!v||!v.videoWidth){native();return}clearTimeout(countT);var c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
     var inp=cur.inp;c.toBlob(function(b){if(!b){native();return}var ok=false;try{var f=new File([b],'bodycheck-'+cur.kind+'.jpg',{type:'image/jpeg',lastModified:Date.now()});var dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;ok=inp.files&&inp.files.length===1}catch(e){ok=false}
       close();if(!ok){inp.value='';inp.click();return}inp.dispatchEvent(new Event('change',{bubbles:true}))},'image/jpeg',.93)}
-  function startCam(){stopCam();prev=null;goodSince=0;hint(T.start,false);var v=$('video');v.classList.toggle('mir',facing==='user');
+  function startCam(){stopCam();prev=null;goodSince=0;openAt=Date.now();hint(T.start,false);var v=$('video');v.classList.toggle('mir',facing==='user');
     var want={video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}},audio:false};
     return navigator.mediaDevices.getUserMedia(want).catch(function(){return navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false})}).then(function(s){if(!el){s.getTracks().forEach(function(t){t.stop()});return}st=s;v.srcObject=s;v.muted=true;v.setAttribute('playsinline','');return v.play().catch(function(){})}).then(function(){if(el&&st)timer=setInterval(tick,260)})}
   function failed(){stopCam();var h=$('.ch');if(h){h.textContent=T.fail;h.classList.remove('good')}var b=$('[data-c=shot]');if(b){b.textContent='📷 '+T.nat;b.setAttribute('data-c','nat');b.focus()}var f=$('[data-c=flip]');if(f)f.hidden=true;say(T.fail)}
@@ -76,6 +77,7 @@
     $('.ct').textContent=T.t[key]||'';$('[data-c=shot]').textContent=T.shot;$('[data-c=flip]').textContent=T.flip;$('[data-c=nat]').textContent=T.nat;$('[data-c=x]').textContent=T.x;$('.cs').textContent=T.auto+' · '+T.priv;
     el.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;var c=b.getAttribute('data-c');
       if(c==='shot'){clearTimeout(countT);counting=true;shoot()}else if(c==='x')close();else if(c==='nat')native();else if(c==='flip'){clearTimeout(countT);count=0;counting=false;$('.cnum').textContent='';facing=facing==='user'?'environment':'user';startCam().catch(function(){failed()})}});
+    el.querySelector('.cv').addEventListener('click',function(){if(counting&&count>0){clearTimeout(countT);counting=false;count=0;$('.cnum').textContent='';goodSince=0;pauseUntil=Date.now()+6000;hint(T.stopc,true)}});
     el.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();close()}});
     document.body.appendChild(el);document.documentElement.style.overflow='hidden';setTimeout(function(){var b=$('[data-c=shot]');b&&b.focus()},50);
     startCam().catch(function(){failed()});
