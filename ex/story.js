@@ -43,3 +43,11 @@ const S={
 };
 window.EXST={IMG,S,credit:'الرسوم: Blausen Medical و BruceBlaus عبر ويكيميديا (CC BY 3.0 / CC BY-SA 4.0)، والكتابة العربية منّا.'};
 })();
+// Recorded Arabic narration (ElevenLabs multilingual v2, Saudi male voice), one file per scene.
+window.EXST.AU={
+ sciatica:['F:0ab7d17d/cDNLjxjXlgeIkYE0wCJVl_output.mp3','F:0ab7d17d/N5uzO7KgGTImAGh6lQEqN_output.mp3','F:0ab7d17e/gtr4YnDx8MCkORC3wJHYy_output.mp3','F:0ab7d17e/iJrFeO-yiSf7nVWXz6GXr_output.mp3','F:0ab7d17e/T26Cg6ueWYgTGBSjdJk6T_output.mp3'],
+ 'lumbar-disc':['F:0ab7d17f/Bw1vKwEsOTIZcVl4sq0O3_output.mp3','F:0ab7d17f/hUAO449NKx2arHx7ces5f_output.mp3','F:0ab7d180/ixH16RCP48aITw49y_m49_output.mp3'],
+ whiplash:['F:0ab7d180/eH2S189bWWe3WUhSeTCre_output.mp3','F:0ab7d181/iAofqsrc-QJ5Bw-dUYum-_output.mp3','F:0ab7d181/Npc6L-RQs_Gz2BNfixkOk_output.mp3','F:0ab7d182/LIv3czL5LLkkY5YMx3Q5z_output.mp3'],
+ stenosis:['F:0ab7d182/KfQUEilu2hmjVMhZMFfT0_output.mp3','F:0ab7d183/rUcCZGagp_HAXu_JLBzRY_output.mp3','F:0ab7d183/iLBzq6Gz9YakcW3h6Ui9y_output.mp3'],
+ spondylolisthesis:['F:0ab7d184/IDd-ksAFyKCWOrm4AgNVP_output.mp3','F:0ab7d184/8qDxNIs72lapsVxd2dyW4_output.mp3','F:0ab7d185/9aKsiqVfXIQ7lIcNmQ0Lw_output.mp3']
+};
