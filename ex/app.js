@@ -10,7 +10,11 @@ const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').r
 const V={on:true,voice:null,ok:false};
 function pickVoice(){try{const vs=speechSynthesis.getVoices();V.voice=vs.find(v=>/^ar[-_]SA/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))||null;V.ok=!!V.voice}catch(e){V.ok=false}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function say(t,q){if(!V.on||!t)return;try{if(!q)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(V.voice)u.voice=V.voice;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+let VA=null;const VQ=[];
+function vplay(u){VA=new Audio(u.startsWith('F:')?'https://v3b.fal.media/files/b/'+u.slice(2):u);VA.onended=()=>{VA=null;const n=VQ.shift();if(n)vplay(n)};VA.play().catch(()=>{VA=null})}
+function say(t,q){if(!V.on||!t)return;const rec=(window.EXVO||{})[t];
+ if(rec){try{speechSynthesis.cancel()}catch(e){}if(!q){VQ.length=0;if(VA){VA.onended=null;VA.pause();VA=null}}if(VA)VQ.push(rec);else vplay(rec);return}
+ try{if(!q)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(V.voice)u.voice=V.voice;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
 let AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||880;g.gain.value=.06;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.12))}catch(e){}}
 // ---------- photos (our generated images) ----------
 const PHM=window.EXPH||{},ANM=window.EXAN||{},VDM=window.EXVID||{};const PH=new Set(Object.keys(PHM)),AN=new Set(Object.keys(ANM));const phURL=id=>PHM[id]&&PHM[id].startsWith('http')?PHM[id]:'ex/ph/'+id+'.webp';const anURL=id=>ANM[id]&&ANM[id].startsWith('http')?ANM[id]:'ex/an/'+id+'.webp';
