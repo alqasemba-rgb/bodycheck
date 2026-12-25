@@ -1,0 +1,169 @@
+// Exercises by condition: search → understand your body → follow-along player (voice + optional camera).
+(function(){
+const $=s=>document.querySelector(s),C=window.EXC,I=window.EXI,R=window.EXR,D=window.EXD,F=window.ExFig;
+const ANC=window.EXANC||{};
+const AR=['صفر','واحد','اثنين','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','إحدى عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر','عشرين'];
+const num=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
+// ---------- voice ----------
+const V={on:true,voice:null,ok:false};
+function pickVoice(){try{const vs=speechSynthesis.getVoices();V.voice=vs.find(v=>/^ar[-_]SA/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))||null;V.ok=!!V.voice}catch(e){V.ok=false}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t,q){if(!V.on||!t)return;try{if(!q)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(V.voice)u.voice=V.voice;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+let AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||880;g.gain.value=.06;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.12))}catch(e){}}
+// ---------- search ----------
+const IDX=C.map(c=>({c,k:norm([c.n,c.e,...c.s].join(' | '))}));
+function search(q){q=norm(q);if(!q)return[];const words=q.split(' ').filter(w=>w.length>1);const out=[];
+ for(const {c,k} of IDX){let sc=0;if(k.includes(q))sc+=10;if(norm(c.n).startsWith(q))sc+=6;for(const w of words)if(k.includes(w))sc+=2;if(sc)out.push([sc,c])}
+ return out.sort((a,b)=>b[0]-a[0]).slice(0,30).map(x=>x[1])}
+// ---------- views ----------
+const main=$('#main');
+function card(c){return `<a class="cc" href="#/c/${c.id}"><span class="ci">${R[c.r].ic}</span><span><b>${esc(c.n)}</b><small>${esc(c.e)}</small></span>${c.g?'<em class="gt">مع الطبيب</em>':''}</a>`}
+function home(){
+ const fav=C.filter(c=>c.fav);
+ main.innerHTML=`<section class="hero"><h1>تمارين حسب ألمك</h1><p>اكتب اللي تحس فيه، نشرح لك إيش اللي صاير داخل جسمك، وبعدها نتمرن مع بعض خطوة بخطوة.</p>
+ <div class="sbox"><input id="q" type="search" placeholder="مثلاً: الكتف المتجمد، عرق النسا، الحدبة، مسمار القدم" autocomplete="off" aria-label="ابحث عن حالتك"><span>🔎</span></div><div id="res"></div></section>
+ <h2 class="sh">الأكثر طلباً</h2><div class="chips">${fav.map(c=>`<a class="chip" href="#/c/${c.id}">${esc(c.n)}</a>`).join('')}</div>
+ <h2 class="sh">اختر المنطقة</h2><div class="regs">${Object.entries(R).map(([k,r])=>`<a class="rg" href="#/r/${k}"><span>${r.ic}</span><b>${esc(r.n)}</b><small>${num(C.filter(c=>c.r===k).length)} حالة</small></a>`).join('')}</div>
+ <p class="note">${num(C.length)} حالة و${num(window.EXB.length)} تمرين، مكتوبة بأسلوبنا من مراجع التأهيل والعلاج الطبيعي. هذي الصفحة للتثقيف والتمرين الآمن في البيت، وما تغني عن الفحص. إذا عندك علامة من علامات الخطر المكتوبة في كل حالة، روح للطبيب.</p>`;
+ const q=$('#q'),res=$('#res');q.oninput=()=>{const r=search(q.value);res.innerHTML=q.value.trim()?(r.length?r.map(card).join(''):'<p class="none">ما لقينا هالكلمة. جرب كلمة ثانية أو اختر المنطقة تحت.</p>'):''};
+ q.onkeydown=e=>{if(e.key==='Enter'){const r=search(q.value);if(r[0])location.hash='#/c/'+r[0].id}};
+}
+function region(k){const r=R[k];if(!r)return home();const list=C.filter(c=>c.r===k);
+ main.innerHTML=`<a class="back" href="#/">→ كل المناطق</a><h1 class="rt">${r.ic} ${esc(r.n)}</h1><div class="list">${list.map(card).join('')}</div>`;window.scrollTo(0,0)}
+function diag(c){const svg=D[c.d]||'';return svg.replace(new RegExp(`data-k="${c.h}"`,'g'),`data-k="${c.h}" data-on="1"`)}
+let thumbs=[];
+function cond(id){const c=C.find(x=>x.id===id);if(!c)return home();const r=R[c.r];stopThumbs();
+ const flags=(c.f||[]).concat(r.f);
+ main.innerHTML=`<a class="back" href="#/r/${c.r}">→ ${esc(r.n)}</a>
+ <h1 class="ct">${esc(c.n)}</h1><p class="ce">${esc(c.e)}</p>
+ <section class="und"><div class="uh"><span>١</span><h2>افهم جسمك</h2><button class="lis" id="lis">🔊 اسمع الشرح</button></div>
+ <div class="dg">${diag(c)}</div>
+ <p class="w">${esc(c.w)}</p>
+ <div class="cr"><b>سبحان الخالق</b><p>${esc(r.c)}</p></div>
+ <div class="tr"><b>في الطب التقليدي</b><p>${esc(c.t)}</p><small>نظرة تقليدية للفهم، مو تشخيص طبي.</small></div></section>
+ ${c.g?`<div class="gate">⚕️ هذي الحالة تحتاج تقييم من الطبيب أو المعالج أول، خاصة في البداية. التمارين تحت لطيفة، وكمّلها بعد موافقته.<a href="https://dralqasem.janeapp.com" target="_blank" rel="noopener">احجز مع د. قاسم</a></div>`:''}
+ <section class="flags"><h3>متى توقف وتروح للطبيب؟</h3><ul>${flags.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></section>
+ <section class="prog"><div class="uh"><span>٢</span><h2>تمارينك</h2></div>
+ <div class="exl">${c.x.map((x,i)=>{const e=I[x];return `<a class="ex" href="#/p/${c.id}/${i}"><div class="th" data-x="${x}"></div><div><b>${esc(e.n)}</b><small>${e.m==='hold'?`اثبت ${num(e.h)} ثانية × ${num(e.r)}`:e.m==='time'?`${num(Math.round(e.h/60)||1)} دقيقة`:`${num(e.r)} ${e.r>10?'مرة':'مرات'} × ${num(e.s)} مجموعات`}${e.side==='each'?'، كل جهة':''}</small></div></a>`}).join('')}</div>
+ ${c.k?`<p class="tip">💡 ${esc(c.k)}</p>`:''}
+ <a class="go" href="#/p/${c.id}/0">ابدأ التمارين معنا ▶</a>
+ <p class="rule">القاعدة: ألم خفيف وقت التمرين (لين ٣ من ١٠) مقبول إذا رجع لطبيعته بكرة. ألم حاد أو يزيد، خفف أو وقف.</p></section>`;
+ $('#lis').onclick=()=>{V.on=true;say(c.n+'. '+c.w);setTimeout(()=>say(r.c,1),50)};
+ document.querySelectorAll('.th').forEach(el=>thumbs.push(loopFig(el,I[el.dataset.x],true)));window.scrollTo(0,0)}
+// ---------- figure animation ----------
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function prepFig(host,e,small){const f=new F.Figure(host,{small});f.reset();const pA=F.pose(e.b,e.A),pB=F.pose(e.b,Object.assign({},e.A,e.B));
+ if(e.b==='face'){f.render(pA);return {f,pA,pB,draw:t=>f.render(F.lerp(pA,pB,t))}}
+ const anc=e.anc||ANC[e.b]||'pel';f.render(pA);const fix=f.last[anc].slice();return {f,pA,pB,draw:t=>f.render(F.lerp(pA,pB,t),anc,fix)}}
+function loopFig(host,e,small){const g=prepFig(host,e,small);let st=performance.now(),run=true;const T=(e.t||2)*1000;
+ const fr=now=>{if(!run)return;const ph=((now-st)%(2*T+800))/T;const t=ph<1?ease(ph):ph<1.4?1:ph<2.4?1-ease(ph-1.4):0;g.draw(t);requestAnimationFrame(fr)};requestAnimationFrame(fr);return {stop:()=>{run=false}}}
+function stopThumbs(){thumbs.forEach(t=>t.stop());thumbs=[]}
+// ---------- player ----------
+let P=null;
+function player(cid,i){stopThumbs();const c=C.find(x=>x.id===cid);if(!c)return home();i=Math.max(0,Math.min(c.x.length-1,+i||0));const e=I[c.x[i]];
+ if(P)P.stop();
+ main.innerHTML=`<div class="pl"><div class="ptop"><a class="back" href="#/c/${c.id}">→ ${esc(c.n)}</a><span class="pn">تمرين ${num(i+1)} من ${num(c.x.length)}</span></div>
+ <h1 class="pt">${esc(e.n)}</h1>
+ <div class="stage"><div id="fig"></div><div class="cam" id="cam" hidden><video id="vid" playsinline muted></video><canvas id="cv"></canvas><div class="ring" id="ring"><b id="pct">٠٪</b><small>نحو الهدف</small></div></div></div>
+ <div class="cue" id="cue">جاهز؟</div>
+ <div class="cnt"><div><b id="rep">٠</b><small id="repl">من ${num(e.r)}</small></div><div><b id="set">١</b><small>مجموعة من ${num(e.s)}</small></div><div><b id="tm">-</b><small>ثانية</small></div></div>
+ <div class="bar"><i id="pb"></i></div>
+ <div class="ctl"><button id="prev" title="السابق">⏮</button><button id="play" class="big">▶ ابدأ</button><button id="next" title="التالي">⏭</button></div>
+ <div class="opt"><button id="vo">${V.on?'🔊 الصوت شغال':'🔈 الصوت مسكر'}</button><button id="cb">📷 الكاميرا تعدّ معك</button></div>
+ <p id="camnote" class="cn"></p>
+ <details class="steps" open><summary>الخطوات</summary><ol>${e.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${e.tip?`<p class="tip">💡 ${esc(e.tip)}</p>`:''}${e.side==='each'?'<p class="tip">↔️ سوّ الجهة الثانية بعد ما تخلص.</p>':''}</details></div>`;
+ const g=prepFig($('#fig'),e,false);
+ P=makeRun(c,i,e,g);
+ $('#play').onclick=()=>P.toggle();$('#prev').onclick=()=>{location.hash=`#/p/${c.id}/${Math.max(0,i-1)}`};$('#next').onclick=()=>P.next();
+ $('#vo').onclick=()=>{V.on=!V.on;$('#vo').textContent=V.on?'🔊 الصوت شغال':'🔈 الصوت مسكر';if(!V.on)try{speechSynthesis.cancel()}catch(x){}};
+ $('#cb').onclick=()=>Cam.toggle(e,P);
+ if(!V.ok)$('#vo').title='جهازك ما فيه صوت عربي، بتطلع الكلمات على الشاشة';
+ window.scrollTo(0,0)}
+function makeRun(c,i,e,g){
+ let run=false,raf=0,phase='idle',t0=0,rep=0,set=1,side=1,camCount=false,doneEx=false;const sides=e.side==='each'?2:1;
+ const T=(e.t||2)*1000,H=(e.m==='hold'?e.h:(e.h||1))*1000,REST=e.m==='hold'?4000:15000;
+ const ui={cue:$('#cue'),rep:$('#rep'),set:$('#set'),tm:$('#tm'),pb:$('#pb'),play:$('#play')};
+ const cue=(t,s)=>{ui.cue.textContent=t;if(s!==false)say(s||t)};
+ const setUI=()=>{ui.rep.textContent=num(rep);ui.set.textContent=num(set);const tot=e.r*e.s*sides,done=((side-1)*e.s+(set-1))*e.r+rep;ui.pb.style.width=Math.min(100,100*done/tot)+'%'};
+ function go(ph){phase=ph;t0=performance.now();
+  if(ph==='count'){cue('جاهز؟ ثلاثة، اثنين، واحد',e.side==='each'&&side===2?'الجهة الثانية. ثلاثة، اثنين، واحد':'جاهز؟ ثلاثة، اثنين، واحد')}
+  else if(ph==='up'){if(e.m==='time')cue(e.up);else cue(e.up,rep===0||e.m==='hold'||rep%3===0?e.up:'')}
+  else if(ph==='hold'){if(e.m==='hold')cue('اثبت… '+num(Math.round(H/1000)),'اثبت')}
+  else if(ph==='down'){if(e.dn)cue(e.dn,rep===0||e.m==='hold'||rep%3===0?e.dn:'')}
+  else if(ph==='rest'){cue('ارتاح شوي… المجموعة الجاية بعد شوي','ارتاح')}
+  else if(ph==='done'){cue('أحسنت! خلصت هالتمرين','أحسنت، خلصت هالتمرين');beep(660,.2);doneEx=true;ui.play.textContent='التمرين الجاي ▶'}}
+ function repDone(){rep++;beep(rep>=e.r?990:880);if(e.m!=='time'&&e.r>1)say(AR[rep]||num(rep),1);setUI();
+  if(rep>=e.r){rep=0;if(set<e.s){set++;setUI();go('rest');return}if(side<sides){side++;set=1;setUI();cue('بدّل الجهة');setTimeout(()=>run&&go('count'),1800);phase='wait';return}go('done');return}
+  go('up')}
+ function tick(now){if(!run)return;const dt=now-t0;let t=0;
+  if(phase==='count'){ui.tm.textContent=num(Math.max(0,3-Math.floor(dt/1000)));if(dt>3000)go('up')}
+  else if(phase==='up'){t=Math.min(1,dt/T);g.draw(ease(t));if(dt>=T){if(e.m==='time'){go('down')}else go('hold')}}
+  else if(phase==='hold'){g.draw(1);const left=Math.ceil((H-dt)/1000);ui.tm.textContent=num(Math.max(0,left));if(e.m==='hold'&&left<=3&&left>0&&!tick['s'+left+rep+set]){tick['s'+left+rep+set]=1;say(AR[left],1)}if(dt>=H)go('down')}
+  else if(phase==='down'){t=Math.min(1,dt/T);g.draw(1-ease(t));if(dt>=T){if(e.m==='time'){const el=(now-tick.start)/1000;ui.tm.textContent=num(Math.max(0,Math.round(e.h-el)));ui.pb.style.width=Math.min(100,100*el/e.h)+'%';if(el>=e.h){rep=e.r-1;repDone()}else go('up')}else if(camCount){go('waitcam')}else go('pause')}}
+  else if(phase==='pause'){g.draw(0);if(dt>400)repDone()}
+  else if(phase==='rest'){g.draw(0);const left=Math.ceil((REST-dt)/1000);ui.tm.textContent=num(Math.max(0,left));if(dt>=REST)go('count')}
+  else if(phase==='waitcam'){g.draw(0);if(dt<60)ui.cue.textContent='دورك… سوّ الحركة والكاميرا تعد'}
+  raf=requestAnimationFrame(tick)}
+ const api={
+  toggle(){if(doneEx)return api.next();run=!run;ui.play.textContent=run?'⏸ وقّف':'▶ كمّل';if(run){if(AC&&AC.state==='suspended')AC.resume();if(phase==='idle'){tick.start=performance.now();go('count')}else t0=performance.now()-0;raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);try{speechSynthesis.cancel()}catch(x){}}},
+  next(){api.stop();if(i+1<c.x.length)location.hash=`#/p/${c.id}/${i+1}`;else{main.querySelector('.pl').insertAdjacentHTML('beforeend',`<div class="fin">🌿 خلصت برنامج «${esc(c.n)}» لليوم. كرره كل يوم أو حسب ما يقول طبيبك، وسجل كيف حسيت.<a class="go" href="#/c/${c.id}">رجوع للحالة</a></div>`);say('ما شاء الله، خلصت برنامج اليوم')}},
+  stop(){run=false;cancelAnimationFrame(raf);try{speechSynthesis.cancel()}catch(x){}Cam.off()},
+  camRep(){if(!run){api.toggle()}if(phase==='count')return;repDone()},
+  setCam(v){camCount=v;$('#repl').textContent=v?'الكاميرا تعد':'من '+num(e.r)}
+ };setUI();return api}
+// ---------- camera ----------
+const TV='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const POSE_M='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+const FACE_M='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const ang=(a,b,c)=>{const v1=[a.x-b.x,a.y-b.y],v2=[c.x-b.x,c.y-b.y];const d=Math.hypot(...v1)*Math.hypot(...v2)||1;return Math.acos(Math.max(-1,Math.min(1,(v1[0]*v2[0]+v1[1]*v2[1])/d)))*180/Math.PI};
+const vis=p=>p&&(p.visibility==null||p.visibility>.5);
+const M={
+ armUp:L=>Math.max(vis(L[13])?ang(L[23],L[11],L[13]):0,vis(L[14])?ang(L[24],L[12],L[14]):0),
+ elbow:L=>Math.min(vis(L[15])?ang(L[11],L[13],L[15]):180,vis(L[16])?ang(L[12],L[14],L[16]):180),
+ knee:L=>Math.min(vis(L[27])?ang(L[23],L[25],L[27]):180,vis(L[28])?ang(L[24],L[26],L[28]):180),
+ kneeExt:L=>Math.max(vis(L[27])?ang(L[23],L[25],L[27]):0,vis(L[28])?ang(L[24],L[26],L[28]):0),
+ hipFlex:L=>Math.min(vis(L[25])?ang(L[11],L[23],L[25]):180,vis(L[26])?ang(L[12],L[24],L[26]):180),
+ hipAng:L=>Math.min(ang(L[11],L[23],L[25]),ang(L[12],L[24],L[26])),
+ neckTurn:L=>{const m=(L[7].x+L[8].x)/2,w=Math.abs(L[7].x-L[8].x)||.01;return Math.abs(L[0].x-m)/w},
+ neckTilt:L=>Math.abs(Math.atan2(L[8].y-L[7].y,L[8].x-L[7].x)*180/Math.PI)%180>90?180-Math.abs(Math.atan2(L[8].y-L[7].y,L[8].x-L[7].x)*180/Math.PI):Math.abs(Math.atan2(L[8].y-L[7].y,L[8].x-L[7].x)*180/Math.PI),
+ trunkLean:L=>{const s={x:(L[11].x+L[12].x)/2,y:(L[11].y+L[12].y)/2},h={x:(L[23].x+L[24].x)/2,y:(L[23].y+L[24].y)/2};return Math.abs(Math.atan2(s.x-h.x,h.y-s.y)*180/Math.PI)},
+ ankle:L=>Math.min(vis(L[31])?ang(L[25],L[27],L[31]):180,vis(L[32])?ang(L[26],L[28],L[32]):180)
+};
+const FB={brow:b=>Math.max(b.browInnerUp||0,((b.browOuterUpLeft||0)+(b.browOuterUpRight||0))/2),eyes:b=>((b.eyeBlinkLeft||0)+(b.eyeBlinkRight||0))/2,smile:b=>((b.mouthSmileLeft||0)+(b.mouthSmileRight||0))/2,pucker:b=>b.mouthPucker||0,puff:b=>b.cheekPuff||0,sneer:b=>((b.noseSneerLeft||0)+(b.noseSneerRight||0))/2,jawOpen:b=>b.jawOpen||0};
+const SYM={brow:['browOuterUpLeft','browOuterUpRight'],eyes:['eyeBlinkLeft','eyeBlinkRight'],smile:['mouthSmileLeft','mouthSmileRight'],sneer:['noseSneerLeft','noseSneerRight']};
+const Cam={on:false,stream:null,det:null,raf:0,e:null,run:null,state:0,
+ async load(face){const m=await import(TV+'/vision_bundle.mjs');const fs=await m.FilesetResolver.forVisionTasks(TV+'/wasm');
+  if(face){let path=FACE_M;try{const r=await fetch('models/face_landmarker.task',{method:'HEAD'});if(r.ok)path='models/face_landmarker.task'}catch(x){}
+   return m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:path,delegate:'GPU'},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true})}
+  return m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:POSE_M,delegate:'GPU'},runningMode:'VIDEO',numPoses:1})},
+ async toggle(e,run){if(this.on){this.off();return}
+  const note=$('#camnote');this.e=e;this.run=run;const face=e.b==='face';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){note.textContent='الكاميرا ما تشتغل في هالمتصفح. افتح الصفحة من رابط فحص الجسم في المتصفح العادي.';return}
+  note.textContent='نجهز الكاميرا والذكاء الاصطناعي… أول مرة تاخذ ثواني';
+  try{this.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false})}catch(x){note.textContent='ما قدرنا نفتح الكاميرا. اسمح للمتصفح يستخدمها، أو كمّل بدونها.';return}
+  const v=$('#vid');v.srcObject=this.stream;await v.play().catch(()=>{});$('#cam').hidden=false;this.on=true;$('#cb').textContent='📷 سكّر الكاميرا';
+  try{this.det=await this.load(face)}catch(x){note.textContent='الجهاز ما قدر يشغل التتبع، الكاميرا تشتغل كمراية بس.';this.det=null}
+  const spec=e.cam;if(spec&&this.det){run.setCam(true);note.textContent=face?'خل وجهك في نص الشاشة. نقيس الجهتين ونعد لما توصل الهدف.':'ابعد عن الجوال لين يبان جسمك كامل. نعد التكرار لما توصل الهدف.'}else{run.setCam(false);note.textContent=this.det?'هالتمرين ما نعده بالكاميرا، استخدمها مثل المراية وتابع العداد.':note.textContent}
+  this.state=0;this.loop()},
+ off(){this.on=false;cancelAnimationFrame(this.raf);if(this.stream)this.stream.getTracks().forEach(t=>t.stop());this.stream=null;const c=$('#cam');if(c)c.hidden=true;const b=$('#cb');if(b)b.textContent='📷 الكاميرا تعدّ معك';if(this.run)try{this.run.setCam(false)}catch(x){}},
+ loop(){if(!this.on)return;const v=$('#vid'),cv=$('#cv');if(!v||!cv){this.off();return}
+  if(this.det&&v.readyState>=2){const W=cv.width=v.videoWidth,H=cv.height=v.videoHeight;const x=cv.getContext('2d');x.clearRect(0,0,W,H);const ts=performance.now();
+   try{if(this.e.b==='face'){const r=this.det.detectForVideo(v,ts);const lm=r.faceLandmarks&&r.faceLandmarks[0];const bs=r.faceBlendshapes&&r.faceBlendshapes[0];
+     if(lm){x.fillStyle='#C8A96A';for(let i=0;i<lm.length;i+=6){x.fillRect(lm[i].x*W-1,lm[i].y*H-1,2,2)}}
+     if(bs&&this.e.cam){const b={};bs.categories.forEach(c=>b[c.categoryName]=c.score);this.score(FB[this.e.cam.m](b),b)}}
+    else{const r=this.det.detectForVideo(v,ts);const L=r.landmarks&&r.landmarks[0];if(L){const E=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,31],[28,32]];x.strokeStyle='#C8A96A';x.lineWidth=4;E.forEach(([a,b])=>{if(vis(L[a])&&vis(L[b])){x.beginPath();x.moveTo(L[a].x*W,L[a].y*H);x.lineTo(L[b].x*W,L[b].y*H);x.stroke()}});
+     if(this.e.cam&&M[this.e.cam.m])this.score(M[this.e.cam.m](L))}}}catch(err){}}
+  this.raf=requestAnimationFrame(()=>this.loop())},
+ score(val,b){const s=this.e.cam,up=s.to>s.from;let p=up?(val-s.from)/(s.to-s.from):(s.from-val)/(s.from-s.to);p=Math.max(0,Math.min(1,p));
+  const ring=$('#ring');if(ring){ring.style.setProperty('--p',p);$('#pct').textContent=num(Math.round(p*100))+'٪'}
+  if(b&&SYM[s.m]){const [l,r]=SYM[s.m];const d=Math.abs((b[l]||0)-(b[r]||0));if(d>.25&&p>.4)$('#camnote').textContent='جهة أضعف من الثانية… ساعدها بإصبعك بلطف وخل الحركة متساوية'}
+  if(this.state===0&&p>=1){this.state=1;beep(990)}else if(this.state===1&&p<=0.05){this.state=0;this.run.camRep()}}
+};
+// ---------- router ----------
+function route(){const h=location.hash.replace(/^#\/?/,'').split('/');if(P&&h[0]!=='p'){P.stop();P=null}
+ if(h[0]==='r')region(h[1]);else if(h[0]==='c')cond(h[1]);else if(h[0]==='p')player(h[1],h[2]);else home()}
+window.addEventListener('hashchange',route);route();
+window.__ex={search,C,I,norm};
+})();

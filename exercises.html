@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تمارين حسب ألمك — Remedy Wellness</title>
+<meta name="description" content="اكتب ألمك، افهم إيش اللي صاير في جسمك، وتمرن معنا خطوة بخطوة بالصوت والكاميرا.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1513;--card:#13221F;--line:#ffffff1a;--ink:#FAF6EE;--mut:#b9c2bd;--gold:#C8A96A;--g2:#E9DCC2;--acc:#0e7c66;--hot:#d2553f;--mint:#3ee0b4}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.75}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0B1513ee;backdrop-filter:blur(8px);z-index:5}
+header .lg{font-family:Amiri,serif;font-size:20px;color:var(--gold)}header nav a{font-size:14px;color:var(--mut);margin-inline-start:14px}
+#main{max-width:860px;margin:0 auto;padding:18px 16px 80px}
+.hero h1{font-family:Amiri,serif;font-size:38px;margin:10px 0 4px;color:var(--g2)}.hero p{color:var(--mut);margin:0 0 14px}
+.sbox{position:relative}.sbox input{width:100%;padding:16px 50px 16px 16px;border-radius:16px;border:1px solid #C8A96A66;background:#0f1c19;color:var(--ink);font:inherit;font-size:17px;outline:none}
+.sbox input:focus{border-color:var(--gold);box-shadow:0 0 0 4px #C8A96A22}.sbox span{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);opacity:.7}
+#res{margin-top:10px;display:grid;gap:8px}.none{color:var(--mut)}
+.sh{font-size:18px;margin:28px 0 10px;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:8px 14px;border-radius:999px;background:#C8A96A1a;border:1px solid #C8A96A55;font-size:15px}
+.chip:hover{background:#C8A96A33}
+.regs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px}.rg span{font-size:28px}.rg small{color:var(--mut)}
+.rg:hover{border-color:#C8A96A66}
+.note{color:var(--mut);font-size:14px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.cc{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.cc .ci{font-size:24px}.cc b{display:block}.cc small{color:var(--mut);direction:ltr;display:block;text-align:right;font-size:12px}
+.cc .gt{margin-inline-start:auto;font-style:normal;font-size:12px;color:var(--gold);border:1px solid #C8A96A66;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.list{display:grid;gap:8px}.back{color:var(--mut);font-size:14px;display:inline-block;margin-bottom:6px}
+.rt,.ct{font-family:Amiri,serif;font-size:32px;margin:4px 0;color:var(--g2)}.ce{direction:ltr;text-align:right;color:var(--mut);margin:0 0 14px;font-size:14px}
+section.und,section.prog,section.flags{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0}
+.uh{display:flex;align-items:center;gap:10px}.uh span{width:32px;height:32px;border-radius:50%;background:var(--gold);color:#0B1513;display:grid;place-items:center;font-weight:700}
+.uh h2{margin:0;font-size:22px}.lis{margin-inline-start:auto;background:#0e7c6633;border:1px solid #0e7c66;color:var(--ink);border-radius:999px;padding:6px 14px}
+.dg{margin:14px 0;background:#0f1c19;border-radius:16px;padding:10px;display:grid;place-items:center}
+.anat{width:100%;max-width:420px;height:auto}
+.anat .bone{fill:#E9DCC2;stroke:#9C845A;stroke-width:2}.anat path.bone[style*="stroke-width"]{fill:none;stroke:#E9DCC2;stroke-linecap:round}
+.anat .cart{fill:none;stroke:#8fd3ff;stroke-width:6;stroke-linecap:round}.anat .meni{fill:none;stroke:#8fd3ff;stroke-width:9;stroke-linecap:round}
+.anat .tend{fill:none;stroke:#f2e3c0;stroke-width:8;stroke-linecap:round;opacity:.85}.anat .lig{fill:none;stroke:#c0a878;stroke-width:5;stroke-linecap:round}
+.anat .nerve{fill:none;stroke:#ffd75e;stroke-width:3.5;stroke-linecap:round}.anat .bursa{fill:#8fd3ff55;stroke:#8fd3ff}
+.anat .capsule{fill:none;stroke:#b6e3ff;stroke-width:4;stroke-dasharray:6 5}.anat .disc{fill:#7fb7d8;stroke:#4c8db1}.anat .bulge{fill:none;stroke:#d2553f;stroke-width:6}
+.anat .canal{stroke:#ffd75e44;stroke-width:10;fill:none}.anat .skin{fill:#2b3d38;stroke:#ffffff22}.anat .musc{fill:none;stroke:#c96f5e;stroke-width:9;stroke-linecap:round;opacity:.8}
+.anat .hump{fill:none;stroke:#d2553f;stroke-width:10;stroke-linecap:round}.anat .fascia{fill:none;stroke:#f2e3c0;stroke-width:7;stroke-linecap:round}.anat .spur{fill:#d2553f}
+.anat .arch{fill:none;stroke:#8fd3ff;stroke-width:3;stroke-dasharray:4 4}.anat .glow{fill:#3ee0b455}.anat .lung{fill:#c96f5e33;stroke:#c96f5e66}
+.anat .arrow{stroke:#C8A96A;stroke-width:3}.anat .arrowh{fill:#C8A96A}.anat .al{fill:#b9c2bd;font-size:13px;font-family:inherit}.anat .al2{fill:none;stroke:#2b3d38;stroke-width:3}
+.anat [data-on]{stroke:var(--mint)!important;filter:drop-shadow(0 0 6px #3ee0b4);animation:pulse 1.6s ease-in-out infinite}.anat text[data-on]{fill:var(--mint);stroke:none!important;font-weight:700;filter:none;animation:none}
+.anat circle[data-on],.anat ellipse[data-on]{fill:#3ee0b499}
+@keyframes pulse{50%{opacity:.55}}
+.w{font-size:17px}.cr,.tr{border-radius:14px;padding:12px 14px;margin-top:12px}.cr{background:#C8A96A14;border:1px solid #C8A96A44}.cr b{color:var(--gold)}.cr p,.tr p{margin:4px 0 0}
+.tr{background:#ffffff08;border:1px dashed #ffffff33}.tr b{color:var(--g2)}.tr small{color:var(--mut);font-size:12px}
+.gate{background:#d2553f1f;border:1px solid #d2553f88;border-radius:14px;padding:12px 14px;margin:12px 0}.gate a{display:inline-block;margin-inline-start:8px;color:var(--gold);text-decoration:underline}
+.flags h3{margin:0 0 6px;color:#ffb3a3;font-size:17px}.flags ul{margin:0;padding-inline-start:20px}.flags li{margin:2px 0}
+.exl{display:grid;gap:10px;margin-top:12px}.ex{display:flex;align-items:center;gap:12px;background:#0f1c19;border:1px solid var(--line);border-radius:14px;padding:6px 10px}
+.ex .th{width:96px;height:80px;flex:none}.ex .th svg{width:96px;height:80px}.ex b{display:block}.ex small{color:var(--mut)}
+.tip{color:var(--g2);font-size:15px}.go{display:block;text-align:center;margin:16px 0 8px;background:var(--gold);color:#0B1513;font-weight:700;border-radius:999px;padding:14px;font-size:18px}
+.rule{color:var(--mut);font-size:13px;text-align:center}
+.pl .ptop{display:flex;justify-content:space-between;align-items:center}.pn{color:var(--mut);font-size:14px}
+.pt{font-family:Amiri,serif;font-size:30px;margin:2px 0 6px;color:var(--g2);text-align:center}
+.stage{position:relative;display:grid;grid-template-columns:1fr;gap:10px}.stage.two{grid-template-columns:1fr 1fr}
+#fig{background:radial-gradient(circle at 50% 40%,#1B302B,#0f1c19);border-radius:22px;border:1px solid var(--line)}#fig svg{width:100%;height:auto;display:block;max-height:52vh}
+.cam{position:relative;border-radius:22px;overflow:hidden;background:#000;border:1px solid #C8A96A55}.cam video,.cam canvas{width:100%;display:block;transform:scaleX(-1)}.cam canvas{position:absolute;inset:0;height:100%}
+.ring{position:absolute;top:10px;inset-inline-end:10px;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;align-content:center;background:conic-gradient(var(--mint) calc(var(--p,0)*360deg),#ffffff22 0);box-shadow:inset 0 0 0 8px #0B1513cc}
+.ring b{font-size:18px;line-height:1}.ring small{font-size:10px;color:var(--mut)}
+.cue{text-align:center;font-size:26px;font-weight:700;margin:12px 0 4px;min-height:44px;color:var(--ink)}
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.cnt div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}.cnt b{font-size:28px;display:block;line-height:1.2;color:var(--gold)}.cnt small{color:var(--mut);font-size:12px}
+.bar{height:8px;border-radius:9px;background:#ffffff14;margin:12px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--mint));transition:width .3s}
+.ctl{display:flex;justify-content:center;gap:10px}.ctl button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:12px 18px;font-size:18px}.ctl .big{background:var(--gold);color:#0B1513;font-weight:700;min-width:150px}
+.opt{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}.opt button{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:8px 14px;font-size:14px}
+.cn{text-align:center;color:var(--g2);font-size:14px;min-height:22px}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;margin-top:12px}.steps summary{cursor:pointer;color:var(--gold)}
+.fin{background:#0e7c6633;border:1px solid #0e7c66;border-radius:16px;padding:16px;margin-top:14px;text-align:center}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:13px}
+@media(max-width:560px){.hero h1{font-size:30px}.cue{font-size:22px}.ex .th,.ex .th svg{width:80px;height:66px}}
+@media(prefers-reduced-motion:reduce){.anat [data-on]{animation:none}}
+</style>
+</head>
+<body>
+<header><a class="lg" href="#/">تمارين حسب ألمك</a><nav><a href="https://drqba-bodycheck.pages.dev/?lang=ar">فحص الجسم</a><a href="https://drqba-bodycheck.pages.dev/move.html?lang=ar">تحليل الحركة</a></nav></header>
+<main id="main"></main>
+<footer>للتثقيف والتمرين الآمن، وما يغني عن الفحص الطبي. د. قاسم آل سواد — Remedy Wellness، Milpitas. للاستفسار: info@drqba.com</footer>
+<script src="ex/fig.js?v=1"></script>
+<script src="ex/bank.js?v=1"></script>
+<script src="ex/anat.js?v=1"></script>
+<script src="ex/cond1.js?v=1"></script>
+<script src="ex/cond2.js?v=1"></script>
+<script src="ex/cond3.js?v=1"></script>
+<script src="ex/cond4.js?v=1"></script>
+<script src="ex/app.js?v=1"></script>
+</body>
+</html>
