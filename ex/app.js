@@ -34,6 +34,11 @@ function home(){
 }
 function region(k){const r=R[k];if(!r)return home();const list=C.filter(c=>c.r===k);
  main.innerHTML=`<a class="back" href="#/">→ كل المناطق</a><h1 class="rt">${r.ic} ${esc(r.n)}</h1><div class="list">${list.map(card).join('')}</div>`;window.scrollTo(0,0)}
+function anFig(c){const lb=(window.EXLB||{})[c.id]||[],vid=(window.EXANV||{})[c.id];
+ const pins=lb.map(([x,y,t,lx,ly])=>`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}"/><circle cx="${x}" cy="${y}" r="1"/>`).join('');
+ const tags=lb.map(([x,y,t,lx,ly])=>`<span class="tag" style="left:${lx}%;top:${ly}%">${esc(t)}</span>`).join('');
+ const media=vid?`<video src="${vid}" poster="${anURL(c.id)}" muted loop playsinline autoplay preload="auto"></video>`:`<img src="${anURL(c.id)}" alt="${esc(c.n)}" loading="lazy">`;
+ return `<figure class="anr"><div class="anbox">${media}${lb.length?`<svg class="pins" viewBox="0 0 100 100" preserveAspectRatio="none">${pins}</svg>${tags}`:''}</div><figcaption>رسم توضيحي واقعي للمنطقة، مو صورة أشعة لجسمك.</figcaption></figure>`}
 function diag(c){const svg=D[c.d]||'';return svg.replace(new RegExp(`data-k="${c.h}"`,'g'),`data-k="${c.h}" data-on="1"`)}
 let thumbs=[];
 function cond(id){const c=C.find(x=>x.id===id);if(!c)return home();const r=R[c.r];stopThumbs();
@@ -41,8 +46,10 @@ function cond(id){const c=C.find(x=>x.id===id);if(!c)return home();const r=R[c.r
  main.innerHTML=`<a class="back" href="#/r/${c.r}">→ ${esc(r.n)}</a>
  <h1 class="ct">${esc(c.n)}</h1><p class="ce">${esc(c.e)}</p>
  <section class="und"><div class="uh"><span>١</span><h2>افهم جسمك</h2><button class="lis" id="lis">🔊 اسمع الشرح</button></div>
- ${AN.has(c.id)?`<figure class="anr"><img src="${anURL(c.id)}" alt="${esc(c.n)}" loading="lazy"><figcaption>رسم توضيحي واقعي للمنطقة، مو صورة أشعة لجسمك.</figcaption></figure>`:''}
- <div class="dg">${diag(c)}</div>
+ ${(window.EXST&&EXST.S[c.id])?'<div id="story"></div>':AN.has(c.id)?anFig(c):'<div class="anwait">الصورة التوضيحية لهالحالة تتجهز الحين.</div>'}
+ ${c.why?`<div class="why2"><b>ليش يصير؟</b><ul>${c.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${c.stg?`<div class="stg"><b>المراحل</b><ol>${c.stg.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}
+ ${c.sx?`<div class="why2"><b>كيف تعرف إنها عندك؟</b><ul>${c.sx.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
  <p class="w">${esc(c.w)}</p>
  <div class="cr"><b>سبحان الخالق</b><p>${esc(r.c)}</p></div>
  <div class="tr"><b>في الطب التقليدي</b><p>${esc(c.t)}</p><small>نظرة تقليدية للفهم، مو تشخيص طبي.</small></div></section>
@@ -53,8 +60,30 @@ function cond(id){const c=C.find(x=>x.id===id);if(!c)return home();const r=R[c.r
  ${c.k?`<p class="tip">💡 ${esc(c.k)}</p>`:''}
  <a class="go" href="#/p/${c.id}/0">ابدأ التمارين معنا ▶</a>
  <p class="rule">القاعدة: ألم خفيف وقت التمرين (لين ٣ من ١٠) مقبول إذا رجع لطبيعته بكرة. ألم حاد أو يزيد، خفف أو وقف.</p></section>`;
+ if(document.getElementById('story'))storyPlayer(document.getElementById('story'),EXST.S[c.id]);
  $('#lis').onclick=()=>{V.on=true;say(c.n+'. '+c.w);setTimeout(()=>say(r.c,1),50)};
  document.querySelectorAll('.th').forEach(el=>{const x=el.dataset.x;if(VDM[x]){el.classList.add('hasph');el.innerHTML=`<video src="${VDM[x]}" muted loop playsinline autoplay preload="metadata"></video>`}else if(PH.has(x+'-A')){el.classList.add('hasph');el.innerHTML=`<img class="phA" src="${phURL(x+'-A')}" alt="" loading="lazy">`+(PH.has(x+'-B')?`<img class="phB" src="${phURL(x+'-B')}" alt="" loading="lazy">`:'')}else thumbs.push(loopFig(el,I[x],true))});window.scrollTo(0,0)}
+
+// ---------- animated story ("افهم جسمك") ----------
+let ST=null;
+function storyPlayer(host,scenes){if(ST)ST.stop();
+ host.innerHTML=`<div class="sty"><div class="stf"><div class="sti"><img alt=""><svg class="pins" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="tags"></div></div><div class="sub"></div><button class="stp">▶ شغّل الشرح</button></div><div class="stc"><button class="sb">⏮</button><div class="dots">${scenes.map((_,i)=>`<i data-i="${i}"></i>`).join('')}</div><button class="sf">⏭</button></div><p class="cred">${esc(EXST.credit)}</p></div>`;
+ const fr=host.querySelector('.stf'),inner=host.querySelector('.sti'),img=inner.querySelector('img'),pins=inner.querySelector('svg'),tags=inner.querySelector('.tags'),sub=host.querySelector('.sub'),dots=[...host.querySelectorAll('.dots i')],btn=host.querySelector('.stp');
+ let i=0,timer=0,playing=false;
+ function layout(a){const W=fr.clientWidth,H=fr.clientHeight;let w,h;if(a>W/H){w=W;h=W/a}else{h=H;w=H*a}inner.style.width=w+'px';inner.style.height=h+'px';inner.style.left=(W-w)/2+'px';inner.style.top=(H-h)/2+'px';return[w,h,W,H]}
+ function show(k,instant){i=(k+scenes.length)%scenes.length;const [key,cx,cy,z,say,lb]=scenes[i],im=EXST.IMG[key];
+  const go=()=>{const [w,h,W,H]=layout(im.a);const px=cx/100*w,py=cy/100*h;const tx=W/2-(inner.offsetLeft+px),ty=H/2-(inner.offsetTop+py);
+   inner.style.transformOrigin=`${cx}% ${cy}%`;inner.style.transition=instant?'none':'transform 2.2s cubic-bezier(.4,0,.2,1)';inner.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;inner.style.setProperty('--z',z);
+   pins.innerHTML=lb.map(([x,y,t,lx,ly])=>`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}"/><circle cx="${x}" cy="${y}" r="${1.2/z}"/>`).join('');
+   tags.innerHTML=lb.map(([x,y,t,lx,ly],j)=>`<span class="tag" style="left:${lx}%;top:${ly}%;animation-delay:${.6+j*.5}s">${esc(t)}</span>`).join('');
+   sub.textContent=say;sub.classList.remove('in');void sub.offsetWidth;sub.classList.add('in');dots.forEach((d,j)=>d.classList.toggle('on',j===i))};
+  if(img.dataset.k!==key){img.onload=()=>{img.dataset.k=key;go()};img.src=im.u;if(img.complete&&img.naturalWidth){img.dataset.k=key;go()}}else go();
+  clearTimeout(timer);if(playing){say&&V.on&&sayStory(say);timer=setTimeout(()=>{if(i<scenes.length-1)show(i+1);else{playing=false;btn.hidden=false;btn.textContent='↺ أعد الشرح'}},Math.max(5200,say.length*85))}}
+ function sayStory(t){try{speechSynthesis.cancel()}catch(e){}say(t)}
+ btn.onclick=()=>{playing=true;btn.hidden=true;show(i===scenes.length-1&&btn.textContent.includes('أعد')?0:i)};
+ host.querySelector('.sb').onclick=()=>show(i-1);host.querySelector('.sf').onclick=()=>show(i+1);dots.forEach(d=>d.onclick=()=>show(+d.dataset.i));
+ window.addEventListener('resize',()=>show(i,true));show(0,true);
+ ST={stop(){playing=false;clearTimeout(timer)}};}
 // ---------- figure animation ----------
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function prepFig(host,e,small){const f=new F.Figure(host,{small});f.reset();const pA=F.pose(e.b,e.A),pB=F.pose(e.b,Object.assign({},e.A,e.B));
@@ -168,7 +197,7 @@ const Cam={on:false,stream:null,det:null,raf:0,e:null,run:null,state:0,
   if(this.state===0&&p>=1){this.state=1;beep(990)}else if(this.state===1&&p<=0.05){this.state=0;this.run.camRep()}}
 };
 // ---------- router ----------
-function route(){const h=location.hash.replace(/^#\/?/,'').split('/');if(P&&h[0]!=='p'){P.stop();P=null}
+function route(){if(ST)ST.stop();const h=location.hash.replace(/^#\/?/,'').split('/');if(P&&h[0]!=='p'){P.stop();P=null}
  if(h[0]==='r')region(h[1]);else if(h[0]==='c')cond(h[1]);else if(h[0]==='p')player(h[1],h[2]);else home()}
 window.addEventListener('hashchange',route);route();
 window.__ex={search,C,I,norm};
