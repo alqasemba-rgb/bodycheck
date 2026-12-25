@@ -23,7 +23,7 @@ function card(c){return `<a class="cc" href="#/c/${c.id}"><span class="ci">${R[c
 function home(){
  const fav=C.filter(c=>c.fav);
  main.innerHTML=`<section class="hero"><h1>تمارين حسب ألمك</h1><p>اكتب اللي تحس فيه، نشرح لك إيش اللي صاير داخل جسمك، وبعدها نتمرن مع بعض خطوة بخطوة.</p>
- <div class="sbox"><input id="q" type="search" placeholder="مثلاً: الكتف المتجمد، عرق النسا، الحدبة، مسمار القدم" autocomplete="off" aria-label="ابحث عن حالتك"><span>🔎</span></div><div id="res"></div></section>
+ <div class="sbox"><input id="q" type="search" placeholder="مثلاً: الكتف المتجمد، عرق النسا، الحدبة، مسمار القدم" autocomplete="off" aria-label="ابحث عن حالتك"><span>🔎</span></div><div id="res"></div><a class="go wm" href="#/p/desk-full/0">🏃 تمرّن معي الحين: روتين ١٠ دقايق لكل الجسم</a></section>
  <h2 class="sh">الأكثر طلباً</h2><div class="chips">${fav.map(c=>`<a class="chip" href="#/c/${c.id}">${esc(c.n)}</a>`).join('')}</div>
  <h2 class="sh">اختر المنطقة</h2><div class="regs">${Object.entries(R).map(([k,r])=>`<a class="rg" href="#/r/${k}"><span>${r.ic}</span><b>${esc(r.n)}</b><small>${num(C.filter(c=>c.r===k).length)} حالة</small></a>`).join('')}</div>
  <p class="note">${num(C.length)} حالة و${num(window.EXB.length)} تمرين، مكتوبة بأسلوبنا من مراجع التأهيل والعلاج الطبيعي. هذي الصفحة للتثقيف والتمرين الآمن في البيت، وما تغني عن الفحص. إذا عندك علامة من علامات الخطر المكتوبة في كل حالة، روح للطبيب.</p>`;
@@ -66,23 +66,23 @@ function player(cid,i){stopThumbs();const c=C.find(x=>x.id===cid);if(!c)return h
  if(P)P.stop();
  main.innerHTML=`<div class="pl"><div class="ptop"><a class="back" href="#/c/${c.id}">→ ${esc(c.n)}</a><span class="pn">تمرين ${num(i+1)} من ${num(c.x.length)}</span></div>
  <h1 class="pt">${esc(e.n)}</h1>
- <div class="stage"><div id="fig"></div><div class="cam" id="cam" hidden><video id="vid" playsinline muted></video><canvas id="cv"></canvas><div class="ring" id="ring"><b id="pct">٠٪</b><small>نحو الهدف</small></div></div></div>
+ <div class="stage"><div id="fig"></div><div class="cam" id="cam" hidden><video id="vid" playsinline muted></video><canvas id="cv"></canvas><div class="ring" id="ring"><b id="pct">٠٪</b><small>نحو الهدف</small></div><div class="ptsb"><b id="pts">٠</b><small>نقطة</small></div></div></div>
  <div class="cue" id="cue">جاهز؟</div>
  <div class="cnt"><div><b id="rep">٠</b><small id="repl">من ${num(e.r)}</small></div><div><b id="set">١</b><small>مجموعة من ${num(e.s)}</small></div><div><b id="tm">-</b><small>ثانية</small></div></div>
  <div class="bar"><i id="pb"></i></div>
  <div class="ctl"><button id="prev" title="السابق">⏮</button><button id="play" class="big">▶ ابدأ</button><button id="next" title="التالي">⏭</button></div>
  <div class="opt"><button id="vo">${V.on?'🔊 الصوت شغال':'🔈 الصوت مسكر'}</button><button id="cb">📷 الكاميرا تعدّ معك</button></div>
- <p id="camnote" class="cn"></p>
+ <p id="camnote" class="cn">📺 تقدر تفتح الصفحة على التلفزيون أو اللابتوب وتتمرن قدامه، والكاميرا تعد معك.</p>
  <details class="steps" open><summary>الخطوات</summary><ol>${e.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${e.tip?`<p class="tip">💡 ${esc(e.tip)}</p>`:''}${e.side==='each'?'<p class="tip">↔️ سوّ الجهة الثانية بعد ما تخلص.</p>':''}</details></div>`;
  const g=prepFig($('#fig'),e,false);
  P=makeRun(c,i,e,g);
  $('#play').onclick=()=>P.toggle();$('#prev').onclick=()=>{location.hash=`#/p/${c.id}/${Math.max(0,i-1)}`};$('#next').onclick=()=>P.next();
  $('#vo').onclick=()=>{V.on=!V.on;$('#vo').textContent=V.on?'🔊 الصوت شغال':'🔈 الصوت مسكر';if(!V.on)try{speechSynthesis.cancel()}catch(x){}};
- $('#cb').onclick=()=>Cam.toggle(e,P);
+ $('#cb').onclick=()=>Cam.toggle(e,P);if(new URLSearchParams(location.search).get('cam')==='1'&&e.cam)setTimeout(()=>Cam.toggle(e,P),300);
  if(!V.ok)$('#vo').title='جهازك ما فيه صوت عربي، بتطلع الكلمات على الشاشة';
  window.scrollTo(0,0)}
 function makeRun(c,i,e,g){
- let run=false,raf=0,phase='idle',t0=0,rep=0,set=1,side=1,camCount=false,doneEx=false;const sides=e.side==='each'?2:1;
+ let pts=0,run=false,raf=0,phase='idle',t0=0,rep=0,set=1,side=1,camCount=false,doneEx=false;const sides=e.side==='each'?2:1;
  const T=(e.t||2)*1000,H=(e.m==='hold'?e.h:(e.h||1))*1000,REST=e.m==='hold'?4000:15000;
  const ui={cue:$('#cue'),rep:$('#rep'),set:$('#set'),tm:$('#tm'),pb:$('#pb'),play:$('#play')};
  const cue=(t,s)=>{ui.cue.textContent=t;if(s!==false)say(s||t)};
@@ -110,7 +110,7 @@ function makeRun(c,i,e,g){
   toggle(){if(doneEx)return api.next();run=!run;ui.play.textContent=run?'⏸ وقّف':'▶ كمّل';if(run){if(AC&&AC.state==='suspended')AC.resume();if(phase==='idle'){tick.start=performance.now();go('count')}else t0=performance.now()-0;raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);try{speechSynthesis.cancel()}catch(x){}}},
   next(){api.stop();if(i+1<c.x.length)location.hash=`#/p/${c.id}/${i+1}`;else{main.querySelector('.pl').insertAdjacentHTML('beforeend',`<div class="fin">🌿 خلصت برنامج «${esc(c.n)}» لليوم. كرره كل يوم أو حسب ما يقول طبيبك، وسجل كيف حسيت.<a class="go" href="#/c/${c.id}">رجوع للحالة</a></div>`);say('ما شاء الله، خلصت برنامج اليوم')}},
   stop(){run=false;cancelAnimationFrame(raf);try{speechSynthesis.cancel()}catch(x){}Cam.off()},
-  camRep(){if(!run){api.toggle()}if(phase==='count')return;repDone()},
+  camRep(){if(!run){api.toggle()}if(phase==='count')return;pts+=10;const pe=$('#pts');if(pe){pe.textContent=num(pts);pe.parentNode.classList.remove('pop');void pe.offsetWidth;pe.parentNode.classList.add('pop')}repDone()},
   setCam(v){camCount=v;$('#repl').textContent=v?'الكاميرا تعد':'من '+num(e.r)}
  };setUI();return api}
 // ---------- camera ----------
@@ -143,11 +143,11 @@ const Cam={on:false,stream:null,det:null,raf:0,e:null,run:null,state:0,
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){note.textContent='الكاميرا ما تشتغل في هالمتصفح. افتح الصفحة من رابط فحص الجسم في المتصفح العادي.';return}
   note.textContent='نجهز الكاميرا والذكاء الاصطناعي… أول مرة تاخذ ثواني';
   try{this.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false})}catch(x){note.textContent='ما قدرنا نفتح الكاميرا. اسمح للمتصفح يستخدمها، أو كمّل بدونها.';return}
-  const v=$('#vid');v.srcObject=this.stream;await v.play().catch(()=>{});$('#cam').hidden=false;this.on=true;$('#cb').textContent='📷 سكّر الكاميرا';
+  const v=$('#vid');v.srcObject=this.stream;await v.play().catch(()=>{});$('#cam').hidden=false;$('.stage').classList.add('two');this.on=true;$('#cb').textContent='📷 سكّر الكاميرا';
   try{this.det=await this.load(face)}catch(x){note.textContent='الجهاز ما قدر يشغل التتبع، الكاميرا تشتغل كمراية بس.';this.det=null}
   const spec=e.cam;if(spec&&this.det){run.setCam(true);note.textContent=face?'خل وجهك في نص الشاشة. نقيس الجهتين ونعد لما توصل الهدف.':'ابعد عن الجوال لين يبان جسمك كامل. نعد التكرار لما توصل الهدف.'}else{run.setCam(false);note.textContent=this.det?'هالتمرين ما نعده بالكاميرا، استخدمها مثل المراية وتابع العداد.':note.textContent}
   this.state=0;this.loop()},
- off(){this.on=false;cancelAnimationFrame(this.raf);if(this.stream)this.stream.getTracks().forEach(t=>t.stop());this.stream=null;const c=$('#cam');if(c)c.hidden=true;const b=$('#cb');if(b)b.textContent='📷 الكاميرا تعدّ معك';if(this.run)try{this.run.setCam(false)}catch(x){}},
+ off(){this.on=false;cancelAnimationFrame(this.raf);if(this.stream)this.stream.getTracks().forEach(t=>t.stop());this.stream=null;const c=$('#cam');if(c)c.hidden=true;const st=$('.stage');if(st)st.classList.remove('two');const b=$('#cb');if(b)b.textContent='📷 الكاميرا تعدّ معك';if(this.run)try{this.run.setCam(false)}catch(x){}},
  loop(){if(!this.on)return;const v=$('#vid'),cv=$('#cv');if(!v||!cv){this.off();return}
   if(this.det&&v.readyState>=2){const W=cv.width=v.videoWidth,H=cv.height=v.videoHeight;const x=cv.getContext('2d');x.clearRect(0,0,W,H);const ts=performance.now();
    try{if(this.e.b==='face'){const r=this.det.detectForVideo(v,ts);const lm=r.faceLandmarks&&r.faceLandmarks[0];const bs=r.faceBlendshapes&&r.faceBlendshapes[0];
