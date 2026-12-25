@@ -13,7 +13,7 @@ try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 function say(t,q){if(!V.on||!t)return;try{if(!q)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(V.voice)u.voice=V.voice;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
 let AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||880;g.gain.value=.06;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.12))}catch(e){}}
 // ---------- photos (our generated images) ----------
-const PHM=window.EXPH||{},ANM=window.EXAN||{};const PH=new Set(Object.keys(PHM)),AN=new Set(Object.keys(ANM));const phURL=id=>PHM[id]&&PHM[id].startsWith('http')?PHM[id]:'ex/ph/'+id+'.webp';const anURL=id=>ANM[id]&&ANM[id].startsWith('http')?ANM[id]:'ex/an/'+id+'.webp';
+const PHM=window.EXPH||{},ANM=window.EXAN||{},VDM=window.EXVID||{};const PH=new Set(Object.keys(PHM)),AN=new Set(Object.keys(ANM));const phURL=id=>PHM[id]&&PHM[id].startsWith('http')?PHM[id]:'ex/ph/'+id+'.webp';const anURL=id=>ANM[id]&&ANM[id].startsWith('http')?ANM[id]:'ex/an/'+id+'.webp';
 // ---------- search ----------
 const IDX=C.map(c=>({c,k:norm([c.n,c.e,...c.s].join(' | '))}));
 function search(q){q=norm(q);if(!q)return[];const words=q.split(' ').filter(w=>w.length>1);const out=[];
@@ -54,7 +54,7 @@ function cond(id){const c=C.find(x=>x.id===id);if(!c)return home();const r=R[c.r
  <a class="go" href="#/p/${c.id}/0">ابدأ التمارين معنا ▶</a>
  <p class="rule">القاعدة: ألم خفيف وقت التمرين (لين ٣ من ١٠) مقبول إذا رجع لطبيعته بكرة. ألم حاد أو يزيد، خفف أو وقف.</p></section>`;
  $('#lis').onclick=()=>{V.on=true;say(c.n+'. '+c.w);setTimeout(()=>say(r.c,1),50)};
- document.querySelectorAll('.th').forEach(el=>{const x=el.dataset.x;if(PH.has(x+'-A')){el.classList.add('hasph');el.innerHTML=`<img class="phA" src="${phURL(x+'-A')}" alt="" loading="lazy">`+(PH.has(x+'-B')?`<img class="phB" src="${phURL(x+'-B')}" alt="" loading="lazy">`:'')}else thumbs.push(loopFig(el,I[x],true))});window.scrollTo(0,0)}
+ document.querySelectorAll('.th').forEach(el=>{const x=el.dataset.x;if(VDM[x]){el.classList.add('hasph');el.innerHTML=`<video src="${VDM[x]}" muted loop playsinline autoplay preload="metadata"></video>`}else if(PH.has(x+'-A')){el.classList.add('hasph');el.innerHTML=`<img class="phA" src="${phURL(x+'-A')}" alt="" loading="lazy">`+(PH.has(x+'-B')?`<img class="phB" src="${phURL(x+'-B')}" alt="" loading="lazy">`:'')}else thumbs.push(loopFig(el,I[x],true))});window.scrollTo(0,0)}
 // ---------- figure animation ----------
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function prepFig(host,e,small){const f=new F.Figure(host,{small});f.reset();const pA=F.pose(e.b,e.A),pB=F.pose(e.b,Object.assign({},e.A,e.B));
@@ -78,7 +78,8 @@ function player(cid,i){stopThumbs();const c=C.find(x=>x.id===cid);if(!c)return h
  <p id="camnote" class="cn">📺 تقدر تفتح الصفحة على التلفزيون أو اللابتوب وتتمرن قدامه، والكاميرا تعد معك.</p>
  <details class="steps" open><summary>الخطوات</summary><ol>${e.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${e.tip?`<p class="tip">💡 ${esc(e.tip)}</p>`:''}${e.side==='each'?'<p class="tip">↔️ سوّ الجهة الثانية بعد ما تخلص.</p>':''}</details></div>`;
  const g=prepFig($('#fig'),e,false);
- if(PH.has(e.id+'-A')){const f=$('#fig');f.classList.add('hasph');f.insertAdjacentHTML('afterbegin',`<div class="phw"><img class="phA" src="${phURL(e.id+'-A')}" alt="${esc(e.n)}">${PH.has(e.id+'-B')?`<img class="phB" id="phB" src="${phURL(e.id+'-B')}" alt="">`:''}</div>`)}
+ if(VDM[e.id]){const f=$('#fig');f.classList.add('hasph');f.insertAdjacentHTML('afterbegin',`<div class="phw"><video id="exv" src="${VDM[e.id]}" ${PH.has(e.id+'-A')?`poster="${phURL(e.id+'-A')}"`:''} muted loop playsinline autoplay preload="auto"></video></div>`)}
+ else if(PH.has(e.id+'-A')){const f=$('#fig');f.classList.add('hasph');f.insertAdjacentHTML('afterbegin',`<div class="phw"><img class="phA" src="${phURL(e.id+'-A')}" alt="${esc(e.n)}">${PH.has(e.id+'-B')?`<img class="phB" id="phB" src="${phURL(e.id+'-B')}" alt="">`:''}</div>`)}
  const d0=g.draw;g.draw=t=>{d0(t);const b=document.getElementById('phB');if(b)b.style.opacity=t};
  P=makeRun(c,i,e,g);
  $('#play').onclick=()=>P.toggle();$('#prev').onclick=()=>{location.hash=`#/p/${c.id}/${Math.max(0,i-1)}`};$('#next').onclick=()=>P.next();
