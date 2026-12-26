@@ -190,3 +190,4 @@ html.bigtext body{font-size:118%}html.bigtext .note,html.bigtext small,html.bigt
 /* small text & tap targets for older users */
 .poffer li,.poffer .pnote,.pnote,.pmeta{font-size:15px}
 .langs button,.lang button,[data-lang]{min-height:44px;min-width:44px}
+html.bcrf a[href*="janeapp"]{display:none!important}

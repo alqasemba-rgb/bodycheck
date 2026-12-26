@@ -1,4 +1,6 @@
 // Exercises by condition: search → understand your body → follow-along player (voice + optional camera).
+function vlab(){return !V.ok?'🔈 الصوت العربي مو متوفر · الكلمات على الشاشة':V.on?'🔊 الصوت شغال':'🔈 الصوت مسكر'}
+const XW={'bells-palsy':'ضعف الوجه المفاجئ لحاله ممكن يكون جلطة دماغية. إذا بدأ خلال الأيام الماضية ولا شافه طبيب: اتصل بالطوارئ الحين، وهالتمارين تكون بعد التشخيص بس.','stroke-face':'إذا الضعف جديد أو زاد: هذي طوارئ. التمارين للمتعافي اللي يتابع مع فريق التأهيل.','stroke':'تمارين التوازن والوقوف لازم يكون معك شخص يساعدك وكرسي ثابت جنبك. إذا فيه ضعف جديد أو زاد: طوارئ.','stroke-shoulder':'لا تشد الذراع الضعيفة ولا تعلّقها. حركها بهدوء، ويفضّل بإشراف معالج.','foot-drop':'ضعف القدم الجديد أو اللي يزيد يحتاج طبيب اليوم. القدم الساقطة تزيد خطر الطيحة، فتمرّن جنب جدار أو كرسي ثابت، وفي مكان مافيه سجاد يتزحلق.','pregnancy-back':'وقّفي إذا صار نزيف، أو ماء ينزل، أو انقباضات منتظمة، أو دوخة، أو صداع قوي، أو قلّت حركة الجنين، وكلّمي طبيبتك. لا تنسدحين على ظهرك فترة طويلة بعد الشهر الرابع.','pregnancy-fit':'وقّفي إذا صار نزيف، أو ماء ينزل، أو انقباضات منتظمة، أو دوخة، أو ضيق نفس قبل الجهد، أو ألم صدر، أو قلّت حركة الجنين، وكلّمي طبيبتك.','diabetes':'إذا تاخذ إنسولين أو حبوب تنزّل السكر، قيس السكر قبل التمرين وخلّ معك شي حلو. وقّف إذا صار رجفة أو عرق أو دوخة. وافحص قدميك كل يوم.','diabetic-foot':'لا تمشي حافي، وافحص قدميك قبل وبعد. أي جرح أو لون جديد في القدم يحتاج طبيب بسرعة.','neuropathy':'الإحساس الضعيف يعني ممكن تنجرح وما تحس. تمرّن جنب سند ثابت، وافحص قدميك كل يوم.','cardiac':'بعد الجلطة القلبية التمرين يكون ضمن برنامج تأهيل قلبي يحدده طبيبك. وقّف فوراً إذا صار ألم صدر أو ضيق نفس أو خفقان أو دوخة.','chronic-fatigue':'إذا التعب يزيد بعد المجهود بيوم أو يومين (توعّك بعد الجهد)، لا تزيد التمرين بشكل ثابت. خلّ الجهد أقل من طاقتك، وارتاح، وتابع مع طبيبك.','balance-elderly':'لازم يكون معك شخص وجنبك كرسي ثابت أو جدار، والأرض نظيفة. لا تسوي تمارين التوازن لحالك.','fear-falling':'خلّ معك شخص أول مرات، وجنبك سند ثابت.','parkinson':'تمرّن جنب سند ثابت، ويفضّل شخص معك في تمارين التوازن.','osteoporosis':'تجنّب الانحناء القوي لقدام ولفّ الظهر مع حمل، وتمرّن جنب سند.','osteoporosis-spine':'تجنّب الانحناء القوي لقدام ولفّ الظهر مع حمل. ألم ظهر مفاجئ قوي يحتاج طبيب.','copd':'خلّ البخاخ قريب منك. وقّف إذا زاد ضيق النفس عن المعتاد أو صار ألم صدر.','elderly-back':'ألم ظهر جديد مع حرارة أو نزول وزن أو ألم بالليل يحتاج طبيب قبل التمارين.'};
 (function(){
 const $=s=>document.querySelector(s),C=window.EXC,I=window.EXI,R=window.EXR,D=window.EXD,F=window.ExFig;
 const ANC=window.EXANC||{};
@@ -57,13 +59,14 @@ function cond(id){const c=C.find(x=>x.id===id);if(!c)return home();const r=R[c.r
  <p class="w">${esc(c.w)}</p>
  <div class="cr"><b>سبحان الخالق</b><p>${esc(r.c)}</p></div>
  <div class="tr"><b>في الطب التقليدي</b><p>${esc(c.t)}</p><small>نظرة تقليدية للفهم، مو تشخيص طبي.</small></div></section>
+ ${XW[c.id]?`<div class="gate">⚠️ ${esc(XW[c.id])}</div>`:''}
  ${c.g?`<div class="gate">⚕️ هذي الحالة تحتاج تقييم من الطبيب أو المعالج أول، خاصة في البداية. التمارين تحت لطيفة، وكمّلها بعد موافقته.<a href="https://dralqasem.janeapp.com" target="_blank" rel="noopener">احجز مع د. قاسم</a></div>`:''}
  <section class="flags"><h3>متى توقف وتروح للطبيب؟</h3><ul>${flags.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></section>
  <section class="prog"><div class="uh"><span>٢</span><h2>تمارينك</h2></div>
  <div class="exl">${c.x.map((x,i)=>{const e=I[x];return `<a class="ex" href="#/p/${c.id}/${i}"><div class="th" data-x="${x}"></div><div><b>${esc(e.n)}</b><small>${e.m==='hold'?`اثبت ${num(e.h)} ثانية × ${num(e.r)}`:e.m==='time'?`${num(Math.round(e.h/60)||1)} دقيقة`:`${num(e.r)} ${e.r>10?'مرة':'مرات'} × ${num(e.s)} مجموعات`}${e.side==='each'?'، كل جهة':''}</small></div></a>`}).join('')}</div>
  ${c.k?`<p class="tip">💡 ${esc(c.k)}</p>`:''}
  <a class="go" href="#/p/${c.id}/0">ابدأ التمارين معنا ▶</a>
- <p class="rule">القاعدة: ألم خفيف وقت التمرين (لين ٣ من ١٠) مقبول إذا رجع لطبيعته بكرة. ألم حاد أو يزيد، خفف أو وقف.</p></section>`;
+ <p class="rule">${/^(bells-palsy|stroke|stroke-face|stroke-shoulder|cardiac|chronic-fatigue|pregnancy-back|pregnancy-fit|foot-drop|neuropathy|diabetic-foot|parkinson|copd)$/.test(c.id)?'في هالحالة لا تتمرن على ألم: أي ألم جديد، أو تعب يزيد بعدها، أو أعراض غريبة، وقّف وكلّم طبيبك أو المعالج.':'القاعدة: ألم خفيف وقت التمرين (لين ٣ من ١٠) مقبول إذا رجع لطبيعته بكرة. ألم حاد أو يزيد، خفف أو وقف.'}</p></section>`;
  if(document.getElementById('story'))storyPlayer(document.getElementById('story'),EXST.S[c.id],c.id);
  $('#lis').onclick=()=>{V.on=true;say(c.n+'. '+c.w);setTimeout(()=>say(r.c,1),50)};
  document.querySelectorAll('.th').forEach(el=>{const x=el.dataset.x;if(VDM[x]){el.classList.add('hasph');el.innerHTML=`<video src="${VDM[x]}" muted loop playsinline autoplay preload="metadata"></video>`}else if(PH.has(x+'-A')){el.classList.add('hasph');el.innerHTML=`<img class="phA" src="${phURL(x+'-A')}" alt="" loading="lazy">`+(PH.has(x+'-B')?`<img class="phB" src="${phURL(x+'-B')}" alt="" loading="lazy">`:'')}else thumbs.push(loopFig(el,I[x],true))});window.scrollTo(0,0)}
@@ -105,7 +108,7 @@ function player(cid,i){stopThumbs();const c=C.find(x=>x.id===cid);if(!c)return h
  {let rf=0;try{const t=+localStorage.getItem('bc_rf');rf=t&&(Date.now()-t<864e5)}catch(_){}
   if(rf){if(P){P.stop();P=null}main.innerHTML=`<div class="pl sgate" role="alert"><h1 class="pt">التمارين موقوفة الحين</h1><div class="gate">⚠️ فحصك فيه علامة تحتاج طبيب أو طوارئ. لا تتمرن قبل ما تنشاف. إذا عندك ألم صدر، أو ضيق نفس، أو ضعف مفاجئ في الوجه أو اليد أو الرجل، أو صعوبة في الكلام: اتصل بالطوارئ الحين (٩١١ في أمريكا).</div><p class="note">بعد ما تشوف الطبيب، ارجع لفحص الجسم وعدّل إجاباتك.</p><div class="sgb"><a class="btn" href="index.html">رجوع لفحص الجسم</a></div></div>`;return}}
  {const gk='exg_'+c.id;let ok=false;try{ok=sessionStorage.getItem(gk)==='1'}catch(_){}
-  const XW={'bells-palsy':'ضعف الوجه المفاجئ لحاله ممكن يكون جلطة دماغية. إذا بدأ خلال الأيام الماضية ولا شافه طبيب: اتصل بالطوارئ الحين، وهالتمارين تكون بعد التشخيص بس.','stroke-face':'إذا الضعف جديد أو زاد: هذي طوارئ. التمارين للمتعافي اللي يتابع مع فريق التأهيل.','stroke':'تمارين التوازن والوقوف لازم يكون معك شخص يساعدك وكرسي ثابت جنبك. إذا فيه ضعف جديد أو زاد: طوارئ.','stroke-shoulder':'لا تشد الذراع الضعيفة ولا تعلّقها. حركها بهدوء، ويفضّل بإشراف معالج.','foot-drop':'ضعف القدم الجديد أو اللي يزيد يحتاج طبيب اليوم. القدم الساقطة تزيد خطر الطيحة، فتمرّن جنب جدار أو كرسي ثابت، وفي مكان مافيه سجاد يتزحلق.','pregnancy-back':'وقّفي إذا صار نزيف، أو ماء ينزل، أو انقباضات منتظمة، أو دوخة، أو صداع قوي، أو قلّت حركة الجنين، وكلّمي طبيبتك. لا تنسدحين على ظهرك فترة طويلة بعد الشهر الرابع.','pregnancy-fit':'وقّفي إذا صار نزيف، أو ماء ينزل، أو انقباضات منتظمة، أو دوخة، أو ضيق نفس قبل الجهد، أو ألم صدر، أو قلّت حركة الجنين، وكلّمي طبيبتك.','diabetes':'إذا تاخذ إنسولين أو حبوب تنزّل السكر، قيس السكر قبل التمرين وخلّ معك شي حلو. وقّف إذا صار رجفة أو عرق أو دوخة. وافحص قدميك كل يوم.','diabetic-foot':'لا تمشي حافي، وافحص قدميك قبل وبعد. أي جرح أو لون جديد في القدم يحتاج طبيب بسرعة.','neuropathy':'الإحساس الضعيف يعني ممكن تنجرح وما تحس. تمرّن جنب سند ثابت، وافحص قدميك كل يوم.','cardiac':'بعد الجلطة القلبية التمرين يكون ضمن برنامج تأهيل قلبي يحدده طبيبك. وقّف فوراً إذا صار ألم صدر أو ضيق نفس أو خفقان أو دوخة.','chronic-fatigue':'إذا التعب يزيد بعد المجهود بيوم أو يومين (توعّك بعد الجهد)، لا تزيد التمرين بشكل ثابت. خلّ الجهد أقل من طاقتك، وارتاح، وتابع مع طبيبك.','balance-elderly':'لازم يكون معك شخص وجنبك كرسي ثابت أو جدار، والأرض نظيفة. لا تسوي تمارين التوازن لحالك.','fear-falling':'خلّ معك شخص أول مرات، وجنبك سند ثابت.','parkinson':'تمرّن جنب سند ثابت، ويفضّل شخص معك في تمارين التوازن.','osteoporosis':'تجنّب الانحناء القوي لقدام ولفّ الظهر مع حمل، وتمرّن جنب سند.','osteoporosis-spine':'تجنّب الانحناء القوي لقدام ولفّ الظهر مع حمل. ألم ظهر مفاجئ قوي يحتاج طبيب.','copd':'خلّ البخاخ قريب منك. وقّف إذا زاد ضيق النفس عن المعتاد أو صار ألم صدر.','elderly-back':'ألم ظهر جديد مع حرارة أو نزول وزن أو ألم بالليل يحتاج طبيب قبل التمارين.'};
+
   const xw=XW[c.id]||'';const helper=/^(stroke|balance-elderly|fear-falling|parkinson|foot-drop)$/.test(c.id);
   if(!ok){if(P){P.stop();P=null}
    main.innerHTML=`<div class="pl sgate" role="dialog" aria-labelledby="sgt"><h1 class="pt" id="sgt">قبل ما تبدأ: سلامتك أول</h1>
@@ -128,7 +131,7 @@ function player(cid,i){stopThumbs();const c=C.find(x=>x.id===cid);if(!c)return h
  <div class="cnt"><div><b id="rep">٠</b><small id="repl">من ${num(e.r)}</small></div><div><b id="set">١</b><small>مجموعة من ${num(e.s)}</small></div><div><b id="tm">-</b><small>ثانية</small></div></div>
  <div class="bar"><i id="pb"></i></div>
  <div class="ctl"><button id="prev" title="السابق">⏮</button><button id="play" class="big">▶ ابدأ</button><button id="next" title="التالي">⏭</button></div>
- <div class="opt"><button id="vo">${V.on?'🔊 الصوت شغال':'🔈 الصوت مسكر'}</button><button id="cb">📷 الكاميرا تعدّ معك</button></div>
+ <div class="opt"><button id="vo">${vlab()}</button><button id="cb">📷 الكاميرا تعدّ معك</button></div>
  <p id="camnote" class="cn">📺 تقدر تفتح الصفحة على التلفزيون أو اللابتوب وتتمرن قدامه، والكاميرا تعد معك.</p>
  <details class="steps" open><summary>الخطوات</summary><ol>${e.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${e.tip?`<p class="tip">💡 ${esc(e.tip)}</p>`:''}${e.side==='each'?'<p class="tip">↔️ سوّ الجهة الثانية بعد ما تخلص.</p>':''}</details></div>`;
  const g=prepFig($('#fig'),e,false);
@@ -137,9 +140,9 @@ function player(cid,i){stopThumbs();const c=C.find(x=>x.id===cid);if(!c)return h
  const d0=g.draw;g.draw=t=>{d0(t);const b=document.getElementById('phB');if(b)b.style.opacity=t};
  P=makeRun(c,i,e,g);
  $('#play').onclick=()=>P.toggle();$('#prev').onclick=()=>{location.hash=`#/p/${c.id}/${Math.max(0,i-1)}`};$('#next').onclick=()=>P.next();
- $('#vo').onclick=()=>{V.on=!V.on;$('#vo').textContent=V.on?'🔊 الصوت شغال':'🔈 الصوت مسكر';if(!V.on)try{speechSynthesis.cancel()}catch(x){}};
+ $('#vo').onclick=()=>{V.on=!V.on;$('#vo').textContent=vlab();if(!V.on)try{speechSynthesis.cancel()}catch(x){}};
  $('#cb').onclick=()=>Cam.toggle(e,P);if(new URLSearchParams(location.search).get('cam')==='1'&&e.cam)setTimeout(()=>Cam.toggle(e,P),300);
- if(!V.ok)$('#vo').title='جهازك ما فيه صوت عربي، بتطلع الكلمات على الشاشة';
+ setTimeout(()=>{const b=$('#vo');if(b)b.textContent=vlab()},1500);
  window.scrollTo(0,0)}
 function makeRun(c,i,e,g){
  let pts=0,run=false,raf=0,phase='idle',t0=0,rep=0,set=1,side=1,camCount=false,doneEx=false;const sides=e.side==='each'?2:1;
