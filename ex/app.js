@@ -85,7 +85,7 @@ function storyPlayer(host,scenes,sid){if(ST)ST.stop();const AU=(EXST.AU||{})[sid
    pins.innerHTML=lb.map(([x,y,t,lx,ly])=>`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}"/><circle cx="${x}" cy="${y}" r="${1.2/z}"/>`).join('');
    tags.innerHTML=lb.map(([x,y,t,lx,ly],j)=>`<span class="tag" style="left:${lx}%;top:${ly}%;animation-delay:${.6+j*.5}s">${esc(t)}</span>`).join('');
    sub.textContent=say;sub.classList.remove('in');void sub.offsetWidth;sub.classList.add('in');dots.forEach((d,j)=>d.classList.toggle('on',j===i))};
-  if(img.dataset.k!==key){img.onload=()=>{img.dataset.k=key;go()};img.src=im.u;if(img.complete&&img.naturalWidth){img.dataset.k=key;go()}}else go();
+  if(img.dataset.k!==key){img.onload=()=>{img.dataset.k=key;fr.classList.remove('noimg');go()};img.onerror=()=>{fr.classList.add('noimg');if(!fr.querySelector('.stnoimg')){const d=document.createElement('div');d.className='stnoimg';d.textContent='الرسم التوضيحي ما تحمّل على جهازك. الشرح مكتوب ومسموع تحت.';fr.appendChild(d)}go()};img.src=im.u;if(img.complete&&img.naturalWidth){img.dataset.k=key;go()}}else go();
   clearTimeout(timer);aud.pause();aud.onended=null;if(playing){const next=()=>{if(!playing)return;if(i<scenes.length-1)show(i+1);else{playing=false;btn.hidden=false;btn.textContent='↺ أعد الشرح'}};
    const u=AU[i];if(u&&V.on){aud.src=u.startsWith('F:')?'https://v3b.fal.media/files/b/'+u.slice(2):u;aud.onended=()=>{timer=setTimeout(next,900)};aud.play().catch(()=>{timer=setTimeout(next,Math.max(5200,say.length*85))})}
    else timer=setTimeout(next,Math.max(5200,say.length*85));

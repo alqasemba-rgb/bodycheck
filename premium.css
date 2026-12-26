@@ -191,3 +191,6 @@ html.bigtext body{font-size:118%}html.bigtext .note,html.bigtext small,html.bigt
 .poffer li,.poffer .pnote,.pnote,.pmeta{font-size:15px}
 .langs button,.lang button,[data-lang]{min-height:44px;min-width:44px}
 html.bcrf a[href*="janeapp"]{display:none!important}
+
+html.jmode #bcbig{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 10px);min-height:44px;min-width:48px;font-size:16px}
+.c3e .ev{margin-inline-end:6px}
