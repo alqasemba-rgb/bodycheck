@@ -75,6 +75,48 @@ function cond(id){const c=C.find(x=>x.id===id);if(!c)return home();const r=R[c.r
  window.addEventListener('hashchange',stopL,{once:true})}
  document.querySelectorAll('.th').forEach(el=>{const x=el.dataset.x;if(VDM[x]){el.classList.add('hasph');el.innerHTML=`<video src="${VDM[x]}" muted loop playsinline autoplay preload="metadata"></video>`}else if(PH.has(x+'-A')){el.classList.add('hasph');el.innerHTML=`<img class="phA" src="${phURL(x+'-A')}" alt="" loading="lazy">`+(PH.has(x+'-B')?`<img class="phB" src="${phURL(x+'-B')}" alt="" loading="lazy">`:'')}else thumbs.push(loopFig(el,I[x],true))});window.scrollTo(0,0)}
 
+
+// ---------- doctor-prescribed programs (#/rx = builder for the clinic, #/rx/<code> = the patient's program) ----------
+const RXB=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const RXD=c=>{try{c=c.replace(/-/g,'+').replace(/_/g,'/');while(c.length%4)c+='=';return JSON.parse(decodeURIComponent(escape(atob(c))))}catch(e){return null}};
+const AN2=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function rxLoad(code){const o=RXD(code);if(!o||!Array.isArray(o.x))return null;const xs=o.x.filter(a=>Array.isArray(a)&&I[a[0]]).slice(0,12);if(!xs.length)return null;
+ const ids=xs.map((a,k)=>{const key='rx'+k+'_'+a[0];I[key]=Object.assign({},I[a[0]],a[1]?{s:+a[1]}:{},a[2]?{r:+a[2]}:{},a[3]?{h:+a[3]}:{});return key});
+ let c=C.find(x=>x.id==='rx');if(!c){c={id:'rx',r:'body',d:'body',n:'برنامجك من الدكتور',e:'Your program from the doctor',s:[],w:'',t:'',x:[],k:''};C.push(c)}c.x=ids;c.code=code;c.note=String(o.n||'').slice(0,300);c.days=+o.d||0;window.__RXC=code;try{sessionStorage.setItem('bc_rxc',code)}catch(e){}return c}
+function rxLog(code){try{return JSON.parse(localStorage.getItem('bc_rx_'+code.slice(0,40))||'{}')}catch(e){return{}}}
+function rxSave(code,L){try{localStorage.setItem('bc_rx_'+code.slice(0,40),JSON.stringify(L))}catch(e){}}
+function rxPage(code){stopThumbs();const c=rxLoad(code);if(!c){main.innerHTML='<div class="pl"><h1 class="pt">الرابط ما اشتغل</h1><p>اطلب من العيادة رابط جديد.</p><a class="btn" href="#/">كل التمارين</a></div>';return}
+ const L=rxLog(code),today=new Date().toISOString().slice(0,10),T=L[today]||{};const week=Object.keys(L).filter(k=>Date.now()-new Date(k).getTime()<7*864e5&&L[k].done).length;
+ const pain=(k,lab)=>`<div class="rxp"><b>${lab}</b><div class="rxs" data-k="${k}">${[0,1,2,3,4,5,6,7,8,9,10].map(v=>`<button data-v="${v}" class="${T[k]===v?'on':''}">${AN2(v)}</button>`).join('')}</div></div>`;
+ main.innerHTML=`<a class="back" href="#/">→ كل التمارين</a><h1 class="ct">برنامجك من الدكتور</h1><p class="ce">Remedy Wellness · د. قاسم آل سواد</p>
+ ${c.note?`<div class="rxnote"><b>ملاحظة الدكتور</b><p>${esc(c.note)}</p></div>`:''}
+ <div class="gate">⚠️ وقّف التمرين إذا صار ألم حاد، أو تنميل جديد، أو دوخة، أو ضيق نفس، وكلّم العيادة. ألم صدر أو ضعف مفاجئ: طوارئ (٩١١ في أمريكا).</div>
+ <p class="rxw">سوّيت البرنامج <b>${AN2(week)}</b> ${week===1?'يوم':'أيام'} في آخر ٧ أيام${c.days?` · الهدف ${AN2(c.days)} أيام بالأسبوع`:''}.</p>
+ ${pain('pre','ألمك قبل التمرين اليوم (٠ ما فيه، ١٠ أقوى ألم)')}
+ <ol class="rxl">${c.x.map((k,i)=>{const e=I[k];const dose=e.m==='hold'?`${AN2(e.s||1)} × ثبات ${AN2(e.h||10)} ثواني`:`${AN2(e.s||1)} مجموعات × ${AN2(e.r||10)} مرات`;
+  const th=PH.has(e.id+'-A')?`<img src="${phURL(e.id+'-A')}" alt="" loading="lazy">`:'';return `<li><a href="#/p/rx/${i}">${th}<span><b>${esc(e.n)}</b><small>${dose}</small></span><em>ابدأ ←</em></a></li>`}).join('')}</ol>
+ ${pain('post','ألمك بعد التمرين')}
+ <div class="sgb"><button class="btn" id="rxdone">${T.done?'✓ سجّلت تمرين اليوم':'سجّل إني خلصت تمرين اليوم'}</button></div>
+ <p class="note">كل اللي تسجله هنا يبقى على جوالك بس. وريه الدكتور في موعدك الجاي.</p>`;
+ main.querySelectorAll('.rxs').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const L2=rxLog(code);L2[today]=L2[today]||{};L2[today][g.dataset.k]=+b.dataset.v;rxSave(code,L2);g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#rxdone').onclick=()=>{const L2=rxLog(code);L2[today]=L2[today]||{};L2[today].done=1;rxSave(code,L2);rxPage(code)};window.scrollTo(0,0)}
+function rxBuild(){stopThumbs();if(!window.qrcode){const s=document.createElement('script');s.src='lib/qrcode.js';s.onload=rxBuild;document.head.appendChild(s);main.innerHTML='<p class="note">يحمّل…</p>';return}
+ const all=Object.keys(I).filter(k=>!/^rx\d+_/.test(k)).map(k=>I[k]).sort((a,b)=>a.n.localeCompare(b.n,'ar'));
+ main.innerHTML=`<a class="back" href="#/">→ كل التمارين</a><h1 class="ct">وصفة تمارين للمريض</h1><p class="ce">للعيادة: اختار التمارين والجرعة، وأعطِ المريض الرابط أو الـ QR.</p>
+ <div class="gate">لا تكتب اسم المريض أو أي معلومة تعرّف عليه في الملاحظة، لأنها تنحفظ داخل الرابط.</div>
+ <label class="rxf">ملاحظة الدكتور (اختياري)<textarea id="rxn" maxlength="300" rows="3" placeholder="مثال: ابدأ بالتمارين ٥ أيام بالأسبوع، ووقّف إذا زاد الألم فوق ٤ من ١٠."></textarea></label>
+ <label class="rxf">كم يوم بالأسبوع؟<input id="rxd" type="number" min="1" max="7" value="5"></label>
+ <input id="rxq" class="rxq" placeholder="دوّر على تمرين…">
+ <div id="rxall" class="rxall">${all.map(e=>`<div class="rxi" data-id="${e.id}" data-k="${esc(norm(e.n+' '+(e.e||'')))}"><label><input type="checkbox"> <b>${esc(e.n)}</b> <small>${esc(e.e||'')}</small></label>
+  <span>${e.m==='hold'?`مجموعات <input class="s" type="number" min="1" max="6" value="${e.s||1}"> ثبات/ث <input class="h" type="number" min="3" max="120" value="${e.h||10}">`:`مجموعات <input class="s" type="number" min="1" max="6" value="${e.s||2}"> مرات <input class="r" type="number" min="1" max="50" value="${e.r||10}">`}</span></div>`).join('')}</div>
+ <div class="sgb"><button class="btn" id="rxgo">سوّ الرابط</button></div><div id="rxout"></div>`;
+ $('#rxq').oninput=e=>{const q=norm(e.target.value);main.querySelectorAll('.rxi').forEach(d=>d.hidden=q&&d.dataset.k.indexOf(q)<0)};
+ $('#rxgo').onclick=()=>{const x=[...main.querySelectorAll('.rxi')].filter(d=>d.querySelector('input[type=checkbox]').checked).slice(0,12).map(d=>{const v=c=>{const i=d.querySelector('.'+c);return i?+i.value||0:0};return[d.dataset.id,v('s'),v('r'),v('h')]});
+  if(!x.length){$('#rxout').innerHTML='<p class="note">اختار تمرين واحد على الأقل.</p>';return}
+  const url=location.origin+location.pathname+'#/rx/'+RXB({v:1,x,n:$('#rxn').value.trim(),d:+$('#rxd').value||0});
+  const q=qrcode(0,'M');q.addData(url);q.make();
+  $('#rxout').innerHTML=`<div class="rxlink"><p><b>رابط المريض (${AN2(x.length)} تمارين)</b></p><input readonly value="${esc(url)}" onclick="this.select()"><div class="sgb"><button class="btn" id="rxcp">انسخ الرابط</button><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">افتحه</a></div><div class="rxqr">${q.createSvgTag({cellSize:5,margin:4,scalable:true})}</div></div>`;
+  $('#rxcp').onclick=()=>{try{navigator.clipboard.writeText(url);$('#rxcp').textContent='✓ انسخ'}catch(e){}}}}
 const LR=c=>(window.EXLR||{})[c.id]||{};
 // ---------- animated story ("افهم جسمك") ----------
 let ST=null;
@@ -230,7 +272,7 @@ const Cam={on:false,stream:null,det:null,raf:0,e:null,run:null,state:0,
 };
 // ---------- router ----------
 function route(){if(ST)ST.stop();const h=location.hash.replace(/^#\/?/,'').split('/');if(P&&h[0]!=='p'){P.stop();P=null}
- if(h[0]==='r')region(h[1]);else if(h[0]==='c')cond(h[1]);else if(h[0]==='p')player(h[1],h[2]);else home()}
+ if(h[0]==='rx'){if(h[1])rxPage(h.slice(1).join('/'));else rxBuild()}else if(h[0]==='r')region(h[1]);else if(h[0]==='c'&&h[1]==='rx'&&window.__RXC)rxPage(window.__RXC);else if(h[0]==='c')cond(h[1]);else if(h[0]==='p'){if(h[1]==='rx'&&!C.find(x=>x.id==='rx')){let sc=window.__RXC;try{sc=sc||sessionStorage.getItem('bc_rxc')}catch(e){}if(sc)rxLoad(sc)}player(h[1],h[2])}else home()}
 window.addEventListener('hashchange',route);route();
 window.__ex={search,C,I,norm};
 })();
