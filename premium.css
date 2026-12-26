@@ -185,3 +185,8 @@ html.bcrf [data-p="order"],html.bcrf [data-p="full"],html.bcrf #bookbtn,html.bcr
 .pform .pchk input{width:24px;height:24px;flex:none;margin-top:3px}
 html.bigtext body{font-size:118%}html.bigtext .note,html.bigtext small,html.bigtext .pnote{font-size:1em!important}
 #bcbig{position:fixed;bottom:14px;inset-inline-start:14px;z-index:9998;min-width:52px;min-height:52px;border-radius:26px;border:1px solid #c8a24a;background:#0d2a22;color:#f3e7c4;font-size:18px;font-weight:700;padding:0 14px;box-shadow:0 4px 14px #0006;cursor:pointer}
+/* guided journey: hide the duplicate upload/camera rows of the section underneath (journey bar has its own button) */
+.jmode .row:has(> label.up),.jmode .row:has(> #vcam){position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;overflow:hidden!important}
+/* small text & tap targets for older users */
+.poffer li,.poffer .pnote,.pnote,.pmeta{font-size:15px}
+.langs button,.lang button,[data-lang]{min-height:44px;min-width:44px}

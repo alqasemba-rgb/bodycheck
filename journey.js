@@ -87,10 +87,13 @@
       if(J.plan[J.i]==='vitals'){var v=document.getElementById('vcam');if(v){v.click();v.scrollIntoView({behavior:'smooth',block:'center'})}return}
       var sec=document.getElementById(J.plan[J.i]);sec&&sec.scrollIntoView({behavior:'smooth',block:'start'})};
     return b}
+  function nn(n){return S.voice&&S.voice.indexOf('ar')===0?String(n).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c]}):String(n)}
+  function rejWhy(t){try{var el=document.getElementById(RES[t]);if(!el)return '';var f=el.querySelector('.item.flag,.item.amber');if(!f)return '';var x=(f.innerText||'').replace(/\s+/g,' ').trim();if(!x)return '';if(x.length>170)x=x.slice(0,167)+'…';
+    var ar=S.voice&&S.voice.indexOf('ar')===0;return x+(ar?' · اضغط زر التصوير وصوّر مرة ثانية، أو تخطَّ الخطوة.':' · Tap the photo button to retake, or skip this step.')}catch(e){return ''}}
   function paint(){if(!J)return;var t=J.plan[J.i],s=S.steps[t],ok=hasResult(t);
-    document.getElementById('jstep').textContent=S.step+' '+(J.i+1)+' '+S.of+' '+J.plan.length;
+    document.getElementById('jstep').textContent=S.step+' '+nn(J.i+1)+' '+S.of+' '+nn(J.plan.length);
     document.getElementById('jdots').innerHTML=J.plan.map(function(p,k){return '<i class="'+(k<J.i?'d':k===J.i?'c':'')+'"></i>'}).join('');
-    document.getElementById('jtitle').textContent=s[0];document.getElementById('jtip').textContent=failed(t)?S.fail:s[1];
+    document.getElementById('jtitle').textContent=s[0];document.getElementById('jtip').textContent=failed(t)?(rejWhy(t)||S.fail):s[1];
     var nx=document.getElementById('jnext');nx.textContent=ok?S.done:S.next;nx.classList.toggle('jok',ok);nx.disabled=!ok;nx.setAttribute('aria-disabled',String(!ok));
     document.getElementById('jprev').hidden=J.i===0;var cam=document.getElementById('jcam');cam.hidden=!(INP[t]||t==='vitals');cam.textContent=t==='eye'?(EYE.side==='L'?S.eyeL:EYE.side==='done'?'✓ '+S.eyeRh+' · '+S.eyeLh:S.eyeR):t==='vitals'?S.camV:S.cam;var pv=document.getElementById('jpriv');pv.hidden=!(INP[t]||t==='vitals'||t==='posture');var mb=MB[t];pv.textContent=S.priv+(mb&&!seen(t)?' '+S.mb.replace('{n}',L==='ar'?String(mb).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}):mb):'');}
   function failed(t){if(!INP[t])return false;var el=document.getElementById(RES[t]);if(!el)return false;var its=el.querySelectorAll('.item');return its.length>0&&[].every.call(its,function(i){return i.classList.contains('flag')||i.classList.contains('amber')})}

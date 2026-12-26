@@ -4,7 +4,7 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=21';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=22';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
   var API=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/submit';
@@ -156,6 +156,8 @@
     d.querySelectorAll('*').forEach(function(el){[].slice.call(el.attributes).forEach(function(a){if(/^on/i.test(a.name)||/^data:/i.test(a.value)||a.name==='style'&&a.value.length>300)el.removeAttribute(a.name)})});return d.innerHTML}
   function collect(){var out=[];SECS.forEach(function(id){var el=document.getElementById(id);if(!el)return;var t=(el.innerText||'').trim();if(t.length<8)return;
       var items=el.querySelectorAll('.item');if(items.length&&[].every.call(items,function(i){return i.children.length===1&&i.firstElementChild.classList.contains('note')}))return;
+      if(/^(tr|er|fr|pr|vres)$/.test(id)&&items.length&&[].every.call(items,function(i){return i.classList.contains('flag')||i.classList.contains('amber')}))return;
+      if(/^(tr|er|fr|pr|vres)$/.test(id)&&/(ما قدرنا|غير واضحة|ما تنفع|ارفع صورة ثانية|القراءة غير موثوقة|couldn.t|not clear|unreliable)/i.test(t)&&t.length<400)return;
       out.push({id:id,text:t.slice(0,20000),html:clean(el.innerHTML).slice(0,60000)})});return out}
   function b64(buf){var a=new Uint8Array(buf),s='';for(var i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)}
   async function seal(obj){var raw=Uint8Array.from(atob(PUBKEY),function(c){return c.charCodeAt(0)});
