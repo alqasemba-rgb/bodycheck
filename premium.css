@@ -196,3 +196,6 @@ html.jmode #bcbig{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 10px);min-
 .c3e .ev{margin-inline-end:6px}
 
 .bcsrc{margin-top:10px;border:1px solid #c8a24a55;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.7}.bcsrc summary{cursor:pointer;color:#c8a24a;font-weight:700;min-height:32px}.bcsrc p{margin:6px 0 0}
+
+html.bigtext button,html.bigtext .pchip,html.bigtext label.up,html.bigtext .tabs button,html.bigtext select{min-height:52px}html.bigtext body{line-height:1.8}
+#bcsimple{position:fixed;left:12px;right:12px;bottom:80px;z-index:9996;background:#0d2a22;color:#f3e7c4;border:2px solid #c8a24a;border-radius:18px;padding:16px;box-shadow:0 10px 30px #0009;font-size:19px;max-width:520px;margin:0 auto}#bcsimple p{margin:6px 0 12px;font-size:17px}#bcsimple div{display:flex;gap:10px;flex-wrap:wrap}#bcsimple button{flex:1;min-height:52px;border-radius:14px;font-size:18px;font-weight:700;border:1px solid #c8a24a;cursor:pointer}#bcsimple .y{background:#c8a24a;color:#0d2a22}#bcsimple .n{background:transparent;color:#f3e7c4}

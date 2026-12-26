@@ -4,7 +4,7 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=25';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=26';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
   var API=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/submit';
@@ -210,7 +210,12 @@
   (function a11y(){try{if(localStorage.getItem('bc_big')==='1')document.documentElement.classList.add('bigtext')}catch(e){}
     var b=document.createElement('button');b.id='bcbig';b.type='button';b.textContent='Aa+';b.setAttribute('aria-pressed',document.documentElement.classList.contains('bigtext')?'true':'false');
     b.setAttribute('aria-label',L==='ar'?'تكبير الخط':(L==='es'?'Letra más grande':'Larger text'));b.title=b.getAttribute('aria-label');
-    b.onclick=function(){var on=document.documentElement.classList.toggle('bigtext');b.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('bc_big',on?'1':'0')}catch(e){}};
+    b.onclick=function(){var on=document.documentElement.classList.toggle('bigtext');b.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('bc_big',on?'1':'0')}catch(e){}if(on)offer();else{var o=document.getElementById('bcsimple');if(o)o.remove()}};
+    function offer(){var go=document.querySelector('header.hero .bgo');if(!go||document.documentElement.classList.contains('jmode')||document.getElementById('bcsimple'))return;
+      var t={ar:['تبي نمشي معك خطوة بخطوة؟','كل خطوة بشاشة لحالها، وتقدر تسمعها بصوت.','إي، ابدأ معي','لا، شكراً'],en:['Want us to guide you step by step?','One step per screen, and you can listen to each one.','Yes, guide me','No, thanks'],es:['¿Quieres que te guiemos paso a paso?','Un paso por pantalla, y puedes escuchar cada uno.','Sí, guíame','No, gracias']}[L];
+      var d=document.createElement('div');d.id='bcsimple';d.setAttribute('role','dialog');d.setAttribute('aria-label',t[0]);d.setAttribute('data-noi18n','1');d.dir=DIR;
+      d.innerHTML='<b>'+esc(t[0])+'</b><p>'+esc(t[1])+'</p><div><button type="button" class="y">'+esc(t[2])+'</button><button type="button" class="n">'+esc(t[3])+'</button></div>';
+      d.querySelector('.y').onclick=function(){d.remove();go.click()};d.querySelector('.n').onclick=function(){d.remove()};document.body.appendChild(d);d.querySelector('.y').focus()}
     function addB(){if(document.body&&!document.getElementById('bcbig'))document.body.appendChild(b)}if(document.body)addB();else document.addEventListener('DOMContentLoaded',addB);
     function fixUp(){[].forEach.call(document.querySelectorAll('input[type=file]'),function(inp){var l=inp.closest('label');if(!l||l.getAttribute('role'))return;l.setAttribute('role','button');l.tabIndex=0;
       l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}})})}
