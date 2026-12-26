@@ -194,3 +194,5 @@ html.bcrf a[href*="janeapp"]{display:none!important}
 
 html.jmode #bcbig{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 10px);min-height:44px;min-width:48px;font-size:16px}
 .c3e .ev{margin-inline-end:6px}
+
+.bcsrc{margin-top:10px;border:1px solid #c8a24a55;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.7}.bcsrc summary{cursor:pointer;color:#c8a24a;font-weight:700;min-height:32px}.bcsrc p{margin:6px 0 0}
