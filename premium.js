@@ -151,7 +151,7 @@
       '<div class="prow"><button class="pa pri" type="submit" id="psend">'+esc(T.fSend)+'</button></div><div class="pmsg" id="pmsg" role="status"></div></form></li>'+
     '<li id="ppay" hidden><b>'+esc(T.s3p)+'</b>'+esc(T.s3pd)+'<div class="prow"><a class="pa pri" id="ppaybtn" href="'+PAY+'" target="_blank" rel="noopener">'+esc(T.s3pb)+'</a></div></li>'+
     '<li><b>'+esc(T.s4)+'</b>'+esc(T.s4d)+'</li></ol><div class="pfoot">'+esc(T.fine)+'</div><div class="pemerg">'+esc(T.emerg)+'</div>')}
-  var SECS=['wres','pres','mzres','lbres','emres','pr','tr','er','fr','vres'];
+  var SECS=['wres','pres','mzres','lbres','emres','pr','tr','slres','er','fr','vres'];
   function clean(html){var d=document.createElement('div');d.innerHTML=html;d.querySelectorAll('img,canvas,video,audio,script,style,iframe,input,button').forEach(function(x){x.remove()});
     d.querySelectorAll('*').forEach(function(el){[].slice.call(el.attributes).forEach(function(a){if(/^on/i.test(a.name)||/^data:/i.test(a.value)||a.name==='style'&&a.value.length>300)el.removeAttribute(a.name)})});return d.innerHTML}
   function collect(){var out=[];SECS.forEach(function(id){var el=document.getElementById(id);if(!el)return;var t=(el.innerText||'').trim();if(t.length<8)return;if(id==='pr'&&el.dataset.complete!=='1')return;if(/^(tr|er|fr|pr|vres)$/.test(id)&&(el.getAttribute('aria-busy')==='true'||/(جاري|Analyzing|Analizando)/.test(t)&&t.length<300))return;
