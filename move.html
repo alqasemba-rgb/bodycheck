@@ -228,7 +228,7 @@ async function onnxFrame(){const S=640,W=vid.videoWidth,H=vid.videoHeight;if(!W|
  [[29,27],[31,27],[30,28],[32,28],[1,2],[3,2],[4,5],[6,5]].forEach(([t,f])=>{lm[t]={x:lm[f].x,y:lm[f].y,visibility:0}});onLm(lm)}
 function onLm(lm){drawPose(lm);if(demoMode)return;if(lm)frames.push({t:vid.currentTime,lm:lm.map(p=>({x:p.x*vid.videoWidth,y:p.y*vid.videoHeight,v:p.visibility==null?1:p.visibility}))})}
 function sendFrame(){if(!pose||pose.onnx||vid.readyState<2)return;let t=performance.now();if(t<=lastTs)t=lastTs+1;lastTs=t;let r;try{r=pose.detectForVideo(vid,t)}catch(e){return}onLm(r&&r.landmarks&&r.landmarks[0])}
-const nextFrame=()=>new Promise(r=>vid.requestVideoFrameCallback?vid.requestVideoFrameCallback(()=>r()):requestAnimationFrame(()=>r()));
+const nextFrame=()=>new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;clearTimeout(to);vid.removeEventListener('ended',f);vid.removeEventListener('pause',f);r()}};const to=setTimeout(f,250);vid.addEventListener('ended',f);vid.addEventListener('pause',f);if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(f);else requestAnimationFrame(f)});
 
 let cancelled=false;function cbtn(show){let b=$('mvcancel');if(!b){b=document.createElement('button');b.id='mvcancel';b.type='button';b.className='btn gh';b.textContent='Cancel';b.onclick=()=>{cancelled=true;try{vid.pause()}catch(e){}};$('again').after(b)}b.hidden=!show}
 async function run(){if(!url||running)return;demoMode=false;running=true;cancelled=false;frames=[];$('again').disabled=true;cbtn(true);$('badge').textContent='Loading tracker…';await new Promise(r=>setTimeout(r,120));sizeCanvas();
