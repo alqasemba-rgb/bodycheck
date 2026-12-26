@@ -154,7 +154,7 @@
   var SECS=['wres','pres','mzres','lbres','emres','pr','tr','er','fr','vres'];
   function clean(html){var d=document.createElement('div');d.innerHTML=html;d.querySelectorAll('img,canvas,video,audio,script,style,iframe,input,button').forEach(function(x){x.remove()});
     d.querySelectorAll('*').forEach(function(el){[].slice.call(el.attributes).forEach(function(a){if(/^on/i.test(a.name)||/^data:/i.test(a.value)||a.name==='style'&&a.value.length>300)el.removeAttribute(a.name)})});return d.innerHTML}
-  function collect(){var out=[];SECS.forEach(function(id){var el=document.getElementById(id);if(!el)return;var t=(el.innerText||'').trim();if(t.length<8)return;
+  function collect(){var out=[];SECS.forEach(function(id){var el=document.getElementById(id);if(!el)return;var t=(el.innerText||'').trim();if(t.length<8)return;if(id==='pr'&&el.dataset.complete!=='1')return;
       var items=el.querySelectorAll('.item');if(items.length&&[].every.call(items,function(i){return i.children.length===1&&i.firstElementChild.classList.contains('note')}))return;
       if(/^(tr|er|fr|pr|vres)$/.test(id)&&items.length&&[].every.call(items,function(i){return i.classList.contains('flag')||i.classList.contains('amber')}))return;
       if(/^(tr|er|fr|pr|vres)$/.test(id)&&/(ما قدرنا|غير واضحة|ما تنفع|ارفع صورة ثانية|القراءة غير موثوقة|couldn.t|not clear|unreliable)/i.test(t)&&t.length<400)return;

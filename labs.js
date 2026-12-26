@@ -256,7 +256,7 @@ function publish(){const B=(window.BCS=window.BCS||{});const has=ROWS.some(r=>r.
 
 /* ---------- hooks for other modules ---------- */
 window.__labsBadge=()=>window.BCS&&window.BCS.labs?'<span class="lbbadge">تقريرك أشمل وأقرب لك ✦ مع تحاليلك</span>':'';
-window.__labsMzHTML=()=>{const L=window.BCS&&window.BCS.labs;if(!L)return '<div class="item lbcta"><b>✦ خلّ تقريرك أشمل بتحاليلك</b><span class="note">اختياري: ارفع تحاليلك عشان يصير تقريرك أشمل وأدق في قراءة أرقامك، ونضيف ملاحظات أمان لحمامك. نوع مزاجك ما يتغيّر من التحاليل. تنقرى داخل جوالك بس.</span><div class="row" style="margin-top:6px"><button class="pchip" onclick="window.__labsOpen()">أضف تحاليلي</button></div></div>';
+window.__labsMzHTML=()=>{const L=window.BCS&&window.BCS.labs;if(!L)return '<div class="item lbcta"><b>✦ خلّ تقريرك أشمل بتحاليلك</b><span class="note">اختياري: ارفع تحاليلك عشان يصير تقريرك أكثر اكتمالاً، ونضيف ملاحظات أمان لحمامك. نوع مزاجك ما يتغيّر من التحاليل. تنقرى داخل جوالك بس.</span><div class="row" style="margin-top:6px"><button class="pchip" onclick="window.__labsOpen()">أضف تحاليلي</button></div></div>';
  const F=L.F,o=[];
  if(F.lowVD)o.push('فيتامين د أقل من النطاق المرجعي: يناسبك دفا أكثر، وشمس ١٠ لـ ٢٠ دقيقة على الذراعين الصبح بدري أو العصر. وكلّم طبيبك عن جرعة د٣.');
  if(F.lowFe)o.push('الحديد أو الدم منخفض: لا صيام طويل ولا «ديتوكس» قاسي. خلّ الحمام دافي ومريح مو حار، وأكل غني بالحديد مع ليمون، والشاي بعد الأكل بساعة.');
@@ -355,7 +355,7 @@ async function handleFile(file){if(!file)return;$('lbmsg').innerHTML='';readTabl
 
 /* ---------- CTAs in other tabs ---------- */
 function renderCTAs(){const L=window.BCS&&window.BCS.labs;
- const c=$('mzlabcta');if(c)c.innerHTML=L?'<div class="item lbmz"><b>✦ تحاليلك محفوظة على جهازك</b><span class="note">نوع مزاجك يطلع من أسئلتك وصورك بس. التحاليل تضيف ملاحظات أمان لحمامك ونقع القدم، وتطلع في تقريرك الكامل.</span></div>':'<div class="item lbcta"><b>✦ خلّ تقريرك أشمل بتحاليلك</b><span class="note">اختياري: ارفع تحاليلك عشان يصير تقريرك أشمل وأدق في قراءة أرقامك. تنقرى داخل جوالك بس.</span><div class="row" style="margin-top:6px"><button class="pchip" onclick="window.__labsOpen()">أضف تحاليلي</button></div></div>';
+ const c=$('mzlabcta');if(c)c.innerHTML=L?'<div class="item lbmz"><b>✦ تحاليلك محفوظة على جهازك</b><span class="note">نوع مزاجك يطلع من أسئلتك وصورك بس. التحاليل تضيف ملاحظات أمان لحمامك ونقع القدم، وتطلع في تقريرك الكامل.</span></div>':'<div class="item lbcta"><b>✦ خلّ تقريرك أشمل بتحاليلك</b><span class="note">اختياري: ارفع تحاليلك عشان يصير تقريرك أكثر اكتمالاً. تنقرى داخل جوالك بس.</span><div class="row" style="margin-top:6px"><button class="pchip" onclick="window.__labsOpen()">أضف تحاليلي</button></div></div>';
  const p=$('plabcta');if(p)p.innerHTML=L?'<span class="note">✦ تحاليلك داخلة في تقريرك.</span> <button class="pchip" onclick="window.__labsOpen()">تحاليلي</button>':'<button class="pchip lbg" onclick="window.__labsOpen()">✦ خلّ تقريرك أشمل: أضف تحاليلك (اختياري)</button>'}
 window.__labsOpen=()=>{const b=document.querySelector('.tabs button[data-t="labs"]');if(b){b.click();scrollTo({top:0,behavior:'smooth'})}};
 
@@ -395,7 +395,7 @@ function css(){if($('lbcss'))return;const s=document.createElement('style');s.id
 /* ---------- section ---------- */
 function build(){const sec=$('labs');if(!sec)return;
  sec.innerHTML=`<div class="card" style="grid-column:1/-1">
-<div class="lbhero"><div class="k">REMEDY · تحاليلي · اختياري</div><h2>خلّ تقريرك أشمل وأقرب لك</h2><p>اختياري: ارفع تحاليلك عشان يصير تقريرك أشمل وأدق في قراءة أرقامك. ارفع الورقة (PDF أو صورة، عربي أو إنجليزي، من أمريكا أو الخليج) أو دخّل الأرقام بيدك. نشرح كل رقم من ثلاث نظرات، ونضيف ملاحظات أمان لحمامك وحالتك.</p><div class="lbpriv">🔒 تحاليلك تنقرى داخل جوالك وما تنرسل لأي مكان</div></div>
+<div class="lbhero"><div class="k">REMEDY · تحاليلي · اختياري</div><h2>خلّ تقريرك أشمل وأقرب لك</h2><p>اختياري: ارفع تحاليلك عشان يصير تقريرك أكثر اكتمالاً. ارفع الورقة (PDF أو صورة، عربي أو إنجليزي، من أمريكا أو الخليج) أو دخّل الأرقام بيدك. نشرح كل رقم من ثلاث نظرات، ونضيف ملاحظات أمان لحمامك وحالتك.</p><div class="lbpriv">🔒 تحاليلك تنقرى داخل جوالك وما تنرسل لأي مكان</div></div>
 <div class="lbup"><label>📄 ارفع ورقة التحاليل<small>PDF أو صورة واضحة</small><input type="file" id="lbfile" accept="application/pdf,image/*" hidden></label><label>📷 صوّر الورقة<small>بالكاميرا، مستقيمة وبإضاءة زينة</small><input type="file" id="lbcam" accept="image/*" capture="environment" hidden></label><button type="button" id="lbmanual">✍️ أدخل بيدي<small>أهم ١٢ تحليل جاهزة، وتقدر تزيد</small></button></div>
 <div id="lbprog" hidden><span class="note"></span><div class="bar"><i></i></div></div>
 <div id="lbmsg" style="margin-top:8px"></div>
