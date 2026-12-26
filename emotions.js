@@ -152,7 +152,7 @@ function build(){const sec=$('emomap');if(!sec||sec.dataset.b)return;sec.dataset
 <div class="row" id="emoreg" hidden>${ORDER.map(k=>'<button type="button" class="pchip" data-emo-r="'+k+'">'+esc(R[k].n)+'</button>').join('')}</div>
 <div class="res" id="emoout" style="margin-top:10px"><div class="item"><span class="note">اختر شعور من فوق، أو اضغط على أي منطقة في الرسمة.</span></div></div></div></div></div>
 <div class="card" style="grid-column:1/-1"><h2>ملخص خريطتك</h2><div class="res" id="emres"><div class="item"><span class="note">اختر شعور أو منطقة عشان يطلع ملخصك هنا وفي «التقرير الكامل».</span></div></div></div>`;
- sec.querySelectorAll('.emohit [data-r]').forEach(g=>{const r=R[g.dataset.r];g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',(r&&r.n)||g.dataset.r);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showRegion(g.dataset.r)}})});
+ const seenR=new Set();sec.querySelectorAll('.emohit [data-r]').forEach(g=>{if(seenR.has(g.dataset.r)){g.setAttribute('aria-hidden','true');return}seenR.add(g.dataset.r);const r=R[g.dataset.r];g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',(r&&r.n)||g.dataset.r);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showRegion(g.dataset.r)}})});
  sec.addEventListener('click',e=>{const t=e.target;let b;
   if(b=t.closest('[data-mode]')){const m=b.dataset.mode;sec.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));$('emofeel').hidden=m!=='feel';$('emoreg').hidden=m!=='region';return}
   if(b=t.closest('[data-f]')){showFeel(b.dataset.f);return}

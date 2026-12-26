@@ -4,7 +4,7 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=26';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=27';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
   var API=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/submit';
@@ -216,7 +216,10 @@
       var d=document.createElement('div');d.id='bcsimple';d.setAttribute('role','dialog');d.setAttribute('aria-label',t[0]);d.setAttribute('data-noi18n','1');d.dir=DIR;
       d.innerHTML='<b>'+esc(t[0])+'</b><p>'+esc(t[1])+'</p><div><button type="button" class="y">'+esc(t[2])+'</button><button type="button" class="n">'+esc(t[3])+'</button></div>';
       d.querySelector('.y').onclick=function(){d.remove();go.click()};d.querySelector('.n').onclick=function(){d.remove()};document.body.appendChild(d);d.querySelector('.y').focus()}
-    function addB(){if(document.body&&!document.getElementById('bcbig'))document.body.appendChild(b)}if(document.body)addB();else document.addEventListener('DOMContentLoaded',addB);
+    var st=document.createElement('button');st.id='bcstep';st.type='button';st.textContent=L==='ar'?'👣 خطوة بخطوة':(L==='es'?'👣 Paso a paso':'👣 Step by step');st.setAttribute('data-noi18n','1');
+    st.onclick=function(){var go=document.querySelector('header.hero .bgo');if(go)go.click()};
+    function addB(){if(!document.body)return;if(!document.getElementById('bcbig'))document.body.appendChild(b);if(!document.getElementById('bcstep')&&document.querySelector('header.hero .bgo'))document.body.appendChild(st)}
+    setTimeout(addB,1500);if(document.body)addB();else document.addEventListener('DOMContentLoaded',addB);
     function fixUp(){[].forEach.call(document.querySelectorAll('input[type=file]'),function(inp){var l=inp.closest('label');if(!l||l.getAttribute('role'))return;l.setAttribute('role','button');l.tabIndex=0;
       l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}})})}
     function live(){['tr','er','fr','pr','vres','lbres','rd_out','wres'].forEach(function(id){var e=document.getElementById(id);if(!e||e.__lv)return;e.__lv=1;e.setAttribute('aria-live','polite');var upd=function(){var b=/جاري|Analyzing|Analizando/.test(e.innerText||'')&&(e.innerText||'').length<300;if(b)e.setAttribute('aria-busy','true');else e.removeAttribute('aria-busy');srcNote(id,e)};new MutationObserver(upd).observe(e,{childList:true,subtree:true,characterData:true});upd()})}

@@ -69,7 +69,10 @@ function cond(id){const c=C.find(x=>x.id===id);if(!c)return home();const r=R[c.r
  <a class="go" href="#/p/${c.id}/0">ابدأ التمارين معنا ▶</a>
  <p class="rule">${/^(bells-palsy|stroke|stroke-face|stroke-shoulder|cardiac|chronic-fatigue|pregnancy-back|pregnancy-fit|foot-drop|neuropathy|diabetic-foot|parkinson|copd)$/.test(c.id)?'في هالحالة لا تتمرن على ألم: أي ألم جديد، أو تعب يزيد بعدها، أو أعراض غريبة، وقّف وكلّم طبيبك أو المعالج.':'القاعدة: ألم خفيف وقت التمرين (لين ٣ من ١٠) مقبول إذا رجع لطبيعته بكرة. ألم حاد أو يزيد، خفف أو وقف.'}</p></section>`;
  if(document.getElementById('story'))storyPlayer(document.getElementById('story'),EXST.S[c.id],c.id);
- $('#lis').onclick=()=>{V.on=true;say(c.n+'. '+c.w);setTimeout(()=>say(r.c,1),50)};
+ {const lb=$('#lis'),idle='🔊 اسمع الشرح';let watch=0;const stopL=()=>{clearInterval(watch);VQ.length=0;if(VA){VA.onended=null;try{VA.pause()}catch(x){}VA=null}try{speechSynthesis.cancel()}catch(x){}lb.textContent=idle;lb.classList.remove('on')};
+ lb.onclick=()=>{if(lb.classList.contains('on')){stopL();return}V.on=true;lb.classList.add('on');lb.textContent='⏳ يحمّل الصوت…';say(c.n+'. '+c.w);setTimeout(()=>say(r.c,1),50);let seen=false;clearInterval(watch);
+  watch=setInterval(()=>{const playing=(VA&&!VA.paused&&VA.currentTime>0)||(window.speechSynthesis&&speechSynthesis.speaking);if(playing){seen=true;lb.textContent='⏸ إيقاف الشرح'}else if(seen&&!VA&&!VQ.length&&!(window.speechSynthesis&&speechSynthesis.speaking)){stopL()}},300)};
+ window.addEventListener('hashchange',stopL,{once:true})}
  document.querySelectorAll('.th').forEach(el=>{const x=el.dataset.x;if(VDM[x]){el.classList.add('hasph');el.innerHTML=`<video src="${VDM[x]}" muted loop playsinline autoplay preload="metadata"></video>`}else if(PH.has(x+'-A')){el.classList.add('hasph');el.innerHTML=`<img class="phA" src="${phURL(x+'-A')}" alt="" loading="lazy">`+(PH.has(x+'-B')?`<img class="phB" src="${phURL(x+'-B')}" alt="" loading="lazy">`:'')}else thumbs.push(loopFig(el,I[x],true))});window.scrollTo(0,0)}
 
 const LR=c=>(window.EXLR||{})[c.id]||{};

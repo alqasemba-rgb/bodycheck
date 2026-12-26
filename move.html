@@ -20,6 +20,7 @@ button,select,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .unitsw{display:flex;gap:8px;margin:6px 0 10px}.unitsw button{flex:1;min-height:44px;border-radius:12px;border:1px solid #c8a24a;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}.unitsw button[aria-pressed="true"]{background:#c8a24a;color:#0B1513}label[hidden]{display:none!important}
 #mvmap{margin:12px 0;border:2px solid #c8a24a;border-radius:16px;padding:14px;background:#0d2a22;color:#f3e7c4}#mvmap p{margin:6px 0 10px}#mvmap div{display:flex;gap:10px;flex-wrap:wrap}#mvmap button{flex:1;min-height:48px;border-radius:12px;border:1px solid #c8a24a;font:inherit;font-weight:700;cursor:pointer}#mvmap .y{background:#c8a24a;color:#0B1513}#mvmap .n{background:transparent;color:#f3e7c4}
+#mvcancel[hidden]{display:none!important}#copy:disabled{opacity:.45;cursor:not-allowed}.mvq{border:1px dashed #c8a24a;border-radius:12px;padding:10px 12px;margin:8px 0}.mvq p{margin:4px 0 0}
 </style>
 <script>
 (function(){var Q=new URLSearchParams(location.search),L=(Q.get('lang')||(function(){try{return localStorage.getItem('bc_lang')}catch(e){return null}})()||'ar').toLowerCase();
@@ -136,7 +137,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
  <div class="kp" id="kp"></div>
  <div class="chart" id="chartBox" hidden><span class="tip" id="chartT"></span><svg id="chart"></svg></div>
  <div class="notes" id="notes"></div>
- <div class="acts" id="acts" hidden><button class="btn gh" id="copy" type="button">Copy summary</button><span class="tip" id="copied" aria-live="polite"></span></div>
+ <div class="acts" id="acts" hidden><button class="btn gh" id="copy" type="button" disabled>Copy summary</button><span class="tip" id="copied" aria-live="polite"></span></div>
 </section>
 
 <style>
@@ -239,7 +240,7 @@ function sendFrame(){if(!pose||pose.onnx||vid.readyState<2)return;let t=performa
 const nextFrame=()=>new Promise(r=>{let done=false;const f=()=>{if(!done){done=true;clearTimeout(to);vid.removeEventListener('ended',f);vid.removeEventListener('pause',f);r()}};const to=setTimeout(f,250);vid.addEventListener('ended',f);vid.addEventListener('pause',f);if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(f);else requestAnimationFrame(f)});
 
 let cancelled=false;function cbtn(show){let b=$('mvcancel');if(!b){b=document.createElement('button');b.id='mvcancel';b.type='button';b.className='btn gh';b.textContent='Cancel';b.onclick=()=>{cancelled=true;try{vid.pause()}catch(e){}};$('again').after(b)}b.hidden=!show}
-async function run(){if(!url||running)return;demoMode=false;running=true;cancelled=false;frames=[];$('again').disabled=true;cbtn(true);$('badge').textContent='Loading tracker…';await new Promise(r=>setTimeout(r,120));sizeCanvas();
+async function run(){if(!url||running)return;demoMode=false;running=true;cancelled=false;frames=[];if($('copy'))$('copy').disabled=true;$('again').disabled=true;cbtn(true);$('badge').textContent='Loading tracker…';await new Promise(r=>setTimeout(r,120));sizeCanvas();
 const slow=setTimeout(()=>{if(running&&!frames.length)$('badge').textContent='Still loading the tracker. A slow connection can take up to a minute…'},15000);
 try{await Promise.race([initPose(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),60000))])}catch(e){clearTimeout(slow);const em=String(e&&e.message||e);$('badge').textContent=em==='timeout'?'The tracker took too long to load. Check your connection and try again.':(navigator.onLine===false||/fetch|import|network|load|module/i.test(em))?'Could not download the tracker. Check your connection and try again.':'This browser cannot run the tracker. Please try on your phone or a newer browser.';running=false;$('again').disabled=false;cbtn(false);return}clearTimeout(slow);if(cancelled){running=false;$('again').disabled=false;cbtn(false);$('badge').textContent='Cancelled';return}
 if(pose&&pose.onnx){vid.pause();const dur=vid.duration||0,step=Math.max(.2,dur/36);$('badge').textContent='Compatibility mode (slower) · 0%';for(let t=0;t<dur&&!cancelled;t+=step){vid.currentTime=t;await new Promise(r=>{const f=()=>{vid.removeEventListener('seeked',f);r()};vid.addEventListener('seeked',f)});try{await onnxFrame()}catch(e){}const pc=Math.min(100,Math.round(100*t/(dur||1)));$('prog').style.width=pc+'%';$('badge').textContent='Compatibility mode (slower) · '+pc+'%'}
@@ -311,8 +312,11 @@ if(mode==='front'){
  if(!notes.length)notes.push(note('Full overhead reach','Both arms reach close to vertical.'));
  lines=[`Left arm ${Math.round(aL)}°`,`Right arm ${Math.round(aR)}°`];
 }
+{const lg=document.documentElement.lang,assumed=UNIT==='cm'&&!(cmV>=100&&cmV<=230),hT=UNIT==='cm'?Math.round(hCm)+(lg==='ar'?' سم':' cm'):((+$('ft').value||5)+"'"+(+$('inch').value||0)+'"');
+ const tq={ar:['جودة التحليل',`${F.length} لقطة صالحة من ${frames.length}. الطول المستخدم: ${hT}${assumed?' (تقديري لأنك ما كتبت طولك، اكتبه للدقة)':''}. القياسات تقريبية وتتأثر بزاوية الكاميرا والملابس.`],en:['Analysis quality',`${F.length} usable frames of ${frames.length}. Height used: ${hT}${assumed?' (assumed because no height was entered; enter yours for better numbers)':''}. Measurements are approximate and change with camera angle and clothing.`],es:['Calidad del análisis',`${F.length} cuadros útiles de ${frames.length}. Estatura usada: ${hT}${assumed?' (estimada porque no escribiste tu estatura; escríbela para mejores números)':''}. Las medidas son aproximadas y cambian con el ángulo de la cámara y la ropa.`]}[lg==='ar'?'ar':lg==='es'?'es':'en'];
+ notes.push('<div class="mvq" data-noi18n="1"><b>'+tq[0]+'</b><p>'+tq[1]+'</p></div>')}
 notes.push(note('Before you change your training','This is an educational screen, not a diagnosis. Camera angle and clothing change the numbers. Our doctors confirm findings with an exam and X-rays before building your program.'));
-K.innerHTML=cards.join('');N.innerHTML=notes.join('');
+K.innerHTML=cards.join('');N.innerHTML=notes.join('');if($('copy'))$('copy').disabled=false;
 summary='Remedy movement check ('+$('mode').selectedOptions[0].textContent+')\n'+lines.join('\n')+'\nEducational screen, not a diagnosis.';
 toMap(mode,lines,notes);
 }
