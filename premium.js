@@ -4,7 +4,7 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=20';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=21';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
   var API=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/submit';
@@ -31,7 +31,7 @@
       oText:'د. قاسم يراجع نتايجك بنفسه ويعتمد تقريرك المكتوب، مع إرشادات عملية للأكل والحركة والنوم. إرشاد عافية تثقيفي، مو تشخيص.',
       oList:['يراجعه الدكتور شخصياً','خلال ٣ أيام عمل من وصول نتايجك والدفع','استرجاع كامل لو ما وصل خلال ٧ أيام عمل'],oBtn:'اطلب تقريرك',
       explore:'استكشف أكثر: التحاليل، الدماغ، صيدلية المطبخ',
-      ordT:'اطلب تقريرك المكتوب',ordSub:'خطوتين قصيرة: تخلص فحصك المجاني، وبعدها ترسل نتايجك وتدفع بأمان عن طريق Clover.',
+      ordT:'اطلب تقريرك المكتوب',ordSub:'ثلاث خطوات قصيرة: تخلص فحصك المجاني، ترسل نتايجك وتدفع بأمان عن طريق Clover، ويوصلك تقريرك.',
       s1:'سوّ الفحص المجاني',s1d:'كل ما زادت الأقسام اللي تسويها (اللسان، العين، القوام، النبض، المشاعر) صار التقرير أشمل.',s1b:'ابدأ الفحص',
       s2:'ادفع ٣٩ دولار',s2d:'تنفتح صفحة دفع Clover الآمنة. يظهر الدفع في كشف حسابك باسم عيادتنا: UNLTD CHIRO (Unlimited Chiropractic).',s2b:'ادفع ٣٩$ عبر Clover',
       s3:'أرسل لنا ملف نتايجك',s3d:'افتح «التقرير الكامل» واحفظه PDF، وأرسله مع إيصال الدفع إلى '+MAIL+'. لا ترسل صور ولا ملفات تحاليل؛ ملف النتايج يكفي.',s3b:'افتح التقرير الكامل',s3m:'أرسل بالإيميل',
@@ -67,7 +67,7 @@
       oText:'Dr. Qasem personally reviews your results and approves your written wellness report, with practical food, movement and sleep guidance. Educational wellness guidance, not a diagnosis.',
       oList:['Reviewed by the doctor personally','Within 3 business days after your results and payment are received','Full refund if not delivered in 7 business days'],oBtn:'Order my report',
       explore:'Explore more: labs, brain, kitchen pharmacy',
-      ordT:'Order your written report',ordSub:'Two short steps: complete your free check, then send your results and pay securely on Clover.',
+      ordT:'Order your written report',ordSub:'Three short steps: complete your free check, send your results and pay securely on Clover, then receive your report.',
       s1:'Do the free check',s1d:'The more sections you complete (tongue, eye, posture, pulse, emotions), the fuller your report.',s1b:'Start the check',
       s2:'Pay $39',s2d:'Clover’s secure payment page opens. The charge shows on your statement under our clinic’s name: UNLTD CHIRO (Unlimited Chiropractic).',s2b:'Pay $39 with Clover',
       s3:'Send us your results file',s3d:'Open “Full report”, save it as PDF and email it with your payment receipt to '+MAIL+'. Please don’t send photos or lab files — the results file is enough.',s3b:'Open full report',s3m:'Send by email',
@@ -103,7 +103,7 @@
       oText:'El Dr. Qasem revisa personalmente sus resultados y aprueba su informe escrito de bienestar, con orientación práctica sobre alimentación, movimiento y sueño. Orientación educativa, no un diagnóstico.',
       oList:['Revisado por el doctor en persona','En 3 días hábiles después de recibir sus resultados y el pago','Reembolso total si no llega en 7 días hábiles'],oBtn:'Pedir mi informe',
       explore:'Explorar más: análisis, cerebro, farmacia de cocina',
-      ordT:'Pide tu informe escrito',ordSub:'Dos pasos cortos: complete su chequeo gratis y luego envíe sus resultados y pague de forma segura con Clover.',
+      ordT:'Pide tu informe escrito',ordSub:'Tres pasos cortos: complete su chequeo gratis, envíe sus resultados y pague de forma segura con Clover, y reciba su informe.',
       s1:'Haz el chequeo gratis',s1d:'Cuantas más secciones completes (lengua, ojo, postura, pulso, emociones), más completo será tu informe.',s1b:'Empezar el chequeo',
       s2:'Paga $39',s2d:'Se abre la página de pago segura de Clover. El cargo aparece en tu estado de cuenta con el nombre de nuestra clínica: UNLTD CHIRO (Unlimited Chiropractic).',s2b:'Pagar $39 con Clover',
       s3:'Envíanos tu archivo de resultados',s3d:'Abre «Informe completo», guárdalo en PDF y envíalo con tu recibo de pago a '+MAIL+'. No envíes fotos ni archivos de laboratorio: el archivo de resultados es suficiente.',s3b:'Abrir informe completo',s3m:'Enviar por correo',
@@ -170,6 +170,7 @@
   async function send(form,win){var msg=document.getElementById('pmsg'),btn=document.getElementById('psend');var bail=function(){try{win&&win.close()}catch(e){}};
     var name=form.name.value.trim(),email=form.email.value.trim(),phone=form.phone.value.trim();
     if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){bail();msg.textContent=T.fNeed;msg.className='pmsg perr';return}
+    if(window.__bcRedFlag&&window.__bcRedFlag()){bail();msg.textContent=T.urg;msg.className='pmsg perr';return}
     if(!form.loc.value||!form.adult.checked){bail();msg.textContent=T.fNeed2;msg.className='pmsg perr';return}
     var secs=collect();if(!secs.length){bail();msg.textContent=T.fEmpty;msg.className='pmsg perr';return}
     btn.disabled=true;btn.textContent=T.fSending;msg.textContent='';msg.className='pmsg';
@@ -209,11 +210,11 @@
     b.setAttribute('aria-label',L==='ar'?'تكبير الخط':(L==='es'?'Letra más grande':'Larger text'));b.title=b.getAttribute('aria-label');
     b.onclick=function(){var on=document.documentElement.classList.toggle('bigtext');b.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('bc_big',on?'1':'0')}catch(e){}};
     function addB(){if(document.body&&!document.getElementById('bcbig'))document.body.appendChild(b)}if(document.body)addB();else document.addEventListener('DOMContentLoaded',addB);
-    function fixUp(){[].forEach.call(document.querySelectorAll('label.up'),function(l){if(l.getAttribute('role'))return;var inp=l.querySelector('input[type=file]');if(!inp)return;l.setAttribute('role','button');l.tabIndex=0;
+    function fixUp(){[].forEach.call(document.querySelectorAll('input[type=file]'),function(inp){var l=inp.closest('label');if(!l||l.getAttribute('role'))return;l.setAttribute('role','button');l.tabIndex=0;
       l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}})})}
-    if(document.readyState!=='loading')fixUp();else document.addEventListener('DOMContentLoaded',fixUp);setTimeout(fixUp,2500)})();
+    if(document.readyState!=='loading')fixUp();else document.addEventListener('DOMContentLoaded',fixUp);setTimeout(fixUp,2500);setInterval(fixUp,4000)})();
   (function rfWatch(){var last=null;function tick(){var rf=false;try{rf=!!(window.__bcRedFlag&&window.__bcRedFlag())}catch(e){}
-    if(rf===last)return;last=rf;document.documentElement.classList.toggle('bcrf',rf);try{sessionStorage.setItem('bc_rf',rf?'1':'0')}catch(e){}
+    if(rf===last)return;last=rf;document.documentElement.classList.toggle('bcrf',rf);try{if(rf)localStorage.setItem('bc_rf',String(Date.now()));else localStorage.removeItem('bc_rf')}catch(e){}
     var b=document.getElementById('bcrfbar');if(rf&&!b){b=document.createElement('div');b.id='bcrfbar';b.setAttribute('role','alert');b.setAttribute('data-noi18n','1');b.dir=DIR;b.innerHTML='<b>'+esc(T.urgT)+'</b> '+esc(T.urg);document.body.insertBefore(b,document.body.firstChild)}else if(!rf&&b)b.remove()}
     tick();setInterval(tick,1500)})();
   function build(){

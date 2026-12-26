@@ -97,9 +97,9 @@ function snapshot(){const el=$('emres');if(!el||!LAST)return;const s=$('emosvg')
   c.querySelectorAll('.emoorg [data-r]').forEach(g=>{const on=g.classList.contains('on')||LAST.keys.includes(g.dataset.r);g.querySelectorAll('path,ellipse,rect,circle').forEach(x=>{x.setAttribute('fill',on?'#C8A96A':'none');x.setAttribute('fill-opacity',on?'.7':'0');x.setAttribute('stroke','#C8A96A');x.setAttribute('stroke-opacity',on?'1':'.35')})});pic=c.outerHTML}
  el.innerHTML='<div class="item"><b>'+esc(LAST.title)+'</b><span>'+esc(LAST.text)+'</span></div><div class="emosnap">'+pic+'</div><p class="note">للتأمل، مو سبب ولا تشخيص.</p>'}
 function showFeel(k){MODE='feel';light(F[k].r,true);$('emoout').innerHTML=feelHTML(k);document.querySelectorAll('#emofeel button').forEach(b=>b.classList.toggle('on',b.dataset.f===k));
- LAST={keys:F[k].r,title:'الشعور: '+F[k].n,text:'المناطق: '+F[k].r.map(r=>R[r].n).join('، ')+'. '+F[k].tcm};snapshot()}
+ LAST={keys:F[k].r,title:'استكشفت معلومات عن شعور: '+F[k].n+' (تصفّح للمعرفة، مو تسجيل إنه عندك)',text:'المناطق: '+F[k].r.map(r=>R[r].n).join('، ')+'. '+F[k].tcm};snapshot()}
 function showRegion(k){light([k],false);$('emoout').innerHTML=regionHTML(k);document.querySelectorAll('#emofeel button').forEach(b=>b.classList.remove('on'));
- LAST={keys:[k],title:'المنطقة: '+R[k].n,text:'مواضيع: '+R[k].t.join('، ')+'. سؤال: '+R[k].q[0]};snapshot()}
+ LAST={keys:[k],title:'استكشفت منطقة: '+R[k].n+' (تصفّح للمعرفة)',text:'مواضيع: '+R[k].t.join('، ')+'. سؤال: '+R[k].q[0]};snapshot()}
 function story(){const B=window.BCS||{};const ks=new Set(),why=[];
  const P=B.pain;if(P&&P.regs)P.regs.forEach(x=>{const r=PAINMAP[String(x).replace(/_(l|r)$/,'')];if(r){ks.add(r)}});if(ks.size)why.push('الأماكن اللي لوّنتها في خريطة الألم');
  const cs=[...document.querySelectorAll('#pcond .pchip.on')].map(b=>b.dataset.v).filter(v=>v&&v!=='none');const before=ks.size;cs.forEach(c=>{CONDMAP[c]&&ks.add(CONDMAP[c])});if(ks.size>before||cs.some(c=>CONDMAP[c]))why.push('حالاتك اللي اخترتها');
@@ -166,7 +166,7 @@ function open(feel){const b=document.querySelector('.tabs button[data-t="emomap"
 window.__emoOpen=open;
 function init(){css();build();
  const tb=document.querySelector('.tabs button[data-t="emomap"]');if(tb)tb.addEventListener('click',()=>{const st=renderStory();if(!LAST&&st.keys.length)light(st.keys,true)});
- const hero=document.querySelector('.hero .in');if(hero&&!$('emomini')){const d=document.createElement('div');d.className='emomini';d.id='emomini';d.innerHTML='<b>✦ جديد: خريطة المشاعر والجسم</b><span>شوف وين يسكن القلق والغضب والحزن في جسمك.</span><button type="button" onclick="window.__emoOpen()">شوف خريطتك</button>';hero.insertBefore(d,hero.querySelector('.tabs'))}
+ const hero=document.querySelector('.hero .in');if(hero&&!$('emomini')){const d=document.createElement('div');d.className='emomini';d.id='emomini';d.innerHTML='<b>✦ جديد: خريطة المشاعر والجسم</b><span>استكشف كيف ممكن ترتبط المشاعر بالإحساس في الجسم.</span><button type="button" onclick="window.__emoOpen()">شوف خريطتك</button>';hero.insertBefore(d,hero.querySelector('.tabs'))}
  if(/[?&]emotions=1/.test(location.search)){const m=location.search.match(/[?&]feel=(\w+)/);setTimeout(()=>open(m&&m[1]),120)}}
 window.__emoTest={F,R,story};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

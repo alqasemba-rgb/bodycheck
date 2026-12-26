@@ -57,7 +57,7 @@
     else{var h=horm(cur),rg=region(h.r),lv=h.lab?labVal(h.lab):null;
       card='<div class="bmcard"><h3>'+esc(h.n)+'</h3><div class="t">'+esc(h.t)+'</div><p>'+esc(h.m)+'</p>'+
         (/^(sero|dopa)$/.test(h.id)?'<div class="bmrow"><b>أعراض عامة غير نوعية</b><span>'+esc(h.lo)+'</span></div><div class="bmrow"><b>تنبيه</b><span>هالأعراض لها أسباب كثيرة، وما تثبت نقص '+esc(h.n)+'. وهو ما ينقاس بتحليل دم عادي.</span></div>':'<div class="bmrow"><b>قد يرتبط ارتفاعه بـ</b><span>'+esc(h.hi)+'</span></div><div class="bmrow"><b>قد يرتبط نقصه بـ</b><span>'+esc(h.lo)+'</span></div>')+
-        '<div class="bmrow"><b>مكانه</b><span>'+esc(rg.n)+'</span></div>'+(h.note?'<div class="bmrow"><b>ملاحظة</b><span>'+esc(h.note)+'</span></div>':'')+
+        '<div class="bmrow"><b>المنطقة المرتبطة في الدماغ</b><span>'+esc(rg.n)+'</span></div>'+(h.note?'<div class="bmrow"><b>ملاحظة</b><span>'+esc(h.note)+'</span></div>':'')+
         (h.lab?(lv?'<div class="bmrow"><b>تحليلك</b><span>'+esc(lv.n)+': '+esc(lv.v)+' '+esc(lv.u||'')+'</span></div>':'<span class="bmlab" data-lab="1">ينقاس في التحاليل. ارفع تحاليلك وشوف رقمك</span>'):'')+'</div>';}
     sec.innerHTML='<div class="bm"><div><div class="bmk">BRAIN & HORMONES</div><h2 class="bmh">دماغك <span>وهرموناتك</span></h2><p class="bmsub">اضغط على أي منطقة في الدماغ تعرف وش تسوي، أو اختار هرمون تشوف وين يتصنع ووش ممكن يرتبط بارتفاعه أو نقصه.</p></div>'+
       '<div class="bmgrid"><div class="bmstage"><img src="brain-holo2.webp" alt="الدماغ">'+hs+'</div><div style="display:grid;gap:14px">'+card+

@@ -102,9 +102,14 @@ function stopThumbs(){thumbs.forEach(t=>t.stop());thumbs=[]}
 // ---------- player ----------
 let P=null;
 function player(cid,i){stopThumbs();const c=C.find(x=>x.id===cid);if(!c)return home();i=Math.max(0,Math.min(c.x.length-1,+i||0));const e=I[c.x[i]];
- {const gk=c.g?'exg_'+c.id:'exg_all';let ok=false;try{ok=sessionStorage.getItem(gk)==='1'}catch(_){}
+ {let rf=0;try{const t=+localStorage.getItem('bc_rf');rf=t&&(Date.now()-t<864e5)}catch(_){}
+  if(rf){if(P){P.stop();P=null}main.innerHTML=`<div class="pl sgate" role="alert"><h1 class="pt">التمارين موقوفة الحين</h1><div class="gate">⚠️ فحصك فيه علامة تحتاج طبيب أو طوارئ. لا تتمرن قبل ما تنشاف. إذا عندك ألم صدر، أو ضيق نفس، أو ضعف مفاجئ في الوجه أو اليد أو الرجل، أو صعوبة في الكلام: اتصل بالطوارئ الحين (٩١١ في أمريكا).</div><p class="note">بعد ما تشوف الطبيب، ارجع لفحص الجسم وعدّل إجاباتك.</p><div class="sgb"><a class="btn" href="index.html">رجوع لفحص الجسم</a></div></div>`;return}}
+ {const gk='exg_'+c.id;let ok=false;try{ok=sessionStorage.getItem(gk)==='1'}catch(_){}
+  const XW={'bells-palsy':'ضعف الوجه المفاجئ لحاله ممكن يكون جلطة دماغية. إذا بدأ خلال الأيام الماضية ولا شافه طبيب: اتصل بالطوارئ الحين، وهالتمارين تكون بعد التشخيص بس.','stroke-face':'إذا الضعف جديد أو زاد: هذي طوارئ. التمارين للمتعافي اللي يتابع مع فريق التأهيل.','stroke':'تمارين التوازن والوقوف لازم يكون معك شخص يساعدك وكرسي ثابت جنبك. إذا فيه ضعف جديد أو زاد: طوارئ.','stroke-shoulder':'لا تشد الذراع الضعيفة ولا تعلّقها. حركها بهدوء، ويفضّل بإشراف معالج.','foot-drop':'ضعف القدم الجديد أو اللي يزيد يحتاج طبيب اليوم. القدم الساقطة تزيد خطر الطيحة، فتمرّن جنب جدار أو كرسي ثابت، وفي مكان مافيه سجاد يتزحلق.','pregnancy-back':'وقّفي إذا صار نزيف، أو ماء ينزل، أو انقباضات منتظمة، أو دوخة، أو صداع قوي، أو قلّت حركة الجنين، وكلّمي طبيبتك. لا تنسدحين على ظهرك فترة طويلة بعد الشهر الرابع.','pregnancy-fit':'وقّفي إذا صار نزيف، أو ماء ينزل، أو انقباضات منتظمة، أو دوخة، أو ضيق نفس قبل الجهد، أو ألم صدر، أو قلّت حركة الجنين، وكلّمي طبيبتك.','diabetes':'إذا تاخذ إنسولين أو حبوب تنزّل السكر، قيس السكر قبل التمرين وخلّ معك شي حلو. وقّف إذا صار رجفة أو عرق أو دوخة. وافحص قدميك كل يوم.','diabetic-foot':'لا تمشي حافي، وافحص قدميك قبل وبعد. أي جرح أو لون جديد في القدم يحتاج طبيب بسرعة.','neuropathy':'الإحساس الضعيف يعني ممكن تنجرح وما تحس. تمرّن جنب سند ثابت، وافحص قدميك كل يوم.','cardiac':'بعد الجلطة القلبية التمرين يكون ضمن برنامج تأهيل قلبي يحدده طبيبك. وقّف فوراً إذا صار ألم صدر أو ضيق نفس أو خفقان أو دوخة.','chronic-fatigue':'إذا التعب يزيد بعد المجهود بيوم أو يومين (توعّك بعد الجهد)، لا تزيد التمرين بشكل ثابت. خلّ الجهد أقل من طاقتك، وارتاح، وتابع مع طبيبك.','balance-elderly':'لازم يكون معك شخص وجنبك كرسي ثابت أو جدار، والأرض نظيفة. لا تسوي تمارين التوازن لحالك.','fear-falling':'خلّ معك شخص أول مرات، وجنبك سند ثابت.','parkinson':'تمرّن جنب سند ثابت، ويفضّل شخص معك في تمارين التوازن.','osteoporosis':'تجنّب الانحناء القوي لقدام ولفّ الظهر مع حمل، وتمرّن جنب سند.','osteoporosis-spine':'تجنّب الانحناء القوي لقدام ولفّ الظهر مع حمل. ألم ظهر مفاجئ قوي يحتاج طبيب.','copd':'خلّ البخاخ قريب منك. وقّف إذا زاد ضيق النفس عن المعتاد أو صار ألم صدر.','elderly-back':'ألم ظهر جديد مع حرارة أو نزول وزن أو ألم بالليل يحتاج طبيب قبل التمارين.'};
+  const xw=XW[c.id]||'';const helper=/^(stroke|balance-elderly|fear-falling|parkinson|foot-drop)$/.test(c.id);
   if(!ok){if(P){P.stop();P=null}
    main.innerHTML=`<div class="pl sgate" role="dialog" aria-labelledby="sgt"><h1 class="pt" id="sgt">قبل ما تبدأ: سلامتك أول</h1>
+   ${xw?`<div class="gate">⚠️ ${esc(xw)}</div>`:''}
    ${c.g?`<div class="gate">⚕️ <b>${esc(c.n)}</b> تحتاج تقييم من طبيب أو معالج قبل التمارين. إذا الضعف أو الأعراض جديدة أو تزيد، روح للطبيب اليوم، ولا تبدأ هنا.</div>`:''}
    <ul class="sgl"><li>وقّف فوراً إذا صار ألم حاد، أو تنميل جديد، أو دوخة، أو ضيق نفس.</li>
    <li>ضعف جديد في اليد أو الرجل أو الوجه، أو صعوبة في الكلام: هذي طوارئ، اتصل بالطوارئ (٩١١ في أمريكا).</li>
@@ -112,8 +117,9 @@ function player(cid,i){stopThumbs();const c=C.find(x=>x.id===cid);if(!c)return h
    <li>بعد عملية أو كسر أو إصابة جديدة: لا تبدأ إلا بإذن طبيبك.</li>
    <li>هذي تمارين تثقيفية عامة، مو علاج ولا بديل عن تقييمك الشخصي.</li></ul>
    <label class="sgc"><input type="checkbox" id="sgok"> ${c.g?'تم تقييمي من طبيب أو معالج، وما عندي أي علامة من فوق':'قريت التعليمات، وما عندي أي علامة من فوق'}</label>
+   ${helper?`<label class="sgc"><input type="checkbox" id="sghelp"> معي شخص يساعدني، وجنبي كرسي ثابت أو جدار</label>`:''}
    <div class="sgb"><button class="btn pri" id="sggo" disabled>ابدأ التمارين</button><a class="btn" href="#/c/${c.id}">رجوع</a></div></div>`;
-   const cb=$('#sgok'),go=$('#sggo');cb.onchange=()=>{go.disabled=!cb.checked};go.onclick=()=>{try{sessionStorage.setItem(gk,'1')}catch(_){}player(cid,i)};return}}
+   const cb=$('#sgok'),go=$('#sggo'),hp=$('#sghelp');const upd=()=>{go.disabled=!(cb.checked&&(!hp||hp.checked))};cb.onchange=upd;if(hp)hp.onchange=upd;go.onclick=()=>{try{sessionStorage.setItem(gk,'1')}catch(_){}player(cid,i)};return}}
  if(P)P.stop();
  main.innerHTML=`<div class="pl"><div class="ptop"><a class="back" href="#/c/${c.id}">→ ${esc(c.n)}</a><span class="pn">تمرين ${num(i+1)} من ${num(c.x.length)}</span></div>
  <h1 class="pt">${esc(e.n)}</h1>
