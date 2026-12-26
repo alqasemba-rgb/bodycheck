@@ -92,7 +92,7 @@ function labsData(){const o=ld('bc_labs');const LT=window.__labsTest;
 function gather(){const B=window.BCS||{};const D={labs:labsData(),B};
  D.tongue=B.tongue===null?'nq':(B.tongue&&Array.isArray(B.tongue.ks)?B.tongue.ks.map(Number):null);
  D.face=B.face===null?'nq':(B.face||null);
- D.post=Array.isArray(B.posture)?B.posture:null;
+ D.post=Array.isArray(B.posture)?B.posture:null;  {const mo=ld('bc_motion');if(mo&&mo.t&&Date.now()-mo.t<60*864e5)D.mo=mo}
  D.pain=B.pain||null;D.vit=B.vitals===null?'nq':(B.vitals||null);
  const vh=ld('bc_vitals');if(!D.vit&&Array.isArray(vh)&&vh.length)D.vitLast=vh[vh.length-1];
  const mz=ld('bc_mizaj');D.mz=B.mizaj||(Array.isArray(mz)&&mz.length?mz[mz.length-1]:null);
@@ -102,7 +102,7 @@ function regionData(r,D){const it=[];let crit=[];
  if(r.tg&&Array.isArray(D.tongue)){const ks=D.tongue.filter(k=>r.tg.includes(k));if(ks.length)it.push({t:'tongue',ks})}
  if(r.tg&&D.tongue==='nq')it.push({t:'nq',what:T('صورة اللسان ما كانت واضحة','The tongue photo was not clear')});
  if(D.pain&&Array.isArray(D.pain.regs)){const rs=D.pain.regs.filter(p=>r.pain.includes(p));if(rs.length)it.push({t:'pain',rs,sev:D.pain.sev})}
- if(r.id==='joints'&&D.post&&D.post.length)it.push({t:'post',ks:D.post});
+ if(r.id==='joints'&&D.post&&D.post.length)it.push({t:'post',ks:D.post});  if(r.id==='joints'&&D.mo)it.push({t:'mo',o:D.mo});
  if(r.id==='brain'&&D.pain&&(D.pain.stress||D.pain.sleep))it.push({t:'mood',stress:D.pain.stress,sleep:D.pain.sleep});
  if(r.id==='heart'||r.id==='lungs'){const V=D.vit&&D.vit!=='nq'?D.vit:null;if(V&&(r.id==='heart'?V.hr:V.rr))it.push({t:'vit',v:V});else if(D.vit==='nq')it.push({t:'nq',what:T('تسجيل النبض ما كان واضح','The pulse recording was not clear')})}
  if(r.id==='skin'){if(D.face==='nq')it.push({t:'nq',what:T('صورة الوجه ما كانت واضحة','The face photo was not clear')});else if(D.face)it.push({t:'face',f:D.face})}
@@ -165,7 +165,8 @@ function itemHTML(o){
   return '<div class="hosit"><div class="hosrow"><b>'+esc(x.name)+'</b><span class="hosval">'+esc(fmt(x.v))+' <small>'+esc(x.unit)+'</small></span></div><div class="hosmeta">'+(s?'<span class="hosst">'+esc(T(...(ST[s.st]||ST.na)))+'</span>':'')+(ref?' <span>'+esc(T('المرجع: ','Range: ')+ref)+'</span>':'')+(s&&s.band&&LANG!=='en'?' <span>· '+esc(s.band)+'</span>':'')+'</div>'+prov(x.file?'lab':'labu')+'</div>'}
  if(o.t==='tongue'){const TN=(typeof T_NAMES!=='undefined')?T_NAMES:null;return '<div class="hosit"><b>'+esc(T('من صورة لسانك','From your tongue photo'))+'</b><div class="hosmeta">'+o.ks.map(k=>esc(LANG==='en'?(TG_EN[k]||'#'+k):(TN&&TN[k]?TN[k][0]:TG_EN[k]))).join(T('، ',', '))+'</div>'+prov('ai')+' '+prov('tr')+'<div class="note">'+esc(T('ربط مناطق اللسان بالأعضاء من الطب الصيني التقليدي، وما يعني وجود مرض في العضو.','Tongue-zone links to organs come from traditional Chinese medicine and do not mean the organ is diseased.'))+'</div></div>'}
  if(o.t==='pain')return '<div class="hosit"><b>'+esc(T('ألم اخترته','Pain you marked'))+'</b><div class="hosmeta">'+o.rs.map(k=>esc(T(...(PAINN[k]||[k,k])))).join(T('، ',', '))+(o.sev!=null?' · '+esc(T('الشدة ','Severity ')+o.sev+'/10'):'')+'</div>'+prov('u')+'</div>';
- if(o.t==='post')return '<div class="hosit"><b>'+esc(T('من صور القوام','From your posture photos'))+'</b><div class="hosmeta">'+o.ks.map(k=>esc(T(...(POST[k]||[k,k])))).join(T('، ',', '))+'</div>'+prov('ai')+'</div>';
+ if(o.t==='mo'){const m=o.o,dt=new Date(m.t).toLocaleDateString(window.__LANG==='es'?'es':(LANG==='en'||window.__LANG==='en')?'en-US':'ar-EG');return '<div class="hosit"><b>'+esc(T('من فيديو الحركة','From your movement video'))+' · '+esc(dt)+'</b><div class="hosmeta">'+(m.keys&&m.keys.length?m.keys.map(k=>esc(T(...(POST[k]||[k,k])))).join(T('، ',', '))+'<br>':'')+(m.lines||[]).map(esc).join(' · ')+'</div>'+prov('ai')+' <a class="pchip" href="move.html">'+esc(T('سجّل فيديو جديد','Record a new video'))+'</a></div>'}
+  if(o.t==='post')return '<div class="hosit"><b>'+esc(T('من صور القوام','From your posture photos'))+'</b><div class="hosmeta">'+o.ks.map(k=>esc(T(...(POST[k]||[k,k])))).join(T('، ',', '))+'</div>'+prov('ai')+'</div>';
  if(o.t==='mood'){const S={yes:['إيه','yes'],some:['أحياناً','sometimes'],no:['لا','no']},Z={good:['زين','good'],broken:['متقطع','broken'],little:['قليل','short']};return '<div class="hosit"><b>'+esc(T('التوتر والنوم','Stress & sleep'))+'</b><div class="hosmeta">'+(o.stress?esc(T('الألم يزيد مع التوتر: ','Pain rises with stress: ')+T(...(S[o.stress]||[o.stress,o.stress]))):'')+(o.sleep?' · '+esc(T('النوم: ','Sleep: ')+T(...(Z[o.sleep]||[o.sleep,o.sleep]))):'')+'</div>'+prov('u')+'</div>'}
  if(o.t==='vit'){const V=o.v;return '<div class="hosit"><b>'+esc(T('من الكاميرا','From the camera'))+'</b><div class="hosmeta">'+(V.hr?esc(T('النبض ','Pulse ')+V.hr+T(' بالدقيقة',' /min')):'')+(V.rr?' · '+esc(T('التنفس ','Breathing ')+V.rr+T(' بالدقيقة',' /min')):'')+'</div>'+prov('ai')+'<div class="note">'+esc(T('تقدير من الكاميرا، مو جهاز طبي.','A camera estimate, not a medical device.'))+'</div></div>'}
  if(o.t==='face'){const n=(o.f.flags||[]).length,s=(o.f.skin||[]).length;return '<div class="hosit"><b>'+esc(T('من صورة وجهك','From your face photo'))+'</b><div class="hosmeta">'+esc(T('ملاحظات ألوان مناطق الوجه: ','Face-zone colour notes: ')+n+T(' · ملاحظات البشرة: ',' · skin notes: ')+s)+'</div>'+prov('ai')+' '+prov('tr')+'</div>'}
@@ -188,7 +189,7 @@ function panelHTML(id,D){const r=RGI[id];const R=regionData(r,D);let h='<div cla
  if(r.em)links.push('<button class="pchip" data-hosemo="'+r.em+'">'+esc(T('خريطة المشاعر لهالمنطقة','Emotion map for this area'))+'</button>');
  if(r.labs.length)links.push('<button class="pchip" data-hosgo="labs">'+esc(T('تحاليلي','My labs'))+'</button>');
  if(r.tg)links.push('<button class="pchip" data-hosgo="tongue">'+esc(T('صوّر لسانك','Tongue photo'))+'</button>');
- if(r.id==='joints'){const seen=new Set();[...(D.pain&&D.pain.regs||[]),...(D.post||[])].map(k=>PROG[k]).filter(Boolean).forEach(p=>{if(seen.has(p[0]))return;seen.add(p[0]);links.push('<a class="pchip" target="_blank" rel="noopener" href="'+LU+p[0]+'">'+esc(T(p[1],p[2]))+'</a>')});
+ if(r.id==='joints'&&!D.mo)links.push('<a class="pchip" href="move.html">'+esc(T('حلّل حركتك بالفيديو','Analyse your movement on video'))+'</a>');if(r.id==='joints'){const seen=new Set();[...(D.pain&&D.pain.regs||[]),...(D.post||[])].map(k=>PROG[k]).filter(Boolean).forEach(p=>{if(seen.has(p[0]))return;seen.add(p[0]);links.push('<a class="pchip" target="_blank" rel="noopener" href="'+LU+p[0]+'">'+esc(T(p[1],p[2]))+'</a>')});
   if(!seen.size)links.push('<a class="pchip" target="_blank" rel="noopener" href="'+LU+'prog-arthritis">'+esc(T('حركة لطيفة للمفاصل','Gentle joint routine'))+'</a>','<button class="pchip" data-hosgo="posture">'+esc(T('افحص القوام','Posture check'))+'</button>')}
  if(r.id==='blood'||(r.id==='joints'&&D.labs.ok&&D.labs.rows.some(x=>x.k==='vitd'&&x.s&&x.s.st==='low')))links.push('<a class="pchip" target="_blank" rel="noopener" href="'+LU+'prog-bone-strength">'+esc(T('برنامج قوة العظام','Bone-strength program'))+'</a>');
  if(r.id==='skin')links.push('<button class="pchip" data-hosgo="face">'+esc(T('صوّر وجهك','Face photo'))+'</button>');
