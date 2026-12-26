@@ -7,7 +7,7 @@
   if(Q.get('lang')){try{localStorage.setItem('bc_lang',L)}catch(e){}}
   window.__LANG=L;var READY=true;
   /* English/Spanish: start loading the dictionary now and keep the page hidden until it is translated (no Arabic flash); never longer than 2.5 s */
-  var DICT=null,WAIT=null;if(L!=='ar'){DICT=fetch('i18n/'+L+'.json?v='+(window.__I18NV||'13')).then(function(r){return r.json()});WAIT=document.createElement('style');WAIT.textContent='body{opacity:0!important}';(document.head||document.documentElement).appendChild(WAIT);setTimeout(reveal,2500)}
+  var DICT=null,WAIT=null;if(L!=='ar'){DICT=fetch('i18n/'+L+'.json?v='+(window.__I18NV||'14')).then(function(r){return r.json()});WAIT=document.createElement('style');WAIT.textContent='body{opacity:0!important}';(document.head||document.documentElement).appendChild(WAIT);setTimeout(reveal,2500)}
   function reveal(){if(WAIT&&WAIT.parentNode){var w=WAIT;requestAnimationFrame(function(){w.parentNode&&w.parentNode.removeChild(w)})}WAIT=null}/* set true once every string is translated, to show the switcher to everyone */
   var NAMES={ar:'العربية',en:'English',es:'Español'};
   function switcher(){if(document.getElementById('bclang'))return;var d=document.createElement('div');d.id='bclang';d.setAttribute('data-noi18n','1');
@@ -54,5 +54,5 @@
     new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')pend.add(m.target);else for(var j=0;j<m.addedNodes.length;j++)pend.add(m.addedNodes[j]);if(m.type==='attributes')pend.add(m.target)}
       if(!sched&&pend.size){sched=true;setTimeout(flush,0)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
     switcher()}
-  ready(function(){(DICT||fetch('i18n/'+L+'.json?v='+(window.__I18NV||'13')).then(function(r){return r.json()})).then(function(d){start(d);reveal()}).catch(function(){switcher();reveal()})});
+  ready(function(){(DICT||fetch('i18n/'+L+'.json?v='+(window.__I18NV||'14')).then(function(r){return r.json()})).then(function(d){start(d);reveal()}).catch(function(){switcher();reveal()})});
 })();

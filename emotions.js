@@ -167,7 +167,7 @@ function open(feel){const b=document.querySelector('.tabs button[data-t="emomap"
 window.__emoOpen=open;
 function init(){css();build();
  const tb=document.querySelector('.tabs button[data-t="emomap"]');if(tb)tb.addEventListener('click',()=>{const st=renderStory();if(!LAST&&st.keys.length)light(st.keys,true)});
- const hero=document.querySelector('.hero .in');if(hero&&!$('emomini')){const d=document.createElement('div');d.className='emomini';d.id='emomini';d.innerHTML='<b>✦ جديد: خريطة المشاعر والجسم</b><span>استكشف كيف ممكن ترتبط المشاعر بالإحساس في الجسم.</span><button type="button" onclick="window.__emoOpen()">شوف خريطتك</button>';hero.insertBefore(d,hero.querySelector('.tabs'))}
+ const hero=document.querySelector('.hero .in');if(hero&&!$('emomini')){const d=document.createElement('div');d.className='emomini';d.id='emomini';d.innerHTML='<b>✦ جديد: خريطة المشاعر والجسم</b><span>استكشف كيف ممكن ترتبط المشاعر بالإحساس في الجسم.</span><button type="button" onclick="window.__emoOpen()">شوف خريطة المشاعر</button>';hero.insertBefore(d,hero.querySelector('.tabs'))}
  if(/[?&]emotions=1/.test(location.search)){const m=location.search.match(/[?&]feel=(\w+)/);setTimeout(()=>open(m&&m[1]),120)}}
 window.__emoTest={F,R,story};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
