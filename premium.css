@@ -176,3 +176,12 @@ html.jmode body{padding-bottom:230px!important}
 .pdone{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(200,169,106,.14);border:1px solid rgba(200,169,106,.45);font-size:15px;line-height:1.6}.pdone.pdz{background:rgba(192,57,43,.14);border-color:#e06060}.pdone b{display:block}
 @media(max-width:600px){#pform #psend{position:sticky;bottom:10px;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.45)}}
 .pnote .plink{background:none!important;border:0!important;padding:0!important;min-height:0!important;color:inherit!important;text-decoration:underline;font:inherit;font-weight:700}
+/* red-flag gate: hide every purchase offer while an emergency sign is active */
+html.bcrf [data-p="order"],html.bcrf [data-p="full"],html.bcrf #bookbtn,html.bcrf .poffer,html.bcrf .pprice,html.bcrf #jorder{display:none!important}
+#bcrfbar{position:sticky;top:0;z-index:9999;background:#7a1010;color:#fff;padding:12px 16px;font-size:17px;line-height:1.5;text-align:center}
+#bcrfbar b{display:block;font-size:18px}
+.pform select{width:100%;min-height:48px;font-size:17px;border-radius:10px;padding:0 10px;font-family:inherit}
+.pform .pchk{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6}
+.pform .pchk input{width:24px;height:24px;flex:none;margin-top:3px}
+html.bigtext body{font-size:118%}html.bigtext .note,html.bigtext small,html.bigtext .pnote{font-size:1em!important}
+#bcbig{position:fixed;bottom:14px;inset-inline-start:14px;z-index:9998;min-width:52px;min-height:52px;border-radius:26px;border:1px solid #c8a24a;background:#0d2a22;color:#f3e7c4;font-size:18px;font-weight:700;padding:0 14px;box-shadow:0 4px 14px #0006;cursor:pointer}

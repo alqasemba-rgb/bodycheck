@@ -28,7 +28,7 @@ const main=$('#main');
 function card(c){return `<a class="cc" href="#/c/${c.id}"><span class="ci">${R[c.r].ic}</span><span><b>${esc(c.n)}</b><small>${esc(c.e)}</small></span>${c.g?'<em class="gt">مع الطبيب</em>':''}</a>`}
 function home(){
  const fav=C.filter(c=>c.fav);
- main.innerHTML=`<section class="hero"><h1>تمارين حسب ألمك</h1><p>اكتب اللي تحس فيه، نشرح لك إيش اللي صاير داخل جسمك، وبعدها نتمرن مع بعض خطوة بخطوة.</p>
+ main.innerHTML=`<section class="hero"><h1>تمارين حسب ألمك</h1><p>اكتب اللي تحس فيه، نشرح لك بشكل تثقيفي الأسباب المحتملة لأعراضك، وبعدها نتمرن مع بعض خطوة بخطوة.</p>
  <div class="sbox"><input id="q" type="search" placeholder="مثلاً: الكتف المتجمد، عرق النسا، الحدبة، مسمار القدم" autocomplete="off" aria-label="ابحث عن حالتك"><span>🔎</span></div><div id="res"></div><a class="go wm" href="#/p/desk-full/0">🏃 تمرّن معي الحين: روتين ١٠ دقايق لكل الجسم</a></section>
  <h2 class="sh">الأكثر طلباً</h2><div class="chips">${fav.map(c=>`<a class="chip" href="#/c/${c.id}">${esc(c.n)}</a>`).join('')}</div>
  <h2 class="sh">اختر المنطقة</h2><div class="regs">${Object.entries(R).map(([k,r])=>`<a class="rg" href="#/r/${k}"><span>${r.ic}</span><b>${esc(r.n)}</b><small>${num(C.filter(c=>c.r===k).length)} حالة</small></a>`).join('')}</div>
@@ -53,7 +53,7 @@ function cond(id){const c=C.find(x=>x.id===id);if(!c)return home();const r=R[c.r
  ${(window.EXST&&EXST.S[c.id])?'<div id="story"></div>':AN.has(c.id)?anFig(c):'<div class="anwait">الصورة التوضيحية لهالحالة تتجهز الحين.</div>'}
  ${LR(c).why?`<div class="why2"><b>ليش يصير؟</b><ul>${LR(c).why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
  ${LR(c).stg?`<div class="stg"><b>المراحل</b><ol>${LR(c).stg.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}
- ${LR(c).sx?`<div class="why2"><b>كيف تعرف إنها عندك؟</b><ul>${LR(c).sx.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${LR(c).sx?`<div class="why2"><b>أعراض ممكن ترتبط بهالحالة (ما تكفي للتشخيص)</b><ul>${LR(c).sx.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
  <p class="w">${esc(c.w)}</p>
  <div class="cr"><b>سبحان الخالق</b><p>${esc(r.c)}</p></div>
  <div class="tr"><b>في الطب التقليدي</b><p>${esc(c.t)}</p><small>نظرة تقليدية للفهم، مو تشخيص طبي.</small></div></section>
@@ -102,6 +102,18 @@ function stopThumbs(){thumbs.forEach(t=>t.stop());thumbs=[]}
 // ---------- player ----------
 let P=null;
 function player(cid,i){stopThumbs();const c=C.find(x=>x.id===cid);if(!c)return home();i=Math.max(0,Math.min(c.x.length-1,+i||0));const e=I[c.x[i]];
+ {const gk=c.g?'exg_'+c.id:'exg_all';let ok=false;try{ok=sessionStorage.getItem(gk)==='1'}catch(_){}
+  if(!ok){if(P){P.stop();P=null}
+   main.innerHTML=`<div class="pl sgate" role="dialog" aria-labelledby="sgt"><h1 class="pt" id="sgt">قبل ما تبدأ: سلامتك أول</h1>
+   ${c.g?`<div class="gate">⚕️ <b>${esc(c.n)}</b> تحتاج تقييم من طبيب أو معالج قبل التمارين. إذا الضعف أو الأعراض جديدة أو تزيد، روح للطبيب اليوم، ولا تبدأ هنا.</div>`:''}
+   <ul class="sgl"><li>وقّف فوراً إذا صار ألم حاد، أو تنميل جديد، أو دوخة، أو ضيق نفس.</li>
+   <li>ضعف جديد في اليد أو الرجل أو الوجه، أو صعوبة في الكلام: هذي طوارئ، اتصل بالطوارئ (٩١١ في أمريكا).</li>
+   <li>ألم ظهر مع تنميل في منطقة الجلوس أو مشكلة في البول: طوارئ.</li>
+   <li>بعد عملية أو كسر أو إصابة جديدة: لا تبدأ إلا بإذن طبيبك.</li>
+   <li>هذي تمارين تثقيفية عامة، مو علاج ولا بديل عن تقييمك الشخصي.</li></ul>
+   <label class="sgc"><input type="checkbox" id="sgok"> ${c.g?'تم تقييمي من طبيب أو معالج، وما عندي أي علامة من فوق':'قريت التعليمات، وما عندي أي علامة من فوق'}</label>
+   <div class="sgb"><button class="btn pri" id="sggo" disabled>ابدأ التمارين</button><a class="btn" href="#/c/${c.id}">رجوع</a></div></div>`;
+   const cb=$('#sgok'),go=$('#sggo');cb.onchange=()=>{go.disabled=!cb.checked};go.onclick=()=>{try{sessionStorage.setItem(gk,'1')}catch(_){}player(cid,i)};return}}
  if(P)P.stop();
  main.innerHTML=`<div class="pl"><div class="ptop"><a class="back" href="#/c/${c.id}">→ ${esc(c.n)}</a><span class="pn">تمرين ${num(i+1)} من ${num(c.x.length)}</span></div>
  <h1 class="pt">${esc(e.n)}</h1>

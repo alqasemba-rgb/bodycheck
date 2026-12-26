@@ -4,7 +4,7 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=19';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=20';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
   var API=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/submit';
@@ -22,7 +22,7 @@
       pRef:['سعر التقرير ٣٩ دولار أمريكي.','يبدأ وقت التسليم من وصول نتايجك والدفع، ويوصلك التقرير خلال ٣ أيام عمل.','إذا ما وصلك التقرير خلال ٧ أيام عمل، نرجع لك المبلغ كامل على نفس البطاقة. اطلبه بإيميل إلى info@drqba.com.'],
       pCont:['Remedy Wellness · 1820 Clear Lake Ave، ميلبيتاس، كاليفورنيا','الإيميل: info@drqba.com'],
       sx:'أرسل نتايجك للدكتور',sxd:'نتايجك تتشفّر على جهازك قبل ما تطلع، وما يقدر يفتحها إلا فريق الدكتور. الصور ما تنرسل.',
-      fName:'الاسم',fEmail:'الإيميل (يوصلك عليه التقرير)',fPhone:'الجوال أو واتساب (اختياري)',fConsent:'بالضغط على الزر، توافق إننا نستلم نتايجك (بدون صور) عشان نكتب تقريرك. بعدها تنفتح صفحة الدفع الآمنة من Clover، ويظهر الدفع باسم عيادتنا UNLTD CHIRO. طلبك ينحفظ قبل ما تنفتح صفحة الدفع، فلو انقطع شي ما يضيع.',fSend:'أرسل نتايجي وكمّل للدفع · ٣٩$',fSending:'جاري الإرسال…',
+      fLoc:'وين ساكن الحين؟',fLocO:['كاليفورنيا','ولاية أمريكية ثانية','دول الخليج','دولة ثانية'],fAdult:'عمري ١٨ أو أكثر، وفاهم إن هذا تقرير عافية تثقيفي يراجعه الدكتور، مو تشخيص ولا علاج ولا بديل عن طبيبك.',fNeed2:'اختار وين ساكن، وأكّد الخانة تحت عشان نكمل.',fName:'الاسم',fEmail:'الإيميل (يوصلك عليه التقرير)',fPhone:'الجوال أو واتساب (اختياري)',fConsent:'بالضغط على الزر، توافق إننا نستلم نتايجك (بدون صور) عشان نكتب تقريرك. بعدها تنفتح صفحة الدفع الآمنة من Clover، ويظهر الدفع باسم عيادتنا UNLTD CHIRO. طلبك ينحفظ قبل ما تنفتح صفحة الدفع، فلو انقطع شي ما يضيع.',fSend:'أرسل نتايجي وكمّل للدفع · ٣٩$',fSending:'جاري الإرسال…',
       fNeed:'اكتب اسمك وإيميلك.',fEmpty:'ما لقينا نتايج. سوّ قسم واحد على الأقل من الفحص المجاني أول.',fRate:'أرسلت طلبات كثيرة من نفس الجهاز. جرّب بعد ساعة أو راسلنا على info@drqba.com',fErr:'ما قدرنا نرسل الحين. جرّب بعد شوي أو راسلنا على '+'info@drqba.com',fOk:'وصلت نتايجك ✓ كمّل الدفع في الصفحة اللي انفتحت. رقم طلبك:',
       s3p:'ادفع ٣٩ دولار',s3pd:'تنفتح صفحة دفع Clover الآمنة. اكتب نفس اسمك عشان نربط الدفع بطلبك. يظهر الدفع في كشف حسابك باسم عيادتنا: UNLTD CHIRO (Unlimited Chiropractic).',s3pb:'ادفع ٣٩$ عبر Clover',
       go:'ابدأ فحصك المجاني',sample:'شوف نموذج التقرير',
@@ -58,7 +58,7 @@
       pRef:['The report costs $39 USD.','Delivery time starts when your results and payment arrive; your report arrives within 3 business days.','If your report has not arrived within 7 business days, we refund you in full to the same card. Ask by emailing info@drqba.com.'],
       pCont:['Remedy Wellness · 1820 Clear Lake Ave, Milpitas, California','Email: info@drqba.com'],
       sx:'Send your results to the doctor',sxd:'Your results are encrypted on your device before they leave it, and only the doctor’s team can open them. Photos are not sent.',
-      fName:'Name',fEmail:'Email (your report goes here)',fPhone:'Mobile or WhatsApp (optional)',fConsent:'By tapping the button you agree that we receive your results (no photos) to write your report. Clover’s secure payment page then opens; the charge shows under our clinic’s name, UNLTD CHIRO. Your order is saved before Clover opens, so nothing is lost if you’re interrupted.',fSend:'Send results & continue to payment · $39',fSending:'Sending…',
+      fLoc:'Where do you live now?',fLocO:['California','Another US state','Gulf countries','Another country'],fAdult:'I am 18 or older and I understand this is an educational wellness report reviewed by the doctor, not a diagnosis, treatment or a substitute for my own doctor.',fNeed2:'Please choose where you live and tick the box below to continue.',fName:'Name',fEmail:'Email (your report goes here)',fPhone:'Mobile or WhatsApp (optional)',fConsent:'By tapping the button you agree that we receive your results (no photos) to write your report. Clover’s secure payment page then opens; the charge shows under our clinic’s name, UNLTD CHIRO. Your order is saved before Clover opens, so nothing is lost if you’re interrupted.',fSend:'Send results & continue to payment · $39',fSending:'Sending…',
       fNeed:'Please enter your name and email.',fEmpty:'We couldn’t find any results. Please complete at least one section of the free check first.',fRate:'Too many requests from this device. Please try again in an hour or write to info@drqba.com',fErr:'We couldn’t send right now. Please try again shortly or write to info@drqba.com',fOk:'Your results arrived ✓ Finish paying in the page that opened. Your order number:',
       s3p:'Pay $39',s3pd:'Clover’s secure payment page opens. Use the same name so we can match your payment to your order. The charge shows on your statement under our clinic’s name: UNLTD CHIRO (Unlimited Chiropractic).',s3pb:'Pay $39 with Clover',
       go:'Start my free check',sample:'See a sample report',
@@ -94,7 +94,7 @@
       pRef:['El informe cuesta $39 USD.','El plazo de entrega empieza cuando llegan tus resultados y el pago; tu informe llega en 3 días hábiles.','Si tu informe no ha llegado en 7 días hábiles, te devolvemos el importe completo a la misma tarjeta. Pídelo escribiendo a info@drqba.com.'],
       pCont:['Remedy Wellness · 1820 Clear Lake Ave, Milpitas, California','Correo: info@drqba.com'],
       sx:'Envía tus resultados al doctor',sxd:'Tus resultados se cifran en tu dispositivo antes de salir y solo el equipo del doctor puede abrirlos. Las fotos no se envían.',
-      fName:'Nombre',fEmail:'Correo (aquí llega tu informe)',fPhone:'Móvil o WhatsApp (opcional)',fConsent:'Al tocar el botón aceptas que recibamos tus resultados (sin fotos) para escribir tu informe. Después se abre la página de pago segura de Clover; el cargo aparece con el nombre de nuestra clínica, UNLTD CHIRO. Tu pedido se guarda antes de abrir Clover, así que no se pierde nada si se interrumpe.',fSend:'Enviar resultados y continuar al pago · $39',fSending:'Enviando…',
+      fLoc:'¿Dónde vives ahora?',fLocO:['California','Otro estado de EE. UU.','Países del Golfo','Otro país'],fAdult:'Tengo 18 años o más y entiendo que es un informe educativo de bienestar revisado por el doctor, no un diagnóstico, tratamiento ni sustituto de mi médico.',fNeed2:'Elige dónde vives y marca la casilla para continuar.',fName:'Nombre',fEmail:'Correo (aquí llega tu informe)',fPhone:'Móvil o WhatsApp (opcional)',fConsent:'Al tocar el botón aceptas que recibamos tus resultados (sin fotos) para escribir tu informe. Después se abre la página de pago segura de Clover; el cargo aparece con el nombre de nuestra clínica, UNLTD CHIRO. Tu pedido se guarda antes de abrir Clover, así que no se pierde nada si se interrumpe.',fSend:'Enviar resultados y continuar al pago · $39',fSending:'Enviando…',
       fNeed:'Escribe tu nombre y tu correo.',fEmpty:'No encontramos resultados. Completa primero al menos una sección del chequeo gratis.',fRate:'Demasiadas solicitudes desde este dispositivo. Intente de nuevo en una hora o escriba a info@drqba.com',fErr:'No pudimos enviar ahora. Inténtalo en un momento o escribe a info@drqba.com',fOk:'Tus resultados llegaron ✓ Termina el pago en la página que se abrió. Tu número de pedido:',
       s3p:'Paga $39',s3pd:'Se abre la página de pago segura de Clover. Usa el mismo nombre para que podamos unir tu pago a tu pedido. El cargo aparece en tu estado de cuenta con el nombre de nuestra clínica: UNLTD CHIRO (Unlimited Chiropractic).',s3pb:'Pagar $39 con Clover',
       go:'Empezar mi chequeo gratis',sample:'Ver un informe de muestra',
@@ -129,7 +129,7 @@
     d.innerHTML='<div class="pbox"><button class="px" type="button" aria-label="'+esc(T.close)+'">×</button>'+html+'</div>';document.body.appendChild(d);
     d.querySelector('.px').onclick=function(){hide(d)};d.addEventListener('click',function(e){if(e.target===d)hide(d)});return d}
   function doneBox(){var b=document.getElementById('pdone');if(!b)return;var M=['tr','er','fr','pr','vres','pres','lbres','mzres'],ids={};try{collect().forEach(function(x){ids[x.id]=1})}catch(e){}var n=M.filter(function(k){return ids[k]}).length;var nn=L==='ar'?String(n).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c]}):String(n);b.innerHTML='<b>'+esc(T.doneT.replace('%n',nn))+'</b> '+esc(n===0?T.doneNone:(n>=6?T.doneAll:T.doneMore));b.className='pdone'+(n===0?' pdz':'')}
-  function show(d){lastFocus=document.activeElement;if(d.id==='porder')doneBox();d.hidden=false;document.body.style.overflow='hidden';var b=d.querySelector('.px');if(b)b.focus()}
+  function show(d){lastFocus=document.activeElement;if(d.id==='porder'){var rf0=window.__bcRedFlag&&window.__bcRedFlag(),pd=document.getElementById('pdone');if(rf0){if(pd){pd.hidden=true;pd.innerHTML=''}}else{if(pd)pd.hidden=false;doneBox()}}d.hidden=false;document.body.style.overflow='hidden';var b=d.querySelector('.px');if(b)b.focus()}
   function hide(d){d.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
   document.addEventListener('keydown',function(e){var o=document.querySelector('.pdlg:not([hidden])');if(!o)return;
     if(e.key==='Escape'){if(o.classList.contains('jdlg')){o.remove();document.body.style.overflow='';try{window.__jInert&&window.__jInert(false)}catch(x){}}else hide(o);return}
@@ -147,7 +147,7 @@
       '<label>'+esc(T.fName)+'<input name="name" autocomplete="name" required maxlength="80"></label>'+
       '<label>'+esc(T.fEmail)+'<input name="email" type="email" autocomplete="email" required maxlength="120" dir="ltr"></label>'+
       '<label>'+esc(T.fPhone)+'<input name="phone" type="tel" autocomplete="tel" maxlength="30" dir="ltr"></label>'+
-      '<p class="pnote">'+esc(T.fConsent)+' <button type="button" class="plink" data-p="pol" data-s="pp-priv">'+esc(T.polL)+'</button></p>'+
+      '<label>'+esc(T.fLoc)+'<select name="loc" required><option value="">—</option>'+T.fLocO.map(function(o,k){return '<option value="'+['ca','us','gulf','other'][k]+'">'+esc(o)+'</option>'}).join('')+'</select></label>'+'<label class="pchk"><input type="checkbox" name="adult" required> <span>'+esc(T.fAdult)+'</span></label>'+'<p class="pnote">'+esc(T.fConsent)+' <button type="button" class="plink" data-p="pol" data-s="pp-priv">'+esc(T.polL)+'</button></p>'+
       '<div class="prow"><button class="pa pri" type="submit" id="psend">'+esc(T.fSend)+'</button></div><div class="pmsg" id="pmsg" role="status"></div></form></li>'+
     '<li id="ppay" hidden><b>'+esc(T.s3p)+'</b>'+esc(T.s3pd)+'<div class="prow"><a class="pa pri" id="ppaybtn" href="'+PAY+'" target="_blank" rel="noopener">'+esc(T.s3pb)+'</a></div></li>'+
     '<li><b>'+esc(T.s4)+'</b>'+esc(T.s4d)+'</li></ol><div class="pfoot">'+esc(T.fine)+'</div><div class="pemerg">'+esc(T.emerg)+'</div>')}
@@ -170,9 +170,10 @@
   async function send(form,win){var msg=document.getElementById('pmsg'),btn=document.getElementById('psend');var bail=function(){try{win&&win.close()}catch(e){}};
     var name=form.name.value.trim(),email=form.email.value.trim(),phone=form.phone.value.trim();
     if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){bail();msg.textContent=T.fNeed;msg.className='pmsg perr';return}
+    if(!form.loc.value||!form.adult.checked){bail();msg.textContent=T.fNeed2;msg.className='pmsg perr';return}
     var secs=collect();if(!secs.length){bail();msg.textContent=T.fEmpty;msg.className='pmsg perr';return}
     btn.disabled=true;btn.textContent=T.fSending;msg.textContent='';msg.className='pmsg';
-    try{var body=await seal({name:name,email:email,phone:phone,lang:L,consent:true,at:new Date().toISOString(),ua:navigator.userAgent.slice(0,160),sections:secs});
+    try{var body=await seal({name:name,email:email,phone:phone,lang:L,consent:true,loc:form.loc.value,adult:true,ack:'educational-wellness-not-diagnosis',at:new Date().toISOString(),ua:navigator.userAgent.slice(0,160),sections:secs});
       var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var j=await r.json().catch(function(){return{}});
       if(!r.ok||!j.ok)throw new Error(r.status===429?'rate':(j.error||r.status));
       try{localStorage.setItem('bc_order',j.order);if(j.key)localStorage.setItem('bc_order_key',j.key);localStorage.setItem('bc_order_email',email);localStorage.setItem('bc_order_name',name);localStorage.setItem('bc_order_at',String(Date.now()))}catch(e){}try{window.dispatchEvent(new Event('bc-order'))}catch(e){}
@@ -201,6 +202,20 @@
     else if(k==='start'){if(open)hide(open);tab('tongue')}
     else if(k==='pol'){if(open)hide(open);var d=policy();show(d);var t=document.getElementById(b.getAttribute('data-s'));if(t)setTimeout(function(){t.scrollIntoView({block:'start'})},60)}
     else if(k==='full'){if(open)hide(open);tab('whole');setTimeout(function(){var f=document.getElementById('bookbtn');if(f)f.click()},500)}});
+
+
+  (function a11y(){try{if(localStorage.getItem('bc_big')==='1')document.documentElement.classList.add('bigtext')}catch(e){}
+    var b=document.createElement('button');b.id='bcbig';b.type='button';b.textContent='Aa+';b.setAttribute('aria-pressed',document.documentElement.classList.contains('bigtext')?'true':'false');
+    b.setAttribute('aria-label',L==='ar'?'تكبير الخط':(L==='es'?'Letra más grande':'Larger text'));b.title=b.getAttribute('aria-label');
+    b.onclick=function(){var on=document.documentElement.classList.toggle('bigtext');b.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('bc_big',on?'1':'0')}catch(e){}};
+    function addB(){if(document.body&&!document.getElementById('bcbig'))document.body.appendChild(b)}if(document.body)addB();else document.addEventListener('DOMContentLoaded',addB);
+    function fixUp(){[].forEach.call(document.querySelectorAll('label.up'),function(l){if(l.getAttribute('role'))return;var inp=l.querySelector('input[type=file]');if(!inp)return;l.setAttribute('role','button');l.tabIndex=0;
+      l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}})})}
+    if(document.readyState!=='loading')fixUp();else document.addEventListener('DOMContentLoaded',fixUp);setTimeout(fixUp,2500)})();
+  (function rfWatch(){var last=null;function tick(){var rf=false;try{rf=!!(window.__bcRedFlag&&window.__bcRedFlag())}catch(e){}
+    if(rf===last)return;last=rf;document.documentElement.classList.toggle('bcrf',rf);try{sessionStorage.setItem('bc_rf',rf?'1':'0')}catch(e){}
+    var b=document.getElementById('bcrfbar');if(rf&&!b){b=document.createElement('div');b.id='bcrfbar';b.setAttribute('role','alert');b.setAttribute('data-noi18n','1');b.dir=DIR;b.innerHTML='<b>'+esc(T.urgT)+'</b> '+esc(T.urg);document.body.insertBefore(b,document.body.firstChild)}else if(!rf&&b)b.remove()}
+    tick();setInterval(tick,1500)})();
   function build(){
     var hero=document.querySelector('header.hero');if(!hero)return false;
     var bt=hero.querySelector('.btext');if(!bt)return false;
