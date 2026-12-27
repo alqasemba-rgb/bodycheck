@@ -4,7 +4,7 @@
 (function(){
   var L=window.__LANG||'ar';if(['ar','en','es'].indexOf(L)<0)L='ar';
   var DIR=L==='ar'?'rtl':'ltr';
-  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=28';document.head.appendChild(c)}
+  if(document.documentElement.classList.contains('brand')&&!document.getElementById('pcss')){var c=document.createElement('link');c.id='pcss';c.rel='stylesheet';c.href='premium.css?v=29';document.head.appendChild(c)}
   var PAY='https://link.clover.com/urlshortener/pdLmWm';
   var MAIL='info@drqba.com';
   var API=(/pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://drqba-bodycheck.pages.dev')+'/api/submit';
@@ -25,7 +25,7 @@
       fLoc:'وين ساكن الحين؟',fLocO:['كاليفورنيا','ولاية أمريكية ثانية','دول الخليج','دولة ثانية'],fAdult:'عمري ١٨ أو أكثر، وفاهم إن هذا تقرير عافية تثقيفي يراجعه الدكتور، مو تشخيص ولا علاج ولا بديل عن طبيبك.',fNeed2:'اختار وين ساكن، وأكّد الخانة تحت عشان نكمل.',fName:'الاسم',fEmail:'الإيميل (يوصلك عليه التقرير)',fPhone:'الجوال أو واتساب (اختياري)',fConsent:'بالضغط على الزر، توافق إننا نستلم نتايجك (بدون صور) عشان نكتب تقريرك. بعدها تنفتح صفحة الدفع الآمنة من Clover، ويظهر الدفع باسم عيادتنا UNLTD CHIRO. طلبك ينحفظ قبل ما تنفتح صفحة الدفع، فلو انقطع شي ما يضيع.',fSend:'أرسل نتايجي وكمّل للدفع · ٣٩$',fSending:'جاري الإرسال…',
       fNeed:'اكتب اسمك وإيميلك.',fEmpty:'ما لقينا نتايج. سوّ قسم واحد على الأقل من الفحص المجاني أول.',fRate:'أرسلت طلبات كثيرة من نفس الجهاز. جرّب بعد ساعة أو راسلنا على info@drqba.com',fErr:'ما قدرنا نرسل الحين. جرّب بعد شوي أو راسلنا على '+'info@drqba.com',fOk:'وصلت نتايجك ✓ كمّل الدفع في الصفحة اللي انفتحت. رقم طلبك:',
       s3p:'ادفع ٣٩ دولار',s3pd:'تنفتح صفحة دفع Clover الآمنة. اكتب نفس اسمك عشان نربط الدفع بطلبك. يظهر الدفع في كشف حسابك باسم عيادتنا: UNLTD CHIRO (Unlimited Chiropractic).',s3pb:'ادفع ٣٩$ عبر Clover',
-      go:'ابدأ فحصك المجاني',sample:'شوف نموذج التقرير',
+      go:'ابدأ فحصك المجاني',sample:'شوف نموذج التقرير',qMap:'خريطتي الصحية',qEx:'تماريني',
       docName:'د. قاسم آل سواد',docCred:'حاصل على دكتوراه في الكايروبراكتك',docRole:'يجمع بين العافية الوظيفية والشمولية · عضو معهد علوم الببتيدات',docPlace:'Remedy Wellness · ميلبيتاس، كاليفورنيا',
       ok:'مراجعة شخصية',oTitle:'تقرير عافية يراجعه الدكتور',oPrice:'$39',
       oText:'د. قاسم يراجع نتايجك بنفسه ويعتمد تقريرك المكتوب، مع إرشادات عملية للأكل والحركة والنوم. إرشاد عافية تثقيفي، مو تشخيص.',
@@ -61,7 +61,7 @@
       fLoc:'Where do you live now?',fLocO:['California','Another US state','Gulf countries','Another country'],fAdult:'I am 18 or older and I understand this is an educational wellness report reviewed by the doctor, not a diagnosis, treatment or a substitute for my own doctor.',fNeed2:'Please choose where you live and tick the box below to continue.',fName:'Name',fEmail:'Email (your report goes here)',fPhone:'Mobile or WhatsApp (optional)',fConsent:'By tapping the button you agree that we receive your results (no photos) to write your report. Clover’s secure payment page then opens; the charge shows under our clinic’s name, UNLTD CHIRO. Your order is saved before Clover opens, so nothing is lost if you’re interrupted.',fSend:'Send results & continue to payment · $39',fSending:'Sending…',
       fNeed:'Please enter your name and email.',fEmpty:'We couldn’t find any results. Please complete at least one section of the free check first.',fRate:'Too many requests from this device. Please try again in an hour or write to info@drqba.com',fErr:'We couldn’t send right now. Please try again shortly or write to info@drqba.com',fOk:'Your results arrived ✓ Finish paying in the page that opened. Your order number:',
       s3p:'Pay $39',s3pd:'Clover’s secure payment page opens. Use the same name so we can match your payment to your order. The charge shows on your statement under our clinic’s name: UNLTD CHIRO (Unlimited Chiropractic).',s3pb:'Pay $39 with Clover',
-      go:'Start my free check',sample:'See a sample report',
+      go:'Start my free check',sample:'See a sample report',qMap:'My health map',qEx:'My exercises',
       docName:'Dr. Qasem Al Sawad',docCred:'Holder of a Doctorate of Chiropractic (D.C.)',docRole:'Integrating functional and holistic wellness · Peptide Science Institute member',docPlace:'Remedy Wellness · Milpitas, California',
       ok:'Personal review',oTitle:'Doctor-reviewed wellness report',oPrice:'$39',
       oText:'Dr. Qasem personally reviews your results and approves your written wellness report, with practical food, movement and sleep guidance. Educational wellness guidance, not a diagnosis.',
@@ -97,7 +97,7 @@
       fLoc:'¿Dónde vives ahora?',fLocO:['California','Otro estado de EE. UU.','Países del Golfo','Otro país'],fAdult:'Tengo 18 años o más y entiendo que es un informe educativo de bienestar revisado por el doctor, no un diagnóstico, tratamiento ni sustituto de mi médico.',fNeed2:'Elige dónde vives y marca la casilla para continuar.',fName:'Nombre',fEmail:'Correo (aquí llega tu informe)',fPhone:'Móvil o WhatsApp (opcional)',fConsent:'Al tocar el botón aceptas que recibamos tus resultados (sin fotos) para escribir tu informe. Después se abre la página de pago segura de Clover; el cargo aparece con el nombre de nuestra clínica, UNLTD CHIRO. Tu pedido se guarda antes de abrir Clover, así que no se pierde nada si se interrumpe.',fSend:'Enviar resultados y continuar al pago · $39',fSending:'Enviando…',
       fNeed:'Escribe tu nombre y tu correo.',fEmpty:'No encontramos resultados. Completa primero al menos una sección del chequeo gratis.',fRate:'Demasiadas solicitudes desde este dispositivo. Intente de nuevo en una hora o escriba a info@drqba.com',fErr:'No pudimos enviar ahora. Inténtalo en un momento o escribe a info@drqba.com',fOk:'Tus resultados llegaron ✓ Termina el pago en la página que se abrió. Tu número de pedido:',
       s3p:'Paga $39',s3pd:'Se abre la página de pago segura de Clover. Usa el mismo nombre para que podamos unir tu pago a tu pedido. El cargo aparece en tu estado de cuenta con el nombre de nuestra clínica: UNLTD CHIRO (Unlimited Chiropractic).',s3pb:'Pagar $39 con Clover',
-      go:'Empezar mi chequeo gratis',sample:'Ver un informe de muestra',
+      go:'Empezar mi chequeo gratis',sample:'Ver un informe de muestra',qMap:'Mi mapa de salud',qEx:'Mis ejercicios',
       docName:'Dr. Qasem Al Sawad',docCred:'Titular de un Doctorado en Quiropráctica (D.C.)',docRole:'Integra el bienestar funcional y holístico · Miembro del Peptide Science Institute',docPlace:'Remedy Wellness · Milpitas, California',
       ok:'Revisión personal',oTitle:'Informe de bienestar revisado por el doctor',oPrice:'$39',
       oText:'El Dr. Qasem revisa personalmente sus resultados y aprueba su informe escrito de bienestar, con orientación práctica sobre alimentación, movimiento y sueño. Orientación educativa, no un diagnóstico.',
@@ -243,9 +243,11 @@
     if(!bt.querySelector('.poffer')){
       var go=bt.querySelector('.bgo'),gh=bt.querySelector('.bghost');
       if(go){go.textContent=T.go;go.setAttribute('data-noi18n','1')}
-      if(gh){gh.textContent=T.sample;gh.setAttribute('data-noi18n','1');gh.onclick=function(ev){ev.preventDefault();show(sample())}}
+      if(gh){gh.style.display='none';var qk=document.createElement('div');qk.className='pquick';qk.setAttribute('data-noi18n','1');qk.dir=DIR;
+        qk.innerHTML='<button type="button" class="pq" id="pqmap">🗺️ '+esc(T.qMap)+'</button><a class="pq" href="./exercises.html'+(L!=='ar'?'?lang='+L:'')+'">🏃 '+esc(T.qEx)+'</a>';
+        gh.parentNode.insertBefore(qk,gh.nextSibling);qk.querySelector('#pqmap').onclick=function(){if(window.__hosOpen)window.__hosOpen()}}
       var w=document.createElement('div');w.setAttribute('data-noi18n','1');w.dir=DIR;w.style.display='grid';w.style.gap='14px';
-      w.innerHTML='<div class="pdoc">'+av()+'<div><b>'+esc(T.docName)+'</b><small class="pcred">'+esc(T.docCred)+'</small><small>'+esc(T.docRole)+'</small><small>'+esc(T.docPlace)+'</small></div></div>'+'<div class="poffer"><div class="pk">'+esc(T.ok)+'</div><div class="pt"><b>'+esc(T.oTitle)+'</b><span>'+esc(T.oPrice)+'</span></div><p>'+esc(T.oText)+'</p><ul>'+li(T.oList)+'</ul><button class="pbtn" type="button" data-p="order">'+esc(T.oBtn)+'</button></div>';
+      w.innerHTML='<div class="pdoc">'+av()+'<div><b>'+esc(T.docName)+'</b><small class="pcred">'+esc(T.docCred)+'</small><small>'+esc(T.docRole)+'</small><small>'+esc(T.docPlace)+'</small></div></div>'+'<div class="poffer"><div class="pk">'+esc(T.ok)+'</div><div class="pt"><b>'+esc(T.oTitle)+'</b><span>'+esc(T.oPrice)+'</span></div><p>'+esc(T.oText)+'</p><ul>'+li(T.oList)+'</ul><button class="pbtn" type="button" data-p="order">'+esc(T.oBtn)+'</button><button type="button" class="plink" data-p="sample" style="display:block;margin:8px auto 0">'+esc(T.sample)+'</button></div>';
 
       var note=bt.querySelector('.bnote');bt.insertBefore(w,note?note.nextSibling:null);
     }

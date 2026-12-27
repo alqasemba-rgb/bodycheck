@@ -203,3 +203,5 @@ html.bigtext button,html.bigtext .pchip,html.bigtext label.up,html.bigtext .tabs
 #bcstep{position:fixed;bottom:14px;inset-inline-start:84px;z-index:9998;min-height:52px;border-radius:26px;border:1px solid #c8a24a;background:#0d2a22;color:#f3e7c4;font-size:16px;font-weight:700;padding:0 16px;box-shadow:0 4px 14px #0006;cursor:pointer}html.jmode #bcstep,html.bcrf #bcstep{display:none}
 
 #brain button,#labs button,#pain button,#pain .pchip{min-height:44px!important;min-width:44px!important}
+
+.pquick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pquick .pq{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px;border:1px solid rgba(200,169,106,.55);border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
