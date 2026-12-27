@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>لوحة الدكتور · Body Check</title>
+<style>
+:root{--bg:#0d1714;--card:#14221e;--line:rgba(200,169,106,.28);--gold:#c8a96a;--ink:#f3efe6;--mute:#a9b3ad;--red:#d0504a;--green:#3aa05a;--blue:#3b7dd8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header h1{margin:0;font-size:20px}header h1 small{display:block;color:var(--gold);font-size:12px;letter-spacing:.12em}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+button,.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.pri,.btn.pri{background:var(--gold);color:#1b1b1b;border:0;font-weight:700}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mute{color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;cursor:pointer}.stat b{display:block;font-size:28px;color:var(--gold)}.stat.on{box-shadow:0 0 0 2px var(--gold) inset}
+.grid{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:14px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.list{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto}
+.it{text-align:start;display:block;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit}.it.on{border-color:var(--gold);background:rgba(200,169,106,.12)}
+.it .top{display:flex;justify-content:space-between;gap:8px}.it code{direction:ltr;font-size:13px;color:var(--gold)}
+.pill{font-size:12px;padding:2px 10px;border-radius:20px;border:1px solid var(--line);white-space:nowrap}
+.s-new{background:rgba(59,125,216,.2)}.s-review{background:rgba(200,169,106,.25)}.s-processed{background:rgba(58,160,90,.2)}.s-sent{background:rgba(58,160,90,.4)}.s-unpaid{background:rgba(208,80,74,.25)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.kv span:nth-child(odd){color:var(--mute)}
+.sec{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.sec>summary{padding:10px 12px;cursor:pointer;font-weight:700;background:rgba(255,255,255,.03)}
+.sec iframe{width:100%;border:0;background:#fff;min-height:120px;display:block}
+textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid var(--line);background:#0f1b18;color:var(--ink);font:inherit;padding:10px}
+input[type=file]{color:var(--mute)}.err{color:#ffb4ae}.ok{color:#9be3b0}
+.warn{border-color:rgba(208,80,74,.6)}
+</style>
+</head>
+<body>
+<header><h1><small>REMEDY · BODY CHECK</small>لوحة الدكتور</h1><div class="row"><span class="mute" id="who"></span><button id="lock" hidden>قفل</button></div></header>
+<main>
+
+<section class="card" id="setup">
+ <h2 style="margin-top:0">افتح اللوحة</h2>
+ <p class="mute">اختار ملف المفتاح الخاص (agent_key.txt اللي في Google Drive حقك). الملف يتقرا داخل هالمتصفح بس، وما ينرسل لأي مكان. بدونه ما تنفتح الطلبات، لأنها مشفّرة.</p>
+ <div class="row"><input type="file" id="kf" accept=".txt,.pem,.json,text/plain"><label class="row mute"><input type="checkbox" id="rem"> تذكّر المفتاح على هالجهاز</label></div>
+ <p class="err" id="serr"></p>
+</section>
+
+<div id="app" hidden>
+ <div class="stats" id="stats"></div>
+ <div class="row" style="margin:12px 0"><button id="refresh">تحديث</button><span class="mute" id="upd"></span>
+  <a class="btn" href="./exercises.html#/rx" target="_blank" rel="noopener">🏃 وصف تمارين</a>
+  <a class="btn" href="https://dralqasem.janeapp.com/admin" target="_blank" rel="noopener">📅 Jane</a>
+  <a class="btn" href="./?lang=ar&amp;kiosk=1" target="_blank" rel="noopener">🏥 وضع العيادة</a></div>
+ <div class="grid">
+  <div class="card"><div class="row" style="justify-content:space-between"><b>الطلبات</b><input id="q" placeholder="بحث بالاسم أو الرقم" style="min-height:40px;border-radius:10px;border:1px solid var(--line);background:#0f1b18;color:var(--ink);padding:6px 10px;width:60%"></div><div class="list" id="list" style="margin-top:10px"></div></div>
+  <div class="card" id="detail"><p class="mute">اختار طلب من القائمة.</p></div>
+ </div>
+</div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},TOKEN=null,KEY=null,ITEMS=[],CUR=null,FILTER='all',CACHE={};
+var ST={new:'جديد',review:'قيد المراجعة',processed:'جاهز',sent:'انرسل',unpaid:'ما انْدفع'};
+var SECN={wres:'الصورة الكاملة',wtemp:'ميزان ابن سينا والثمانية مبادئ',pres:'الألم والتمارين',mzres:'المزاج والحمام',lbres:'التحاليل',emres:'المشاعر',pr:'القوام',tr:'اللسان',slres:'تحت اللسان',toothres:'خريطة الأسنان',biteres:'العضة والفك',er:'العين',fr:'الوجه',vres:'النبض والتنفس'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function b64(s){return Uint8Array.from(atob(s.replace(/\s+/g,'')),function(c){return c.charCodeAt(0)})}
+// --- key storage: non-extractable CryptoKey in IndexedDB, token in localStorage (only if "remember") ---
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open('bcdoc',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function idbPut(v){return idb().then(function(db){return new Promise(function(res){var t=db.transaction('k','readwrite');t.objectStore('k').put(v,'key');t.oncomplete=res})})}
+function idbGet(){return idb().then(function(db){return new Promise(function(res){var r=db.transaction('k').objectStore('k').get('key');r.onsuccess=function(){res(r.result)};r.onerror=function(){res(null)}})})}
+function idbDel(){return idb().then(function(db){return new Promise(function(res){var t=db.transaction('k','readwrite');t.objectStore('k').delete('key');t.oncomplete=res})})}
+async function parseKeyFile(txt){
+ var pem=(txt.match(/-----BEGIN PRIVATE KEY-----([\s\S]+?)-----END PRIVATE KEY-----/)||[])[1];
+ if(!pem){var m=txt.match(/MII[A-Za-z0-9+\/=\s]{600,}/);pem=m&&m[0]}
+ var tok=null;txt.split(/\r?\n/).forEach(function(l){l=l.trim();if(!tok&&/^[A-Za-z0-9_-]{30,64}$/.test(l))tok=l});
+ if(!pem||!tok)throw new Error('ما لقيت المفتاح أو الرمز داخل الملف.');
+ var k=await crypto.subtle.importKey('pkcs8',b64(pem),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+ return {k:k,t:tok};
+}
+async function api(path,method){var r=await fetch('/api/admin/'+path,{method:method||'GET',headers:{Authorization:'Bearer '+TOKEN},cache:'no-store'});if(r.status===401)throw new Error('الرمز غلط أو انتهى.');var j=await r.json();if(j&&j.ok===false&&!j.ct)throw new Error(j.error||'خطأ');return j}
+async function decrypt(rec){var ak=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'RSA-OAEP'},KEY,b64(rec.ek)),'AES-GCM',false,['decrypt']);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(rec.iv)},ak,b64(rec.ct))))}
+function when(s){try{return new Date(s).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'})}catch(e){return s}}
+function age(s){var h=(Date.now()-new Date(s))/36e5;return h<1?'قبل أقل من ساعة':h<48?'قبل '+Math.round(h)+' ساعة':'قبل '+Math.round(h/24)+' يوم'}
+async function start(k,t){KEY=k;TOKEN=t;$('setup').hidden=true;$('app').hidden=false;$('lock').hidden=false;await load()}
+async function load(){try{var j=await api('list');ITEMS=(j.items||[]).sort(function(a,b){return b.at<a.at?-1:1});$('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('ar');renderStats();renderList()}catch(e){$('upd').innerHTML='<span class="err">'+esc(e.message)+'</span>'}}
+function renderStats(){var c={all:ITEMS.length};ITEMS.forEach(function(i){var s=i.status||'new';c[s]=(c[s]||0)+1});
+ var late=ITEMS.filter(function(i){return (i.status||'new')!=='sent'&&(Date.now()-new Date(i.at))>3*864e5}).length;
+ $('stats').innerHTML=[['all','الكل'],['new',ST.new],['review',ST.review],['processed',ST.processed],['sent',ST.sent],['unpaid',ST.unpaid]].map(function(x){return '<div class="stat'+(FILTER===x[0]?' on':'')+'" data-f="'+x[0]+'" role="button" tabindex="0"><b>'+(c[x[0]]||0)+'</b>'+x[1]+'</div>'}).join('')+'<div class="stat'+(late?' warn':'')+'"><b>'+late+'</b>تعدّى ٣ أيام</div>';
+ $('stats').querySelectorAll('[data-f]').forEach(function(d){d.onclick=function(){FILTER=d.dataset.f;renderStats();renderList()}})}
+function renderList(){var q=($('q').value||'').trim().toLowerCase();
+ var arr=ITEMS.filter(function(i){return (FILTER==='all'||(i.status||'new')===FILTER)&&(!q||(i.order||'').toLowerCase().indexOf(q)>=0||((CACHE[i.key]||{}).name||'').toLowerCase().indexOf(q)>=0)});
+ $('list').innerHTML=arr.length?arr.map(function(i){var s=i.status||'new',n=(CACHE[i.key]||{}).name;return '<button class="it'+(CUR===i.key?' on':'')+'" data-k="'+esc(i.key)+'"><div class="top"><code>'+esc(i.order)+'</code><span class="pill s-'+s+'">'+ST[s]+'</span></div><div class="mute">'+(n?esc(n)+' · ':'')+age(i.at)+'</div></button>'}).join(''):'<p class="mute">ما فيه طلبات هنا.</p>';
+ $('list').querySelectorAll('.it').forEach(function(b){b.onclick=function(){open(b.dataset.k)}})}
+async function open(key){CUR=key;renderList();var D=$('detail');D.innerHTML='<p class="mute">جاري فتح الطلب…</p>';
+ try{var rec=await api('get?key='+encodeURIComponent(key));var d=await decrypt(rec);CACHE[key]=d;renderList();var it=ITEMS.find(function(i){return i.key===key})||{},s=it.status||'new';
+  var notes='';try{notes=localStorage.getItem('bcdoc_n_'+rec.order)||''}catch(e){}
+  var subj='تقرير Body Check · '+rec.order;var body='هلا '+(d.name||'')+'،\n\nشكراً لك. راجعت نتايج فحصك، وهذا تقريرك:\n\n'+notes+'\n\nد. قاسم آل سواد\nRemedy Wellness';
+  D.innerHTML='<div class="row" style="justify-content:space-between"><h2 style="margin:0"><code style="direction:ltr">'+esc(rec.order)+'</code></h2><span class="pill s-'+s+'">'+ST[s]+'</span></div>'+
+   '<div class="kv" style="margin:10px 0"><span>الاسم</span><b>'+esc(d.name)+'</b><span>الإيميل</span><span style="direction:ltr;text-align:end">'+esc(d.email)+'</span><span>الجوال</span><span style="direction:ltr;text-align:end">'+esc(d.phone||'—')+'</span><span>المكان</span><span>'+esc(d.loc||'—')+'</span><span>اللغة</span><span>'+esc(d.lang)+'</span><span>وصل</span><span>'+when(rec.at)+' ('+age(rec.at)+')</span><span>الموافقة</span><span>'+(d.consent?'✓ وافق على الشروط':'—')+(d.adult?' · فوق ١٨':'')+'</span></div>'+
+   '<div class="row">'+Object.keys(ST).map(function(k){return '<button data-st="'+k+'"'+(k===s?' disabled':'')+'>'+ST[k]+'</button>'}).join('')+'</div>'+
+   '<h3>النتايج ('+(d.sections||[]).length+')</h3>'+(d.sections||[]).map(function(x,i){return '<details class="sec"'+(i<2?' open':'')+'><summary>'+esc(SECN[x.id]||x.id)+'</summary><iframe sandbox="allow-same-origin" referrerpolicy="no-referrer" data-i="'+i+'"></iframe></details>'}).join('')+
+   '<h3>ملاحظاتك وتقريرك</h3><p class="mute">تنحفظ على هالجهاز بس.</p><textarea id="nt">'+esc(notes)+'</textarea>'+
+   '<div class="row" style="margin-top:10px"><a class="btn pri" id="mail" href="#">✉️ جهّز إيميل للمريض</a><a class="btn" href="./exercises.html#/rx" target="_blank" rel="noopener">🏃 وصف تمارين له</a><button id="del" style="margin-inline-start:auto">حذف نهائي</button></div><p class="mute" id="dmsg"></p>';
+  D.querySelectorAll('iframe').forEach(function(f){var x=d.sections[+f.dataset.i];f.srcdoc='<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>body{font:15px/1.7 -apple-system,Tahoma,sans-serif;color:#222;margin:12px}img,svg{max-width:100%;height:auto}.item{border-bottom:1px solid #eee;padding:6px 0}.note{display:block;color:#555}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 6px}</style></head><body>'+(x.html||'')+'</body></html>';f.onload=function(){try{f.style.height=(f.contentDocument.body.scrollHeight+30)+'px'}catch(e){f.style.height='420px'}}});
+  D.querySelectorAll('[data-st]').forEach(function(b){b.onclick=async function(){b.disabled=true;try{await api('mark?key='+encodeURIComponent(key)+'&status='+b.dataset.st,'POST');it.status=b.dataset.st;renderStats();open(key)}catch(e){$('dmsg').innerHTML='<span class="err">'+esc(e.message)+'</span>';b.disabled=false}}});
+  var nt=$('nt');nt.oninput=function(){try{localStorage.setItem('bcdoc_n_'+rec.order,nt.value)}catch(e){}};
+  $('mail').onclick=function(e){e.preventDefault();var b2=body.replace(notes,nt.value);location.href='mailto:'+encodeURIComponent(d.email||'')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b2)};
+  var arm=0;$('del').onclick=async function(){if(!arm){arm=1;$('del').textContent='متأكد؟ الحذف ما يرجع. اضغط مرة ثانية';setTimeout(function(){arm=0;var x=$('del');if(x)x.textContent='حذف نهائي'},5000);return}
+   try{await api('done?key='+encodeURIComponent(key),'POST');try{localStorage.removeItem('bcdoc_n_'+rec.order)}catch(e){}delete CACHE[key];CUR=null;D.innerHTML='<p class="ok">انحذف.</p>';await load()}catch(e){$('dmsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}};
+ }catch(e){D.innerHTML='<p class="err">ما قدرت أفتح الطلب: '+esc(e.message)+'</p>'}}
+$('kf').onchange=async function(){var f=this.files[0];if(!f)return;$('serr').textContent='';try{var r=await parseKeyFile(await f.text());if($('rem').checked){await idbPut(r.k);localStorage.setItem('bcdoc_t',r.t)}await start(r.k,r.t)}catch(e){$('serr').textContent=e.message}finally{try{this.value=''}catch(_){}}};
+$('lock').onclick=async function(){try{await idbDel();localStorage.removeItem('bcdoc_t')}catch(e){}location.reload()};
+$('refresh').onclick=load;$('q').oninput=renderList;
+(async function(){try{var t=localStorage.getItem('bcdoc_t'),k=t&&await idbGet();if(k&&t)await start(k,t)}catch(e){}})();
+setInterval(function(){if(TOKEN&&!document.hidden)load()},120000);
+})();
+</script>
+</body>
+</html>
