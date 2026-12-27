@@ -1325,7 +1325,7 @@ function collect(){const B=window.BCS||{},o={T:{},E:{},F:{},S:{},have:{},warn:[]
   if(has(['undereye'],'dark'))put('F','dark',.4,'تحت العين غامق');if(fl.some(x=>x[1]==='cyan'))put('F','cyan',.35,'مسحة مائلة للأخضر');if(fl.some(x=>x[1]==='yellow'))put('F','yellowz',.35,'مسحة صفراء في منطقة');
   if(f.lip==='red')put('F','red',.45,'شفايف حمراء غامقة');if(f.lip==='pale')put('F','pale',.45,'شفايف شاحبة');if(f.lip==='dark')put('F','lipdark',.45,'شفايف مائلة للبنفسجي');
   const sk=new Set(f.skin||[]);if(sk.has(5))put('F','eyebags',.8,'انتفاخ تحت العين');if(sk.has(2))put('F','circles',.8,'هالات');if(sk.has(8))put('F','redness',.8,'احمرار البشرة');if(sk.has(0))put('F','acne',.7,'حبوب');
-  if(f.miz)o.miz=f.miz;
+  if(f.miz)o.miz=f.miz;else{const MJ=(window.BCS||{}).mizaj;if(MJ&&MJ.id)o.miz=[String(MJ.id).replace(/^مزاجك:\s*/,''),String(MJ.id)]}
   const ok=(f.scl||[]).filter(e=>e&&+e.n>=60),md=a=>{a=[...a].sort((x,y)=>x-y);return a[a.length>>1]},fin=x=>typeof x==='number'&&isFinite(x),A=ok.map(e=>e.a).filter(fin),Bv=ok.map(e=>e.b).filter(fin),V=ok.map(e=>e.ves).filter(fin);
   if(A.length||V.length){o.have.E=1;if((A.length&&md(A)>=(f.cal?12:17))||(V.length&&Math.max(...V)>.14))put('E','red',.6,'احمرار أو عروق في بياض العين')}
   if(Bv.length&&md(Bv)>=(f.cal?18:28)){o.warn.push('بياض العين مائل للأصفر. إذا الاصفرار جديد أو معه تعب أو بول غامق، راجع الطبيب بسرعة. هذي الملاحظة ما تدخل في الأنماط.');o.hold=true}}
@@ -2173,7 +2173,7 @@ render();window.__steps={render,pick};{const pr=document.getElementById('prf');i
  function build(){
   const d=new Date();const ds=d.toLocaleDateString('ar',{year:'numeric',month:'long',day:'numeric'});
   let h='<div class="cov"><div class="k">REMEDY WELLNESS · BODY CHECK</div><h1>تقرير فحص الجسم</h1><div class="d">'+ds+' · تحليل استرشادي للعافية، مو تشخيص طبي</div></div>';
-  let qr='';try{if(window.qrcode){const g=qrcode(0,'M');g.addData('https://www.drqba.com');g.make();qr='<div class="bkqr">'+g.createSvgTag({cellSize:3,margin:2,scalable:true})+'<span class="note">امسح الكود للحجز</span></div>'}}catch(e){}
+  let qr='';try{if(window.qrcode){const g=qrcode(0,'M');g.addData('https://dralqasem.janeapp.com/');g.make();qr='<div class="bkqr">'+g.createSvgTag({cellSize:3,margin:2,scalable:true})+'<span class="note">امسح الكود للحجز</span></div>'}}catch(e){}
   let n=0;
   S.forEach(([id,t,tab])=>{n++;const el=$(id);h+='<div class="sec"><h3><span class="n">'+n+'</span>'+t+'</h3>';
    h+=filled(el)?el.innerHTML:'<p class="empty">ما سويت هالجزء للحين. تقدر تسويه من تبويب «'+tab+'».</p>';h+='</div>'});
