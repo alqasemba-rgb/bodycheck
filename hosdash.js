@@ -54,7 +54,7 @@
     var L=cards(),done=L.filter(function(c){return c.done}).length,tot=L.filter(function(c){return !c.info}).length;
     var h='<div class="hdtop"><h3>لوحتك <span>الصحية</span></h3><span class="p">خلصت '+done+' من '+tot+' فحوصات'+(ld('bc_motion')?' · ونتيجة حركة محفوظة':'')+'</span></div><div class="hdprog"><i style="width:'+Math.round(done/tot*100)+'%"></i></div><div class="hdrow">'+
       L.map(function(c){return '<button type="button" class="hdc '+c.g+(c.done?' done':'')+'" data-go="'+c.t+'"><span class="st">'+(c.done?'✓':(c.info?'✦':''))+'</span><span class="n">'+esc(c.n)+'</span>'+
-        (c.done&&c.big!==''?'<span class="big">'+esc(c.big)+'<small>'+esc(c.u)+'</small></span>':'<span class="s">'+esc(c.s)+'</span>')+
+        (c.done&&c.big!==''?'<span class="big">'+esc(c.big)+' <small>'+esc(c.u)+'</small></span>':'<span class="s">'+esc(c.s)+'</span>')+
         '<span class="go">'+(c.done?'شوف النتيجة ←':(c.info?'افتح ←':'ابدأ ←'))+'</span></button>'}).join('')+'</div>';
     var box=sec.querySelector('.hdash');
     if(!box){box=document.createElement('div');box.className='hdash';sec.insertBefore(box,sec.firstChild);}
