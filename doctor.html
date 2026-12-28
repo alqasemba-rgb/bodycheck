@@ -100,13 +100,15 @@ async function open(key){CUR=key;renderList();var D=$('detail');D.innerHTML='<p 
    '<div class="row">'+Object.keys(ST).map(function(k){return '<button data-st="'+k+'"'+(k===s?' disabled':'')+'>'+ST[k]+'</button>'}).join('')+'</div>'+
    '<h3>النتايج ('+(d.sections||[]).length+')</h3>'+(d.sections||[]).map(function(x,i){return '<details class="sec"'+(i<2?' open':'')+'><summary>'+esc(SECN[x.id]||x.id)+'</summary><iframe sandbox="allow-same-origin" referrerpolicy="no-referrer" data-i="'+i+'"></iframe></details>'}).join('')+
    '<h3>ملاحظاتك وتقريرك</h3><p class="mute">تنحفظ على هالجهاز بس.</p><textarea id="nt">'+esc(notes)+'</textarea>'+
+   '<h3>🎙️ رسالة صوتية للمريض</h3><p class="mute">سجّل شرح قصير بصوتك (دقيقة إلى ثلاث). ينحفظ على هالجهاز بس، وبعدها نزّله وأرفقه مع الإيميل.</p><div class="row"><button id="vrec">⏺ ابدأ التسجيل</button><button id="vstop" disabled>⏹ وقّف</button><a class="btn" id="vdl" hidden>⬇️ نزّل الملف</a><button id="vdel" hidden>🗑️ امسح</button></div><audio id="vaud" controls hidden style="width:100%;margin-top:8px"></audio><p class="mute" id="vmsg"></p>'+
    '<div class="row" style="margin-top:10px"><a class="btn pri" id="mail" href="#">✉️ جهّز إيميل للمريض</a><a class="btn" href="./exercises.html#/rx" target="_blank" rel="noopener">🏃 وصف تمارين له</a><button id="del" style="margin-inline-start:auto">حذف نهائي</button></div><p class="mute" id="dmsg"></p>';
   D.querySelectorAll('iframe').forEach(function(f){var x=d.sections[+f.dataset.i];f.srcdoc='<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>body{font:15px/1.7 -apple-system,Tahoma,sans-serif;color:#222;margin:12px}img,svg{max-width:100%;height:auto}.item{border-bottom:1px solid #eee;padding:6px 0}.note{display:block;color:#555}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 6px}</style></head><body>'+(x.html||'')+'</body></html>';f.onload=function(){try{f.style.height=(f.contentDocument.body.scrollHeight+30)+'px'}catch(e){f.style.height='420px'}}});
   D.querySelectorAll('[data-st]').forEach(function(b){b.onclick=async function(){b.disabled=true;try{await api('mark?key='+encodeURIComponent(key)+'&status='+b.dataset.st,'POST');it.status=b.dataset.st;renderStats();open(key)}catch(e){$('dmsg').innerHTML='<span class="err">'+esc(e.message)+'</span>';b.disabled=false}}});
   var nt=$('nt');nt.oninput=function(){try{localStorage.setItem('bcdoc_n_'+rec.order,nt.value)}catch(e){}};
+  voice(rec.order);
   $('mail').onclick=function(e){e.preventDefault();var b2=body.replace(notes,nt.value);location.href='mailto:'+encodeURIComponent(d.email||'')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b2)};
   var arm=0;$('del').onclick=async function(){if(!arm){arm=1;$('del').textContent='متأكد؟ الحذف ما يرجع. اضغط مرة ثانية';setTimeout(function(){arm=0;var x=$('del');if(x)x.textContent='حذف نهائي'},5000);return}
-   try{await api('done?key='+encodeURIComponent(key),'POST');try{localStorage.removeItem('bcdoc_n_'+rec.order)}catch(e){}delete CACHE[key];CUR=null;D.innerHTML='<p class="ok">انحذف.</p>';await load()}catch(e){$('dmsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}};
+   try{await api('done?key='+encodeURIComponent(key),'POST');try{localStorage.removeItem('bcdoc_n_'+rec.order)}catch(e){}try{vput(rec.order,null)}catch(e){}delete CACHE[key];CUR=null;D.innerHTML='<p class="ok">انحذف.</p>';await load()}catch(e){$('dmsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}};
  }catch(e){D.innerHTML='<p class="err">ما قدرت أفتح الطلب: '+esc(e.message)+'</p>'}}
 $('kf').onchange=async function(){var f=this.files[0];if(!f)return;$('serr').textContent='';try{var r=await parseKeyFile(await f.text());if($('rem').checked){await idbPut(r.k);localStorage.setItem('bcdoc_t',r.t)}await start(r.k,r.t)}catch(e){$('serr').textContent=e.message}finally{try{this.value=''}catch(_){}}};
 $('kgo').onclick=async function(){var v=$('kt').value;$('serr').textContent='';if(!v.trim()){$('serr').textContent='الصق محتوى الملف أول.';return}try{var r=await parseKeyFile(v);$('kt').value='';if($('rem').checked){await idbPut(r.k);localStorage.setItem('bcdoc_t',r.t)}await start(r.k,r.t)}catch(e){$('serr').textContent=e.message}};
@@ -115,6 +117,16 @@ $('refresh').onclick=load;$('q').oninput=renderList;
 (async function(){try{var t=localStorage.getItem('bcdoc_t'),k=t&&await idbGet();if(k&&t)await start(k,t)}catch(e){}})();
 setInterval(function(){if(TOKEN&&!document.hidden)load()},120000);
 })();
+
+function vdb(){return new Promise(function(ok,no){var r=indexedDB.open('bcvoice',1);r.onupgradeneeded=function(){r.result.createObjectStore('v')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}})}
+async function vget(k){var db=await vdb();return new Promise(function(ok){var q=db.transaction('v').objectStore('v').get(k);q.onsuccess=function(){ok(q.result||null)};q.onerror=function(){ok(null)}})}
+async function vput(k,b){var db=await vdb();return new Promise(function(ok){var t=db.transaction('v','readwrite');if(b)t.objectStore('v').put(b,k);else t.objectStore('v').delete(k);t.oncomplete=function(){ok()};t.onerror=function(){ok()}})}
+async function voice(order){var R=document.getElementById('vrec'),S=document.getElementById('vstop'),A=document.getElementById('vaud'),DL=document.getElementById('vdl'),DEL=document.getElementById('vdel'),M=document.getElementById('vmsg');if(!R)return;var mr=null,ch=[],url=null;
+ function show(b){if(url)URL.revokeObjectURL(url);if(!b){A.hidden=true;DL.hidden=true;DEL.hidden=true;return}url=URL.createObjectURL(b);A.src=url;A.hidden=false;DL.hidden=false;DEL.hidden=false;DL.href=url;DL.download='Remedy-'+order+(b.type.indexOf('mp4')>=0?'.m4a':'.webm')}
+ show(await vget(order));
+ R.onclick=async function(){try{var st=await navigator.mediaDevices.getUserMedia({audio:true});var ty=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t)})||'';mr=new MediaRecorder(st,ty?{mimeType:ty}:{});ch=[];mr.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};mr.onstop=async function(){st.getTracks().forEach(function(t){t.stop()});var b=new Blob(ch,{type:mr.mimeType||ty||'audio/webm'});await vput(order,b);show(b);M.textContent='✓ انحفظ على هالجهاز.'};mr.start();R.disabled=true;S.disabled=false;M.textContent='⏺ يسجّل…'}catch(e){M.textContent='ما قدرنا نفتح المايك: '+e.message}};
+ S.onclick=function(){if(mr&&mr.state!=='inactive')mr.stop();R.disabled=false;S.disabled=true};
+ DEL.onclick=async function(){await vput(order,null);show(null);M.textContent='انمسح.'}}
 </script>
 </body>
 </html>

@@ -323,7 +323,7 @@ toMap(mode,lines,notes);
 function toMap(mode,lines,notes){if(window.__mvSample)return;
  const KM={'Shoulders are not level':'shoulder','Hips are not level':'pelvis','Upper body shifts to one side':'shift','Forward head posture':'forward_head','Knees move inward':'valgus'};
  const keys=Object.keys(KM).filter(t=>notes.some(n=>n.indexOf(t)>=0)).map(t=>KM[t]);const trn=window.__mvtr||(x=>x);
- const rec={t:Date.now(),mode,label:trn($('mode').selectedOptions[0].textContent),keys,lines:lines.map(trn)};try{localStorage.setItem('bc_motion',JSON.stringify(rec))}catch(e){return}
+ const rec={t:Date.now(),mode,label:trn($('mode').selectedOptions[0].textContent),keys,lines:lines.map(trn)};try{localStorage.setItem('bc_motion',JSON.stringify(rec));var MH=JSON.parse(localStorage.getItem('bc_motion_hist')||'[]');MH.push(rec);localStorage.setItem('bc_motion_hist',JSON.stringify(MH.slice(-20)))}catch(e){return}
  const lg=document.documentElement.lang==='ar'?'ar':document.documentElement.lang==='es'?'es':'en';
  const W={ar:['انحفظت نتيجتك في «خريطتي الصحية» مع باقي فحصك.','نفتحها لك بعد','ثواني','افتحها الحين','خلني هنا'],en:['Your result was saved to «My health map» with the rest of your check.','Opening it in','seconds','Open it now','Stay here'],es:['Tu resultado se guardó en «Mi mapa de salud» con el resto de tu chequeo.','Se abre en','segundos','Abrir ahora','Quedarme aquí']}[lg];
  const go=()=>{location.href='./?lang='+lg+'&os=1&area=joints'};let n=8;const old=$('mvmap');if(old)old.remove();
