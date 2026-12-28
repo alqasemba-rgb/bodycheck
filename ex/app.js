@@ -24,9 +24,10 @@ const PHM=window.EXPH||{},ANM=window.EXAN||{},VDM=window.EXVID||{};const PH=new 
 // ---------- search ----------
 const IDX=C.map(c=>({c,k:norm([c.n,c.e,...c.s].join(' | '))}));
 const unacc=s=>s.replace(/[áàä]/g,'a').replace(/[éèë]/g,'e').replace(/[íìï]/g,'i').replace(/[óòö]/g,'o').replace(/[úùü]/g,'u').replace(/ñ/g,'n');let IDXT=null;
-function idx(){const LG=window.__LANG||'ar';if(LG==='ar'||!window.__tr)return IDX;if(IDXT)return IDXT;const t=window.__tr;if(t('الكتف المتجمد')==='الكتف المتجمد')return IDX;IDXT=C.map(c=>({c,n:unacc(norm(t(c.n)+' | '+(c.e||''))),k:unacc(norm([c.n,c.e,...c.s,t(c.n),t(c.e||''),...c.s.map(x=>t(x))].join(' | ')))}));return IDXT}
-function search(q){q=unacc(norm(q));if(!q)return[];const words=q.split(' ').filter(w=>w.length>1);const out=[];
- for(const {c,k,n} of idx()){let sc=0;if(n&&n.includes(q))sc+=8;if(k.includes(q))sc+=10;if(norm(c.n).startsWith(q))sc+=6;for(const w of words)if(k.includes(w))sc+=2;if(sc)out.push([sc,c])}
+function idx(){const LG=window.__LANG||'ar';if(LG==='ar'||!window.__tr)return IDX;if(IDXT)return IDXT;const t=window.__tr;if(t('الكتف المتجمد')==='الكتف المتجمد')return IDX;IDXT=C.map(c=>({c,w:unacc(norm(t(c.w||''))),n:unacc(norm(t(c.n)+' | '+(c.e||''))),k:unacc(norm([c.n,c.e,...c.s,t(c.n),t(c.e||''),...c.s.map(x=>t(x))].join(' | ')))}));return IDXT}
+const QSYN={hormigueo:'entumecimiento',tingling:'numbness',adormecimiento:'entumecimiento',dormido:'entumecimiento',numb:'numbness',ache:'pain',dolor:'dolor',tingle:'numbness'};
+function search(q){q=unacc(norm(q));if(!q)return[];const words=q.split(' ').filter(w=>w.length>1);words.slice().forEach(w=>{if(QSYN[w]&&!words.includes(QSYN[w]))words.push(QSYN[w])});const out=[];
+ for(const {c,k,n,w} of idx()){let sc=0;if(n&&n.includes(q))sc+=8;if(w)for(const x of words)if(x.length>3&&w.includes(x))sc+=1;if(k.includes(q))sc+=10;if(norm(c.n).startsWith(q))sc+=6;for(const w of words)if(k.includes(w))sc+=2;if(sc)out.push([sc,c])}
  return out.sort((a,b)=>b[0]-a[0]).slice(0,30).map(x=>x[1])}
 // ---------- views ----------
 const main=$('#main');
