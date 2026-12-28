@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=17"></script><script>if(/[?&]selftest/.test(location.search)){var st=document.createElement('script');st.src='selftest.js?v=2';document.head.appendChild(st)}</script><script src="brandtree.js?v=3"></script><script src="brand.js?v=43"></script><style>html.brand:not(.pready) body{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add('pready')},2500)</script><script src="premium.js?v=37" defer></script><script src="imgfix.js?v=1" defer></script><script src="coach.js?v=2" defer></script><script src="journey.js?v=20" defer></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js?v=18"></script><script>if(/[?&]selftest/.test(location.search)){var st=document.createElement('script');st.src='selftest.js?v=2';document.head.appendChild(st)}</script><script src="brandtree.js?v=3"></script><script src="brand.js?v=43"></script><style>html.brand:not(.pready) body{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add('pready')},2500)</script><script src="premium.js?v=37" defer></script><script src="imgfix.js?v=1" defer></script><script src="coach.js?v=2" defer></script><script src="journey.js?v=20" defer></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فحص الجسم بالذكاء الاصطناعي</title>
 <meta name="claude:search" content="A body-check screening page that runs three AI models in the browser: tongue sign detection, external eye condition screening and posture analysis from front and side photos. The person uploads photos, sees the photo annotated with boxes or a skeleton, and reads findings in Arabic with a note on reliability. Clinical dark-teal workspace with three sections, plus a product barcode and ingredient scanner that scores food and cosmetics like Yuka, a 21-day habit programme with a progress dashboard, guided breathing, balance tests and a research-readiness questionnaire.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Amiri:wght@700&display=swap">
@@ -2552,4 +2552,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#slcard .slo,#tf'))setTimeout(render,50)});
 })();
 </script>
+<script>
+/* Keep results after a reload, on this device only (no upload): analysis HTML for tongue/eye/face/posture/pulse, the BCS summary the health map reads,
+   and the self-check choices (under the tongue, teeth, bite). Photos are never stored. Cleared by "New patient" (kiosk) or per card. */
+(function(){var H=['tr','er','fr','pr','vres'],MAXH=150000,DAY=864e5,KEEPD=60;
+ function L(){return window.__LANG||'ar'}function T(a,e,x){return L()==='en'?e:L()==='es'?x:a}
+ function get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ function busy(el){return el.getAttribute('aria-busy')==='true'||/جاري|Analyzing|Analizando/.test((el.textContent||'').slice(0,200))}
+ function clean(el){var c=el.cloneNode(true);c.querySelectorAll('canvas,video,script,.bcrest').forEach(function(n){n.remove()});c.querySelectorAll('img').forEach(function(i){var s=i.getAttribute('src')||'';if(/^blob:/.test(s)||s.length>60000)i.remove()});return c.innerHTML}
+ var tm={};function save(id){clearTimeout(tm[id]);tm[id]=setTimeout(function(){var el=document.getElementById(id);if(!el||el.dataset.restored==='1')return;if(busy(el))return;var h=clean(el).trim();if(!h||h.length>MAXH){if(!h)try{localStorage.removeItem('bc_r_'+id)}catch(e){}return}put('bc_r_'+id,{h:h,t:Date.now()})},1200)}
+ var tb;function saveB(){clearTimeout(tb);tb=setTimeout(function(){var B=window.BCS||{},o={};['tongue','eye','face','posture','vitals','mizaj','pain','balance','sublingual','teeth','bite'].forEach(function(k){if(B[k]!=null)o[k]=B[k]});try{var j=JSON.stringify(o);if(j.length<250000)localStorage.setItem('bc_bcs',JSON.stringify({b:o,t:Date.now()}))}catch(e){}},1500)}
+ function banner(id,t){var d=document.createElement('div');d.className='bcrest';d.setAttribute('data-noi18n','1');var dt=new Date(t).toLocaleDateString(L()==='ar'?'ar':L());
+  d.innerHTML='<span>'+T('نتيجة محفوظة على جهازك من '+dt+'. الصورة نفسها ما تنحفظ.','Result saved on your device from '+dt+'. The photo itself is not stored.','Resultado guardado en tu dispositivo del '+dt+'. La foto no se guarda.')+'</span><button type="button">'+T('امسحها','Clear it','Borrarlo')+'</button>';
+  d.querySelector('button').onclick=function(){try{localStorage.removeItem('bc_r_'+id)}catch(e){}var el=document.getElementById(id);el.innerHTML='';el.dataset.restored='';};return d}
+ function restore(){var now=Date.now();
+  var sb=get('bc_bcs');if(sb&&sb.b&&now-sb.t<KEEPD*DAY){var B=window.BCS=window.BCS||{};Object.keys(sb.b).forEach(function(k){if(B[k]==null)B[k]=sb.b[k]})}
+  H.forEach(function(id){var el=document.getElementById(id),r=get('bc_r_'+id);if(!el||!r||!r.h||now-r.t>KEEPD*DAY||el.textContent.trim())return;el.innerHTML=r.h;el.dataset.restored='1';el.insertBefore(banner(id,r.t),el.firstChild);
+   el.querySelectorAll('button:not(.bcrest button)').forEach(function(b){if(!b.closest('.bcrest')){b.disabled=true;b.title=T('صوّر من جديد عشان تستخدم هذا','Take a new photo to use this','Toma una foto nueva para usar esto')}})});
+  var c=function(sel){var e=document.querySelector(sel);if(e)e.dispatchEvent(new MouseEvent('click',{bubbles:true}))};
+  var sl=get('bc_subl');if(sl&&sl.k&&now-(sl.t||0)<KEEPD*DAY)c('#slcard .slo[data-v="'+sl.k+'"]');
+  var bt=get('bc_bite');if(bt&&bt.a&&now-(bt.t||0)<KEEPD*DAY){if(bt.a.bite)c('#bitecard .bto[data-v="'+bt.a.bite+'"]');['tongue','mouth','tmj','clench'].forEach(function(q){if(bt.a[q])c('#bitecard [data-q="'+q+'"] [data-v="'+bt.a[q]+'"]')})}
+  var th=get('bc_teeth');if(th&&now-(th.t||0)<KEEPD*DAY){(th.u||[]).forEach(function(u){c('#toothcard .tth[data-u="'+u+'"]')});Object.keys(th.q||{}).forEach(function(q){if(th.q[q])c('#tthq [data-v="'+q+'"]')})}
+ }
+ function watch(){H.forEach(function(id){var el=document.getElementById(id);if(!el)return;new MutationObserver(function(){if(el.dataset.restored==='1'&&!el.querySelector('.bcrest'))el.dataset.restored='';if(el.dataset.restored!=='1'){save(id)}saveB()}).observe(el,{childList:true,subtree:true,characterData:true})});
+  ['slres','toothres','biteres','wres','pres','mzres'].forEach(function(id){var el=document.getElementById(id);if(el)new MutationObserver(saveB).observe(el,{childList:true,subtree:true})})}
+ function go(){restore();setTimeout(watch,50)}
+ if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)});
+})();
+</script>
+<style>.bcrest{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:rgba(200,169,106,.14);border:1px solid rgba(200,169,106,.4);font-size:13.5px}.bcrest button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid rgba(200,169,106,.6);background:transparent!important;color:inherit!important;font:inherit;cursor:pointer}</style>
 </body></html>

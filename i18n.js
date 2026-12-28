@@ -7,7 +7,8 @@
   if(Q.get('lang')){try{localStorage.setItem('bc_lang',L)}catch(e){}}
   window.__LANG=L;var READY=true;
   /* English/Spanish: start loading the dictionary now and keep the page hidden until it is translated (no Arabic flash); never longer than 2.5 s */
-  var DICT=null,WAIT=null;if(L!=='ar'){DICT=fetch('i18n/'+L+'.json?v='+(window.__I18NV||'19')).then(function(r){return r.json()});WAIT=document.createElement('style');WAIT.textContent='body{opacity:0!important}';(document.head||document.documentElement).appendChild(WAIT);setTimeout(reveal,2500)}
+  function LOADD(){var v=(window.__I18NV||'19'),a=fetch('i18n/'+L+'.json?v='+v).then(function(r){return r.json()});if(!window.__I18N_EX)return a;var b=fetch('i18n/ex-'+L+'.json?v='+v).then(function(r){return r.json()}).catch(function(){return {}});return Promise.all([a,b]).then(function(x){var o=x[0];for(var k in x[1])if(!(k in o))o[k]=x[1][k];return o})}
+  var DICT=null,WAIT=null;if(L!=='ar'){DICT=LOADD();WAIT=document.createElement('style');WAIT.textContent='body{opacity:0!important}';(document.head||document.documentElement).appendChild(WAIT);setTimeout(reveal,2500)}
   function reveal(){if(WAIT&&WAIT.parentNode){var w=WAIT;requestAnimationFrame(function(){w.parentNode&&w.parentNode.removeChild(w)})}WAIT=null}/* set true once every string is translated, to show the switcher to everyone */
   var NAMES={ar:'العربية',en:'English',es:'Español'};
   function switcher(){if(document.getElementById('bclang'))return;var d=document.createElement('div');d.id='bclang';d.setAttribute('data-noi18n','1');
@@ -25,7 +26,7 @@
   var M=null,RX=null,AR=/[\u0600-\u06FF]/;
   var MEMO=new Map();
   function tr(s){if(!s||!AR.test(s))return s;var mm=MEMO.get(s);if(mm!==undefined)return mm;var r=tr0(s);if(MEMO.size>8000)MEMO.clear();MEMO.set(s,r);return r}window.__tr=function(s){return L==='ar'?s:tr(s)};
-  function tr0(s){var lead=s.match(/^\s*/)[0],tail=s.match(/\s*$/)[0],n=norm(s);var t=M[n];if(t!=null)return lead+t+tail;
+  function tr0(s){var lead=s.match(/^\s*/)[0],tail=s.match(/\s*$/)[0],n=norm(s);if(!M)return s;var t=M[n];if(t!=null)return lead+t+tail;
     if(!RX)return s;n=n.replace(/(\d)\s*من\s*(\d)/g,'$1 '+(L==='es'?'de':'of')+' $2');
     /* a match that would cut into a word is skipped one letter at a time, so it never hides a shorter key that fits */
     var out='',pos=0,mt;RX.lastIndex=0;
@@ -54,5 +55,5 @@
     new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')pend.add(m.target);else for(var j=0;j<m.addedNodes.length;j++)pend.add(m.addedNodes[j]);if(m.type==='attributes')pend.add(m.target)}
       if(!sched&&pend.size){sched=true;setTimeout(flush,0)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
     switcher()}
-  ready(function(){(DICT||fetch('i18n/'+L+'.json?v='+(window.__I18NV||'19')).then(function(r){return r.json()})).then(function(d){start(d);reveal()}).catch(function(){switcher();reveal()})});
+  ready(function(){(DICT||LOADD()).then(function(d){start(d);reveal()}).catch(function(){switcher();reveal()})});
 })();

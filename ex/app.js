@@ -10,11 +10,12 @@ const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').r
 // ---------- voice ----------
 const V={on:true,voice:null,ok:false};
 function vlab(){return !V.ok?'🔈 الصوت العربي مو متوفر · الكلمات على الشاشة':V.on?'🔊 الصوت شغال':'🔈 الصوت مسكر'}
-function pickVoice(){try{const vs=speechSynthesis.getVoices();V.voice=vs.find(v=>/^ar[-_]SA/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))||null;V.ok=!!V.voice}catch(e){V.ok=false}}
+function pickVoice(){try{const vs=speechSynthesis.getVoices();const LG=window.__LANG||'ar';if(LG!=='ar'){V.ok=!vs.length||vs.some(v=>v.lang&&v.lang.toLowerCase().indexOf(LG)===0);return}V.voice=vs.find(v=>/^ar[-_]SA/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))||null;V.ok=!!V.voice}catch(e){V.ok=false}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 let VA=null;const VQ=[];
 function vplay(u){VA=new Audio(u.startsWith('F:')?'https://v3b.fal.media/files/b/'+u.slice(2):u);VA.onended=()=>{VA=null;const n=VQ.shift();if(n)vplay(n)};VA.play().catch(()=>{VA=null})}
-function say(t,q){if(!V.on||!t)return;const rec=(window.EXVO||{})[t];
+function sayL(t,q,LG){let tt=window.__tr?window.__tr(t):t;tt=String(tt).replace(/[\u0600-\u06FF]+[\u0600-\u06FF\s،؟]*/g,' ').replace(/\s+/g,' ').trim();if(!tt||!/[a-zA-Z]/.test(tt))return;try{if(!q)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tt);u.lang=LG==='es'?'es-ES':'en-US';const vs=speechSynthesis.getVoices();const vv=vs.find(v=>v.lang&&v.lang.toLowerCase().indexOf(LG)===0&&/natural|google|samantha|paulina|monica|enhanced|premium/i.test(v.name))||vs.find(v=>v.lang&&v.lang.toLowerCase().indexOf(LG)===0);if(vv)u.voice=vv;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function say(t,q){if(!V.on||!t)return;const LG=window.__LANG||'ar';if(LG!=='ar')return sayL(t,q,LG);const rec=(window.EXVO||{})[t];
  if(rec){try{speechSynthesis.cancel()}catch(e){}if(!q){VQ.length=0;if(VA){VA.onended=null;VA.pause();VA=null}}if(VA)VQ.push(rec);else vplay(rec);return}
  try{if(!q)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(V.voice)u.voice=V.voice;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
 let AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||880;g.gain.value=.06;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.12))}catch(e){}}
@@ -22,8 +23,10 @@ let AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webki
 const PHM=window.EXPH||{},ANM=window.EXAN||{},VDM=window.EXVID||{};const PH=new Set(Object.keys(PHM)),AN=new Set(Object.keys(ANM));const phURL=id=>PHM[id]&&PHM[id].startsWith('http')?PHM[id]:'ex/ph/'+id+'.webp';const anURL=id=>ANM[id]&&ANM[id].startsWith('http')?ANM[id]:'ex/an/'+id+'.webp';
 // ---------- search ----------
 const IDX=C.map(c=>({c,k:norm([c.n,c.e,...c.s].join(' | '))}));
-function search(q){q=norm(q);if(!q)return[];const words=q.split(' ').filter(w=>w.length>1);const out=[];
- for(const {c,k} of IDX){let sc=0;if(k.includes(q))sc+=10;if(norm(c.n).startsWith(q))sc+=6;for(const w of words)if(k.includes(w))sc+=2;if(sc)out.push([sc,c])}
+const unacc=s=>s.replace(/[áàä]/g,'a').replace(/[éèë]/g,'e').replace(/[íìï]/g,'i').replace(/[óòö]/g,'o').replace(/[úùü]/g,'u').replace(/ñ/g,'n');let IDXT=null;
+function idx(){const LG=window.__LANG||'ar';if(LG==='ar'||!window.__tr)return IDX;if(IDXT)return IDXT;const t=window.__tr;if(t('الكتف المتجمد')==='الكتف المتجمد')return IDX;IDXT=C.map(c=>({c,n:unacc(norm(t(c.n)+' | '+(c.e||''))),k:unacc(norm([c.n,c.e,...c.s,t(c.n),t(c.e||''),...c.s.map(x=>t(x))].join(' | ')))}));return IDXT}
+function search(q){q=unacc(norm(q));if(!q)return[];const words=q.split(' ').filter(w=>w.length>1);const out=[];
+ for(const {c,k,n} of idx()){let sc=0;if(n&&n.includes(q))sc+=8;if(k.includes(q))sc+=10;if(norm(c.n).startsWith(q))sc+=6;for(const w of words)if(k.includes(w))sc+=2;if(sc)out.push([sc,c])}
  return out.sort((a,b)=>b[0]-a[0]).slice(0,30).map(x=>x[1])}
 // ---------- views ----------
 const main=$('#main');
