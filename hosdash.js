@@ -23,6 +23,8 @@
     L.push({t:'labs',n:'التحاليل',g:'g6',done:!!labs,big:lr.length?lr.length:'',u:lr.length?(lr.some(function(r){return r.crit})?'· فيه رقم عاجل':(off?'· '+off+' تحتاج انتباه':'كلها ضمن المرجع')):'',s:'ارفع ورقة التحاليل'});
     L.push({t:'mizaj',n:'مزاجك',g:'g7',done:!!(mz&&mz.id),big:'',u:'',s:'٤ مدارس طب في دقيقتين'});
     L.push({t:'brain',n:'الدماغ والهرمونات',g:'g8',done:false,info:true,big:'',u:'',s:'اكتشف وش يسوي كل هرمون'});
+    /* count a section as done only when its result is really on the page, the same rule the report order uses */
+    if(window.__bcDoneIds){var D=window.__bcDoneIds(),MP={tongue:'tr',eye:'er',face:'fr',posture:'pr',vitals:'vres',pain:'pres',labs:'lbres',mizaj:'mzres'};L.forEach(function(c){if(MP[c.t])c.done=!!D[MP[c.t]]})}
     return L;}
   var css='.hosholo .hoshot .dot{fill:#f6d98f;fill-opacity:1;stroke:#132823;stroke-width:1.5}.hosholo .hoshot .ring{fill:rgba(240,196,106,.10);stroke:#f0c46a;stroke-opacity:.8;stroke-width:1.4}.hosholo .hoshot.has .dot{fill:#7fd8b0}.hosholo .hoshot.has .ring{stroke:#7fd8b0}.hosbwrap{background:radial-gradient(circle at 50% 40%,#21443b,#0f1d1a)}.hdash{grid-column:1/-1;display:grid;gap:12px;margin:0 0 18px}.hdash h3{margin:0;font:700 24px Amiri,serif;color:#FAF6EE}.hdash h3 span{color:#C8A96A}'+
    '.hdrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}'+
