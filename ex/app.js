@@ -31,7 +31,7 @@ function search(q){q=unacc(norm(q));if(!q)return[];const words=q.split(' ').filt
  return out.sort((a,b)=>b[0]-a[0]).slice(0,30).map(x=>x[1])}
 // ---------- views ----------
 const main=$('#main');
-function card(c){return `<a class="cc" href="#/c/${c.id}"><span class="ci">${R[c.r].ic}</span><span><b>${esc(c.n)}</b><small>${esc(c.e)}</small></span>${c.g?'<em class="gt">مع الطبيب</em>':''}</a>`}
+function card(c){return `<a class="cc" href="#/c/${c.id}"><span class="ci">${R[c.r].ic}</span><span><b>${esc(c.n)}</b>${(window.__LANG||'ar')==='ar'?`<small>${esc(c.e)}</small>`:''}</span>${c.g?'<em class="gt">مع الطبيب</em>':''}</a>`}
 function home(){
  const fav=C.filter(c=>c.fav);
  main.innerHTML=`<section class="hero"><h1>تمارين حسب ألمك</h1><p>اكتب اللي تحس فيه، نشرح لك بشكل تثقيفي الأسباب المحتملة لأعراضك، وبعدها نتمرن مع بعض خطوة بخطوة.</p>
@@ -55,7 +55,7 @@ let thumbs=[];
 function cond(id){const c=C.find(x=>x.id===id);if(!c)return home();const r=R[c.r];stopThumbs();
  const flags=(c.f||[]).concat(r.f);
  main.innerHTML=`<a class="back" href="#/r/${c.r}">→ ${esc(r.n)}</a>
- <h1 class="ct">${esc(c.n)}</h1><p class="ce">${esc(c.e)}</p>
+ <h1 class="ct">${esc(c.n)}</h1>${(window.__LANG||'ar')==='ar'?`<p class="ce">${esc(c.e)}</p>`:''}
  <section class="und"><div class="uh"><span>١</span><h2>افهم جسمك</h2><button class="lis" id="lis">🔊 اسمع الشرح</button></div>
  ${(window.EXST&&EXST.S[c.id])?'<div id="story"></div>':AN.has(c.id)?anFig(c):'<div class="anwait">الصورة التوضيحية لهالحالة تتجهز الحين.</div>'}
  ${LR(c).why?`<div class="why2"><b>ليش يصير؟</b><ul>${LR(c).why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
