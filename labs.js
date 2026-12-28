@@ -159,7 +159,7 @@ const K={
 /* ---------- state ---------- */
 let ROWS=[];let SEX='';let FAST=true;let RESULT=null;let DATE='';let OK=false;
 const uid=()=>Math.random().toString(36).slice(2,9);
-function save(){try{if(!ROWS.length){localStorage.removeItem(KEY);return}localStorage.setItem(KEY,JSON.stringify({d:new Date().toLocaleDateString('ar'),sex:SEX,fast:FAST,date:DATE,ok:OK,rows:ROWS}))}catch(e){}}
+function save(){try{if(!ROWS.length){localStorage.removeItem(KEY);return}localStorage.setItem(KEY,JSON.stringify({d:new Date().toLocaleDateString(({en:'en-US',es:'es'})[window.__LANG]||'ar'),sex:SEX,fast:FAST,date:DATE,ok:OK,rows:ROWS}))}catch(e){}}
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&Array.isArray(o.rows)){ROWS=o.rows;SEX=o.sex||'';FAST=o.fast!==false;DATE=o.date||'';OK=!!o.ok;return o}}catch(e){}return null}
 
 /* ---------- parsing ---------- */

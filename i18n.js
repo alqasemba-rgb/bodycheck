@@ -7,7 +7,7 @@
   if(Q.get('lang')){try{localStorage.setItem('bc_lang',L)}catch(e){}}
   window.__LANG=L;var READY=true;
   /* English/Spanish: start loading the dictionary now and keep the page hidden until it is translated (no Arabic flash); never longer than 2.5 s */
-  function LOADD(){var v=(window.__I18NV||'19'),a=fetch('i18n/'+L+'.json?v='+v).then(function(r){return r.json()});if(!window.__I18N_EX)return a;var b=fetch('i18n/ex-'+L+'.json?v='+v).then(function(r){return r.json()}).catch(function(){return {}});return Promise.all([a,b]).then(function(x){var o=x[0];for(var k in x[1])if(!(k in o))o[k]=x[1][k];return o})}
+  function LOADD(){var v=(window.__I18NV||'20'),a=fetch('i18n/'+L+'.json?v='+v).then(function(r){return r.json()});if(!window.__I18N_EX)return a;var b=fetch('i18n/ex-'+L+'.json?v='+v).then(function(r){return r.json()}).catch(function(){return {}});return Promise.all([a,b]).then(function(x){var o=x[0];for(var k in x[1])if(!(k in o))o[k]=x[1][k];return o})}
   var DICT=null,WAIT=null;if(L!=='ar'){DICT=LOADD();WAIT=document.createElement('style');WAIT.textContent='body{opacity:0!important}';(document.head||document.documentElement).appendChild(WAIT);setTimeout(reveal,2500)}
   function reveal(){if(WAIT&&WAIT.parentNode){var w=WAIT;requestAnimationFrame(function(){w.parentNode&&w.parentNode.removeChild(w)})}WAIT=null}/* set true once every string is translated, to show the switcher to everyone */
   var NAMES={ar:'العربية',en:'English',es:'Español'};
@@ -18,6 +18,8 @@
       b.onclick=function(){try{localStorage.setItem('bc_lang',k)}catch(e){}var u=new URL(location.href);u.searchParams.set('lang',k);location.href=u.toString()};d.appendChild(b)});
     document.body.appendChild(d)}
   function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
+  /* keep the chosen language on links between our own pages */
+  document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||a.closest('#bclang'))return;try{var u=new URL(a.getAttribute('href'),location.href);if(u.origin!==location.origin||u.pathname.indexOf('/api/')===0)return;if(!/(^\/$|\.html$|^\/[a-z-]+$)/.test(u.pathname))return;if(u.searchParams.get('lang')===L)return;u.searchParams.set('lang',L);a.setAttribute('href',u.pathname+u.search+u.hash)}catch(x){}},true);
   if(L==='ar'){if(READY||Q.get('lang'))ready(switcher);return}
   document.documentElement.lang=L;document.documentElement.dir='ltr';
   var css=document.createElement('style');css.textContent='html[dir=ltr] body{direction:ltr;text-align:left}html[dir=ltr] [dir=rtl]{direction:ltr}html[dir=ltr] .tabs{direction:ltr}';document.head.appendChild(css);

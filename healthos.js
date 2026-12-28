@@ -8,6 +8,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const JANE='https://dralqasem.janeapp.com',LU='https://www.drqba.com/therapies?t=learn/',HKEY='bc_os_hist',LKEY='bc_os_lang';
 let LANG='ar';try{LANG=localStorage.getItem(LKEY)==='en'?'en':'ar'}catch(e){}
+const SITEL=window.__LANG||'ar';if(SITEL==='en')LANG='en';else if(SITEL==='es')LANG='ar';
 const T=(a,e)=>LANG==='en'?e:a;
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -198,12 +199,12 @@ function panelHTML(id,D){const r=RGI[id];const R=regionData(r,D);let h='<div cla
  return h}
 function timelineHTML(){const H=hist().slice(-12).reverse();if(!H.length)return '<div class="note">'+esc(T('يبدأ خطك الزمني أول ما تسوي أي فحص.','Your timeline starts with your first check.'))+'</div>';
  return '<ol class="hostl">'+H.map(s=>{const p=[];if(s.lab)p.push(T('تحاليل','Labs')+(s.lab.date?' ('+s.lab.date+')':'')+': '+Object.keys(s.lab.v).length+T(' رقم',' values'));if(s.mz)p.push(T('مزاج: ','Mizaj: ')+s.mz);if(s.tg!=null)p.push(T('علامات اللسان: ','Tongue signs: ')+s.tg);if(s.post!=null)p.push(T('ملاحظات القوام: ','Posture notes: ')+s.post);if(s.pain!=null)p.push(T('شدة الألم: ','Pain: ')+s.pain+'/10');if(s.hr)p.push(T('النبض: ','Pulse: ')+s.hr);
-  return '<li><time>'+esc(new Date(s.t).toLocaleDateString(LANG==='en'?'en-US':'ar'))+'</time><span>'+esc(p.join(' · '))+'</span></li>'}).join('')+'</ol>'}
+  return '<li><time>'+esc(new Date(s.t).toLocaleDateString(({en:'en-US',es:'es'})[window.__LANG]||'ar'))+'</time><span>'+esc(p.join(' · '))+'</span></li>'}).join('')+'</ol>'}
 function render(){const sec=$('hos');if(!sec)return;const D=gather();snapshot(D);
- sec.setAttribute('dir',LANG==='en'?'ltr':'rtl');sec.setAttribute('lang',LANG);
+ sec.setAttribute('dir',(LANG==='en'||SITEL!=='ar')?'ltr':'rtl');sec.setAttribute('lang',SITEL!=='ar'?SITEL:LANG);
  const has={};RG.forEach(r=>{has[r.id]=regionData(r,D).it.some(o=>o.t!=='nq')});const nHas=Object.values(has).filter(Boolean).length;
  const A=actions(D);const crit=D.labs.crit.length||(D.pain&&Array.isArray(D.pain.rf)&&D.pain.rf.length);
- let h='<div class="card hoshead" style="grid-column:1/-1"><div class="hostop"><div><div class="k">REMEDY HEALTH OS</div><h2>'+esc(T('خريطتي الصحية','My health map'))+'</h2></div><button class="pchip hoslang" data-hoslang="1">'+(LANG==='en'?'عربي':'English')+'</button></div>'+
+ let h='<div class="card hoshead" style="grid-column:1/-1"><div class="hostop"><div><div class="k">REMEDY HEALTH OS</div><h2>'+esc(T('خريطتي الصحية','My health map'))+'</h2></div>'+(SITEL==='ar'?'<button class="pchip hoslang" data-hoslang="1">'+(LANG==='en'?'عربي':'English')+'</button>':'')+'</div>'+
   '<p>'+esc(T('كل اللي سويته في الفحص في شاشة وحدة: اضغط على أي منطقة في الجسم وشوف بياناتك فيها، ومن وين جات، وثلاث نظرات لها. النقطة الخضراء تعني «عندنا معلومات هنا»، مو إن فيه مشكلة.','Everything from your checks on one screen: tap any area of the body to see your data, where it came from, and three views on it. Gold light means \u201cwe have information here\u201d, not that something is wrong.'))+'</p>'+
   '<div class="row">'+window.__autoBadge()+'<span class="hosnote">'+esc(T('محفوظ على جهازك بس · ما أحد يراقب النتايج بشكل مستمر · تثقيف للعافية، مو تشخيص','Stored on your device only \u00b7 nobody monitors results continuously \u00b7 wellness education, not diagnosis'))+'</span></div>'+
   '<div class="hoslegend">'+['lab','labu','u','ai','tr','nq'].map(k=>prov(k)).join('')+'</div>'+
@@ -221,11 +222,11 @@ function render(){const sec=$('hos');if(!sec)return;const D=gather();snapshot(D)
 function myKeys(){const o=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('bc_')&&!k.startsWith('bc_mver_')&&k!=='bc_body_theme'&&k!==LKEY)o.push(k)}}catch(e){}return o}
 function exportJSON(){const data={};myKeys().forEach(k=>{data[k]=ld(k)});const blob=new Blob([JSON.stringify({app:'Remedy Body Check',exported:new Date().toISOString(),note:'Stored on your device only. Wellness education, not diagnosis.',data},null,2)],{type:'application/json'});
  const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='remedy-health-map.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-function printView(){const D=gather();let h='<div class="hospr"><h1>'+esc(T('خريطتي الصحية — Remedy','My health map \u2014 Remedy'))+'</h1><p>'+window.__autoBadge()+' '+esc(new Date().toLocaleDateString(LANG==='en'?'en-US':'ar'))+'</p><p>'+esc(T('تثقيف للعافية، مو تشخيص. ما أحد يراقب النتايج بشكل مستمر.','Wellness education, not diagnosis. Nobody monitors results continuously.'))+'</p>';
+function printView(){const D=gather();let h='<div class="hospr"><h1>'+esc(T('خريطتي الصحية — Remedy','My health map \u2014 Remedy'))+'</h1><p>'+window.__autoBadge()+' '+esc(new Date().toLocaleDateString(({en:'en-US',es:'es'})[window.__LANG]||'ar'))+'</p><p>'+esc(T('تثقيف للعافية، مو تشخيص. ما أحد يراقب النتايج بشكل مستمر.','Wellness education, not diagnosis. Nobody monitors results continuously.'))+'</p>';
  if(D.mz&&D.mz.id)h+='<p><b>'+esc(T('مزاجك: ','Mizaj: '))+'</b>'+esc(MZ(D.mz.id))+'</p>';
  RG.forEach(r=>{const R=regionData(r,D);if(!R.it.length)return;h+='<h2>'+esc(T(r.ar,r.en))+'</h2>'+R.it.map(itemHTML).join('')});
  h+='<h2>'+esc(T('٣ خطوات لك هالأسبوع','3 steps this week'))+'</h2><ol>'+actions(D).map(a=>'<li>'+esc(T(a.ar,a.en))+'</li>').join('')+'</ol><p>Dr. Qasem Al Sawad \u00b7 Remedy Wellness \u00b7 drqba.com/check</p></div>';
- let p=$('hosprint');if(!p){p=document.createElement('div');p.id='hosprint';document.body.appendChild(p)}p.setAttribute('dir',LANG==='en'?'ltr':'rtl');p.innerHTML=h;
+ let p=$('hosprint');if(!p){p=document.createElement('div');p.id='hosprint';document.body.appendChild(p)}p.setAttribute('dir',(LANG==='en'||SITEL!=='ar')?'ltr':'rtl');p.innerHTML=h;
  document.body.classList.add('hosprinting');const off=()=>{document.body.classList.remove('hosprinting');removeEventListener('afterprint',off)};addEventListener('afterprint',off);try{window.print()}catch(e){}setTimeout(off,1500)}
 function delAsk(){const o=$('hosvout');o.innerHTML='<div class="hosred"><b>'+esc(T('متأكد؟','Are you sure?'))+'</b><span>'+esc(T('هذا يمسح كل نتايجك وتحاليلك وخطك الزمني من هالجهاز، وما يرجع.','This erases all your results, labs and timeline from this device and cannot be undone.'))+'</span><div class="row"><button class="pchip hosdel" data-hosv="delyes">'+esc(T('امسح','Erase'))+'</button><button class="pchip" data-hosv="delno">'+esc(T('إلغاء','Cancel'))+'</button></div></div>'}
 function delAll(){myKeys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});window.BCS={};CUR=null;const o=$('hosvout');render();const n=$('hosvout');if(n)n.innerHTML='<div class="hosit"><b>'+esc(T('انمسحت بياناتك من هالجهاز ✓','Your data was erased from this device \u2713'))+'</b><span class="note">'+esc(T('حدّث الصفحة عشان تبدأ من جديد.','Refresh the page to start fresh.'))+'</span></div>'}
