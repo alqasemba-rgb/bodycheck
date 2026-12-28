@@ -245,8 +245,8 @@
       var go=bt.querySelector('.bgo'),gh=bt.querySelector('.bghost');
       if(go){go.textContent=T.go;go.setAttribute('data-noi18n','1')}
       if(gh){gh.style.display='none';var qk=document.createElement('div');qk.className='pquick';qk.setAttribute('data-noi18n','1');qk.dir=DIR;
-        qk.innerHTML='<button type="button" class="pq" id="pqmap">🗺️ '+esc(T.qMap)+'</button><a class="pq" href="./exercises.html'+(L!=='ar'?'?lang='+L:'')+'">🏃 '+esc(T.qEx)+'</a>';
-        gh.parentNode.insertBefore(qk,gh.nextSibling);qk.querySelector('#pqmap').onclick=function(){if(window.__hosOpen)window.__hosOpen()}}
+        qk.innerHTML='<button type="button" class="pq" id="pqmap">🗺️ '+esc(T.qMap)+'</button><a class="pq" href="./exercises.html'+(L!=='ar'?'?lang='+L:'')+'">🏃 '+esc(T.qEx)+'</a><button type="button" class="pq" id="pqmine">✨ '+esc(L==='en'?'My space':L==='es'?'Mi espacio':'عالمي')+'</button>';
+        gh.parentNode.insertBefore(qk,gh.nextSibling);qk.querySelector('#pqmap').onclick=function(){if(window.__hosOpen)window.__hosOpen()};qk.querySelector('#pqmine').onclick=function(){tab('mine');setTimeout(function(){var m=document.getElementById('mine');if(m)m.scrollIntoView({behavior:'smooth',block:'start'})},200)}}
       var w=document.createElement('div');w.setAttribute('data-noi18n','1');w.dir=DIR;w.style.display='grid';w.style.gap='14px';
       w.innerHTML='<div class="pdoc">'+av()+'<div><b>'+esc(T.docName)+'</b><small class="pcred">'+esc(T.docCred)+'</small><small>'+esc(T.docRole)+'</small><small>'+esc(T.docPlace)+'</small></div></div>'+'<div class="poffer"><div class="pk">'+esc(T.ok)+'</div><div class="pt"><b>'+esc(T.oTitle)+'</b><span>'+esc(T.oPrice)+'</span></div><p>'+esc(T.oText)+'</p><ul>'+li(T.oList)+'</ul><button class="pbtn" type="button" data-p="order">'+esc(T.oBtn)+'</button><button type="button" class="plink" data-p="sample" style="display:block;margin:8px auto 0">'+esc(T.sample)+'</button></div>';
 
