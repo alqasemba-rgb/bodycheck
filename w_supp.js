@@ -207,6 +207,7 @@ function renderFeet(el){var D=ld('bc_feet',[]);
   el.querySelector('#fto').innerHTML=o};
  el.querySelectorAll('[data-ft]').forEach(function(c){c.onchange=function(){var k=c.dataset.ft,i=D.indexOf(k);if(c.checked&&i<0)D.push(k);if(!c.checked&&i>=0)D.splice(i,1);sv('bc_feet',D);draw()}});
  draw()}
+window.__ogSel=function(){var D=ld('bc_ogs',[]);return OGS.filter(function(x){return D.indexOf(x[0])>=0}).map(function(x){return {t:x[1],o:x[2]}})};window.__ftSel=function(){var D=ld('bc_feet',[]);return FT.filter(function(f){return D.indexOf(f[0])>=0}).map(function(f){return f[2]})};
 W.add({id:'feet',g:4,o:6,ic:'🦶',t:T('قراءة القدم الشعبية','Folk foot reading','Lectura popular del pie'),s:T('وش تقول قدمك حسب المعالجين الشعبيين الروس، وجنبه رأي الطب','What your feet say according to Russian folk healers, next to the medical view','Lo que dicen tus pies según los curanderos rusos, junto a la visión médica'),r:renderFeet});
 
 }
