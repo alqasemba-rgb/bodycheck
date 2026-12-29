@@ -15,6 +15,8 @@ function card(c){var h='<div class="wk" style="margin-top:8px"><b style="font-si
  var L=[];if(c.b)L.push('<a class="pchip" target="_blank" rel="noopener" style="text-decoration:none" href="https://www.drqba.com/post/'+c.b+'">📰 '+T('المقال الكامل','Full article','Artículo completo')+'</a>');
  if(c.e)L.push('<a class="pchip" style="text-decoration:none" href="exercises.html#/c/'+c.e+'">🏃 '+T('تمارينها','Its exercises','Sus ejercicios')+'</a>');
  L.push('<a href="#" class="pchip" style="text-decoration:none" data-cdmap="'+c.r+'">🧭 '+T('في صفحتي الصحية','In my health page','En mi página de salud')+'</a>');
+ if(window.__labGuideFor){var lt=window.__labGuideFor(c.r);if(lt.length)h+=row('🧪',T('تبي تعرف أكثر؟ سوّ هالتحاليل','Want to know more? Do these tests','¿Quieres saber más? Haz estos análisis'),lt.join(' · '),'sci')}
+ L.push('<a href="#" class="pchip" style="text-decoration:none" data-wmod="labguide">🧪 '+T('اعرف تحاليلك','Know your tests','Conoce tus análisis')+'</a>');
  L.push('<a href="#" class="pchip" style="text-decoration:none" data-wmod="medplan">💊 '+T('خطتي مع دوائي','My plan with my medicine','Mi plan con mi medicación')+'</a>');
  h+='<div class="row" style="margin-top:8px">'+L.join('')+'</div></div>';return h}
 function render(el){var S=ld('bc_cond_last',null);

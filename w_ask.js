@@ -4,8 +4,8 @@
    built from DrugBank open vocabulary, MeSH and MedlinePlus; classes by WHO ATC group). Herb rules by property (NCCIH/ODS patterns). Supplement rules written
    from NIH ODS and NCCIH fact sheets. Education only: no result does not mean safe. */
 (function(){'use strict';function go(){var W=window.__W;if(!W||!W.add){return setTimeout(go,50)}var T=W.T,esc=W.esc,ld=W.ld,sv=W.sv;
-var DR=null,SP=null,loading=null;
-function load(){if(DR&&SP)return Promise.resolve();if(loading)return loading;loading=Promise.all([fetch('data_drugs.json?v=4').then(function(r){return r.json()}),fetch('data_sups.json?v=6').then(function(r){return r.json()})]).then(function(a){DR=a[0];SP=a[1];buildIdx()});return loading}
+var DR=null,SP=null,TM={},loading=null;
+function load(){if(DR&&SP)return Promise.resolve();if(loading)return loading;loading=Promise.all([fetch('data_drugs.json?v=4').then(function(r){return r.json()}),fetch('data_sups.json?v=6').then(function(r){return r.json()}),fetch('data_timing.json?v=1').then(function(r){return r.json()}).catch(function(){return {}})]).then(function(a){DR=a[0];SP=a[1];TM=a[2]||{};buildIdx()});return loading}
 var SA=null,COMMON={same:1,iron:0,tea:1,coffee:0};
 function norm(s){s=String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');s=s.replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652\u0640]/g,'');s=s.replace(/[^\w\u0600-\u06FF\s\-\/\.]/g,' ').replace(/\s+/g,' ').trim();return s}
 function buildIdx(){SA={};Object.keys(SP.S).forEach(function(k){var s=SP.S[k];s.a.concat([s.n[1]]).forEach(function(a){var n=norm(a);if(!COMMON[n])SA[n]=k})});var N2={};Object.keys(DR.N).forEach(function(k){N2[norm(k)]=DR.N[k]});DR.N2=N2}
@@ -49,6 +49,7 @@ function answer(P){var h='';
    else h+='<p class="note">'+T('كل المكملات والأعشاب اللي عندنا مع هذا الدواء، الأخطر أول:','Every supplement and herb we track with this medicine, most serious first:','Todos los suplementos y hierbas que seguimos con este fármaco, lo más serio primero:')+'</p>'+rows.map(function(x){var s=SP.S[x[0]];return card(s.i+' '+esc(t3(s.n)),x[1][0],T(x[1][1],x[1][2],x[1][3]))}).join('');
    h+=links(i)+'</div>'});return h}
  P.s.forEach(function(sk){var s=SP.S[sk];h+='<div class="wk" style="margin-top:8px"><b>'+s.i+' '+esc(t3(s.n))+'</b><span class="note">'+esc(t3(s.g))+'</span>';
+  var tm=TM&&TM[sk];if(tm){h+='<div class="item" style="margin-top:6px;border-inline-start:4px solid #c9a227"><b>⏰ '+T('متى وكيف تاخذه','When and how to take it','Cuándo y cómo tomarlo')+'</b>'+(t3(tm.w)?'<span class="note">🍽️ '+esc(t3(tm.w))+'</span>':'')+(t3(tm.wh)?'<span class="note">🕐 '+esc(t3(tm.wh))+'</span>':'')+(t3(tm.sp)?'<span class="note">↔️ '+esc(t3(tm.sp))+'</span>':'')+(t3(tm.y)?'<span class="note">🔬 '+T('ليش: ','Why: ','Por qué: ')+esc(t3(tm.y))+'</span>':'')+'<span class="note" style="opacity:.75">'+T('هذا طب داعم مو دواء. إذا تحتاج جرعة لازم تراجع الطبيب.','This is supportive medicine, not medication. If you need a dosage, consult the doctor.','Esto es medicina de apoyo, no un fármaco. Si necesitas una dosis, consulta al médico.')+'</span></div>'}
   var ks=Object.keys(s.r).sort(function(a,b){return SEV[s.r[a][0]][5]-SEV[s.r[b][0]][5]});
   h+=ks.length?ks.map(function(k){var r=s.r[k];return card('💊 '+esc(t3(SP.CL[k])),r[0],T(r[1],r[2],r[3]))}).join(''):'';
   h+='<span class="note" style="opacity:.75;margin-top:6px">📚 '+esc(s.s)+'</span></div>'});
