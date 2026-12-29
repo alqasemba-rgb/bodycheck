@@ -21,7 +21,11 @@ export async function onRequest({ request, env, params }) {
     const st = (u.searchParams.get('status') || '').toLowerCase();
     if (!/^(new|processed|unpaid|review|sent)$/.test(st)) return json({ ok: false, error: 'bad_status' }, 400);
     const r = await env.SUBS.getWithMetadata(key); if (!r.value) return json({ ok: false, error: 'not_found' }, 404);
-    await env.SUBS.put(key, r.value, { metadata: { ...(r.metadata || {}), status: st, marked: new Date().toISOString() } });
+    // Once the report is sent, the clinic record lives in the patient's chart in Jane App (HIPAA, BAA); this encrypted
+    // order copy then removes itself after 90 days. Any other status keeps it with no expiry.
+    const opt = { metadata: { ...(r.metadata || {}), status: st, marked: new Date().toISOString(), ...(st === 'sent' ? { purgeAfter: new Date(Date.now() + 90 * 86400000).toISOString() } : {}) } };
+    if (st === 'sent') opt.expirationTtl = 90 * 86400;
+    await env.SUBS.put(key, r.value, opt);
     return json({ ok: true, status: st });
   }
   if (p === 'done' && request.method === 'POST') { await env.SUBS.delete(key); return json({ ok: true }); }
