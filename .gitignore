@@ -1,0 +1,10 @@
+node_modules/
+www/
+ios/App/App/public/
+android/app/src/main/assets/public/
+ios/App/App/capacitor.config.json
+android/app/src/main/assets/capacitor.config.json
+ios/DerivedData/
+android/.gradle/
+android/build/
+android/app/build/

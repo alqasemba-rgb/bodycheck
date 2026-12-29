@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Body Check</string>
+    <string name="title_activity_main">Body Check</string>
+    <string name="package_name">com.drqba.bodycheck</string>
+    <string name="custom_url_scheme">com.drqba.bodycheck</string>
+</resources>
