@@ -58,5 +58,9 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Body Check reads the health readings you allow (heart rate, blood pressure, oxygen, sleep, steps, weight, glucose) to show them to you with your wellness check. They stay on your iPhone.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Body Check only saves entries to Health that you choose to add.</string>
 </dict>
 </plist>

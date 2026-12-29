@@ -4,4 +4,5 @@
     <string name="title_activity_main">Body Check</string>
     <string name="package_name">com.drqba.bodycheck</string>
     <string name="custom_url_scheme">com.drqba.bodycheck</string>
+    <string name="health_connect_privacy_policy_url">https://drqba-bodycheck.pages.dev/privacy/</string>
 </resources>
