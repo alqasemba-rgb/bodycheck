@@ -27,7 +27,7 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({ image_urls: [img], model, system_prompt: SYS, prompt: PROMPT, temperature: 0.2 })
     });
   } catch (e) { return json({ ok: false, error: 'upstream_unreachable' }, 502); }
-  if (!r.ok) return json({ ok: false, error: 'upstream_' + r.status }, 502);
+  if (!r.ok) { let det = ''; try { det = (await r.text()).slice(0, 400); } catch (e) {} return json({ ok: false, error: 'upstream_' + r.status, detail: det }, 502); }
   let out; try { out = await r.json(); } catch (e) { return json({ ok: false, error: 'upstream_bad' }, 502); }
   const txt = String(out && (out.output || out.text) || '');
   const m = txt.match(/\{[\s\S]*\}/);
