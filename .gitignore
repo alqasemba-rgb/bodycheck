@@ -1,4 +1,7 @@
-node_modules/
+node_modules/*
+!node_modules/@capacitor/
+node_modules/@capacitor/cli/
+node_modules/@capacitor/core/
 www/
 ios/App/App/public/
 android/app/src/main/assets/public/
