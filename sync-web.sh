@@ -8,6 +8,6 @@ for D in ios/App/App/public android/app/src/main/assets/public; do
   cp app-shim.js "$D/"
   for f in "$D/index.html" "$D/exercises.html"; do grep -q app-shim "$f" || sed -i.bak '0,/<head>/s#<head>#<head><script src="app-shim.js"></script>#' "$f"; rm -f "$f.bak"; done
 done
-cp capacitor.config.json ios/App/App/capacitor.config.json
-cp capacitor.config.json android/app/src/main/assets/capacitor.config.json
+cp ios-capacitor.config.json ios/App/App/capacitor.config.json
+cp android-capacitor.config.json android/app/src/main/assets/capacitor.config.json
 echo "web copied"
