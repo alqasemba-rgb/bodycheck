@@ -18,15 +18,21 @@ export async function onRequestPost({ request, env }) {
   const img = String(body && body.image || '');
   if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(img)) return json({ ok: false, error: 'bad_image' }, 400);
   if (img.length > 1600000) return json({ ok: false, error: 'too_large' }, 413);
-  const model = env.PLATE_MODEL || 'google/gemini-2.5-flash';
-  let r;
-  try {
-    r = await fetch('https://fal.run/openrouter/router/vision', {
-      method: 'POST',
-      headers: { 'Authorization': 'Key ' + env.FAL_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image_urls: [img], model, system_prompt: SYS, prompt: PROMPT, temperature: 0.2 })
-    });
-  } catch (e) { return json({ ok: false, error: 'upstream_unreachable' }, 502); }
+  // First model that the router still serves wins; a retired model answers 422, so we move to the next one.
+  const MODELS = (env.PLATE_MODEL ? [env.PLATE_MODEL] : []).concat(['google/gemini-3-flash-preview', 'google/gemini-3-flash', 'google/gemini-2.5-flash-lite', 'openai/gpt-5-mini', 'openai/gpt-4.1-mini', 'anthropic/claude-haiku-4.5']);
+  let r, model;
+  for (model of MODELS) {
+    try {
+      r = await fetch('https://fal.run/openrouter/router/vision', {
+        method: 'POST',
+        headers: { 'Authorization': 'Key ' + env.FAL_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image_urls: [img], model, system_prompt: SYS, prompt: PROMPT, temperature: 0.2 })
+      });
+    } catch (e) { return json({ ok: false, error: 'upstream_unreachable' }, 502); }
+    if (r.status !== 422) break;
+    const t = await r.clone().text().catch(() => '');
+    if (!/no longer available|not (a )?valid model|not found|unknown model|model/i.test(t)) break;
+  }
   if (!r.ok) { let det = ''; try { det = (await r.text()).slice(0, 400); } catch (e) {} return json({ ok: false, error: 'upstream_' + r.status, detail: det }, 502); }
   let out; try { out = await r.json(); } catch (e) { return json({ ok: false, error: 'upstream_bad' }, 502); }
   const txt = String(out && (out.output || out.text) || '');
