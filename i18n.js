@@ -7,7 +7,7 @@
   if(Q.get('lang')){try{localStorage.setItem('bc_lang',L)}catch(e){}}
   window.__LANG=L;var READY=true;
   /* English/Spanish: start loading the dictionary now and keep the page hidden until it is translated (no Arabic flash); never longer than 2.5 s */
-  function LOADD(){var v=(window.__I18NV||'21'),a=fetch('i18n/'+L+'.json?v='+v).then(function(r){return r.json()});if(!window.__I18N_EX)return a;var b=fetch('i18n/ex-'+L+'.json?v='+v).then(function(r){return r.json()}).catch(function(){return {}});return Promise.all([a,b]).then(function(x){var o=x[0];for(var k in x[1])if(!(k in o))o[k]=x[1][k];return o})}
+  function LOADD(){var v=(window.__I18NV||'22'),a=fetch('i18n/'+L+'.json?v='+v).then(function(r){return r.json()});if(!window.__I18N_EX)return a;var b=fetch('i18n/ex-'+L+'.json?v='+v).then(function(r){return r.json()}).catch(function(){return {}});return Promise.all([a,b]).then(function(x){var o=x[0];for(var k in x[1])if(!(k in o))o[k]=x[1][k];return o})}
   var DICT=null,WAIT=null;if(L!=='ar'){DICT=LOADD();WAIT=document.createElement('style');WAIT.textContent='body{opacity:0!important}';(document.head||document.documentElement).appendChild(WAIT);setTimeout(reveal,2500)}
   function reveal(){if(WAIT&&WAIT.parentNode){var w=WAIT;requestAnimationFrame(function(){w.parentNode&&w.parentNode.removeChild(w)})}WAIT=null}/* set true once every string is translated, to show the switcher to everyone */
   var NAMES={ar:'العربية',en:'English',es:'Español'};
