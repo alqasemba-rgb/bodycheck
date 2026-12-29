@@ -97,18 +97,49 @@ Figure.prototype.render=function(p,anchor,fix){
  // highlight muscles
  const H={thigh:[['hpR','knR'],['hpL','knL']],calf:[['knR','anR'],['knL','anL']],arm:[['shR','elR'],['shL','elL']],forearm:[['elR','wrR'],['elL','wrL']],back:[['pel','mid'],['mid','chest']],low:[['pel','mid']],upper:[['mid','chest']],neck:[['chest','neck']],belly:[['pel','mid']],glute:[['pel','hpR']],shoulder:[['chest','shR'],['chest','shL']],foot:[['anR','toR'],['anL','toL']]};
  (H[hl]||[]).forEach(([a,c])=>{if(P[a]&&P[c])glow(P[a],P[c],W)});
- // far limbs
- const limb=(s,c,o)=>{seg(P['hp'+s],P['kn'+s],W+3,c,o);seg(P['kn'+s],P['an'+s],W,c,o);seg(P['he'+s]||P['an'+s],P['to'+s],W-5,c,o);};
- const arm=(s,c,o)=>{seg(P['sh'+s],P['el'+s],W-1,c,o);seg(P['el'+s],P['wr'+s],W-3,c,o);seg(P['wr'+s],P['hd'+s],W-5,c,o)};
+ // ---- human-shaped body: tapered limbs, shaped torso, real head ----
+ const OUT='#6f5a35';
+ const nrm=(a,c)=>{const dx=c[0]-a[0],dy=c[1]-a[1],l=Math.hypot(dx,dy)||1;return [-dy/l,dx/l]};
+ const cap=(a,c,w1,w2,f,o)=>{const n=nrm(a,c),h1=w1/2,h2=w2/2,op=o==null?1:o;
+  el('path',{d:`M${a[0]+n[0]*h1} ${a[1]+n[1]*h1}L${c[0]+n[0]*h2} ${c[1]+n[1]*h2}L${c[0]-n[0]*h2} ${c[1]-n[1]*h2}L${a[0]-n[0]*h1} ${a[1]-n[1]*h1}Z`,fill:f,opacity:op},b);
+  el('circle',{cx:a[0],cy:a[1],r:h1,fill:f,opacity:op},b);el('circle',{cx:c[0],cy:c[1],r:h2,fill:f,opacity:op},b)};
+ const part=(a,c,w1,w2,f,o)=>{if(!a||!c)return;cap(a,c,w1+3,w2+3,OUT,o==null?1:o);cap(a,c,w1,w2,f,o)};
+ const limb=(s,c,o)=>{part(P['hp'+s],P['kn'+s],W+8,W+1,c,o);part(P['kn'+s],P['an'+s],W+1,W-5,c,o);part(P['he'+s]||P['an'+s],P['to'+s],W-5,W-8,c,o)};
+ const arm=(s,c,o)=>{part(P['sh'+s],P['el'+s],W+1,W-3,c,o);part(P['el'+s],P['wr'+s],W-3,W-6,c,o);part(P['wr'+s],P['hd'+s],W-5,W-8,c,o)};
  if(side){limb('L',farCol,fo);arm('L',farCol,fo)}else{limb('L',col);limb('R',col)}
  // torso
- if(side){seg(P.pel,P.mid,W+12,col);seg(P.mid,P.chest,W+14,col);if(p.belly){const m=[(P.pel[0]+P.mid[0])/2,(P.pel[1]+P.mid[1])/2];const n=V(90-p.T1-180);el('circle',{cx:m[0]+n[0]*8*p.belly*-1,cy:m[1]+n[1]*8*p.belly*-1,r:13+6*p.belly,fill:col,opacity:.9},b)}}
- else{el('path',{d:`M${P.shL[0]} ${P.shL[1]}L${P.shR[0]} ${P.shR[1]}L${P.hpR[0]} ${P.hpR[1]}L${P.hpL[0]} ${P.hpL[1]}Z`,fill:col,stroke:col,'stroke-width':W,'stroke-linejoin':'round'},b)}
- seg(P.chest,P.neck,W-2,col);
+ if(side){
+  const n1=nrm(P.pel,P.mid),n2=nrm(P.mid,P.chest),bl=(p.belly||0)*7;
+  const q=[[P.pel[0]+n1[0]*(15+bl*.4),P.pel[1]+n1[1]*(15+bl*.4)],[P.mid[0]+n2[0]*(14+bl),P.mid[1]+n2[1]*(14+bl)],[P.chest[0]+n2[0]*18,P.chest[1]+n2[1]*18],[P.chest[0]-n2[0]*16,P.chest[1]-n2[1]*16],[P.mid[0]-n2[0]*14,P.mid[1]-n2[1]*14],[P.pel[0]-n1[0]*18,P.pel[1]-n1[1]*18]];
+  const d='M'+q.map(x=>x[0]+' '+x[1]).join('L')+'Z';el('path',{d,fill:OUT,stroke:OUT,'stroke-width':9,'stroke-linejoin':'round'},b);el('path',{d,fill:col,stroke:col,'stroke-width':6,'stroke-linejoin':'round'},b);
+ }else{
+  const perp=nrm(P.mid,P.chest).map(v=>-v),ww=L.shw*.8;const wR=[P.mid[0]+perp[0]*ww,P.mid[1]+perp[1]*ww],wL=[P.mid[0]-perp[0]*ww,P.mid[1]-perp[1]*ww];
+  const hR=[P.hpR[0]+perp[0]*8,P.hpR[1]+perp[1]*8],hL=[P.hpL[0]-perp[0]*8,P.hpL[1]-perp[1]*8];
+  const d=`M${P.shL[0]} ${P.shL[1]}L${P.shR[0]} ${P.shR[1]}Q${P.shR[0]-perp[0]*2} ${(P.shR[1]+wR[1])/2} ${wR[0]} ${wR[1]}L${hR[0]} ${hR[1]}L${hL[0]} ${hL[1]}L${wL[0]} ${wL[1]}Q${P.shL[0]+perp[0]*2} ${(P.shL[1]+wL[1])/2} ${P.shL[0]} ${P.shL[1]}Z`;
+  el('path',{d,fill:OUT,stroke:OUT,'stroke-width':W+3,'stroke-linejoin':'round'},b);el('path',{d,fill:col,stroke:col,'stroke-width':W,'stroke-linejoin':'round'},b);
+  el('path',{d:`M${(P.chest[0]+P.mid[0])/2} ${(P.chest[1]+P.mid[1])/2+8}v1`,stroke:'#9C845A','stroke-width':3,'stroke-linecap':'round'},b);
+ }
+ part(P.chest,P.neck,W-1,W-3,col);
  // head
- el('circle',{cx:P.head[0],cy:P.head[1],r:L.hr,fill:col},b);
- if(side){const f=P.fwd;el('circle',{cx:P.head[0]+f[0]*9,cy:P.head[1]+f[1]*9-2,r:2.4,fill:'#24403A'},b);el('path',{d:`M${P.head[0]+f[0]*16} ${P.head[1]+f[1]*16}l${f[0]*5} ${f[1]*5+2}`,stroke:'#C8A96A','stroke-width':4,'stroke-linecap':'round'},b)}
- else{const o=p.hr*9;el('circle',{cx:P.head[0]-6+o,cy:P.head[1]-2,r:2.2,fill:'#24403A'},b);el('circle',{cx:P.head[0]+6+o,cy:P.head[1]-2,r:2.2,fill:'#24403A'},b);el('path',{d:`M${P.head[0]-5+o} ${P.head[1]+7}q5 3 10 0`,stroke:'#24403A','stroke-width':1.8,fill:'none'},b)}
+ const HX=P.head[0],HY=P.head[1],rx=L.hr*.95,ry=L.hr*1.12,ink='#24403A',hair='#3b2f22';
+ if(side){
+  const f=P.fwd,up=[f[1],-f[0]];
+  el('ellipse',{cx:HX-f[0]*2,cy:HY-2,rx:rx+2.5,ry:ry+2,fill:OUT},b);el('ellipse',{cx:HX-f[0]*2,cy:HY-2,rx:rx+1,ry:ry+.5,fill:hair},b);el('ellipse',{cx:HX+f[0]*2,cy:HY+1.5,rx:rx-1,ry:ry-1.5,fill:col},b);
+  el('ellipse',{cx:HX-f[0]*2,cy:HY+1,rx:2.8,ry:4.2,fill:'#b99a63'},b);
+  el('circle',{cx:HX+f[0]*9,cy:HY+f[1]*9-3,r:2.2,fill:ink},b);
+  el('path',{d:`M${HX+f[0]*rx} ${HY-2}l${f[0]*4} 5l${-f[0]*4} 1`,stroke:OUT,'stroke-width':1.6,fill:col,'stroke-linejoin':'round'},b);
+  el('path',{d:`M${HX+f[0]*(rx-5)} ${HY+9}l${f[0]*4} 0`,stroke:ink,'stroke-width':1.6,'stroke-linecap':'round'},b);
+ }else{
+  const ang=rad((p.hr||0)*70),X=a0=>HX+rx*Math.sin(rad(a0)+ang),Z=a0=>Math.cos(rad(a0)+ang);
+  const ear=(g,front)=>{const z=Z(90*g);if((z>=0)===front&&z>-.55)el('ellipse',{cx:X(90*g)-g*1.5*Math.cos(ang),cy:HY+1,rx:3.2*Math.max(.35,Math.abs(Math.sin(rad(90*g)+ang)))+.6*(1-Math.abs(Math.sin(rad(90*g)+ang)))*4,ry:6,fill:'#b99a63',stroke:OUT,'stroke-width':1},b)};
+  ear(-1,false);ear(1,false);
+  el('ellipse',{cx:HX,cy:HY-2,rx:rx+2.5,ry:ry+2.5,fill:OUT},b);el('ellipse',{cx:HX,cy:HY-2,rx:rx+1,ry:ry+1,fill:hair},b);el('ellipse',{cx:HX+Math.sin(ang)*1.5,cy:HY+2.5,rx:rx-1,ry:ry-2.5,fill:col},b);
+  for(const a0 of [-28,28]){if(Z(a0)>.15){const w=2.2*Math.max(.4,Z(a0));el('ellipse',{cx:X(a0)*1+0,cy:HY-2,rx:w,ry:2.3,fill:ink},b)}}
+  const nx=X(0),ns=Math.sin(ang);el('path',{d:`M${nx} ${HY-1}L${nx+ns*5} ${HY+6}L${nx-ns*1} ${HY+7}`,stroke:OUT,'stroke-width':1.6,fill:'none','stroke-linejoin':'round'},b);
+  const mx=X(0),mw=5*Math.max(.35,Math.cos(ang));el('path',{d:`M${mx-mw} ${HY+11}q${mw} 2.5 ${mw*2} 0`,stroke:ink,'stroke-width':1.6,fill:'none'},b);
+  ear(-1,true);ear(1,true);
+  if(Math.abs(p.hr||0)>.02||p.rotHint){const tx=HX,ty=HY-ry-18;el('circle',{cx:tx,cy:ty,r:9,fill:'#fff',stroke:'#0e7c66','stroke-width':1.5,opacity:.95},b);const va=[Math.sin(ang),Math.cos(ang)];el('path',{d:`M${tx+va[0]*13} ${ty+va[1]*13}L${tx+va[1]*4} ${ty-va[0]*4}L${tx-va[1]*4} ${ty+va[0]*4}Z`,fill:'#0e7c66'},b);el('circle',{cx:tx,cy:ty,r:3,fill:'#0e7c66'},b)}
+ }
  if(side){limb('R',col);arm('R',col)}else{arm('L',col);arm('R',col)}
  if(hl==='pelvis'){const e=el('circle',{cx:P.pel[0],cy:P.pel[1],r:14,fill:'#3ee0b4',opacity:.6},b)}
  return P;
