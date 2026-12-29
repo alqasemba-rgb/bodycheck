@@ -52,6 +52,7 @@ function build(){
     'Tu pasaporte de salud, tus experimentos y programas especiales: Ramadán, movimientos de oración, la cocina del Golfo y las escuelas tradicionales. Todo se queda solo en tu dispositivo.')+
   '</p><div class="lens" style="margin-top:10px">'+lensChips(['m','ai','tr','you'])+'</div><p class="note">'+T('هالعلامات تطلع فوق كل نتيجة عشان تعرف وش اللي مقاس، ووش اللي تقدير، ووش اللي من الطب التقليدي.','These labels appear on every result so you know what was measured, what is an estimate, and what comes from traditional medicine.','Estas etiquetas aparecen en cada resultado para que sepas qué se midió, qué es una estimación y qué viene de la medicina tradicional.')+'</p></div><div id="wmods"></div>';
  list();majlisInit();lensInit();modestInit();
+ if(/[?&]mine=1/.test(location.search))setTimeout(function(){b.click();try{sec.scrollIntoView({block:'start'})}catch(e){}},400);
 }
 var EVL={sci:['📚 مدعوم علمياً','📚 Science-backed','📚 Respaldo científico','#2f7a66'],lim:['🔎 أدلة محدودة','🔎 Limited evidence','🔎 Evidencia limitada','#8a6d33'],tr:['📜 تفسير تقليدي','📜 Traditional reading','📜 Lectura tradicional','#6f5f8c'],dr:['🩺 يحتاج طبيب','🩺 Needs a doctor','🩺 Requiere médico','#b0442f'],you:['📝 من بياناتك','📝 From your data','📝 De tus datos','#5d6b69']};
 var EVM={supp:['sci','dr'],pass:['you'],exp21:['you'],mirror:['you'],majlis:['lim'],kitchen:['lim'],pineal:['lim'],innate:['tr'],ramadan:['lim'],pray:['lim'],imam:['tr'],zodiac:['tr'],blood:['tr'],russian:['tr','dr'],ogsigns:['tr'],feet:['tr','dr'],conds:['sci','tr','dr']};
