@@ -64,7 +64,7 @@
   function startCam(){stopCam();prev=null;goodSince=0;openAt=Date.now();hint(T.start,false);var v=$('video');v.classList.toggle('mir',facing==='user');
     var want={video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}},audio:false};
     return navigator.mediaDevices.getUserMedia(want).catch(function(){return navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false})}).then(function(s){if(!el){s.getTracks().forEach(function(t){t.stop()});return}st=s;v.srcObject=s;v.muted=true;v.setAttribute('playsinline','');return v.play().catch(function(){})}).then(function(){if(el&&st)timer=setInterval(tick,260)})}
-  function failed(){stopCam();var h=$('.ch');if(h){h.textContent=T.fail;h.classList.remove('good')}var b=$('[data-c=shot]');if(b){b.textContent='📷 '+T.nat;b.setAttribute('data-c','nat');b.focus()}var f=$('[data-c=flip]');if(f)f.hidden=true;say(T.fail)}
+  function failed(){stopCam();var h=$('.ch');var fm=T.fail;if(window.Capacitor){var lg=(document.documentElement.lang||'ar').slice(0,2);fm=fm.replace(/[(（][^()]*[)）]\s*$/,({ar:'(الإعدادات › Body Check › الكاميرا › تشغيل)',en:'(Settings › Body Check › Camera › On)',es:'(Ajustes › Body Check › Cámara › Activar)'})[lg]||'')}var sn=$('.crow [data-c=nat]');if(sn)sn.style.display='none';if(h){h.textContent=fm;h.classList.remove('good')}var b=$('[data-c=shot]');if(b){b.textContent='📷 '+T.nat;b.setAttribute('data-c','nat');b.focus()}var f=$('[data-c=flip]');if(f)f.hidden=true;say(T.fail)}
   function open(kind,inp,side){
     if(!inp||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.isSecureContext||/[?&]nocoach/.test(location.search))return false;
     try{new DataTransfer()}catch(e){return false}
