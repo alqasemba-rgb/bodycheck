@@ -9,3 +9,7 @@
 
 /ex/gen/*
   Access-Control-Allow-Origin: *
+/page/lib/*
+  Cache-Control: public, max-age=2592000
+/page/body.glb
+  Cache-Control: public, max-age=2592000
