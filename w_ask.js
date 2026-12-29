@@ -5,7 +5,7 @@
    from NIH ODS and NCCIH fact sheets. Education only: no result does not mean safe. */
 (function(){'use strict';function go(){var W=window.__W;if(!W||!W.add){return setTimeout(go,50)}var T=W.T,esc=W.esc,ld=W.ld,sv=W.sv;
 var DR=null,SP=null,loading=null;
-function load(){if(DR&&SP)return Promise.resolve();if(loading)return loading;loading=Promise.all([fetch('data_drugs.json?v=3').then(function(r){return r.json()}),fetch('data_sups.json?v=3').then(function(r){return r.json()})]).then(function(a){DR=a[0];SP=a[1];buildIdx()});return loading}
+function load(){if(DR&&SP)return Promise.resolve();if(loading)return loading;loading=Promise.all([fetch('data_drugs.json?v=4').then(function(r){return r.json()}),fetch('data_sups.json?v=4').then(function(r){return r.json()})]).then(function(a){DR=a[0];SP=a[1];buildIdx()});return loading}
 var SA=null,COMMON={same:1,iron:0,tea:1,coffee:0};
 function norm(s){s=String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');s=s.replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652\u0640]/g,'');s=s.replace(/[^\w\u0600-\u06FF\s\-\/\.]/g,' ').replace(/\s+/g,' ').trim();return s}
 function buildIdx(){SA={};Object.keys(SP.S).forEach(function(k){var s=SP.S[k];s.a.concat([s.n[1]]).forEach(function(a){var n=norm(a);if(!COMMON[n])SA[n]=k})});var N2={};Object.keys(DR.N).forEach(function(k){N2[norm(k)]=DR.N[k]});DR.N2=N2}
@@ -17,7 +17,7 @@ function parse(q){var t=norm(q).split(' ').filter(Boolean),drugs=[],sups=[],used
   else if(d!=null&&(n>1||ph.length>=4)&&drugs.indexOf(d)<0&&!STOP[ph]){drugs.push(d);for(j=i;j<i+n;j++)used[j]=1}}
  return {d:drugs,s:sups}}
 var STOP={'does':1,'with':1,'take':1,'taking':1,'iron man':1,'water':1,'sugar':1,'salt':1,'food':1,'tea':1,'medicine':1,'medication':1,'interfere':1,'interact':1};
-var SEV={avoid:['🔴','لا تجمعهم بدون طبيبك','Do not combine without your doctor','No combinar sin tu médico','#b0442f',0],caution:['🟠','انتبه وراقب','Use caution and monitor','Precaución y vigilar','#c07a1f',1],space:['🟡','افصل بينهم بالوقت','Separate the timing','Separar los horarios','#9a8a1f',2],ok:['🟢','ما فيه تداخل ضار معروف','No known harmful interaction','Sin interacción dañina conocida','#2f7a4f',3]};
+var SEV={avoid:['🔴','لا تجمعهم بدون طبيبك','Do not combine without your doctor','No combinar sin tu médico','#b0442f',0],caution:['🟠','انتبه وراقب','Use caution and monitor','Precaución y vigilar','#c07a1f',1],space:['🟡','افصل بينهم بالوقت','Separate the timing','Separar los horarios','#9a8a1f',2],ok:['🟢','ما لقينا تداخل مهم في مصادرنا (مو ضمان)','No significant interaction found in our sources (not a guarantee)','No hallamos interacción importante en nuestras fuentes (no es garantía)','#2f7a4f',3]};
 var TO_PLAN={insulin:'insulin',metformin:'dm',sulfonyl:'dm',sglt2:'dm',glp1:'dm',dpp4:'dm',statin:'statin',acearb:'bp',thiazide:'bp',loop:'bp',ccb:'bp',beta:'bp',ksparing:'bp',levothy:'thyroid',warfarin:'thin',doac:'thin',antiplat:'thin',ppi:'ppi',h2:'ppi',ssri:'ssri',snri:'ssri',tca:'ssri',otherad:'ssri',benzo:'anx',opioid:'add',naltrex:'add',levodopa:'pd',dopag:'pd',msdmt:'ms',nsaid:'nsaid'};
 var TO_COND={gabap:'neuropathy',insulin:'prediabetes',metformin:'prediabetes',sulfonyl:'prediabetes',sglt2:'prediabetes',glp1:'weight',dpp4:'prediabetes',statin:'cholesterol',acearb:'bp',thiazide:'bp',loop:'bp',ccb:'bp',beta:'bp',levothy:'thyroid',antithy:'thyroid',warfarin:'palpitations',ppi:'reflux',h2:'reflux',ssri:'depression',snri:'depression',tca:'depression',otherad:'depression',benzo:'anxiety',levodopa:'parkinson',dopag:'parkinson',msdmt:'ms',nsaid:'knee',bisphos:'osteoporosis',pde5:'ed',triptan:'migraine'};
 function t3(a){return T(a[0],a[1],a[2])}
@@ -25,9 +25,9 @@ function rule(sk,cls){var s=SP.S[sk];var best=null;cls.forEach(function(c){var r
 function card(title,sev,txt,extra){var S=SEV[sev];return '<div class="item" style="margin-top:6px;border-color:'+S[4]+'"><b style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap"><span>'+title+'</span><span style="color:'+S[4]+';font-size:13px">'+S[0]+' '+esc(T(S[1],S[2],S[3]))+'</span></b><span class="note">'+esc(txt)+'</span>'+(extra||'')+'</div>'}
 var SALT=/hydrochlor|\bhcl\b|sodium|potassium|calcium|magnesium|sulfate|maleate|tartrate|succinate|besylate|mesylate|citrate|acetate|phosphate|bromide|fumarate|hydrate|anhydrous|,|\d|\bsalt\b|free base/;
 function alts(i){if(!DR.R){DR.R={};Object.keys(DR.N).forEach(function(k){var j=DR.N[k];(DR.R[j]=DR.R[j]||[]).push(k)})}var c=DR.C[i],root=norm(c[0]).slice(0,5),ar=[],br=[];
- (DR.R[i]||[]).forEach(function(n){if(/[\u0600-\u06FF]/.test(n)){ar.push(n);return}if(SALT.test(n)||n.length>22||norm(n).slice(0,5)===root||/^(apo|gen|novo|ratio|rhoxal|teva|mylan|sandoz|pms)[ -]/.test(n))return;br.push(n.replace(/\b\w/g,function(m){return m.toUpperCase()}))});
+ (DR.R[i]||[]).forEach(function(n){if(/[\u0600-\u06FF]/.test(n)){ar.push(n);return}if(SALT.test(n)||n.length>22||/\d|dimethyl|guanid|,/.test(n)||norm(n).slice(0,5)===root||/^(apo|gen|novo|ratio|rhoxal|teva|mylan|sandoz|pms)[ -]/.test(n))return;br.push(n.replace(/\b\w/g,function(m){return m.toUpperCase()}))});
  return {ar:ar.slice(0,6),br:br.slice(0,12)}}
-function drugHead(i){var c=DR.C[i],cl=c[2],A=alts(i);var h='<b>💊 '+esc(c[0])+'</b>'+(cl.length?' <span class="note">· '+cl.map(function(k){return esc(t3(SP.CL[k]))}).join('، ')+'</span>':'');
+function drugHead(i){var c=DR.C[i],cl=c[2],A=alts(i);var h='<b>💊 '+esc(c[0])+'</b>'+(cl.length?' <span class="note">· '+cl.map(function(k){return esc(t3(SP.CL[k]))}).join(T('، ',', ',', '))+'</span>':'');
  if(A.br.length||A.ar.length)h+='<span class="note">🏷️ '+T('أسماء ثانية لنفس الدواء: ','Other names for the same medicine: ','Otros nombres del mismo fármaco: ')+esc(A.br.concat(A.ar).join(' · '))+'</span>';return h}
 function links(i){var c=DR.C[i],cl=c[2],L=[];var p=null,cd=null;cl.forEach(function(k){if(!p&&TO_PLAN[k])p=TO_PLAN[k];if(!cd&&TO_COND[k])cd=TO_COND[k]});
  if(p)L.push('<a href="#" class="pchip" style="text-decoration:none" data-askplan="'+p+'">💊 '+T('خطتي مع هذا الدواء','My plan with this medicine','Mi plan con este fármaco')+'</a>');
@@ -71,6 +71,6 @@ function render(el){var my=ld('bc_mymeds',[]);
  myDraw();
  var u=new URLSearchParams(location.search).get('ask');if(u){q.value=u;run()}}
 window.__askMed=function(text){return load().then(function(){return parse(text)})};
-W.add({id:'askmed',g:2,o:-2,ic:'🔎',ev:['sci','dr'],t:T('اسأل عن دوائي والمكمّلات','Ask about my medicine and supplements','Pregunta por mi fármaco y suplementos'),s:T('اكتب: «هل المغنيسيوم يتعارض مع الميتفورمين؟» — ٤٠٠٠ دواء و٢٢٠ مكمّل وعشبة','Type: «Does magnesium interfere with metformin?» — 4,000 medicines and 220 supplements and herbs','Escribe: «¿El magnesio interfiere con la metformina?» — 4.000 fármacos y 220 suplementos y hierbas'),r:render});
+W.add({id:'askmed',g:2,o:-2,ic:'🔎',ev:['lim','dr'],t:T('اسأل عن دوائي والمكمّلات','Ask about my medicine and supplements','Pregunta por mi fármaco y suplementos'),s:T('اكتب: «هل المغنيسيوم يتعارض مع الميتفورمين؟» — ٤٠٠٠ دواء و٢٢٠ مكمّل وعشبة','Type: «Does magnesium interfere with metformin?» — 4,000 medicines and 220 supplements and herbs','Escribe: «¿El magnesio interfiere con la metformina?» — 4.000 fármacos y 220 suplementos y hierbas'),r:render});
 if(new URLSearchParams(location.search).get('ask'))setTimeout(function(){W.open('askmed')},900);
 }go();})();
