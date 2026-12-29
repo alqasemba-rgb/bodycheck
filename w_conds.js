@@ -26,7 +26,7 @@ function render(el){var S=ld('bc_cond_last',null);
  list('');el.querySelector('#cdq').oninput=function(){list(this.value)};
  el.addEventListener('click',function(e){var b=e.target.closest('[data-cd]');if(b){show(b.dataset.cd);return}var m=e.target.closest('[data-cdmap]');if(m){e.preventDefault();if(window.__hosOpen){window.__hosOpen();setTimeout(function(){if(window.__hosTest)window.__hosTest.select(m.dataset.cdmap)},400)}}});
  window.__condsShow=show;if(S)show(S)}
-window.__conds=D;
+window.__conds=D;window.__condsTC=TC;
 document.addEventListener('click',function(e){var a=e.target.closest('[data-cond]');if(!a)return;e.preventDefault();var id=a.dataset.cond;sv('bc_cond_last',id);W.open('conds');setTimeout(function(){if(window.__condsShow)window.__condsShow(id)},350)});
 W.add({id:'conds',g:2,o:-1,ic:'📚',t:T('مكتبة الحالات (٥٠ حالة)','Condition library (50 conditions)','Biblioteca de condiciones (50)'),s:T('كل حالة: الطب الحديث وأوغولوف وميديكال ميديوم والصيني والمكسيكي وخافينسون، مع علامة الدليل','Each condition: modern medicine, Ogulov, Medical Medium, Chinese, Mexican and Khavinson, with evidence labels','Cada condición: medicina moderna, Ogulov, Medical Medium, china, mexicana y Jávinson, con etiquetas de evidencia'),r:render});
 }go();})();
