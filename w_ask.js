@@ -5,7 +5,7 @@
    from NIH ODS and NCCIH fact sheets. Education only: no result does not mean safe. */
 (function(){'use strict';function go(){var W=window.__W;if(!W||!W.add){return setTimeout(go,50)}var T=W.T,esc=W.esc,ld=W.ld,sv=W.sv;
 var DR=null,SP=null,loading=null;
-function load(){if(DR&&SP)return Promise.resolve();if(loading)return loading;loading=Promise.all([fetch('data_drugs.json?v=4').then(function(r){return r.json()}),fetch('data_sups.json?v=5').then(function(r){return r.json()})]).then(function(a){DR=a[0];SP=a[1];buildIdx()});return loading}
+function load(){if(DR&&SP)return Promise.resolve();if(loading)return loading;loading=Promise.all([fetch('data_drugs.json?v=4').then(function(r){return r.json()}),fetch('data_sups.json?v=6').then(function(r){return r.json()})]).then(function(a){DR=a[0];SP=a[1];buildIdx()});return loading}
 var SA=null,COMMON={same:1,iron:0,tea:1,coffee:0};
 function norm(s){s=String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');s=s.replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652\u0640]/g,'');s=s.replace(/[^\w\u0600-\u06FF\s\-\/\.]/g,' ').replace(/\s+/g,' ').trim();return s}
 function buildIdx(){SA={};Object.keys(SP.S).forEach(function(k){var s=SP.S[k];s.a.concat([s.n[1]]).forEach(function(a){var n=norm(a);if(!COMMON[n])SA[n]=k})});var N2={};Object.keys(DR.N).forEach(function(k){N2[norm(k)]=DR.N[k]});DR.N2=N2}
