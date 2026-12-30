@@ -5,7 +5,7 @@
    from NIH ODS and NCCIH fact sheets. Education only: no result does not mean safe. */
 (function(){'use strict';function go(){var W=window.__W;if(!W||!W.add){return setTimeout(go,50)}var T=W.T,esc=W.esc,ld=W.ld,sv=W.sv;
 var DR=null,SP=null,TM={},loading=null;
-function load(){if(DR&&SP)return Promise.resolve();if(loading)return loading;loading=Promise.all([fetch('data_drugs.json?v=4').then(function(r){return r.json()}),fetch('data_sups.json?v=6').then(function(r){return r.json()}),fetch('data_timing.json?v=1').then(function(r){return r.json()}).catch(function(){return {}})]).then(function(a){DR=a[0];SP=a[1];TM=a[2]||{};buildIdx()});return loading}
+function load(){if(DR&&SP)return Promise.resolve();if(loading)return loading;loading=Promise.all([fetch('data_drugs.json?v=4').then(function(r){return r.json()}),fetch('data_sups.json?v=7').then(function(r){return r.json()}),fetch('data_timing.json?v=2').then(function(r){return r.json()}).catch(function(){return {}})]).then(function(a){DR=a[0];SP=a[1];TM=a[2]||{};buildIdx()});return loading}
 var SA=null,COMMON={same:1,iron:0,tea:1,coffee:0};
 function norm(s){s=String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');s=s.replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652\u0640]/g,'');s=s.replace(/[^\w\u0600-\u06FF\s\-\/\.]/g,' ').replace(/\s+/g,' ').trim();return s}
 function buildIdx(){SA={};Object.keys(SP.S).forEach(function(k){var s=SP.S[k];s.a.concat([s.n[1]]).forEach(function(a){var n=norm(a);if(!COMMON[n])SA[n]=k})});var N2={};Object.keys(DR.N).forEach(function(k){N2[norm(k)]=DR.N[k]});DR.N2=N2}
@@ -72,6 +72,7 @@ function render(el){var my=ld('bc_mymeds',[]);
  myDraw();
  var u=new URLSearchParams(location.search).get('ask');if(u){q.value=u;run()}}
 window.__askMed=function(text){return load().then(function(){return parse(text)})};
+window.__supData=function(){return load().then(function(){return {SP:SP,TM:TM}})};window.__askHTML=function(text){return load().then(function(){return answer(parse(text))})};
 W.add({id:'askmed',g:2,o:-2,ic:'🔎',ev:['lim','dr'],t:T('اسأل عن دوائي والمكمّلات','Ask about my medicine and supplements','Pregunta por mi fármaco y suplementos'),s:T('اكتب: «هل المغنيسيوم يتعارض مع الميتفورمين؟» — ٤٠٠٠ دواء و٢٢٠ مكمّل وعشبة','Type: «Does magnesium interfere with metformin?» — 4,000 medicines and 220 supplements and herbs','Escribe: «¿El magnesio interfiere con la metformina?» — 4.000 fármacos y 220 suplementos y hierbas'),r:render});
 if(new URLSearchParams(location.search).get('ask'))setTimeout(function(){W.open('askmed')},900);
 }go();})();
