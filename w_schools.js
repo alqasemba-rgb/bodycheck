@@ -68,7 +68,9 @@ function render(el){var mode='all';try{mode=localStorage.getItem('bc_schmode')||
   var hr=e.target.closest('[data-her]');if(hr){e.preventDefault();el.__her=hr.dataset.her;el.querySelector('#scbody').innerHTML=constView(el);return}
   var q=e.target.closest('[data-ssq]');if(q){e.preventDefault();var pp=q.getAttribute('data-ssq').split('_');el.__ssa=el.__ssa||{};el.__ssa[pp[0]]=+pp[1];[].forEach.call(el.querySelectorAll('[data-ssq^="'+pp[0]+'_"]'),function(b){b.style.outline=b===q?'2px solid var(--gold,#C8A96A)':''});result(el);return}
  });
+ window.__schoolOpen=function(id){if(mode==='body'){mode='all';draw()}show(id,true)};
  draw()}
 
+window.__schoolsD=D;
 W.add({id:'schools',g:4,o:0.5,ic:'🏫',ev:['tr','lim'],t:T('أسس المدارس: ١٩ مدرسة من الصين واليابان للخليج وأوروبا وأمريكا اللاتينية','School foundations: 19 schools from China and Japan to the Gulf, Europe and Latin America','Fundamentos de las escuelas: 19 escuelas, de China y Japón al Golfo, Europa y América Latina'),s:T('حسب المنطقة أو حسب جسمك وأصلك: وش يقولون ووش ما يقولونه، الوصفات، علاجات البيت، الأكل والفيتامينات والسلامة','By region or by your body and heritage: what each says and does not, formulas, home remedies, food, vitamins and safety','Por región o por tu cuerpo y origen: qué dice y qué no cada escuela, fórmulas, remedios caseros, alimentación, vitaminas y seguridad'),r:render});
 }go();})();
